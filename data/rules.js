@@ -19,6 +19,18 @@ export const RULES = {
  */
 export const BALANCE = { pull: 0.6 };
 
+/**
+ * Quái và đồng minh khôn tới đâu, theo hạng của game. Trận khó quá thì giảm dodge trước.
+ * dodge: tỉ lệ nhận ra và né một đòn (vùng nổ cộng thêm 0,15). react: giây phản xạ, đạn bắn gần hơn mức này thì không kịp né. every: giây giữa hai lần nhảy né.
+ * guess: đoán trước hướng chạy khi gọi nổ (0 nổ ngay chỗ đứng, 1 đoán đúng chỗ). stroll: tốc độ đi vòng lúc chờ. flank: góc vòng khi áp sát. wary: máu dưới 30% thì đứng xa gấp mấy lần. nimble: true thì đang lấy đà cũng bỏ đòn để né.
+ */
+export const AI = {
+  lau_la: { dodge: 0.15, react: 0.3, every: 3.5, guess: 0.1, stroll: 0.35, flank: 0.4, wary: 1.2 },
+  thuong: { dodge: 0.7, react: 0.16, every: 1.4, guess: 0.3, stroll: 0.5, flank: 0.6, wary: 1.4 },
+  tinh_anh: { dodge: 0.7, react: 0.15, every: 1.2, guess: 0.5, stroll: 0.65, flank: 0.7, wary: 1.5, nimble: true },
+  boss: { dodge: 0.45, react: 0.15, every: 2.2, guess: 0.6, stroll: 0.5, flank: 0.4, wary: 1, nimble: true },
+};
+
 /** Năm bậc thuần thục của game, từ thấp tới cao. Chiêu có bảng tiers thì đổi theo bậc. */
 export const TIERS = ['Sơ khuy', 'Nhập môn', 'Tiểu thành', 'Đại thành', 'Viên mãn'];
 

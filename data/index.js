@@ -8,6 +8,7 @@ export const FILES = [
   'data/maps.js',
   'data/loadout.js',
   'data/foes.js',
+  'data/tran.js',
   'data/effects/hai.js',
   'data/effects/khong_che.js',
   'data/effects/ho_tro.js',

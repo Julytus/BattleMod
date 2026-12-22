@@ -65,6 +65,7 @@ export function makeCombat(c) {
   /** Một đòn trúng: hình lúc trúng, sát thương, hiệu ứng kèm, choáng, đẩy lùi. */
   const strike = (from, to, atk, angle = 0, shove = 0) => {
     if (to.safe > 0) { hurt(to, 0, atk); return; }
+    if (c.tran) { c.tran.hit(to, atk, angle); if (shove) push(to, Math.cos(angle), Math.sin(angle), shove); return; } // trận thật: luật gốc của game tính
     look(atk, 'hit', { x: to.x, y: to.y, angle, size: to.r });
     hurt(to, damage(from, atk), atk);
     for (const e of atk.effects ?? []) if (Math.random() < e.chance * atk.pace) addEffect(to, { ...e, base: atk.power * from.power }, from);
@@ -84,21 +85,26 @@ export function makeCombat(c) {
     game.bolts.push({ s: n, p, o: s, x: from.x + Math.cos(angle) * from.r, y: from.y + Math.sin(angle) * from.r, vx: Math.cos(angle) * s.speed, vy: Math.sin(angle) * s.speed, angle, r: s.radius ?? 13, atk, from, life: s.seconds ?? 1.6, age: 0, trail: 0, hit: new Set() });
   };
   /** Vùng nổ có báo trước. done(z) chạy khi hết thời gian báo. */
-  const zone = (x, y, r, delay, color, done, follow) => {
+  const zone = (x, y, r, delay, color, done, follow, from) => {
     const g = new PIXI.Container(), edge = new PIXI.Graphics();
     edge.circle(0, 0, r).fill({ color, alpha: 0.1 }).stroke({ color, width: 3, alpha: 0.7 });
     const inner = new PIXI.Graphics(); inner.circle(0, 0, r).fill({ color, alpha: 0.18 }); inner.scale.set(0.01);
     g.addChild(edge, inner); g.position.set(x, y); marks.addChild(g);
-    game.zones.push({ g, inner, x, y, r, t: 0, delay, done, follow });
+    game.zones.push({ g, inner, x, y, r, t: 0, delay, done, follow, from });
   };
 
-  const targets = (u) => (u.hero ? game.foes : [game.me]).filter((t) => t.hp > 0);
+  const targets = (u) => (u.hero || u.ally ? game.foes : [game.me, ...game.allies]).filter((t) => t.hp > 0);
   const api = {
     after: (seconds, f) => { game.timers.push({ t: seconds, f }); },
     fx: fxApi, look, strike, hurt, heal, damage, addEffect, removeEffect, bolt, zone, targets, sees, reach,
-    allies: (u) => (u.hero ? [game.me] : game.foes).filter((t) => t.hp > 0),
+    allies: (u) => (u.hero || u.ally ? [game.me, ...game.allies] : game.foes).filter((t) => t.hp > 0),
     aim: (u) => { if (u.act?.aim !== undefined) return u.act.aim; const p = api.aimPoint(u); return Math.atan2(p.y - u.y, p.x - u.x); },
-    aimPoint: (u) => (u.hero ? { x: clamp(mouse.x, EDGE, W - EDGE), y: clamp(mouse.y, TOP, BOTTOM) } : { x: game.me.x, y: game.me.y }),
+    /** ahead: giây nữa đòn mới nổ. Quái khôn thì nhắm chỗ mục tiêu sắp chạy tới. */
+    aimPoint: (u, ahead = 0) => {
+      if (u.hero) return { x: clamp(mouse.x, EDGE, W - EDGE), y: clamp(mouse.y, TOP, BOTTOM) };
+      const t = u.target ?? game.me, k = ahead * (u.wit?.guess ?? 0);
+      return { x: clamp(t.x + (t.goX ?? 0) * k, EDGE, W - EDGE), y: clamp(t.y + (t.goY ?? 0) * k, TOP, BOTTOM) };
+    },
     inCircle: (u, x, y, r) => targets(u).filter((t) => Math.hypot(t.x - x, t.y - y) < r + t.r * (t.hero ? 0.5 : 1) && sees({ x, y }, t)), // nấp sau vật cản thì không trúng
   };
   const perform = (u, atk, shape, where) => guard(where, () => SHAPES[shape.type](api, u, atk, shape));

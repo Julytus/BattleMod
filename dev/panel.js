@@ -40,7 +40,7 @@ export const beforeOpen = (data) => { if (saved.mouse && data.SKILLS[saved.mouse
 
 export function makeDev(c) {
   const { PIXI, root, game, world, hooks, perf, skills, api, applyTiers, content, urlOf, costOf, sparkCount } = c;
-  const { SKILLS, EFFECTS, TIERS, RULES, SKIES, MAPS } = c.data;
+  const { SKILLS, EFFECTS, TIERS, RULES, SKIES, MAPS, TRIALS, makeTrial } = c.data;
   game.speed = saved.speed;
   if (MAPS[saved.map]) game.map = saved.map; // undefined: theo nơi đang đứng
   game.sky = SKIES[saved.sky] || saved.sky === '' ? saved.sky : undefined; // undefined: theo nơi đang đứng
@@ -63,6 +63,7 @@ export function makeDev(c) {
   const TABS = { chieu: 'Chiêu', tran: 'Trận', phap: 'Công pháp', hinh: 'Hình' };
   panel.append(
     perfLine,
+    row('Trận thử', ...TRIALS.map((t) => button(t.name, () => { try { hooks.trial(makeTrial(c.tt, t, saved.sturdy)); } catch (e) { console.error(e); c.notice(`Không dựng được trận thử: ${e.message}`); } })), button('Máu mình ×10', () => { saved.sturdy = !saved.sturdy; }, () => !!saved.sturdy)),
     row('Tốc độ', ...[1, 0.5, 0.25, 0.1].map((v) => button(`${v}×`.replace('.', ','), () => { game.speed = saved.speed = v; }, () => game.speed === v))),
     row('Bậc (T)', ...[null, 0, 1, 2, 3, 4].map((t) => button(t === null ? 'Thật' : TIERS[t], () => setTier(t), () => settings.tier === t))),
     row('Map', ...[[undefined, 'Theo nơi đứng'], ...Object.entries(MAPS).map(([id, m]) => [id, m.name])].map(([id, t]) => button(t, () => { game.map = saved.map = id; c.setMap(); }, () => game.map === id))),

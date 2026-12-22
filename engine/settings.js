@@ -5,10 +5,13 @@ export const QUALITY = {
   high: { name: 'Cao', particles: 1, cap: 1200, trail: true, dpr: 2 },
 };
 const SETTINGS_KEY = 'mod:dau_truong:settings';
-export const settings = { fps: 60, quality: 'mid', tier: null }; // tier: bậc thử ở bản dev, null là theo nhân vật, không lưu lại
+export const settings = { fps: 60, quality: 'mid', quick: [], skillKeys: {}, basic: 'quyen', tier: null }; // tier: bậc thử ở bản dev, null là theo nhân vật, không lưu lại
 try {
   const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? '{}');
   if (s.fps === 30 || s.fps === 60) settings.fps = s.fps;
+  if (Array.isArray(s.quick)) settings.quick = s.quick.slice(0, 6).map((x) => (typeof x === 'string' ? x : undefined)); // món đan phù ở từng phím nhanh
+  if (s.skillKeys && typeof s.skillKeys === 'object') settings.skillKeys = Object.fromEntries(Object.entries(s.skillKeys).filter(([, v]) => typeof v === 'string')); // mã chiêu → phím người chơi đã gán
+  if (typeof s.basic === 'string') settings.basic = s.basic; // đánh thường ở trận thật: 'quyen' hoặc mã pháp khí
   if (QUALITY[s.quality]) settings.quality = s.quality;
 } catch { /* cấu hình hỏng: dùng mặc định */ }
 export const saveSettings = () => localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));

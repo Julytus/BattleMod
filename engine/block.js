@@ -114,9 +114,9 @@ export function makeBlocks(c) {
     return best;
   };
   /** Hướng [x, y] để quái f chạy tới người chơi: thông thì chạy thẳng, bị chắn thì đi vòng. */
-  const steer = (f) => {
+  const steer = (f, goalUnit = game.me) => {
     const { me } = game, toward = (p) => { const dx = p.x - f.x, dy = p.y - f.y, d = Math.hypot(dx, dy) || 1; return [dx / d, dy / d]; };
-    if (!blocks.length) return toward(me);
+    if (!blocks.length || goalUnit !== me) return toward(goalUnit); // bản đồ dẫn đường chỉ tính tới người chơi
     if (!(f.lookAt > game.time)) { // nhìn đường vài lần mỗi giây là đủ, mỗi con lệch nhịp nhau
       f.lookAt = game.time + 0.1 + Math.random() * 0.08;
       const pad = feet(f) * 0.9;

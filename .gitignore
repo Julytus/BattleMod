@@ -1,0 +1,13 @@
+# Harness: tools/ai/setup.py sinh theo từng máy, là liên kết trỏ ra ngoài mods/
+.claude
+.harness
+plans
+__pycache__
+# >>> harness (generated runtime — never commit) >>>
+harness/state/
+harness/standards/.snapshots/
+harness/e2e/RUN-LOG.md
+.harness/
+.claude/settings.json
+.claude/settings.local.json
+# <<< harness <<<

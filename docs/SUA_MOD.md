@@ -24,7 +24,11 @@ Làm xong hình thật cho một chiêu thì ghi `done: true` vào chiêu đó.
 | Hình và tiếng riêng của một hệ | `data/he/<hệ>/looks.js` |
 | Hình và tiếng dùng chung, của quái | `data/looks/chung.js`, `data/looks/quai.js` |
 | Hiệu ứng hại, khống chế, có lợi | `data/effects/hai.js`, `khong_che.js`, `ho_tro.js` |
-| Quái và đòn của quái | `data/foes.js` |
+| Trận thật: nhịp, độ khó, tầm và kiểu ra đòn, hình tạm theo hệ | `data/tran.js` |
+| Quái khôn tới đâu: né, đoán hướng, đi vòng | `AI` trong `data/rules.js` |
+| Trận thật: đánh thường theo loại pháp khí | `TRAN_BASIC` trong `data/tran.js` |
+| Trận thật: hình riêng cho một công pháp | `TRAN_SKILL` trong `data/tran.js` |
+| Quái và đòn của quái ở sân tập | `data/foes.js` |
 | Cỡ sân (`arena`), độ dài trận, tốc độ chạy, lướt né, chế độ chơi | `data/rules.js` |
 | Map, bầu trời (mây) | `data/maps.js` |
 | Kiểu ra đòn hoàn toàn mới | `engine/shapes.js` |

@@ -1,10 +1,10 @@
 id: dau_truong_dev
 name: Đấu trường (dev)
-version: 0.16.0
+version: 0.22.1
 api_version: 1
 author: JulytusChu
 description: |
-  Sân đấu thử kiểu hành động: tự di chuyển, lướt né, ngắm chiêu bằng chuột. Chỉ số lấy từ nhân vật đang chơi.
-  Mở bằng phím F10 hoặc nút Mod góc phải dưới. Không thay trận đánh theo lượt, không ghi gì vào kiếp đang chơi.
+  Thay trận đánh theo lượt bằng trận hành động: tự di chuyển, lướt né, ngắm chiêu của công pháp đang mang bằng chuột.
+  Thắng thua có thưởng phạt thật như trận gốc. Bấm phím F10 hoặc nút Mod góc phải dưới để vào sân tập, không tính thưởng phạt.
   Thử trên bản 0.3.3.
 script: main.js

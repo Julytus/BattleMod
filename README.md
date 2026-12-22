@@ -6,12 +6,26 @@ Mod thêm một sân đấu thời gian thực vào **Myriad Fates / Vạn Kiế
 
 ## Mod tác động gì lên game
 
+**Thay trận đánh theo lượt**
+
+- Bấm **Giao chiến** ở bất kỳ trận nào thì vào sân thời gian thực. Chiêu là chiêu của công pháp, pháp khí đang mang.
+- Trúng ai là do bạn ngắm và né. Còn sát thương, hiệu ứng, linh lực, hồi chiêu, đồng minh, ngự linh do luật gốc của game tính. 3 giây là một hiệp.
+- Thắng thua là thật: chiến lợi phẩm, thương thế, mất linh thạch, tử trận đều như trận gốc.
+- Muốn rời trận thì bấm Esc, giá phải trả theo luật của game: ném đồ, phù độn thổ, huyết độn, hoặc nhận thua ở trận có luật.
+- Tắt game giữa trận thì mở lại đánh tiếp từ chỗ đó. Sân gặp lỗi thì trận đó đánh nốt theo lượt.
+- Bày trận bàn, gọi ngự linh ra lại hoặc chạy hụt thì tốn cả lượt như trận gốc: không ra chiêu, dùng đồ được tới hết hiệp (vẫn chạy và né được).
+- **Esc** mở bảng tạm dừng, có năm thẻ (phím 1 tới 5): đan phù, đánh thường và chiêu, thủ đoạn, rời trận, cài đặt. Ở thẻ chiêu, bấm vào một chiêu rồi bấm phím muốn gán (cả chuột phải, chuột giữa); mod nhớ theo từng chiêu. Món nào chưa dùng được thì ghi rõ lý do. Rê chuột lên đan phù rồi bấm Z X C V B N để đổi phím nhanh; mod nhớ cho các trận sau.
+- **H** bật / thu Bạo nộ (khi có nhánh đó), **Y** thiêu đốt thọ nguyên. Việc đốt thọ nguyên phải bấm hai lần mới làm.
+- Ô chiêu: số lớn là giây còn hồi, số ở góc là giá linh lực (đỏ là thiếu), gạch chéo là đang bị khóa. Vòng tròn đầu màn quay hết là sang hiệp mới.
+- Khung bên trái: máu ngự linh và đồng minh, nút Thu / Gọi.
+- Vẫn theo lượt: Tỉ thí với bạn, trận xem đồ đệ đấu. **Tốc chiến** vẫn là tính nhanh của game.
+
 **Thêm vào game**
 
-- Một nút trong bảng Mod và một phím tắt (F9, bản dev là F10) để mở sân đấu. Phải đang ở trong một kiếp.
-- Một màn hình đấu phủ lên trên bản đồ, có ba chế độ: Một quái, Bầy quái, Thủ lĩnh.
+- Một nút trong bảng Mod và một phím tắt (F9, bản dev là F10) để mở sân tập. Phải đang ở trong một kiếp.
+- Sân tập có ba chế độ: Một quái, Bầy quái, Thủ lĩnh. Thắng thua ở đây không tính vào kiếp đang chơi.
 
-**Đọc từ game, không sửa**
+**Sân tập đọc từ game, không sửa**
 
 | Mod đọc | Để làm gì |
 |---|---|
@@ -23,9 +37,7 @@ Mod thêm một sân đấu thời gian thực vào **Myriad Fates / Vạn Kiế
 
 **Không đụng tới**
 
-- Kiếp đang chơi. Thắng không có thưởng, thua không mất gì. Đã so dữ liệu của kiếp trước và sau một trận thắng, một trận thua: giống hệt nhau.
-- Trận đánh theo lượt của game. Đấu trường là chỗ chơi riêng, không thay trận thật.
-- File gốc của game. Gỡ mod chỉ cần tắt hoặc xóa thư mục.
+- File gốc của game. Gỡ mod chỉ cần tắt hoặc xóa thư mục, trận lại đánh theo lượt như cũ.
 
 **Trong lúc sân đang mở**
 
@@ -51,6 +63,10 @@ Còn ba map nữa: **Rừng trúc**, **Núi đá**, **Đồng hoang**. Cùng m�
 
 **WASD** hoặc phím mũi tên để chạy, **Space** lướt né, **Esc** tạm dừng.
 
+Ở trận thật: chuột trái là đánh thường, mặc định là quyền cước, đổi sang pháp khí đang mang (kiếm, đao…) ở bảng Nhân vật (phím `K`, thẻ Mod) hoặc bấm `K` ngay trong trận; `1` tới `9`, `0`, `Q E R F T G` là chiêu của công pháp đang mang, theo thứ tự của game; `Z X C V B N` là đan và phù; `Esc` mở túi đầy đủ, trận bàn, ngự linh, thiêu đốt thọ nguyên và cách rời trận. Hình chiêu đang dùng tạm.
+
+Ở sân tập:
+
 | Phím | Chiêu | Hồi | Tác dụng |
 |---|---|---|---|
 | Chuột trái | Tử Lôi Chỉ | 0,55 giây | Sét tím, bậc càng cao nảy càng nhiều quái |
@@ -60,7 +76,7 @@ Còn ba map nữa: **Rừng trúc**, **Núi đá**, **Đồng hoang**. Cùng m�
 | 4 | Kim Cang Hộ Thể | 10 giây | Khiên đỡ sát thương |
 | 5 | Lôi Võng Phược Quần | 10 giây | Lưới sét tại chỗ con trỏ |
 
-Bộ chiêu này cố định, chưa lấy theo công pháp nhân vật đang mang. Riêng Tử Lôi Chỉ có hình làm xong, năm chiêu kia còn dùng hình tạm.
+Bộ chiêu của sân tập cố định. Riêng Tử Lôi Chỉ có hình làm xong, năm chiêu kia còn dùng hình tạm.
 
 ## Cài đặt
 
@@ -83,7 +99,3 @@ Kho này là **bản dev** (F10), có thêm bảng chi tiết, bãi tập và t�
 
 - [docs/SUA_MOD.md](docs/SUA_MOD.md): thêm chiêu, quái, map, hiệu ứng; bảng dev; cân bằng
 - [CLAUDE.md](CLAUDE.md): cấu trúc mã và cách thử
-
-## Nguồn hình
-
-Ghi đầy đủ ở [img/CREDITS.md](img/CREDITS.md). Hình map, mây và một phần tia sét trích từ game khác, **chưa có giấy phép**: đừng lấy dùng lại. Hình thanh chiêu của HOANTDZ chỉ được dùng trong game, không được phát tán riêng.

@@ -1,0 +1,4 @@
+# Phiên bản SDLC harness của mod (https://github.com/hieubui2409/sdlc-harness-release), cùng bản với dự án BPMN.
+# Nâng bản: đổi 2 dòng dưới (sha256 lấy từ file .sha256 của bản phát hành) rồi chạy lại: python tools/ai/setup.py
+version=7.3.0
+sha256=b21932c490dce3477c51e5399318381bcc0a5524b249c43a4efe1a3536a9b4b0

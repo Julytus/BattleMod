@@ -20,7 +20,7 @@ export async function openArena(tt, base, data, hooks) {
 
   // --- khung giao diện ---
   const root = el('div', 'dt'), hud = el('div', 'dt-hud');
-  root.dataset.mod = hooks.id;
+  root.dataset.mod = hooks.id; root.fight = hooks.tran; if (hooks.tran) root.classList.add('dev-closed');
   root.append(hud);
   document.body.append(root);
   document.activeElement?.blur?.();
@@ -33,7 +33,7 @@ export async function openArena(tt, base, data, hooks) {
   const guard = (what, f) => { try { return f(); } catch (e) { console.error('[dau_truong]', what, e); notice(`Lỗi ở ${what}: ${e.message}`); return undefined; } };
 
   /** Trạng thái trận, mọi phần cùng đọc và ghi. */
-  const game = { closed: false, mode: null, playing: false, paused: false, time: 0, acc: 0, shake: 0, me: undefined, foes: [], bolts: [], zones: [], timers: [], chief: null, speed: 1 };
+  const game = { closed: false, mode: null, playing: false, paused: false, time: 0, acc: 0, shake: 0, me: undefined, foes: [], allies: [], bolts: [], zones: [], timers: [], chief: null, speed: 1 };
 
   const undo = []; // việc dọn khi đóng, chạy ngược
   const close = () => {
@@ -75,7 +75,9 @@ export async function openArena(tt, base, data, hooks) {
     add(data.makeFx(c));
     add(data.makeCombat(c));
     add(data.makeUnits(c));
+    add(data.makeTran(c)); // tran: null nếu là trận tập
     add(data.makePlayer(c));
+    add(data.makeAi(c));
     add(await data.makeFoes(c));
     if (hooks.startMode && MODES[hooks.startMode]) game.mode = MODES[hooks.startMode]; // nạp lại giữa trận: dựng luôn map của chế độ đó
     await Promise.all([c.preload(), c.setMap()]);
@@ -85,11 +87,12 @@ export async function openArena(tt, base, data, hooks) {
 
     // --- một trận ---
     const clearField = () => {
-      for (const f of game.foes) if (!f.gone) f.node.destroy({ children: true });
-      game.foes = [];
+      for (const f of [...game.foes, ...game.allies]) if (!f.gone) f.node.destroy({ children: true });
+      game.foes = []; game.allies = [];
       c.clearShots(); c.clearFx();
     };
     const start = (id) => {
+      if (c.tran) return;
       clearField(); game.chief = null; c.keys.clear(); c.mouse.down = false;
       game.mode = MODES[id]; game.mode.id = id; game.time = 0; game.shake = 0;
       c.setMap(); c.resetHero();
@@ -97,15 +100,22 @@ export async function openArena(tt, base, data, hooks) {
       c.box.hidden = true; game.paused = false; game.playing = true; c.perf.reset();
       root.focus?.();
     };
+    /** Trận thật: người và quái lấy từ trận của kiếp đang chơi. */
+    const startTran = () => {
+      game.mode = { id: 'tran', name: 'Trận thật', foes: [] };
+      c.resetHero(); game.playing = true; c.box.hidden = true; c.tran.begin(); c.perf.reset();
+    };
     add({ start });
-    if (data.makeDev) add({ dev: data.makeDev(c) }); // chỉ có ở bản dev, các phần khác gọi bằng c.dev?.
+    if (data.makeDev && !c.tran) add({ dev: data.makeDev(c) }); // chỉ có ở bản dev, các phần khác gọi bằng c.dev?.
     data.listenInput(c);
 
     /** Một bước tính, cố định 1/60 giây. */
     const step = (dt) => {
       game.time += dt;
       c.stepHero(dt); c.stepFoes(dt); c.stepShots(dt);
-      game.foes = game.foes.filter((f) => !f.gone);
+      if (c.tran) c.tran.step(dt);
+      game.foes = game.foes.filter((f) => !f.gone); game.allies = game.allies.filter((f) => !f.gone);
+      if (c.tran) return; // thắng thua do luật gốc quyết định
       if (game.playing && game.me.hp <= 0) c.finish(false);
       else if (game.playing && !game.foes.length && !game.mode.training) c.finish(true);
     };
@@ -135,17 +145,18 @@ export async function openArena(tt, base, data, hooks) {
         still = 0;
         app.renderer.render(app.stage);
         if (game.playing && !game.paused) c.perf.add(ticker.elapsedMS, performance.now() - t0);
-      } catch (e) { console.error('[dau_truong]', e); tt.ui.toast(`Đấu trường gặp lỗi nên đã đóng: ${e.message}`); close(); }
+      } catch (e) { console.error('[dau_truong]', e); if (hooks.tran) hooks.tran.fail(e, c.tran?.s); else tt.ui.toast(`Đấu trường gặp lỗi nên đã đóng: ${e.message}`); close(); }
     });
     app.ticker.remove(app.render, app); // tự vẽ trong vòng lặp để đo được
-    c.resetHero(); c.drawHud(1);
-    if (hooks.startMode && MODES[hooks.startMode]) start(hooks.startMode); else c.home();
+    if (c.tran) startTran(); else c.resetHero();
+    c.drawHud(1);
+    if (c.tran) { /* đã vào trận */ } else if (hooks.startMode && MODES[hooks.startMode]) start(hooks.startMode); else c.home();
     app.ticker.start();
     // Cửa để thử tự động từ ngoài, xem CLAUDE.md
     root.arena = {
       size: { W, H }, cam: c.cam, mouse: c.mouse, keys: c.keys, perf: c.perf, api: c.api, skills: c.skills, start, useSkill: c.useSkill, dash: c.dash,
       get scale() { return c.view.scale; }, get arrows() { return c.arrows.filter((g) => g.visible).length; },
-      get me() { return game.me; }, get foes() { return game.foes; }, get time() { return game.time; }, get playing() { return game.playing; },
+      get me() { return game.me; }, get foes() { return game.foes; }, get allies() { return game.allies; }, tran: c.tran, get time() { return game.time; }, get playing() { return game.playing; },
       get map() { return { id: c.mapNow(), layout: c.mapLayout(), blocks: c.blockList() }; },
       get mode() { return game.mode?.id; }, get paused() { return game.paused; },
       get counts() { return { bolts: game.bolts.length, sparks: c.sparkCount(), zones: game.zones.length }; },

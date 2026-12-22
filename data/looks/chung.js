@@ -23,6 +23,11 @@ export const LOOKS = {
     const flip = Math.random() < 0.5 ? Math.PI : 0;
     fx.image('chem_1', at.x + Math.cos(at.angle) * 58, at.y + Math.sin(at.angle) * 58, { color: at.color, angle: at.angle + flip, from: 70, to: 125, seconds: 0.18 });
   },
+  // Như slash nhưng nét chém to theo tầm thật của đòn
+  sweep(fx, at) {
+    const flip = Math.random() < 0.5 ? Math.PI : 0, R = at.size;
+    fx.image('chem_1', at.x + Math.cos(at.angle) * R * 0.55, at.y + Math.sin(at.angle) * R * 0.55, { color: at.color, angle: at.angle + flip, from: R * 0.6, to: R * 1.05, seconds: 0.2 });
+  },
   whoosh(fx) { fx.sound('combat-hit-qi'); },
   hit(fx, at) { fx.sparks(at.x, at.y, at.color, 6, { speed: 150, seconds: 0.35 }); fx.sound('combat-hit'); },
   heavy_hit(fx, at) { fx.sparks(at.x, at.y, at.color, 14, { speed: 220 }); fx.shake(4); fx.sound('combat-hit'); },

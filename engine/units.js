@@ -4,6 +4,7 @@ import { clamp, rand } from './util.js';
 export function makeUnits(c) {
   const { PIXI, app, art, game, stopped, units, shots, TRAIL } = c;
   const { FOES, EFFECTS } = c.data;
+  const WALL = 0xa07a1c; // màu vòng thuẫn ở trận thật
 
   /**
    * Thanh máu nét cọ: nét mực nhạt lót dưới, vệt vừa mất, nét đỏ son. parts: số phần chia vạch.
@@ -57,9 +58,9 @@ export function makeUnits(c) {
     u.body.scale.set(u.base * u.face * (1 + wind * 0.09), u.base * (1 - wind * 0.1));
     u.body.tint = u.flash > 0 ? 0xc23a2c : tint;
     if (!u.hero) { // vòng thuẫn của quái, vòng của người chơi vẽ ở drawUnits
-      const kind = Object.keys(u.effects).find((k) => EFFECTS[k].ring);
-      if (kind && !u.ring) { u.ring = new PIXI.Graphics(); u.ring.circle(0, 0, u.height * 0.52).fill({ color: 0xffffff, alpha: 0.12 }).stroke({ color: 0xffffff, width: 3, alpha: 0.8 }); u.node.addChild(u.ring); }
-      if (u.ring) { u.ring.visible = !!kind; if (kind) u.ring.tint = EFFECTS[kind].color; }
+      const kind = Object.keys(u.effects).find((k) => EFFECTS[k].ring), on = kind || u.shield > 0;
+      if (on && !u.ring) { u.ring = new PIXI.Graphics(); u.ring.circle(0, 0, u.height * 0.52).fill({ color: 0xffffff, alpha: 0.12 }).stroke({ color: 0xffffff, width: 3, alpha: 0.8 }); u.node.addChild(u.ring); }
+      if (u.ring) { u.ring.visible = !!on; if (on) u.ring.tint = kind ? EFFECTS[kind].color : WALL; }
     }
     u.body.alpha = u.hero && u.safe > 0 ? 0.55 : 1;
     if (u.bar) { // đầy máu thì ẩn, trúng đòn mới hiện rồi mờ đi
@@ -69,8 +70,8 @@ export function makeUnits(c) {
   };
   const shieldRing = new PIXI.Graphics(); shieldRing.circle(0, 0, 62).fill({ color: 0xffffff, alpha: 0.12 }).stroke({ color: 0xffffff, width: 3, alpha: 0.8 }); shots.addChild(shieldRing);
   const drawUnits = (dt) => {
-    if (game.me) { drawUnit(game.me, dt); const ring = Object.keys(game.me.effects).find((k) => EFFECTS[k].ring); shieldRing.visible = !!ring && game.me.hp > 0; if (ring) shieldRing.tint = EFFECTS[ring].color; shieldRing.position.set(game.me.x, game.me.y); game.me.node.visible = game.me.hp > 0; }
-    for (const f of game.foes) if (!f.gone) drawUnit(f, dt); // vừa chết thì hình đã hủy
+    if (game.me) { drawUnit(game.me, dt); const ring = Object.keys(game.me.effects).find((k) => EFFECTS[k].ring); shieldRing.visible = (!!ring || game.me.shield > 0) && game.me.hp > 0; shieldRing.tint = ring ? EFFECTS[ring].color : WALL; shieldRing.position.set(game.me.x, game.me.y); game.me.node.visible = game.me.hp > 0; }
+    for (const f of [...game.foes, ...game.allies]) if (!f.gone) drawUnit(f, dt); // vừa chết thì hình đã hủy
     bossBar.node.visible = !!game.chief && (game.chief.hp > 0 || game.chief.trailT > 0);
     if (bossBar.node.visible) {
       const w = Math.min(560, app.screen.width * 0.4);

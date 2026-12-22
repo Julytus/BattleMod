@@ -15,7 +15,9 @@ Cách thêm chiêu, hiệu ứng, hình: xem `docs/SUA_MOD.md`. File này ghi c�
 ## Nguyên tắc
 
 - **Đây là mod.** Không sửa file game trong `../../resources`. Mọi thứ nằm trong thư mục này.
-- **Chỉ đọc nhân vật, không ghi vào kiếp đang chơi.** Chỉ số lấy qua `core.playerSheet` và `core.enemySheet`. Nhờ vậy mod không khóa Tỉ thí. Muốn trao thưởng hoặc đổi luật trận thật thì phải hỏi chủ dự án trước.
+- **Trận thật có thưởng phạt thật** (chủ dự án duyệt 2026-12-22): sân thay màn đánh theo lượt ở mọi trận, trừ Tỉ thí và trận xem đồ đệ. Chỉ được ghi vào kiếp qua action `ghi_tran`, và chỉ ghi `run.tran`; thưởng, thương thế, tử trận để `xongTran` của game lo.
+- **Không tự viết luật ở trận thật.** `engine/tran.js` chỉ quyết định trúng ai và lúc nào, rồi gọi hàm của `core/combat/*` (`raChieu`, `moLuotAI`, `hanhDong`…) trên bản riêng `s`. Không dùng `mod.patch('core/…')` vì sẽ khóa Tỉ thí.
+- **Sân tập (F10) chỉ đọc nhân vật.** Chỉ số lấy qua `core.playerSheet` và `core.enemySheet`.
 - **Nội dung ở `data/`, lõi ở `engine/`.** Chiêu, hiệu ứng, hình ảnh sẽ còn bị thay hết, nên `engine/` không được nhắc tới mã của một chiêu hay hiệu ứng cụ thể nào. Ngoại lệ: `stun` (trường `stun` của đòn) và hai look `dash`, `death` do lõi gọi.
 - **Giữ nguyên tạo hình người và quái** của game.
 - Chữ trong game, chú thích và thông báo lỗi viết bằng tiếng Việt. Giao diện tối giản.
@@ -27,8 +29,11 @@ Cách thêm chiêu, hiệu ứng, hình: xem `docs/SUA_MOD.md`. File này ghi c�
 | `mod.yaml` | Tên, `version`, `script`. Tăng `version` mỗi lần đổi |
 | `main.js` | Đăng ký mod, phím F9, nạp, gộp và nạp lại file. Danh sách file lõi: `ENGINE` |
 | `tools/build.mjs` | Xuất bản trong game |
+| `tools/check.mjs` | Kiểm nhanh ngoài game: cú pháp, danh sách file, mã trùng, dữ liệu, hình bị thiếu |
+| `tools/ai/` | Cài harness (`setup.py`), bản đang ghim (`harness.lock`) |
 | `dev/panel.js` | Bảng dev, phím dev, vùng va chạm, kiểu dáng của bảng |
 | `dev/modes.js` | `MODES` chỉ có ở bản dev: Bãi tập, Thả 50 quái |
+| `dev/trial.js` | Trận thử theo luật thật ở bảng dev (thường, tinh anh, boss, tu sĩ), không ghi vào kiếp |
 | `dev/images.js` | Tên các hình có sẵn của game |
 | `types.d.ts`, `jsconfig.json` | Chỉ để VS Code gợi ý, game không đọc |
 | `img/hud/` | Hình thanh máu, dải chiêu, ô chiêu. `hud.js` đưa vào CSS qua biến `--hud-<tên file>`; muốn đổi kiểu thì thay file và số cắt trong `border-image` ở `style.js` |
@@ -38,6 +43,7 @@ Cách thêm chiêu, hiệu ứng, hình: xem `docs/SUA_MOD.md`. File này ghi c�
 
 | File | Việc |
 |---|---|
+| `tran.js` | Trận thật: giây mỗi hiệp, độ khó (`foePower`), phím, cách ra đòn và hình tạm theo kiểu chiêu. `TRAN_BASIC`: đánh thường theo loại pháp khí, chọn ở bảng Esc. `TRAN_SKILL`: hình riêng của từng công pháp |
 | `index.js` | `FILES`: danh sách file nội dung, `HE`: các hệ đang có. File không ghi ở đây thì không được nạp |
 | `loadout.js` | `LOADOUT` (phím → chiêu) |
 | `rules.js` | `RULES` (cỡ sân, nhịp trận, chạy, lướt, thanh máu), `BALANCE`, `TIERS` (tên bậc), `MODES` |
@@ -62,9 +68,11 @@ Tên thư mục hệ theo mã của game: `kim moc thuy hoa tho loi bang phong a
 | `block.js` | Vật cản: đẩy ra, tầm nhìn (`sees`, `reach`), bản đồ dẫn đường cho quái (`steer`), chỗ thả quái (`freeSpot`) |
 | `map.js` | Chọn map theo nơi đang đứng (`tt.game.env.world.info`), vẽ nền, đặt cây đá, mây. Mây theo nơi đang đứng, lớp `sky` nằm trên `units`, dưới `shots` |
 | `fx.js` | Hạt, hình phóng, tia, chớp, chữ bay; `fxApi`; kho dùng lại `take`, `give` |
+| `kit.js` | Vũ khí đánh thường, phím chiêu: `makeKit` cho trận thật, `mountKit` là thẻ Mod trong bảng Nhân vật (K) |
 | `combat.js` | Hiệu ứng trạng thái, sát thương, đạn, vùng nổ, hẹn giờ, `api` |
 | `units.js` | Hình người và quái, thanh máu, vòng thuẫn |
 | `player.js` | Chiêu trên phím, linh lực, lướt, di chuyển |
+| `ai.js` | Quái và đồng minh né đạn, thoát vùng nổ, đi vòng. Số ở `AI` trong `data/rules.js` |
 | `foes.js` | Thả quái, quái di chuyển và ra đòn |
 | `hud.js`, `menu.js`, `input.js`, `style.js` | Bảng thông tin và đo hiệu năng, bảng chọn, phím và chuột, CSS |
 | `util.js`, `settings.js` | Hàm nhỏ, cài đặt. Được `import` thẳng |
@@ -81,6 +89,8 @@ Tên thư mục hệ theo mã của game: `kim moc thuy hoa tho loi bang phong a
 
 ## Quy ước
 
+- **Bảng Esc của trận thật** (`engine/tran_menu.js`): chỉ dựng hình. Danh sách món, lý do chưa dùng được và việc chạy khi bấm nằm ở `lists` trong `engine/tran.js`. Việc không lấy lại được thì khai `ask` để phải bấm hai lần.
+- **Trận thật** (`engine/tran.js`, `c.tran`; sân tập thì `c.tran` là null): `main.js` thay `tt.game.hanhDongTran` để bắt nút Giao chiến. `strike` chuyển qua `tran.hit`, gom theo từng lần ra chiêu (`atk.cast`), cuối bước mới gọi luật một lượt. Chiêu lan chỉ trúng một phần thì `only` tạm giấu những người ngoài vùng. Sau mỗi lần gọi luật phải gọi `sync` để hình khớp với `s`. Địch và đồng minh đánh theo `keHoach` của AI gốc.
 - **Bậc thuần thục:** `tierOf` trong `player.js` đọc `hero.kinhMach` (`mastery`, `wornYears`, `manh`) theo đúng cách tính của game; `applyTiers` gộp `tiers` vào `s.atk`, `s.shape`. Khi ra đòn dùng `s.shape`, không dùng `s.def.shape`.
 - **Tọa độ** theo đơn vị sân, gốc ở góc trái trên. Cỡ sân là `RULES.arena.width × height`; `view` là bề cao nhìn thấy. `cam` là tâm góc nhìn, `mouse` cũng theo đơn vị sân.
 - **Đổi tọa độ:** `màn hình = (sân - cam) * scale + nửa màn hình`. Không giả định sân vừa một màn hình.
@@ -112,16 +122,34 @@ Tên thư mục hệ theo mã của game: `kim moc thuy hoa tho loi bang phong a
 - `id` của mod chỉ gồm `a-z`, `0-9`, `_`. Tên tối đa 40 ký tự.
 - Đăng ký bằng `(window.tuTienMods ??= []).push({ id, ready(tt, mod) })`.
 - Mod phải để dạng thư mục; nén zip thì không nạp được file con.
-- Game nạp mọi file trong thư mục mod, kể cả `.git`. Kho git vì vậy nằm ở `../../git/dau_truong.git`, trong mod chỉ có file `.git` trỏ tới. Không để file nặng hay file nháp trong thư mục mod.
+- Game nạp mọi file trong thư mục mod, kể cả `.git`. Kho git vì vậy nằm ở `../../git/dau_truong.git`, trong mod chỉ có file `.git` trỏ tới. Không để file nặng hay file nháp trong thư mục mod. `.claude`, `plans` và `.harness/cache`, `.harness/codemap` là junction trỏ sang `../../harness`: game không đi vào junction, nên đừng thay chúng bằng thư mục thật.
 - Nạp lại trong sân (lưu file ở Bãi tập, hoặc bấm R) chỉ có ở bản dev, áp dụng cho `data/`, `dev/` và các file trong `ENGINE`. Sửa `main.js`, `mod.yaml`, `engine/util.js`, `engine/settings.js` hoặc `dev/images.js` thì phải mở lại game.
 - `die` hủy hình của quái ngay. Hiệu ứng chạy sau đó phải kiểm tra `gone` và tự giữ tọa độ.
 - `main.js` đọc chữ trong các file looks để tải sẵn hình: tên phải viết thẳng trong `fx.image('ten', …)` hoặc `'img/…'`. Tên ghép bằng biến thì lần dùng đầu chưa hiện.
 - Mod khác có thể thay hình của game bằng ảnh ở máy chủ khác. Ảnh đưa vào WebGL phải tải qua `loadTexture` (có `crossOrigin`), và phải chịu được trường hợp tải hỏng.
 - Bù nhìn ở Bãi tập không mất máu nên không có thanh máu.
 
+## Luồng làm việc với harness
+
+Mở Claude Code ở đúng thư mục này (`mods/dau_truong_dev`) thì mới có `/hs:*`. Cài lại hoặc nâng bản: `python tools/ai/setup.py`.
+
+| Việc | Cách làm |
+|---|---|
+| Chỉnh số, chữ, màu, 1–2 file, không đổi luật trận | Làm thẳng, không plan |
+| Thêm chiêu, hiệu ứng, quái, map theo mẫu đã có; sửa lỗi | `/hs:plan --fast` |
+| Kiểu ra đòn mới, hệ thống mới trong `engine/`, đổi cân bằng chung, đổi cách nạp file | `/hs:plan --hard` |
+
+`/clear` → `/hs:plan <chế độ>` → chủ dự án duyệt → `/clear` → `/hs:cook <plan> --local` → chơi thử theo "Cách thử" → `/hs:ship` khi chủ dự án muốn đẩy lên GitHub.
+
+- Plan `--fast`: không gọi subagent, 1–2 phase, chỉ ghi phần khác mẫu. Plan `--hard`: mỗi phase tối đa khoảng 8 file, phase file phải tự đủ ý để làm mà không cần đọc `plan.md`.
+- Regression Gate của mọi phase: `node tools/check.mjs`. Lệnh này không thấy được hình và nhịp trận, nên phase nào đổi hình, đòn đánh hoặc map phải ghi rõ cần thử gì trong game.
+- Không báo "đã chạy được" khi mới chỉ qua `check.mjs`; nói rõ phần nào chưa thử trong game.
+- Chỉ commit, push hoặc mở PR khi chủ dự án bảo. Hình từ QCBH chưa có giấy phép: nhắc lại trước khi push.
+- Commit theo Conventional Commits, tiếng Việt, một việc mỗi commit. Không commit `.claude`, `plans`, `.harness`.
+
 ## Cách thử
 
-1. Kiểm cú pháp. `node --check` cần đuôi `.mjs` để hiểu `export`, nên chép ra file tạm ngoài thư mục mod rồi kiểm.
+1. `node tools/check.mjs`, khoảng 3 giây. Đạt rồi mới mở game.
 2. Trong game: F10 → **Bãi tập**, thử chiêu, xem góc trái dưới có báo lỗi không.
 3. Chơi trọn **Bầy quái** và **Thủ lĩnh** tới lúc thắng.
 4. **Thả 50 quái** ở mức Cao: cần giữ gần 60 hình/giây. Mốc bản 0.6.0: khoảng 59 hình/giây, tính và vẽ 1,3 ms mỗi khung.
@@ -133,3 +161,20 @@ Thử tự động:
 - Không thử trên save thật. Đặt biến môi trường `TUTIEN_USER_DATA` trỏ tới một thư mục tạm rồi chạy `MyriadFates.exe --remote-debugging-port=9333`.
 - Trong lúc game đó chạy, trang cũng mở được ở `http://127.0.0.1:38317/` bằng trình duyệt chạy ngầm. User agent phải chứa `Electron/` thì mod thư mục mới được nạp. Cách này tránh chuột thật làm lệch điểm ngắm.
 - `document.querySelector('.dt').arena` cho phép điều khiển từ ngoài: `start('pack')`, `useSkill(0)`, `me`, `foes`, `mouse`, `cam`, `scale`, `api`, `perf.read()`.
+
+<!-- >>> harness onboarding (generated; edits between markers are overwritten on reinstall) >>> -->
+
+## SDLC harness
+
+This repo runs a file-based **SDLC harness** for Claude Code. The engine is either vendored here or shared from one global install, so every path below is written `$E/harness/...` where **`$E` is `"${HARNESS_BIN_ROOT:-.}"`** — spell it that way and it resolves in both layouts; a bare `harness/...` is a dead path under a global install.
+
+- **Probe before you build on a guess** — when a load-bearing assumption CAN be checked (spike a slice, run the real tool, read the source), do that FIRST, before designing on top of it. A claim you have not exercised for real is `[ASSUMED]` (unchecked training knowledge is `[PRIOR]`), never OBSERVED: label it honestly and gate it behind one real run — never report "works" from reasoning alone.
+- **Skills** — drive the workflow with `/hs:<name>` (`/hs:plan`, `/hs:cook`, `/hs:test`, `/hs:ship`, `/hs:review-pr`). `/hs:find-skills` lists them.
+- **Off skills** — a fresh install ships DEFAULT-OFF; the rest are stashed under `$E/harness/plugins/hs/disabled-skills/<name>/` and `/hs:find-skills --list` tags them `[OFF]`. An off skill cannot be run: read its stash SKILL.md, or `hs-cli skills --on <name>`.
+- **`hs-run`** (`$E/harness/bin/`) — the step engine: `hs-run <domain> next` returns a JSON envelope (`state`, `next_action`, `artifacts`, `refs`) and an exit rung — `0` done, `10` needs the model, `11` step remains, `2` broken. Read it; do not re-derive the step.
+- **`hs-cli`** (same dir) — config/admin: `skills --on/--off` (restart to apply), `components`, `migrate`, `trust`.
+- **Both need their roots** — `HARNESS_BIN_ROOT` (engine) and `HARNESS_DATA_ROOT` (data, default `.harness/`). Called by bare path without them, the engine walks UP for `plans/` and answers for the WRONG project.
+- **Rules** — shared conventions load on demand from `$E/harness/rules/` (routing in this file's project section, or ask a skill).
+- **Hooks** — gates/telemetry wired in `.claude/settings.json`; knobs in `$E/harness/data/*.yaml`. `/hs:setup` configures voice, policy, output.
+
+<!-- <<< harness <<< -->

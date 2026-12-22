@@ -46,12 +46,12 @@ export const SHAPES = {
   },
   /** Nổ vùng có vòng báo trước. at: 'self' quanh mình và đi theo, 'aim' tại chỗ ngắm. */
   blast(api, u, atk, s) {
-    const p = s.at === 'self' ? u : api.aimPoint(u);
+    const p = s.at === 'self' ? u : api.aimPoint(u, s.delay);
     api.look(atk, 'cast', { x: p.x, y: p.y, angle: 0, size: s.radius });
     api.zone(p.x, p.y, s.radius, s.delay, atk.color, (z) => {
       api.look(atk, 'boom', { x: z.x, y: z.y, angle: 0, size: s.radius });
       if (u.hp > 0) for (const t of api.inCircle(u, z.x, z.y, z.r)) api.strike(u, t, atk, Math.atan2(t.y - z.y, t.x - z.x), s.push);
-    }, s.at === 'self' ? u : null);
+    }, s.at === 'self' ? u : null, u);
   },
   /**
    * Tia giật trúng ngay con gần hướng ngắm nhất, rồi nảy sang con khác. bounces: số lần nảy, reach: tầm mỗi lần nảy,
