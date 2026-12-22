@@ -1,0 +1,130 @@
+{
+  "nhom": "hoa",
+  "mo_ta": "Hệ Hỏa — Lửa nhiều khung bập bùng, tàn tro bay lên, cháy sém.",
+  "muc": [
+    {
+      "ten": "dan",
+      "vai_tro": "dan",
+      "goc": "fire_lhp_1_add_9229.png",
+      "che_do": "den_alpha_dam",
+      "nguong": 0.05,
+      "gamma_a": 0.8,
+      "do_dam": 0.88,
+      "bao_hoa": 1.3,
+      "vien_toi": true,
+      "vien_toi_mau": "#521406",
+      "vien_toi_alpha": 0.45,
+      "co": [512, 512],
+      "khung": [4, 4],
+      "ghi_chu": "Bảng 4x4 quả cầu lửa bay ngang (gốc 512x512, 128px/khung, không phóng to)"
+    },
+    {
+      "ten": "vet",
+      "vai_tro": "vet",
+      "goc": "Fire_real_19389.png",
+      "che_do": "dam_hoa",
+      "do_dam": 0.85,
+      "bao_hoa": 1.3,
+      "tuong_phan": 1.2,
+      "vien_toi": true,
+      "vien_toi_mau": "#5a1606",
+      "vien_toi_alpha": 0.45,
+      "co": [512, 512],
+      "khung": [4, 4],
+      "ghi_chu": "Bảng 4x4 ngọn lửa cháy nhiều khung (gốc 512x512, 128px/khung, không phóng to)"
+    },
+    {
+      "ten": "no",
+      "vai_tro": "no",
+      "nguon": "ngoai",
+      "goc": "unity_Explosion02HD/Explosion02HD_5x5.tga",
+      "che_do": "dam_hoa",
+      "do_dam": 0.9,
+      "bao_hoa": 1.25,
+      "tuong_phan": 1.15,
+      "co": [640, 640],
+      "khung": [5, 5],
+      "ghi_chu": "CC0 Unity Explosion02HD 5x5 (gốc 2048x2048 → 640x640, 128px/khung) vụ nổ lửa tan thành khói"
+    },
+    {
+      "ten": "manh",
+      "vai_tro": "manh",
+      "goc": "feihui_lyf_01_22748.png",
+      "che_do": "nhuom",
+      "mau_dam": "#5c1406",
+      "mau_sang": "#c74312",
+      "mau_loi": "#f29d38",
+      "he_so_alpha": 1.4,
+      "co": [320, 148],
+      "khung": [1, 1],
+      "ghi_chu": "Tàn tro lửa bay rực đỏ cam trên nền giấy sáng"
+    },
+    {
+      "ten": "khoi",
+      "vai_tro": "khoi",
+      "goc": "fire_smoke_molten_31642.png",
+      "che_do": "goc",
+      "co": 128,
+      "khung": [1, 1],
+      "ghi_chu": "Khói đen điểm tàn lửa đỏ rực đặc trưng hệ Hỏa"
+    },
+    {
+      "ten": "nen",
+      "vai_tro": "nen",
+      "goc": "Crater36_27273.png",
+      "che_do": "goc",
+      "co": 320,
+      "khung": [1, 1],
+      "ghi_chu": "Vết cháy sém đen than nứt đất"
+    },
+    {
+      "ten": "hoa_dao",
+      "goc": "huoyandaoguang01_22547.png",
+      "che_do": "den_alpha_dam",
+      "nguong": 0.06,
+      "do_dam": 0.85,
+      "bao_hoa": 1.35,
+      "co": 320,
+      "khung": [1, 1],
+      "ghi_chu": "Vệt cung lửa chém lưỡi liềm cho chiêu Hỏa đao/lửa"
+    },
+    {
+      "ten": "ma_hoa_xanh",
+      "goc": "EmberExpl2_28169.png",
+      "che_do": "nhuom",
+      "mau_dam": "#0c344d",
+      "mau_sang": "#1e7aa6",
+      "mau_loi": "#73d6f5",
+      "he_so_alpha": 1.45,
+      "co": [576, 576],
+      "khung": [8, 8],
+      "ghi_chu": "Bảng 8x8 ma hỏa xanh lam cho Cửu Vĩ Mê Tâm (gốc 2048x2048, 72px/khung)"
+    },
+    {
+      "ten": "mat_troi",
+      "goc": "1_AnhGoc/_KhongDuongDan/T/taiyang_36087.png",
+      "che_do": "dam_hoa",
+      "do_dam": 0.92,
+      "bao_hoa": 1.2,
+      "tuong_phan": 1.15,
+      "tu_cat": true,
+      "co": 288,
+      "khung": [1, 1],
+      "ghi_chu": "Mặt trời lửa rực rỡ cho chiêu riêng Liệt Dương Quán Nhật"
+    },
+    {
+      "ten": "hoa_long",
+      "goc": "1_AnhGoc/_KhongDuongDan/L/longtou1_31643.png",
+      "lat": "ngang",
+      "che_do": "nhuom",
+      "mau_dam": "#4a1004",
+      "mau_sang": "#c23b10",
+      "mau_loi": "#ffbd4a",
+      "he_so_alpha": 1.15,
+      "tu_cat": true,
+      "co": 320,
+      "khung": [1, 1],
+      "ghi_chu": "Đầu hỏa long hướng sang phải cho chiêu riêng Cửu Long Thổ Diễm"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "nhom": "chung",
+  "mo_ta": "Nhóm dùng chung — Vòng trận, khói mực, vệt chém, xích trói, phù bùa, khiên, hoa sen, mũi thương, cánh hoa.",
+  "muc": [
+    {
+      "ten": "vong_tran",
+      "goc": "fazhen_lyf_03_8678.png",
+      "che_do": "dam_hoa",
+      "do_dam": 0.75,
+      "bao_hoa": 0.2,
+      "tuong_phan": 1.35,
+      "co": 384,
+      "khung": [1, 1],
+      "ghi_chu": "Vòng trận pháp nét mực đen rõ ràng cho lối an_phap và trận bàn"
+    },
+    {
+      "ten": "khoi_muc",
+      "goc": "D_Smoke_02_4612.png",
+      "che_do": "muc",
+      "mau_dam": "#292622",
+      "mau_sang": "#6e685e",
+      "he_so_alpha": 1.1,
+      "co": 192,
+      "khung": [1, 1],
+      "ghi_chu": "Khói mực mềm tròn dùng chung mọi hệ"
+    },
+    {
+      "ten": "vet_chem",
+      "goc": "Impact1_30191.png",
+      "che_do": "dam_hoa",
+      "do_dam": 0.85,
+      "bao_hoa": 0.2,
+      "tuong_phan": 1.25,
+      "tu_cat": true,
+      "co": 256,
+      "khung": [1, 1],
+      "ghi_chu": "Vệt chém cào nét mực sắc bén cho lối dao_tram, trao_can"
+    },
+    {
+      "ten": "vet_chem_cung",
+      "nguon": "ngoai",
+      "goc": "brush/grunge_brushes__increased_opacity__brush010.png",
+      "che_do": "muc",
+      "mau_dam": "#171513",
+      "mau_sang": "#4a443c",
+      "he_so_alpha": 1.2,
+      "tu_cat": true,
+      "co": 288,
+      "khung": [1, 1],
+      "ghi_chu": "CC0 Grunge Brush 010: vệt chém cong xơ lông cọ mực đen dùng chung"
+    },
+    {
+      "ten": "xich",
+      "goc": "suolian_lyf_01_35744.png",
+      "che_do": "dam_hoa",
+      "do_dam": 0.9,
+      "bao_hoa": 1.15,
+      "tuong_phan": 1.2,
+      "tu_cat": true,
+      "co": 256,
+      "khung": [1, 1],
+      "ghi_chu": "Đoạn xích sắt cho lối xich_troi và Khốn Tiên Tỏa"
+    },
+    {
+      "ten": "bua",
+      "goc": "fu_lyf_01_21716.png",
+      "che_do": "dam_hoa",
+      "do_dam": 0.92,
+      "bao_hoa": 1.15,
+      "tuong_phan": 1.15,
+      "tu_cat": true,
+      "khung": [1, 1],
+      "ghi_chu": "Lá bùa cổ đạo gia nét son cho chiêu phù"
+    },
+    {
+      "ten": "khien",
+      "goc": "dunpai_lyf_02_18656.png",
+      "che_do": "nhuom",
+      "mau_dam": "#291e0d",
+      "mau_sang": "#694f22",
+      "mau_loi": "#a6853c",
+      "dao_mau": true,
+      "he_so_alpha": 1.45,
+      "tu_cat": true,
+      "co": 224,
+      "khung": [1, 1],
+      "ghi_chu": "Khiên hộ thân có hoa văn cho lối ho_than"
+    },
+    {
+      "ten": "hoa_sen",
+      "goc": "lianhua_lyf_01_14930.png",
+      "che_do": "dam_hoa",
+      "do_dam": 0.72,
+      "bao_hoa": 1.4,
+      "tuong_phan": 1.3,
+      "vien_toi": true,
+      "vien_toi_mau": "#3d2905",
+      "vien_toi_alpha": 0.72,
+      "tu_cat": true,
+      "khung": [1, 1],
+      "ghi_chu": "Hoa sen vàng cho lối hoi_sinh"
+    },
+    {
+      "ten": "mui_thuong",
+      "goc": "qiang_ci_lyf_01_8285.png",
+      "xoay": -90,
+      "che_do": "dam_hoa",
+      "do_dam": 0.78,
+      "bao_hoa": 1.25,
+      "tuong_phan": 1.25,
+      "vien_toi": true,
+      "vien_toi_mau": "#12384a",
+      "vien_toi_alpha": 0.5,
+      "tu_cat": true,
+      "co": 320,
+      "khung": [1, 1],
+      "ghi_chu": "Mũi thương xuyên phá hướng sang phải cho lối thuong_dam"
+    },
+    {
+      "ten": "canh_hoa",
+      "goc": "huaban22_18924.png",
+      "che_do": "dam_hoa",
+      "do_dam": 0.9,
+      "bao_hoa": 1.2,
+      "tuong_phan": 1.15,
+      "co": [256, 256],
+      "khung": [4, 4],
+      "so_khung": 15,
+      "ghi_chu": "Bảng 4x4 cánh hoa đào cho lối me_hoac (15 khung dùng được, khung 15 cuối rỗng)"
+    }
+  ]
+}

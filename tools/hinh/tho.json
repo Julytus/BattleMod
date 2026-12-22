@@ -1,0 +1,143 @@
+{
+  "nhom": "tho",
+  "mo_ta": "Hệ Thổ — Đá vỡ nặng nề, bụi đất vàng nâu, nứt đất.",
+  "muc": [
+    {
+      "ten": "dan",
+      "vai_tro": "dan",
+      "goc": "zhujian_shitou_lyf_01_31370.png",
+      "che_do": "dam_hoa",
+      "do_dam": 0.92,
+      "bao_hoa": 1.1,
+      "tuong_phan": 1.15,
+      "co": [510, 510],
+      "khung": [3, 3],
+      "ghi_chu": "Bảng 3x3 tảng đá nét vẽ mực dày dặn"
+    },
+    {
+      "ten": "vet",
+      "vai_tro": "vet",
+      "goc": "earth_spray_29700.png",
+      "che_do": "dam_hoa",
+      "do_dam": 0.92,
+      "bao_hoa": 1.15,
+      "tuong_phan": 1.15,
+      "co": 128,
+      "khung": [1, 1],
+      "ghi_chu": "Luồng bụi đất đá văng nâu đậm"
+    },
+    {
+      "ten": "no",
+      "vai_tro": "no",
+      "goc": "dilie_lyf_01_35505.png",
+      "che_do": "dam_hoa",
+      "do_dam": 0.88,
+      "bao_hoa": 1.2,
+      "tuong_phan": 1.2,
+      "co": 256,
+      "khung": [1, 1],
+      "ghi_chu": "Vụ nổ hố đất đá tung nâu vàng"
+    },
+    {
+      "ten": "manh",
+      "vai_tro": "manh",
+      "goc": "shitou_lyf_03_35448.png",
+      "che_do": "dam_hoa",
+      "do_dam": 0.9,
+      "bao_hoa": 1.0,
+      "tuong_phan": 1.2,
+      "co": [512, 512],
+      "khung": [4, 4],
+      "ghi_chu": "Bảng 4x4 mảnh đá vụn góc cạnh nảy"
+    },
+    {
+      "ten": "khoi",
+      "vai_tro": "khoi",
+      "goc": "yun_lyf_06_5908.png",
+      "che_do": "dam_hoa",
+      "do_dam": 0.86,
+      "bao_hoa": 1.2,
+      "tuong_phan": 1.15,
+      "tu_cat": true,
+      "co": 256,
+      "khung": [1, 1],
+      "ghi_chu": "Làn bụi đất vàng cuộn kiểu tranh cổ"
+    },
+    {
+      "ten": "nen",
+      "vai_tro": "nen",
+      "goc": "dilie_lyf_02_30869.png",
+      "che_do": "goc",
+      "co": 256,
+      "khung": [1, 1],
+      "ghi_chu": "Vết nứt đất đen xé toạc siêu sắc trên giấy"
+    },
+    {
+      "ten": "gai_da",
+      "goc": "dici_lyf_01_35310.png",
+      "che_do": "goc",
+      "co": [512, 512],
+      "khung": [2, 2],
+      "ghi_chu": "Bảng 2x2 gai đá mọc từ đất cho lối bang_moc/thach_ap"
+    },
+    {
+      "ten": "nui_muc",
+      "goc": "1_AnhGoc/_KhongDuongDan/H/houshan_1_17707.png",
+      "che_do": "dam_hoa",
+      "do_dam": 0.76,
+      "bao_hoa": 0.15,
+      "tuong_phan": 1.3,
+      "tu_cat": true,
+      "co": 360,
+      "khung": [1, 1],
+      "ghi_chu": "Ngọn núi đơn nét mực nền trong suốt chân mờ sương cho chiêu riêng Bàn Sơn Trấn Áp"
+    },
+    {
+      "ten": "nui_da",
+      "goc": "1_AnhGoc/_KhongDuongDan/X/xuanguike_14739.png",
+      "che_do": "dam_hoa",
+      "do_dam": 0.92,
+      "bao_hoa": 1.1,
+      "tuong_phan": 1.15,
+      "tu_cat": true,
+      "co": 384,
+      "khung": [1, 1],
+      "ghi_chu": "Ngọn núi đá nặng nét mực cho chiêu riêng Thái Sơn Áp Đỉnh"
+    },
+    {
+      "ten": "bia_da",
+      "goc": "1_AnhGoc/_KhongDuongDan/F/FL_shibei_24285.png",
+      "che_do": "dam_hoa",
+      "do_dam": 0.95,
+      "bao_hoa": 1.05,
+      "tuong_phan": 1.15,
+      "tu_cat": true,
+      "khung": [1, 1],
+      "ghi_chu": "Tấm bia đá cổ nét mực cho chiêu riêng Hậu Thổ Trấn Giới"
+    },
+    {
+      "ten": "no_dong",
+      "goc": "1_AnhGoc/_KhongDuongDan/E/Explode_02_15959.png",
+      "che_do": "nhuom",
+      "mau_dam": "#33200a",
+      "mau_sang": "#734e20",
+      "mau_loi": "#bf9454",
+      "he_so_alpha": 1.35,
+      "co": [256, 256],
+      "khung": [2, 2],
+      "ghi_chu": "Bảng 2x2 vụ nổ bụi đất đá tung 4 khung"
+    },
+    {
+      "ten": "khoi_dong",
+      "goc": "1_AnhGoc/_KhongDuongDan/S/smoke-anim_21182.png",
+      "che_do": "nhuom",
+      "mau_dam": "#3d280f",
+      "mau_sang": "#825c2b",
+      "mau_loi": "#c9a163",
+      "he_so_alpha": 1.5,
+      "co": [576, 576],
+      "khung": [6, 6],
+      "ghi_chu": "Bảng 6x6 bụi đất vàng nâu cuộn 36 khung (96px/khung)"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "nhom": "vo_sac",
+  "mo_ta": "Hệ Vô sắc — Mực thuần, chân khí, giọt mực, vết mực thủy mặc.",
+  "muc": [
+    {
+      "ten": "dan",
+      "vai_tro": "dan",
+      "goc": "taiji_lyf_01_25121.png",
+      "che_do": "goc",
+      "tu_cat": true,
+      "co": 256,
+      "khung": [1, 1],
+      "ghi_chu": "Ấn Thái Cực mực đen trắng cổ điển"
+    },
+    {
+      "ten": "vet",
+      "vai_tro": "vet",
+      "goc": "BOSS_yanwu_5_26897.png",
+      "che_do": "dam_hoa",
+      "do_dam": 0.82,
+      "bao_hoa": 0.3,
+      "tuong_phan": 1.25,
+      "tu_cat": true,
+      "co": 320,
+      "khung": [1, 1],
+      "ghi_chu": "Nét cọ khói mực cuộn đậm phong cách thủy mặc"
+    },
+    {
+      "ten": "no",
+      "vai_tro": "no",
+      "nguon": "ngoai",
+      "goc": "unity_Explosion01-nofire/Explosion01-nofire_5x5.tga",
+      "che_do": "muc",
+      "mau_dam": "#171513",
+      "mau_sang": "#595248",
+      "he_so_alpha": 1.25,
+      "co": [640, 640],
+      "khung": [5, 5],
+      "ghi_chu": "CC0 Unity Explosion01-nofire 5x5 (128px/khung) nhuộm khói mực đen xám thủy mặc"
+    },
+    {
+      "ten": "manh",
+      "vai_tro": "manh",
+      "goc": "yeti_lyf_03_32666.png",
+      "che_do": "muc",
+      "mau_dam": "#181614",
+      "mau_sang": "#4a443d",
+      "he_so_alpha": 1.35,
+      "co": [768, 768],
+      "khung": [6, 6],
+      "ghi_chu": "Bảng 6x6 giọt mực văng tung tóe"
+    },
+    {
+      "ten": "khoi",
+      "vai_tro": "khoi",
+      "nguon": "ngoai",
+      "goc": "unity_WispySmoke01/WispySmoke01_8x8.tga",
+      "khung_goc": [8, 8],
+      "che_do": "muc",
+      "mau_dam": "#1c1a17",
+      "mau_sang": "#635c52",
+      "he_so_alpha": 1.25,
+      "co": [512, 512],
+      "khung": [4, 4],
+      "ghi_chu": "CC0 Unity WispySmoke01 (lấy đều 16 khung từ 8x8 → 4x4, 128px/khung) nhuộm khói mực tan"
+    },
+    {
+      "ten": "nen",
+      "vai_tro": "nen",
+      "nguon": "ngoai",
+      "goc": "brush/grunge_brushes__increased_opacity__brush079.png",
+      "che_do": "muc",
+      "mau_dam": "#171513",
+      "mau_sang": "#3b3630",
+      "he_so_alpha": 1.15,
+      "tu_cat": true,
+      "co": 288,
+      "khung": [1, 1],
+      "ghi_chu": "CC0 Grunge Brush 079: vết mực tròn bắn giọt thủy mặc trên giấy sáng"
+    },
+    {
+      "ten": "dao_muc",
+      "goc": "shuimoziti_lyf_01_12560.png",
+      "che_do": "goc",
+      "tu_cat": true,
+      "co": 256,
+      "khung": [1, 1],
+      "ghi_chu": "Chữ Đạo Thái Cực thủy mặc cho lối am_luat/an_phap"
+    },
+    {
+      "ten": "vong_khi",
+      "goc": "Aura16_14015.png",
+      "che_do": "muc",
+      "mau_dam": "#221f1b",
+      "mau_sang": "#635c52",
+      "he_so_alpha": 1.3,
+      "co": 256,
+      "khung": [1, 1],
+      "ghi_chu": "Vòng sóng chân khí nén cho lối quyen_chuong và Khai Thiên Quyền"
+    },
+    {
+      "ten": "co_quy",
+      "goc": "1_AnhGoc/texture/fabao/fb_qizhi_34832.png",
+      "che_do": "dam_hoa",
+      "do_dam": 0.9,
+      "bao_hoa": 1.15,
+      "tuong_phan": 1.15,
+      "tu_cat": true,
+      "co": 320,
+      "khung": [1, 1],
+      "ghi_chu": "Lá cờ phất cổ đỏ đen cho chiêu riêng Vạn Quỷ Triều Tông"
+    },
+    {
+      "ten": "mieng_thao_thiet",
+      "goc": "1_AnhGoc/texture/fortuitous/maoyantaotie_32773.png",
+      "che_do": "nen_giay_alpha",
+      "nguong_sang": 0.88,
+      "gamma_a": 0.8,
+      "do_dam": 0.9,
+      "bao_hoa": 0.8,
+      "mep_mo": 0.14,
+      "co": 384,
+      "khung": [1, 1],
+      "ghi_chu": "Miệng Thao Thiết mở rộng thủy mặc cho chiêu riêng Thôn Thiên Phệ Địa"
+    },
+    {
+      "ten": "ham_tren",
+      "goc": "1_AnhGoc/_KhongDuongDan/B/BOSS_zui_1_35781.png",
+      "che_do": "dam_hoa",
+      "do_dam": 0.88,
+      "bao_hoa": 0.7,
+      "tuong_phan": 1.2,
+      "tu_cat": true,
+      "co": 320,
+      "khung": [1, 1],
+      "ghi_chu": "Hàm quái có răng cho hoạt ảnh khép miệng Thôn Thiên Phệ Địa"
+    },
+    {
+      "ten": "rang",
+      "goc": "1_AnhGoc/_KhongDuongDan/Y/yachi_33746.png",
+      "che_do": "dam_hoa",
+      "do_dam": 0.92,
+      "bao_hoa": 0.9,
+      "tuong_phan": 1.2,
+      "tu_cat": true,
+      "khung": [1, 1],
+      "ghi_chu": "Răng nanh vẽ mực cho chiêu riêng Thôn Thiên Phệ Địa và lối trao_can"
+    },
+    {
+      "ten": "xoay_nuot",
+      "goc": "1_AnhGoc/_KhongDuongDan/X/xuanwo2_30964.png",
+      "che_do": "muc",
+      "mau_dam": "#171513",
+      "mau_sang": "#524c44",
+      "he_so_alpha": 1.5,
+      "co": 256,
+      "khung": [1, 1],
+      "ghi_chu": "Xoáy đen hút vào tâm cho chiêu riêng Thôn Thiên Phệ Địa"
+    }
+  ]
+}

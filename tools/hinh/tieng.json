@@ -1,0 +1,56 @@
+{
+  "nhom": "tieng",
+  "mo_ta": "40 âm thanh chiêu thức: 10 hệ × 3 (ra, trúng, đại chiêu) + 10 tiếng vũ khí/thân pháp, mono OGG Opus, chuẩn hóa độ to đồng đều.",
+  "muc": [
+    { "ten": "kim_ra", "goc": "jian/jian_fashe_1_53821.wav", "ghi_chu": "Kim — phóng kiếm khí" },
+    { "ten": "kim_trung", "goc": "jianwujimingzhong_53319.wav", "ghi_chu": "Kim — kiếm/kim loại trúng mục tiêu" },
+    { "ten": "kim_dai", "goc": "jian/zhantianjian_51167.wav", "ghi_chu": "Kim — đại chiêu trảm thiên kiếm" },
+
+    { "ten": "moc_ra", "goc": "mu/lingyeshu_52111.wav", "ghi_chu": "Mộc — linh diệp/lá trúc bay" },
+    { "ten": "moc_trung", "goc": "mu/ducibao_51365.wav", "ghi_chu": "Mộc — gai độc/mầm bung nổ" },
+    { "ten": "moc_dai", "goc": "mu/jingjishu_52066.wav", "ghi_chu": "Mộc — đại chiêu kinh cức dây leo" },
+
+    { "ten": "thuy_ra", "goc": "shui/lingliushu_53500.wav", "ghi_chu": "Thủy — dòng nước linh lưu" },
+    { "ten": "thuy_trung", "goc": "shui/shuiqiu2_53568.wav", "ghi_chu": "Thủy — thủy cầu vỡ sóng" },
+    { "ten": "thuy_dai", "goc": "shui/fulingyu_51291.wav", "ghi_chu": "Thủy — đại chiêu mưa nước/sóng lớn" },
+
+    { "ten": "hoa_ra", "goc": "huo/penhuo_51265.wav", "ghi_chu": "Hỏa — phun lửa/bắn hỏa cầu" },
+    { "ten": "hoa_trung", "goc": "huo/baozha_53031.wav", "ghi_chu": "Hỏa — nổ lửa" },
+    { "ten": "hoa_dai", "goc": "huo/dahuoqiu_53789.wav", "ghi_chu": "Hỏa — đại chiêu đại hỏa cầu" },
+
+    { "ten": "tho_ra", "goc": "tu/tuqiushu_51681.wav", "ghi_chu": "Thổ — ném đá/thổ cầu" },
+    { "ten": "tho_trung", "goc": "tu/luoshishu_53271.wav", "ghi_chu": "Thổ — đá rơi va đập" },
+    { "ten": "tho_dai", "goc": "tu/zhendibo2_53110.wav", "cat_s": [0.0, 1.6], "tat_dan": 0.08, "ghi_chu": "Thổ — đại chiêu chấn địa ba" },
+
+    { "ten": "loi_ra", "goc": "lei/lingleishu2_51888.wav", "ghi_chu": "Lôi — linh lôi phóng tia" },
+    { "ten": "loi_trung", "goc": "lei/shandianlian_51979.wav", "ghi_chu": "Lôi — tia sét giật trúng" },
+    { "ten": "loi_dai", "goc": "lei/leimingshu_52457.wav", "ghi_chu": "Lôi — đại chiêu lôi minh" },
+
+    { "ten": "bang_ra", "goc": "shui/bingci_51438.wav", "ghi_chu": "Băng — băng thứ phóng đi" },
+    { "ten": "bang_trung", "goc": "shui/bingjingbao_51223.wav", "ghi_chu": "Băng — băng tinh vỡ nổ" },
+    { "ten": "bang_dai", "goc": "shui/hanshuangbao_53126.wav", "cat_s": [0.0, 1.6], "tat_dan": 0.08, "ghi_chu": "Băng — đại chiêu hàn sương bạo" },
+
+    { "ten": "phong_ra", "goc": "feng/fengrenshu2_52401.wav", "ghi_chu": "Phong — lưỡi gió cắt" },
+    { "ten": "phong_trung", "goc": "feng/fengqiushu_53469.wav", "ghi_chu": "Phong — cầu gió bung va chạm" },
+    { "ten": "phong_dai", "goc": "feng/jifengbao2_53578.wav", "cat_s": [0.0, 1.6], "tat_dan": 0.08, "ghi_chu": "Phong — đại chiêu tật phong bạo" },
+
+    { "ten": "am_ra", "goc": "zhang/guishenzhang1_52142.wav", "ghi_chu": "Âm — quỷ thần chưởng/hồn phóng" },
+    { "ten": "am_trung", "goc": "zhi/youkongbao_52710.wav", "ghi_chu": "Âm — u không bạo âm khí" },
+    { "ten": "am_dai", "goc": "xianfa/xianfa_jian_hunbao_51688.wav", "cat_s": [0.0, 1.6], "tat_dan": 0.08, "ghi_chu": "Âm — đại chiêu hồn bạo" },
+
+    { "ten": "vo_sac_ra", "goc": "zhi/zhi_pugong_51875.wav", "ghi_chu": "Vô sắc — chỉ khí/chân khí phát ra" },
+    { "ten": "vo_sac_trung", "goc": "zhi/fenglingbao2_51274.wav", "ghi_chu": "Vô sắc — chân khí nổ chấn" },
+    { "ten": "vo_sac_dai", "goc": "zhi/wuxiangzhi_51726.wav", "ghi_chu": "Vô sắc — đại chiêu vô tướng chỉ" },
+
+    { "ten": "vk_kiem", "goc": "jian/wanshen_fashe_1_52374.wav", "ghi_chu": "Vũ khí — vung/phóng kiếm" },
+    { "ten": "vk_dao", "goc": "dao/huidao1_52936.wav", "ghi_chu": "Vũ khí — vung chém đao" },
+    { "ten": "vk_dao_trung", "goc": "daowujimingzhong_51642.wav", "ghi_chu": "Vũ khí — đao chém trúng" },
+    { "ten": "vk_thuong", "goc": "qiang/fashe_51951.wav", "ghi_chu": "Vũ khí — đâm thương xuyên" },
+    { "ten": "vk_thuong_trung", "goc": "qiangwujimingzhong_53456.wav", "ghi_chu": "Vũ khí — mũi thương đâm trúng" },
+    { "ten": "vk_quyen", "goc": "zhang/zhang_pugong_51502.wav", "ghi_chu": "Vũ khí — quyền chưởng phát lực" },
+    { "ten": "vk_quyen_trung", "goc": "quanzhangwujimingzhong_51531.wav", "ghi_chu": "Vũ khí — quyền chưởng đánh trúng" },
+    { "ten": "vk_trong_binh", "goc": "quan/liediquan_51668.wav", "ghi_chu": "Vũ khí — trọng binh nện mạnh" },
+    { "ten": "vk_khien", "goc": "quan/bawangdun_51272.wav", "cat_s": [0.0, 1.1], "tat_dan": 0.08, "ghi_chu": "Chung — dựng khiên hộ thân" },
+    { "ten": "vk_than_phap", "goc": "shenfa_53265.wav", "ghi_chu": "Chung — thân pháp lướt né" }
+  ]
+}

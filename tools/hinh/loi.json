@@ -1,0 +1,88 @@
+{
+  "nhom": "loi",
+  "mo_ta": "Hệ Lôi — Tia tím giật, chớp phân nhánh, vết cháy nhánh.",
+  "muc": [
+    {
+      "ten": "dan",
+      "vai_tro": "dan",
+      "goc": "leidian_lyf_03_24275.png",
+      "che_do": "nhuom",
+      "mau_dam": "#3b0f75",
+      "mau_sang": "#7c2fd6",
+      "mau_loi": "#d4a8ff",
+      "he_so_alpha": 1.35,
+      "co": 320,
+      "khung": [1, 1],
+      "ghi_chu": "Tia sét tím phân nhánh sắc nét trên nền giấy"
+    },
+    {
+      "ten": "vet",
+      "vai_tro": "vet",
+      "goc": "leidian_lyf_02_8383.png",
+      "che_do": "nhuom",
+      "mau_dam": "#28094f",
+      "mau_sang": "#6922bf",
+      "he_so_alpha": 1.3,
+      "co": [1024, 512],
+      "khung": [8, 1],
+      "ghi_chu": "Bảng 8x1 tia chớp ngoằn ngoèo tím đen độ tương phản cực cao"
+    },
+    {
+      "ten": "no",
+      "vai_tro": "no",
+      "goc": "shandian_lyf_02_1_33242.png",
+      "che_do": "dam_hoa",
+      "do_dam": 0.8,
+      "bao_hoa": 1.35,
+      "tuong_phan": 1.25,
+      "vien_toi": true,
+      "vien_toi_mau": "#2f0b5e",
+      "vien_toi_alpha": 0.55,
+      "co": [512, 512],
+      "khung": [4, 1],
+      "ghi_chu": "Bảng 4x1 cột sét tím giáng xuống nổ bùng"
+    },
+    {
+      "ten": "manh",
+      "vai_tro": "manh",
+      "goc": "leidian_sui_lyf_02_hei_19028.png",
+      "che_do": "nhuom",
+      "mau_dam": "#2f0b61",
+      "mau_sang": "#7328cc",
+      "mau_loi": "#c996ff",
+      "he_so_alpha": 1.4,
+      "co": [510, 510],
+      "khung": [3, 3],
+      "ghi_chu": "Bảng 3x3 (9 tia) tia sét ngắn giật vụn, cỡ 510x510 chia hết cho 3"
+    },
+    {
+      "ten": "khoi",
+      "vai_tro": "khoi",
+      "goc": "FineLightningVert4x1_31577.png",
+      "che_do": "nhuom",
+      "mau_dam": "#2d0c59",
+      "mau_sang": "#6e2ec2",
+      "mau_loi": "#bfa0f2",
+      "dung_alpha_goc": false,
+      "nguong": 0.06,
+      "he_so_alpha": 1.25,
+      "co": [512, 512],
+      "khung": [4, 1],
+      "cham_mep": true,
+      "ghi_chu": "Bảng 4x1 luồng sấm tĩnh điện dọc; tia cố ý chạm mép trên xuống dưới"
+    },
+    {
+      "ten": "nen",
+      "vai_tro": "nen",
+      "goc": "Crater34_21610.png",
+      "che_do": "nhuom",
+      "mau_dam": "#340d66",
+      "mau_sang": "#7c32d6",
+      "mau_loi": "#cfa8ff",
+      "he_so_alpha": 1.35,
+      "co": 320,
+      "khung": [1, 1],
+      "ghi_chu": "Vết cháy phân nhánh tia điện tím trên mặt đất"
+    }
+  ]
+}

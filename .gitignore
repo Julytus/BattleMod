@@ -3,6 +3,7 @@
 .harness
 plans
 __pycache__
+img/qcbh/
 # >>> harness (generated runtime — never commit) >>>
 harness/state/
 harness/standards/.snapshots/
