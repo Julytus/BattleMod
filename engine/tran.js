@@ -9,7 +9,7 @@ export function makeTran(c) {
   const link = c.hooks.tran;
   if (!link) return { tran: null };
   const { tt, content, core, hero, PIXI, art, urlOf, game, hud, undo, picture, load, float, sfx, look, makeUnit, freeSpot, die, keys, mouse, W, BOTTOM } = c;
-  const { TRAN, TRAN_FOE } = c.data, { glyphOf, styleOf, isWide, isDirect, heroForm, foeForm, directLook, makeAtk } = c.data.makeForm(tt, c.data);
+  const { TRAN, TRAN_FOE } = c.data, { glyphOf, styleOf, picturesOf, isWide, isDirect, heroForm, foeForm, directLook, makeAtk } = c.data.makeForm(tt, c.data);
   const lib = (n) => tt.src[`core/combat/${n}`];
   const dmg = lib('damage'), turn = lib('turn'), act = lib('actions'), perks = lib('perks'), board = lib('formationBattle'), rage = lib('intentBranch'), pets = lib('familiarBattle'), trait = lib('trait');
   const demon = lib('demonBattle'), aura = lib('familiarPassive'), round1 = lib('tables').lam1, combatArt = tt.src['hud/art/combatArt'];
@@ -528,7 +528,7 @@ export function makeTran(c) {
     get over() { return over; }, title: () => `Hiệp ${s.hiep}/${cap}${locked ? ' · chờ hiệp sau' : ''}`, /** Hiệp này đã qua bao nhiêu phần, 0 tới 1. */ phase: () => clock / TRAN.turn,
     heroStats: () => ({ hp: s.ta.khiHuyet, maxHp: s.ta.khiHuyetToiDa, shield: shieldOf(s.ta), spirit: s.ta.linhLuc, spiritMax: s.ta.linhLucToiDa }),
     /** Tải sẵn hình người và hình đạn của mọi chiêu trong trận. */
-    ready: () => Promise.all([...[...s.dongMinh, ...s.dich].map(textureOf), ...kit.basics.filter((b) => b.form.shape.image).map((b) => picture(b.form.shape.image, true).ready), ...[s.ta, ...s.dongMinh, ...s.dich].flatMap((st) => st.chieu ?? []).map((k) => picture(styleOf(k).image, true).ready)]),
+    ready: () => Promise.all([...[...s.dongMinh, ...s.dich].map(textureOf), ...kit.basics.filter((b) => b.form.shape.image).map((b) => picture(b.form.shape.image, true).ready), ...[s.ta, ...s.dongMinh, ...s.dich].flatMap((st) => st.chieu ?? []).flatMap(picturesOf).map((p) => picture(p.image, !p.image.includes('.'), p.frames).ready)]),
     key: (code) => { const k = specials.find((x) => x.key === code); if (k) { k.use(); return; } const i = TRAN.bagKeys.indexOf(code); if (i >= 0 && quick[i]) useItem(quick[i]); },
   } };
 }

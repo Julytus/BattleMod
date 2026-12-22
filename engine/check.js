@@ -1,9 +1,12 @@
 // Kiểm tra dữ liệu trước khi mở sân, để gõ sai thì báo đúng chỗ thay vì hỏng giữa trận.
 const list = (o) => Object.keys(o).join(', ');
 const pos = (v) => typeof v === 'number' && v >= 0;
+const HE = ['kim', 'moc', 'thuy', 'hoa', 'tho', 'loi', 'bang', 'phong', 'am', 'vo_sac'], CHAT_PICS = ['dan', 'vet', 'no', 'manh', 'khoi', 'nen'], CHAT_HAT = ['count', 'speed', 'angle', 'spread', 'gravity', 'drag', 'spin', 'size', 'seconds', 'color', 'color2', 'alpha', 'face', 'area', 'add'];
+/** Độ tương phản của một màu với nền giấy, theo công thức WCAG. */
+const onPaper = (color) => { const lum = (c) => [[16, 0.2126], [8, 0.7152], [0, 0.0722]].reduce((n, [s, w]) => { const v = ((c >> s) & 255) / 255; return n + w * (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); }, 0.05); return lum(0xe2d9c4) / lum(color); };
 
 /** @returns {string[]} các lỗi, rỗng là ổn */
-export function check({ RULES, BALANCE, MODES, SKILLS, LOADOUT, EFFECTS, LOOKS, FOES, ELEMENTS, SHAPES, REQUIRED, TIERS, MAPS, SKIES, PHE_SKY, origin }, content) {
+export function check({ RULES, BALANCE, MODES, SKILLS, LOADOUT, EFFECTS, LOOKS, FOES, ELEMENTS, SHAPES, REQUIRED, TIERS, MAPS, SKIES, PHE_SKY, CHAT = {}, origin }, content) {
   const out = [];
   const bad = (where, text) => out.push(`${where}: ${text}`);
   const attack = (where, a) => {
@@ -43,6 +46,23 @@ export function check({ RULES, BALANCE, MODES, SKILLS, LOADOUT, EFFECTS, LOOKS, 
       for (const k of ['scale', 'stun']) if (t[k] !== undefined && !pos(t[k])) bad(at, `${k} phải là số`);
       attack(at, { ...s, ...t, shape: { ...s.shape, ...t.shape }, look: { ...s.look, ...t.look } });
     });
+  }
+  for (const he of HE) if (!CHAT[he]) bad(`data/he/${he}/chat.js`, `thiếu CHAT.${he}`);
+  for (const [he, m] of Object.entries(CHAT)) {
+    const where = `${origin('CHAT', he)}, chất liệu ${he}`;
+    if (!HE.includes(he)) bad(where, `không có hệ này. Có: ${HE.join(', ')}`);
+    for (const k of ['mau', 'dam', 'sang']) if (!pos(m[k])) bad(where, `thiếu màu ${k}`);
+    if (onPaper(m.dam) < 4.5) bad(where, 'màu dam quá nhạt, không đọc rõ trên nền giấy');
+    for (const k of CHAT_PICS) {
+      const p = m[k];
+      if (typeof p?.image !== 'string') { bad(where, `${k} phải là { image: 'tên hình' }`); continue; }
+      for (const x in p) if (!['image', 'frames', 'thay', 'color', 'dai'].includes(x)) bad(where, `${k}.${x} không dùng được. Có: image, frames, thay, color, dai`);
+      if (p.frames !== undefined && !(Array.isArray(p.frames) && p.frames.length === 2 && p.frames.every((v) => Number.isInteger(v) && v > 0))) bad(where, `${k}.frames phải là [số cột, số hàng]`);
+      if (p.image.startsWith('img/qcbh/') && !p.thay) bad(where, `${k} dùng hình trong img/qcbh thì phải ghi thay: hình mực của game dùng khi thiếu`);
+    }
+    if (!m.hat || typeof m.hat !== 'object') bad(where, 'thiếu hat');
+    for (const k in m.hat) if (!CHAT_HAT.includes(k)) bad(where, `hat.${k} không dùng được. Có: ${CHAT_HAT.join(', ')}`);
+    for (const k of ['ra', 'trung', 'dai']) if (typeof m.tieng?.[k] !== 'string') bad(where, `thiếu tieng.${k}`);
   }
   for (const [key, id] of Object.entries(LOADOUT)) if (!SKILLS[id]) bad('data/loadout.js', `phím ${key} trỏ tới "${id}", chiêu này không có`);
   for (const [id, e] of Object.entries(EFFECTS)) if (!e.name || !pos(e.color)) bad(`${origin('EFFECTS', id)}, ${id}`, 'thiếu name hoặc color');

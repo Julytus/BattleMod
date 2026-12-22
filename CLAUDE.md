@@ -53,6 +53,7 @@ Cách thêm chiêu, hiệu ứng, hình: xem `docs/SUA_MOD.md`. File này ghi c�
 | `foes.js` | `FOES`, `ELEMENTS` (màu, đạn, hiệu ứng theo hệ của quái) |
 | `he/<hệ>/skills.js` | `SKILLS`: chiêu của hệ |
 | `he/<hệ>/looks.js` | `LOOKS`: hình và tiếng riêng của hệ |
+| `he/<hệ>/chat.js` | `CHAT`: chất liệu của hệ (màu, sáu hình, cách mảnh văng, tiếng). Đủ 10 hệ, mẫu là `he/hoa/chat.js` |
 | `looks/chung.js`, `looks/quai.js` | `LOOKS` dùng chung mọi hệ, và của đòn quái |
 | `effects/hai.js`, `khong_che.js`, `ho_tro.js` | `EFFECTS`: hại, khống chế, có lợi. `STUN_SECONDS` |
 
@@ -72,7 +73,7 @@ Tên thư mục hệ theo mã của game: `kim moc thuy hoa tho loi bang phong a
 | `fx.js` | Hạt, hình phóng, tia, chớp, chữ bay; `fxApi`; kho dùng lại `take`, `give` |
 | `fx_particles.js` | Khói, tia, mảnh vỡ (`burst`), hoạt ảnh dạng lưới (`sheet`), vết trên đất (`decal`), vệt sau đạn (`trail`), bóng mờ (`ghost`) |
 | `fx_shader.js` | Nét quét dần rồi tan như mực (`sweep`), dải chảy (`flow`). Máy không chạy được shader thì tự dùng `image`, `beam` |
-| `form.js` | Chiêu ra hình gì: nhóm hình (`familyOf`), màu, cách ra đòn. Chỗ duy nhất quyết định việc này |
+| `form.js` | Chiêu ra hình gì: nhóm hình (`familyOf`), chất liệu (`chatOf`), hình phải tải trước trận (`picturesOf`), màu, cách ra đòn. Chỗ duy nhất quyết định việc này |
 | `kit.js` | Vũ khí đánh thường, phím chiêu: `makeKit` cho trận thật, `mountKit` là thẻ Mod trong bảng Nhân vật (K) |
 | `combat.js` | Hiệu ứng trạng thái, sát thương, đạn, vùng nổ, hẹn giờ, `api` |
 | `units.js` | Hình người và quái, thanh máu, vòng thuẫn |
@@ -105,6 +106,7 @@ Tên thư mục hệ theo mã của game: `kim moc thuy hoa tho loi bang phong a
 - **Hẹn giờ cho hình** dùng `fx.after`, chạy cả khi trận đã xong.
 - **Hẹn giờ trong trận** dùng `api.after`, không dùng `setTimeout`, để tạm dừng vẫn đúng.
 - **Hình dùng lại:** đạn, hạt, chữ, tia lấy bằng `take` và trả bằng `give`. Không tạo sprite mới mỗi khung hình. Có giới hạn số hạt và số tia.
+- **Hình trong `img/qcbh/`** không có trong git và chưa có giấy phép. Chỉ tải hình của chiêu có trong trận. Mục nào dùng hình ở đây phải ghi `thay` là hình mực của game; thiếu file thì sân vẽ hình đó, không báo lỗi.
 - **Hình của game** được đổi mực đen thành trắng để nhuộm màu. Hình riêng (tên có dấu chấm) giữ màu gốc.
 - **Vật cản** nằm cùng mặt phẳng với tâm người (cao hơn chân 50). Mọi chỗ đổi vị trí người, quái phải theo sau bằng `unstick`. Quái bị che thì không ra đòn thẳng (`DIRECT` trong `foes.js`) mà chạy tới chỗ thấy được.
 - **Bố cục map** sinh từ mã địa danh qua `roll` trong `map.js`. Khi dựng map dùng `rand` và `roll` của file đó, đừng gọi `Math.random`. Hình nền đất được trả bộ nhớ ngay sau khi vẽ vào nền (`release`).

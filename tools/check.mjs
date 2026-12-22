@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const load = async (f) => import(`data:text/javascript,${encodeURIComponent(read(f).replace(/from '(\.[^']+)'/g, (_, p) => `from '${pathToFileURL(path.resolve(ROOT, path.dirname(f), p))}'`))}`);
-const problems = [];
+const problems = [], warnings = []; // cảnh báo không làm hỏng lượt kiểm
 
 const walk = (d) => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(`${d}/${e.name}`) : /\.m?js$/.test(e.name) ? [`${d}/${e.name}`] : []);
 const code = ['main.js', ...['data', 'engine', 'dev', 'tools'].flatMap(walk)];
@@ -50,14 +50,28 @@ if (!problems.length) {
   if (!fs.existsSync(path.join(ROOT, 'engine/form.js'))) problems.push('engine/form.js: chưa có');
   else {
     const { makeForm } = await load('engine/form.js'), glyph = (k) => { if (!k.id.startsWith('dt.')) throw new Error('mã phải có dt. ở đầu'); k.he.map(String); return k.ten && { url: `/img/chieu/dang/${k.ten}.webp` }; };
-    const { familyOf } = makeForm({ content: { items: new Map() }, src: { 'hud/art/combatArt': { skillGlyph: glyph }, 'core/combat/damage': { scopeCua: (k) => k.scope ?? 'single' } } }, data);
+    const { familyOf, chatOf, picturesOf } = makeForm({ content: { items: new Map() }, src: { 'hud/art/combatArt': { skillGlyph: glyph }, 'core/combat/damage': { scopeCua: (k) => k.scope ?? 'single' } } }, data);
     for (const [ten, want, he] of [['kiem_khi_3', 'kiem_khi_', ['kim']], ['xich_c', 'xich', ['kim']], ['trao', 'trao', ['kim']], ['trao_2', 'trao_', ['kim']], ['set', 'set', 'loi'], ['bang', 'bang', undefined], ['', '', 'kim']]) {
       const got = familyOf({ id: 'x', ten, he });
       if (got !== want) problems.push(`engine/form.js: familyOf("${ten}") ra "${got}", phải là "${want}"`);
     }
+    // Chất liệu theo hệ đầu của chiêu, và danh sách hình phải tải trước trận
+    if (!chatOf || !picturesOf) problems.push('engine/form.js: chưa có chatOf, picturesOf');
+    else for (const [he, want] of [[['hoa', 'kim'], 'hoa'], ['loi', 'loi'], [undefined, 'vo_sac'], [['la'], 'vo_sac']]) {
+      const skill = { id: 'x', ten: 'set', he }, got = chatOf(skill), names = picturesOf(skill).map((p) => p.image);
+      if (got?.mau !== data.CHAT?.[want]?.mau) problems.push(`engine/form.js: chatOf hệ "${he}" phải ra ${want}`);
+      for (const k of ['dan', 'vet', 'no', 'manh', 'khoi', 'nen']) if (!names.includes(data.CHAT?.[want]?.[k]?.image)) problems.push(`engine/form.js: picturesOf hệ "${he}" thiếu hình ${k}`);
+    }
   }
-  for (const f of code) for (const [, img] of read(f).replace(/^\s*(\/\/|\*|\/\*).*$/gm, '').matchAll(/['"](img\/[^'"]+\.\w+)['"]/g)) if (!fs.existsSync(path.join(ROOT, img))) problems.push(`${f}: thiếu hình ${img}`);
+  // Hình của chất liệu: hình mực phải có trong game. img/qcbh không nằm trong git nên thiếu thì chỉ nhắc, sân dùng hình thay
+  const { IMAGES } = await load('dev/images.js');
+  for (const [he, m] of Object.entries(data.CHAT ?? {})) for (const k of ['dan', 'vet', 'no', 'manh', 'khoi', 'nen']) for (const n of [m[k]?.image, m[k]?.thay]) if (n && !n.includes('.') && !IMAGES.includes(n)) problems.push(`data/he/${he}/chat.js: ${k} dùng hình "${n}", game không có`);
+  const QCBH = path.join(ROOT, 'img/qcbh'), weigh = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? weigh(path.join(d, e.name)) : fs.statSync(path.join(d, e.name)).size), 0), mb = fs.existsSync(QCBH) ? weigh(QCBH) / 1048576 : 0;
+  if (mb > 6) problems.push(`img/qcbh: ${mb.toFixed(1)} MB, tối đa 6 MB`);
+  for (const f of code) for (const [, img] of read(f).replace(/^\s*(\/\/|\*|\/\*).*$/gm, '').matchAll(/['"](img\/[^'"]+\.\w+)['"]/g)) if (!fs.existsSync(path.join(ROOT, img))) (img.startsWith('img/qcbh/') ? warnings : problems).push(`${f}: thiếu hình ${img}`);
 }
 
+for (const w of warnings.slice(0, 8)) console.log(`Nhắc: ${w}`);
+if (warnings.length > 8) console.log(`Nhắc: … và ${warnings.length - 8} hình nữa`);
 console.log(problems.length ? problems.join('\n') : `Ổn: ${code.length} file mã, dữ liệu hợp lệ.`);
 process.exitCode = problems.length ? 1 : 0;

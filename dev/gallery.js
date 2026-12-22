@@ -22,8 +22,9 @@ export function makeGallery(c) {
     for (const [u, x, y] of stand.at) Object.assign(u, { x, y, vx: 0, vy: 0, effects: {}, charge: null, flash: 0, safe: 0, immune: 0 });
   };
   const buildAtk = ({ skill, nguon }) => form.makeAtk(game.me, skill, nguon === 'ta' ? form.heroForm(skill) : form.foeForm(skill), () => {});
-  /** Chờ hình đạn của chiêu thứ i tải xong, để lần chụp đầu không thiếu hình. */
-  const ready = async (i) => { const { image, frames } = buildAtk(all[i]).shape; if (image) await c.picture(image, !image.includes('.'), frames).ready; };
+  const load = ({ image, frames }) => c.picture(image, !image.includes('.'), frames).ready; // sân tập không có trận nên không ai tải trước hình của chất liệu
+  /** Chờ hình của chiêu thứ i tải xong, để lần chụp đầu không thiếu hình. */
+  const ready = async (i) => { const { image, frames } = buildAtk(all[i]).shape; await Promise.all([...(image ? [{ image, frames }] : []), ...form.picturesOf(all[i].skill)].map(load)); };
   /** Nhân vật ra chiêu thứ i vào bù nhìn giữa. fresh: dọn sân và về chỗ cũ trước. */
   const play = (i, fresh) => {
     if (!game.playing || !game.mode.training) c.start('training');
@@ -57,10 +58,14 @@ export function makeGallery(c) {
   };
   /** Bắn một hàm vẽ ngay tại quái gần giữa, không đổi chế độ. */
   const fire = (name) => { const foe = game.foes[Math.floor(game.foes.length / 2)]; if (foe && name !== 'ghost') TRIES[name](api.fx, game.me, foe); else if (foe) api.fx.ghost(foe, { count: 2 }); };
+  const chats = Object.keys(c.data.CHAT).map((he) => `chat:${he}`);
+  /** Thử một hàm vẽ, hoặc cả chất liệu của một hệ (tên có 'chat:' ở đầu). */
   const tryFx = async (name, fresh) => {
     if (!game.playing || !game.mode.training) c.start('training');
-    await Promise.all(PICS.map((n) => c.picture(n, !n.includes('.')).ready));
+    const he = name.startsWith('chat:') ? [name.slice(5)] : null;
+    await Promise.all(he ? form.picturesOf({ id: 'thu', he }).map(load) : PICS.map((image) => load({ image })));
     if (fresh) reset();
+    if (he) { const { me, foes } = game, foe = foes[Math.floor(foes.length / 2)], from = { x: me.x, y: me.y }, to = { x: foe.x, y: foe.y }, chat = form.chatOf({ he }); api.look({ look: { cast: 'thu_chat' }, color: chat.mau, chat }, 'cast', { ...from, from, to, angle: Math.atan2(to.y - from.y, to.x - from.x), size: 90 }); return; }
     TRIES[name](api.fx, game.me, game.foes[Math.floor(game.foes.length / 2)]);
   };
 
@@ -74,7 +79,7 @@ export function makeGallery(c) {
     play(found[saved.at].i);
   };
   const draw = (body, { button, row, show }) => {
-    body.append(row('Hàm vẽ', ...Object.keys(TRIES).map((n) => button(n, () => tryFx(n)))));
+    body.append(row('Hàm vẽ', ...Object.keys(TRIES).map((n) => button(n, () => tryFx(n)))), row('Chất liệu', ...chats.map((n) => button(n.slice(5), () => tryFx(n)))));
     const found = matches(), now = found[saved.at = Math.min(saved.at, Math.max(0, found.length - 1))];
     for (const [k, name, words] of FILTERS) {
       const box = el('select'), values = [...new Set(all.map((s) => s[k]))].sort();
@@ -94,5 +99,5 @@ export function makeGallery(c) {
     go(1);
     return true;
   };
-  return { list, tries: Object.keys(TRIES), tryFx, fire, ready, play, stats, spot, draw, frame };
+  return { list, tries: Object.keys(TRIES), chats, tryFx, fire, ready, play, stats, spot, draw, frame };
 }

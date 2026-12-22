@@ -1,8 +1,9 @@
 // HÌNH VÀ TIẾNG DÙNG CHUNG cho mọi hệ. Hình riêng của một hệ nằm ở data/he/<hệ>/looks.js. Mỗi mục là một công thức, chiêu gọi bằng tên. Đổi ở đây thì mọi chiêu dùng nó đổi theo.
 //
-// at = { x, y, angle, color, size, tier }     size: bán kính hoặc cỡ của đòn. tier: bậc thuần thục 0 tới 4, chỉ có ở chiêu có bảng tiers
+// at = { x, y, angle, color, size, tier, chat, evil }     chat: chất liệu của hệ (data/he/<hệ>/chat.js), chỉ có ở chiêu trận thật; evil: đòn của địch. size: bán kính hoặc cỡ của đòn. tier: bậc thuần thục 0 tới 4, chỉ có ở chiêu có bảng tiers
 // fx.image(tên, x, y, { color, angle, from, to, seconds, alpha, frames, stretch })   hình hiện ra, phóng từ cỡ from tới to rồi tan
 //      tên: hình của game (bảng "Xem hình có sẵn" trong menu), hoặc file riêng 'img/<hệ>/ten.webp' đặt trong thư mục mod
+//      hoặc một mục hình của chất liệu: fx.image(at.chat.no, …), khi đó khung và màu nhuộm có sẵn. Mọi hàm có tên hình đều nhận được
 //      bỏ color thì giữ màu gốc. frames: số khung nếu hình là dải hoạt ảnh nằm ngang
 // fx.sparks(x, y, color, số hạt, { speed, seconds, size })
 // fx.lightning(từ, tới, { color, width, seconds, sway, branches })   tia sét giật liên tục; sway: độ ngoằn ngoèo
@@ -39,6 +40,21 @@ export const LOOKS = {
   hit(fx, at) { fx.sparks(at.x, at.y, at.color, 6, { speed: 150, seconds: 0.35 }); fx.sound('combat-hit'); },
   heavy_hit(fx, at) { fx.sparks(at.x, at.y, at.color, 14, { speed: 220 }); fx.shake(4); fx.sound('combat-hit'); },
   shield_up(fx, at) { fx.image('khien', at.x, at.y, { color: at.color, from: 60, to: 190, seconds: 0.45 }); fx.sound('combat-shield'); },
+  // Diễn đủ mọi mục của một chất liệu: đạn và vệt bay tới, rồi nổ, mảnh, khói, vết đất. Dùng để xem chất liệu trong thẻ Duyệt chiêu
+  thu_chat(fx, at) {
+    const { chat, from, to, angle } = at, far = Math.hypot(to.x - from.x, to.y - from.y), FLY = 0.36;
+    fx.sound(chat.tieng.ra);
+    fx.burst(chat.dan, from.x, from.y, { count: 1, speed: far / FLY, angle, spread: 0, drag: 0, face: true, size: 96, seconds: FLY, alpha: 1 });
+    if (chat.vet.dai) fx.flow(chat.vet, from, to, { height: 46, seconds: FLY + 0.2, dark: chat.dam });
+    else for (let i = 1; i < 6; i++) fx.after(FLY * i / 6, () => fx.image(chat.vet, from.x + (to.x - from.x) * i / 6, from.y + (to.y - from.y) * i / 6, { angle, from: 64, to: 44, seconds: 0.4 }));
+    fx.after(FLY, () => {
+      fx.sound(chat.tieng.trung);
+      fx.decal(chat.nen, to.x, to.y + 50, { size: 230, seconds: 3 });
+      fx.burst(chat.khoi, to.x, to.y, { count: 5, speed: [30, 90], size: [70, 150], seconds: 1.1, alpha: 0.5, area: 40 });
+      fx.sheet(chat.no, to.x, to.y, { from: 190, to: 240, seconds: 0.6 });
+      fx.burst(chat.manh, to.x, to.y, chat.hat);
+    });
+  },
   // Hai mục dưới do lõi gọi, giữ nguyên tên
   dash(fx, at) { fx.sparks(at.x, at.y + 40, PAPER_GREY, 10, { speed: 120, seconds: 0.4 }); },
   death(fx, at) {

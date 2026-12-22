@@ -3,6 +3,8 @@
 // Nhiều file được cùng export một tên (SKILLS, LOOKS, EFFECTS, FOES): bộ nạp gộp lại, trùng mã thì báo lỗi.
 const HE = ['kim', 'tho', 'hoa', 'loi', 'bang'];
 
+const CHAT_HE = ['kim', 'moc', 'thuy', 'hoa', 'tho', 'loi', 'bang', 'phong', 'am', 'vo_sac']; // hệ nào của game cũng phải có chất liệu
+
 export const FILES = [
   'data/rules.js',
   'data/maps.js',
@@ -14,5 +16,6 @@ export const FILES = [
   'data/effects/ho_tro.js',
   'data/looks/chung.js',
   'data/looks/quai.js',
+  ...CHAT_HE.map((he) => `data/he/${he}/chat.js`),
   ...HE.flatMap((he) => [`data/he/${he}/skills.js`, `data/he/${he}/looks.js`]),
 ];

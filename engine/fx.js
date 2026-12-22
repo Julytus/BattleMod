@@ -135,15 +135,22 @@ export function makeFx(c) {
 
   // Phần hạt và phần shader nằm ở hai file riêng
   const puffs = c.data.makeParticles({ ...c, take, give }), inks = c.data.makeShaders({ ...c, take, give, image, beam });
+  /** Hàm vẽ có hình nhận tên hình, hoặc một mục hình của chất liệu ({ image, frames, color }): khung và màu nhuộm khi đó lấy từ mục ấy. */
+  const byPic = (f) => (p, a, b, o) => {
+    if (typeof p === 'string' || Array.isArray(p)) { f(p, a, b, o); return; }
+    const { image: name, frames = [1, 1], color } = p;
+    f(name, a, b, { frames, cols: frames[0], rows: frames[1], ...(color !== undefined && { color }), ...o });
+  };
+  const { burst, sheet, decal, trail, ghost } = puffs.api, { sweep, flow } = inks.api;
   const fxApi = {
-    ...puffs.api, ...inks.api, camera: c.camera,
-    image, beam, lightning, flash, ring, after, text: float, sky: c.lightSky,
+    image: byPic(image), beam: byPic(beam), burst: byPic(burst), sheet: byPic(sheet), decal: byPic(decal), sweep: byPic(sweep), flow: byPic(flow),
+    trail, ghost, camera: c.camera, lightning, flash, ring, after, text: float, sky: c.lightSky,
     sparks: (x, y, color, n, o = {}) => spark(x, y, color, n, o.speed, o.seconds, o.size),
     shake: (n) => { game.shake = Math.max(game.shake, Math.min(10, n)); },
     sound: (id) => sfx(id),
   };
   const show = (look, at) => { const f = typeof look === 'function' ? look : LOOKS[look]; if (f) guard(typeof look === 'string' ? `${origin('LOOKS', look)}, ${look}` : 'hàm look trong chiêu', () => f(fxApi, at)); };
-  const look = (atk, when, at) => { if (atk.look?.[when]) show(atk.look[when], { color: atk.color, tier: atk.tier, ...at }); };
+  const look = (atk, when, at) => { if (atk.look?.[when]) show(atk.look[when], { color: atk.color, tier: atk.tier, chat: atk.chat, co: atk.co, seed: atk.seed, evil: atk.evil, ...at }); };
 
   const drawFx = (dt) => {
     puffs.draw(dt); inks.draw(dt);

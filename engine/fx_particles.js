@@ -37,12 +37,12 @@ export function makeParticles(c) {
     sheets.push({ s, list: list.slice(0, count), from: from / list[0].width, to: to / list[0].width, loop, alpha, t: 0, life: seconds * loop });
   };
   /** Vết nằm dưới chân: cháy sém, nứt đất, vũng nước. flat: ép dẹt theo chiều đứng. Đầy thì vết cũ nhất tan trước. */
-  const decal = (name, x, y, { size = 140, angle = rand(0, 6.283), color, alpha = 0.55, seconds = 4, flat = 0.7 } = {}) => {
-    const list = listOf(name);
+  const decal = (name, x, y, { size = 140, angle = rand(0, 6.283), color, alpha = 0.55, seconds = 4, flat = 0.7, frames = 1 } = {}) => {
+    const list = listOf(name, frames), t = list?.[Math.floor(Math.random() * list.length)];
     if (!list) return;
     if (stains.length >= quality().stains) give('stain', stains.shift().box);
     const s = take('stain', () => { const box = new PIXI.Container(), n = new PIXI.Sprite(); n.anchor.set(0.5); box.addChild(n); box.pic = n; return box; }), n = s.pic;
-    soil.addChild(s); n.texture = list[0]; n.rotation = angle; n.tint = color ?? 0xffffff; n.scale.set(size / list[0].width); s.scale.set(1, flat); s.position.set(x, y); s.alpha = 0;
+    soil.addChild(s); n.texture = t; n.rotation = angle; n.tint = color ?? 0xffffff; n.scale.set(size / t.width); s.scale.set(1, flat); s.position.set(x, y); s.alpha = 0;
     stains.push({ box: s, alpha, t: 0, life: seconds });
   };
   /** Vệt bám theo một vật có x, y (đạn, người) tới khi vật biến mất hoặc hết seconds. long: vệt dài bao nhiêu giây. */

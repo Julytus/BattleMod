@@ -1,12 +1,17 @@
 // Chiêu ra hình gì: nhóm hình, màu, cách ra đòn. Chỗ duy nhất quyết định việc này, dùng cho trận thật (tran.js), thẻ Mod (kit.js) và bảng duyệt chiêu của bản dev.
 export function makeForm(tt, data) {
-  const { TRAN_HE, TRAN_HERO, TRAN_FOE, TRAN_SKILL } = data, art = tt.src['hud/art/combatArt'], dmg = tt.src['core/combat/damage'];
+  const { TRAN_HE, TRAN_HERO, TRAN_FOE, TRAN_SKILL, CHAT } = data, art = tt.src['hud/art/combatArt'], dmg = tt.src['core/combat/damage'];
   const glyphOf = (skill) => { try { return art.skillGlyph(skill)?.url; } catch { return undefined; } };
   const nameIn = (url) => url?.match(/\/dang\/([\w-]+)\.webp$/)?.[1];
   const styleOf = (skill) => {
     const he = TRAN_HE[skill.he?.[0]] ?? TRAN_HE.vo_sac;
     return { color: he.color, image: nameIn(glyphOf(skill)) ?? he.image };
   };
+  /** Chất liệu theo hệ. Hình mực của game chưa ghi color thì nhuộm màu chính của hệ. */
+  const PICS = ['dan', 'vet', 'no', 'manh', 'khoi', 'nen'], chats = Object.fromEntries(Object.entries(CHAT).map(([he, m]) => [he, { ...m, ...Object.fromEntries(PICS.map((k) => [k, m[k].image.includes('.') ? m[k] : { color: m.mau, ...m[k] }])) }]));
+  const chatOf = (skill) => chats[[skill.he].flat()[0]] ?? chats.vo_sac;
+  /** Mọi hình một chiêu cần, để tải trước trận: [{ image, frames }]. */
+  const picturesOf = (skill) => [{ image: styleOf(skill).image }, ...PICS.map((k) => chatOf(skill)[k])];
   /** Nhóm hình của chiêu theo cách xếp của game, '' nếu không có. Mã có 'dt.' ở đầu để game bỏ qua hình riêng của từng món. kiem_khi_3 → kiem_khi_, xich_c → xich. */
   const familyOf = (skill) => nameIn(glyphOf({ ...skill, id: `dt.${skill.id}`, he: [skill.he ?? []].flat() }))?.replace(/_[b-e]$/, '').replace(/_\d+$/, '_') ?? '';
 
@@ -21,7 +26,7 @@ export function makeForm(tt, data) {
   const makeAtk = (u, skill, form, land) => {
     const style = styleOf(skill), color = form.color ?? style.color, cast = { u, skill, land, hit: new Set(), color };
     const shape = { ...form.shape }; if (shape.type === 'bolt') shape.image ??= style.image;
-    return { atk: { name: skill.ten, power: 1, pace: 1, color, look: form.look, cast }, shape };
+    return { atk: { name: skill.ten, power: 1, pace: 1, color, look: form.look, cast, chat: chatOf(skill), evil: !(u.hero || u.ally) }, shape };
   };
-  return { familyOf, styleOf, glyphOf, scopeOf, isWide, isDirect, formOf, ownForm, heroForm, foeForm, directLook, makeAtk };
+  return { familyOf, chatOf, picturesOf, styleOf, glyphOf, scopeOf, isWide, isDirect, formOf, ownForm, heroForm, foeForm, directLook, makeAtk };
 }

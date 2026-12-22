@@ -1,7 +1,7 @@
 // Hình: tải hình của game và hình riêng, vẽ sẵn nét cọ.
 import { rand } from './util.js';
 
-/** Tải hình của game thành texture riêng. ink: đổi mực đen thành trắng để nhuộm màu theo hệ được. */
+/** Tải hình của game thành texture riêng. ink: đổi mực đen thành trắng để nhuộm màu theo hệ được, hoặc thành đúng màu ghi ở đây. */
 async function loadTexture(PIXI, url, ink) {
   const img = new Image();
   img.crossOrigin = 'anonymous'; // mod khác có thể thay bằng ảnh trên mạng, thiếu dòng này thì WebGL từ chối và sân sập
@@ -11,7 +11,7 @@ async function loadTexture(PIXI, url, ink) {
   c.width = img.naturalWidth; c.height = img.naturalHeight;
   const g = c.getContext('2d');
   g.drawImage(img, 0, 0);
-  if (ink) { g.globalCompositeOperation = 'source-in'; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); }
+  if (ink) { g.globalCompositeOperation = 'source-in'; g.fillStyle = ink === true ? '#fff' : ink; g.fillRect(0, 0, c.width, c.height); }
   return PIXI.Texture.from(c, true);
 }
 function dotTexture(PIXI) {
@@ -60,12 +60,19 @@ export async function makeArt(c) {
   const raws = new Map(), bank = new Map(); // hình gốc theo tên, và khung cắt ra từ hình gốc: hình tải sẵn thì cắt kiểu nào cũng dùng được ngay
   const urlOf = (name) => (name.includes('.') ? `${base}${name}?v=${data.version}` : tt.assets.get('skill', `dang.${name}`) ?? `/img/chieu/dang/${name}.webp`);
   const missing = new Set();
+  // img/qcbh không đi kèm mã nguồn. Thiếu file ở đó thì vẽ hình mực ghi ở mục thay của chất liệu, không báo lỗi
+  const spares = new Map(Object.values(data.CHAT).flatMap((m) => Object.values(m).filter((p) => p.thay).map((p) => [p.image, [p.thay, p.color ?? m.mau]])));
+  const spareOf = async (name, tinted) => {
+    if (!name.startsWith('img/qcbh/')) return null;
+    const [image, color] = spares.get(name) ?? ['no', 0x2b2b2b];
+    return loadTexture(PIXI, urlOf(image), tinted || `#${color.toString(16).padStart(6, '0')}`).catch(() => null);
+  };
   const rawOf = (name, tinted) => {
     const key = `${name}|${tinted}`;
     let r = raws.get(key);
     if (r) return r;
-    r = { tex: null }; raws.set(key, r);
-    r.ready = loadTexture(PIXI, urlOf(name), tinted).then((t) => { if (game.closed) t.destroy(true); else r.tex = keep(t); }).catch(() => { if (!missing.has(name)) { missing.add(name); notice(`Không tải được hình "${name}". Kiểm tra lại tên trong looks.js hoặc skills.js.`); } });
+    r = { tex: null, whole: false }; raws.set(key, r); // whole: hình thay, không phải bảng khung
+    r.ready = loadTexture(PIXI, urlOf(name), tinted).catch(async (e) => { const t = await spareOf(name, tinted); if (!t) throw e; r.whole = true; return t; }).then((t) => { if (game.closed) t.destroy(true); else r.tex = keep(t); }).catch(() => { if (!missing.has(name)) { missing.add(name); notice(`Không tải được hình "${name}". Kiểm tra lại tên trong looks.js hoặc skills.js.`); } });
     return r;
   };
   const picture = (name, tinted, frames = 1) => {
@@ -76,7 +83,7 @@ export async function makeArt(c) {
       const { tex } = r;
       if (!tex) return;
       const w = tex.width / cols, h = tex.height / rows;
-      p.list = cols * rows === 1 ? [tex] : Array.from({ length: cols * rows }, (_, i) => new PIXI.Texture({ source: tex.source, frame: new PIXI.Rectangle(i % cols * w, Math.floor(i / cols) * h, w, h) }));
+      p.list = cols * rows === 1 || r.whole ? [tex] : Array.from({ length: cols * rows }, (_, i) => new PIXI.Texture({ source: tex.source, frame: new PIXI.Rectangle(i % cols * w, Math.floor(i / cols) * h, w, h) }));
     };
     p = { list: null }; bank.set(key, p);
     cut(); p.ready = p.list ? Promise.resolve() : r.ready.then(cut);

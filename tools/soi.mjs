@@ -1,7 +1,7 @@
 // Soi chiêu và đo trận bằng game thật trên save tạm, trình duyệt chạy ngầm. Không đụng save của người chơi.
 //   node tools/soi.mjs --dem                  đếm chiêu theo nhóm, chiêu còn dùng khuôn cũ
 //   node tools/soi.mjs --chup nguon=ta,he=loi chụp mỗi chiêu ba nhịp, ghép thành trang HTML. Lọc: nguon (ta, dich), he, dang, pham, nhom; moi=1: mỗi nhóm một chiêu
-//   node tools/soi.mjs --chup ham=1           chụp từng hàm vẽ của fx
+//   node tools/soi.mjs --chup ham=1           chụp từng hàm vẽ của fx. chat=1: chụp chất liệu của 10 hệ
 //   node tools/soi.mjs --toc                  đo hình/giây trong cửa sổ game thật: 50 quái, bắn mọi hàm vẽ 30 giây.
 //   node tools/soi.mjs --do                   10 trận ở mỗi mức cảnh giới, né theo kịch bản cố định
 // Thêm --ten <tên> để đặt tên kết quả, --giu để lần sau dùng lại game đang mở, --tat để tắt game đã giữ.
@@ -208,7 +208,7 @@ async function countSkills() {
 async function takeShots(name, filter) {
   const { moi, ...rest } = Object.fromEntries((filter ?? '').split(',').filter(Boolean).map((p) => p.split('='))), BEATS = [0.12, 0.42, 0.62], first = new Set(), tab = await openTab();
   let list;
-  try { list = await tab.run(async (fx) => { const { gallery } = (await window.soi.training()).dev; return fx ? gallery.tries.map((i) => ({ i, ten: `fx.${i}`, nguon: 'ta', ham: '1' })) : gallery.list(); }, 'ham' in rest); } finally { await tab.close(); }
+  try { list = await tab.run(async (fx) => { const { gallery } = (await window.soi.training()).dev; return fx ? gallery[fx === 'ham' ? 'tries' : 'chats'].map((i) => ({ i, ten: fx === 'ham' ? `fx.${i}` : i, nguon: 'ta', [fx]: '1' })) : gallery.list(); }, ['ham', 'chat'].find((k) => k in rest)); } finally { await tab.close(); }
   for (const k in rest) if (!(k in list[0])) throw new Error(`Không lọc được theo "${k}". Có: ${Object.keys(list[0]).join(', ')}, moi`);
   const jobs = list.filter((s) => Object.entries(rest).every(([k, v]) => String(s[k]) === v) && (!moi || (!first.has(s.nguon + s.nhom) && first.add(s.nguon + s.nhom))));
   if (!jobs.length) throw new Error('Không có chiêu nào khớp bộ lọc');
@@ -216,7 +216,7 @@ async function takeShots(name, filter) {
   if (fs.existsSync(dir) && !fs.existsSync(path.join(dir, 'index.html'))) throw new Error(`${dir} không phải kết quả của soi, hãy chọn --ten khác`);
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
   const cards = jobs.map((s, n) => {
-    const files = shots[n].shots.map((d, b) => { const f = `${s.i}-${b + 1}.webp`; fs.writeFileSync(path.join(dir, f), Buffer.from(d.split(',')[1], 'base64')); return f; });
+    const files = shots[n].shots.map((d, b) => { const f = `${String(s.i).replace(':', '-')}-${b + 1}.webp`; fs.writeFileSync(path.join(dir, f), Buffer.from(d.split(',')[1], 'base64')); return f; });
     return `<figure><figcaption><b>${text(s.ten)}</b> ${text([s.nguon === 'ta' ? 'người chơi' : 'địch', s.nhom, s.he, s.dang, s.pham, s.id].filter(Boolean).join(' · '))}${shots[n].error ? ` <em>${text(shots[n].error)}</em>` : ''}</figcaption>${files.map((f) => `<img loading="lazy" src="${f}" alt="">`).join('')}</figure>`;
   });
   fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><meta charset="utf-8"><title>Soi chiêu: ${text(name)}</title><style>body{font:14px system-ui;background:#ece5d6;color:#2b2b2b;margin:16px}figure{margin:0 0 14px}img{width:32.5%;margin-right:.6%;border:1px solid #b9ad95}figcaption{margin-bottom:4px}em{color:#9b1c1c}</style><h1>${text(name)}: ${jobs.length} chiêu, chụp ở ${BEATS.join(', ')} giây</h1>${cards.join('\n')}`);
@@ -225,11 +225,15 @@ async function takeShots(name, filter) {
   for (const [s, e] of bad.slice(0, 10)) console.log(`  ${s.id}: ${e}`);
   return !bad.length;
 }
+/** Cửa sổ game bị thu nhỏ thì ngừng vẽ: hiện lại mà không giành tiêu điểm. Chỉ đụng cửa sổ của tiến trình do soi bật. */
+const showGame = (pid) => spawnSync('powershell', ['-NoProfile', '-Command', `Add-Type -Name W -Namespace S -MemberDefinition '[DllImport("user32.dll")] public static extern bool ShowWindow(System.IntPtr h, int n);'; [void][S.W]::ShowWindow((Get-Process -Id ${Number(pid)}).MainWindowHandle, 4)`], { stdio: 'ignore' });
 /** Hình mỗi giây và rò hình. Trình duyệt chạy ngầm cho số sai nên phải đo trong cửa sổ game. */
 async function speed() {
+  showGame(session.pids[0]);
   const tab = await openTab(true), SECONDS = 30;
   try {
     const texts = [], opens = [];
+    await until('cửa sổ game hiện lên (đang bị thu nhỏ, hoặc màn hình đang khóa)', () => tab.run(() => document.visibilityState === 'visible'), 5000);
     const cycle = async (last) => {
       const press = () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'F10', code: 'F10' })), wait = async (f) => { for (let i = 0; i < 400; i++) { if (f()) return; await new Promise((ok) => setTimeout(ok, 25)); } throw new Error('Hết giờ mở sân'); }, arena = () => document.querySelector('.dt')?.arena;
       const from = performance.now();

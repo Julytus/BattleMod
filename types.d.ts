@@ -20,11 +20,15 @@ export interface Api {
   fx: Fx;
 }
 export interface Point { x: number; y: number }
+/** Một mục hình của chất liệu. frames: [cột, hàng]. thay: hình của game dùng khi thiếu file. dai: dải ngang kéo dài được. */
+export interface Pic { image: string; frames?: [number, number]; thay?: string; color?: number; dai?: boolean }
+/** Chất liệu của một hệ, ở data/he/<hệ>/chat.js. */
+export interface Chat { mau: number; dam: number; sang: number; dan: Pic; vet: Pic; no: Pic; manh: Pic; khoi: Pic; nen: Pic; hat: object; tieng: { ra: string; trung: string; dai: string } }
 export interface Fx {
-  image(name: string, x: number, y: number, o?: { color?: number; angle?: number; from?: number; to?: number; seconds?: number; alpha?: number; frames?: number; stretch?: number }): void;
+  image(name: string | Pic, x: number, y: number, o?: { color?: number; angle?: number; from?: number; to?: number; seconds?: number; alpha?: number; frames?: number; stretch?: number }): void;
   sparks(x: number, y: number, color: number, count: number, o?: { speed?: number; seconds?: number; size?: number }): void;
   lightning(from: Point, to: Point, o?: { color?: number; width?: number; seconds?: number; sway?: number; branches?: number }): void;
-  beam(names: string | string[], from: Point, to: Point, o?: { height?: number; seconds?: number; bend?: number; color?: number; shade?: number; shadeAlpha?: number; pinch?: number }): void;
+  beam(names: string | string[] | Pic, from: Point, to: Point, o?: { height?: number; seconds?: number; bend?: number; color?: number; shade?: number; shadeAlpha?: number; pinch?: number }): void;
   flash(x: number, y: number, color: number, size?: number, seconds?: number, alpha?: number): void;
   /** Vòng sóng nở ra. from, to: bán kính. */
   ring(x: number, y: number, color: number, o?: { from?: number; to?: number; seconds?: number; alpha?: number }): void;
@@ -34,15 +38,15 @@ export interface Fx {
   sky(x: number, color: number, o?: { power?: number; seconds?: number; size?: number }): number;
   shake(power: number): void;
   /** Hạt có hình. name '' là chấm tròn. angle: radian, spread và spin: độ. face: quay theo hướng bay. add: cộng sáng. */
-  burst(name: string, x: number, y: number, o?: { count?: number; speed?: number | [number, number]; angle?: number; spread?: number; gravity?: number; drag?: number; spin?: number; size?: number | [number, number]; seconds?: number; color?: number; color2?: number; alpha?: number; face?: boolean; area?: number; add?: boolean; frames?: number | [number, number] }): void;
+  burst(name: string | Pic, x: number, y: number, o?: { count?: number; speed?: number | [number, number]; angle?: number; spread?: number; gravity?: number; drag?: number; spin?: number; size?: number | [number, number]; seconds?: number; color?: number; color2?: number; alpha?: number; face?: boolean; area?: number; add?: boolean; frames?: number | [number, number] }): void;
   /** Bảng nhiều khung dạng lưới cols × rows. */
-  sheet(name: string, x: number, y: number, o: { cols: number; rows: number; count?: number; from?: number; to?: number; seconds?: number; loop?: number; angle?: number; color?: number; alpha?: number; add?: boolean }): void;
+  sheet(name: string | Pic, x: number, y: number, o?: { cols?: number; rows?: number; count?: number; from?: number; to?: number; seconds?: number; loop?: number; angle?: number; color?: number; alpha?: number; add?: boolean }): void;
   /** Hình hiện dần rồi tan như mực. by 'angle' quét theo góc (arc: số độ), 'length' chạy từ trái sang. dark: màu mép mực. */
-  sweep(name: string, x: number, y: number, o?: { by?: 'angle' | 'length'; arc?: number; mid?: number; size?: number; grow?: number; angle?: number; flip?: boolean; seconds?: number; color?: number; dark?: number; alpha?: number; add?: boolean }): void;
+  sweep(name: string | Pic, x: number, y: number, o?: { by?: 'angle' | 'length'; arc?: number; mid?: number; size?: number; grow?: number; angle?: number; flip?: boolean; seconds?: number; color?: number; dark?: number; alpha?: number; add?: boolean }): void;
   /** Dải hình nằm ngang chảy từ a tới b. */
-  flow(name: string, from: Point, to: Point, o?: { height?: number; seconds?: number; speed?: number; bend?: number; color?: number; dark?: number; alpha?: number; add?: boolean }): void;
+  flow(name: string | Pic, from: Point, to: Point, o?: { height?: number; seconds?: number; speed?: number; bend?: number; color?: number; dark?: number; alpha?: number; add?: boolean }): void;
   /** Vết nằm trên đất, dưới chân. flat: ép dẹt theo chiều đứng. */
-  decal(name: string, x: number, y: number, o?: { size?: number; angle?: number; color?: number; alpha?: number; seconds?: number; flat?: number }): void;
+  decal(name: string | Pic, x: number, y: number, o?: { size?: number; angle?: number; color?: number; alpha?: number; seconds?: number; flat?: number }): void;
   /** Vệt bám theo đạn hoặc người tới khi vật đó mất. long: vệt dài bao nhiêu giây. */
   trail(thing: Point, o?: { color?: number; width?: number; long?: number; seconds?: number; alpha?: number; add?: boolean }): void;
   /** Tàn ảnh của người. */
@@ -52,7 +56,7 @@ export interface Fx {
   sound(id: string): void;
   text(x: number, y: number, text: string, color: number, size?: number): void;
 }
-export type Look = (fx: Fx, at: { x: number; y: number; angle: number; color: number; size: number; from: Point; to: Point; tier?: number }) => void;
+export type Look = (fx: Fx, at: { x: number; y: number; angle: number; color: number; size: number; from: Point; to: Point; tier?: number; chat: Chat; co?: number; seed?: number; evil?: boolean }) => void;
 export type Shape =
   | { type: 'arc'; range: number; angle: number; push?: number; lunge?: number }
   | { type: 'bolt'; image: string; speed: number; size: number; turn?: number; radius?: number; seconds?: number; spin?: number; count?: number; spread?: number; pierce?: boolean; push?: number; frames?: number }
