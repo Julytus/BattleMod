@@ -14,12 +14,14 @@ export function makeGallery(c) {
     .map(([nguon, skill], i) => ({ i, nguon, skill, id: skill.id, ten: skill.ten, he: skill.he[0] ?? 'vo_sac', dang: skill.dang, pham: form.scopeOf(skill), nhom: form.familyOf(skill), loi: form.loiOf(skill) }));
   const list = () => all.map(({ skill, ...rest }) => rest);
 
+  let turn = 0; // xoay hàng bù nhìn quanh mình bấy nhiêu radian, để xem chiêu bắn ngang
   let stand = {}; // chỗ đứng lúc đầu, để lần chụp nào cũng như nhau
   const reset = () => {
     const { me, foes } = game;
     if (stand.me !== me) stand = { me, at: [me, ...foes].map((u) => [u, u.x, u.y]) };
     clearShots(); clearFx(); game.shake = 0;
-    for (const [u, x, y] of stand.at) Object.assign(u, { x, y, vx: 0, vy: 0, effects: {}, charge: null, flash: 0, safe: 0, immune: 0 });
+    const [, mx, my] = stand.at[0], cos = Math.cos(turn), sin = Math.sin(turn);
+    for (const [u, x, y] of stand.at) Object.assign(u, { x: mx + (x - mx) * cos - (y - my) * sin, y: my + (x - mx) * sin + (y - my) * cos, vx: 0, vy: 0, effects: {}, charge: null, flash: 0, safe: 0, immune: 0 });
   };
   const buildAtk = ({ skill, nguon }) => form.makeAtk(game.me, skill, nguon === 'ta' ? form.heroForm(skill) : form.foeForm(skill), () => {});
   const load = ({ image, frames }) => c.picture(image, !image.includes('.'), frames).ready; // sân tập không có trận nên không ai tải trước hình của chất liệu
@@ -76,17 +78,42 @@ export function makeGallery(c) {
     await Promise.all(form.picturesOf(skill).map(load));
     const { atk, shape } = form.makeAtk(game.me, skill, form.heroForm(skill), () => {});
     if (shape.image) await load({ image: shape.image, frames: shape.frames });
-    return () => { aimAt(game.foes[Math.floor(game.foes.length / 2)]); cast(skill, atk, shape); };
+    return { atk, shape, go: () => { aimAt(game.foes[Math.floor(game.foes.length / 2)]); cast(skill, atk, shape); } };
   };
   /** Thử một hàm vẽ, hoặc cả chất liệu của một hệ (tên có 'chat:' ở đầu). */
   const tryFx = async (name, fresh) => {
     if (!game.playing || !game.mode.training) c.start('training');
-    if (name.startsWith('dien:')) { const go = await tryStyle(name); if (fresh) reset(); go(); return; }
+    if (name.startsWith('dien:')) { const { go } = await tryStyle(name); if (fresh) reset(); go(); return; }
     const he = name.startsWith('chat:') ? [name.slice(5)] : null;
     await Promise.all(he ? form.picturesOf({ id: 'thu', he }).map(load) : PICS.map((image) => load({ image })));
     if (fresh) reset();
     if (he) { const { me, foes } = game, foe = foes[Math.floor(foes.length / 2)], from = { x: me.x, y: me.y }, to = { x: foe.x, y: foe.y }, chat = form.chatOf({ he }); api.look({ look: { cast: 'thu_chat' }, color: chat.mau, chat }, 'cast', { ...from, from, to, angle: Math.atan2(to.y - from.y, to.x - from.x), size: 90 }); return; }
     TRIES[name](api.fx, game.me, game.foes[Math.floor(game.foes.length / 2)]);
+  };
+
+  // --- chiêu mẫu: chọn một chiêu, rồi chuột trái ở Bãi tập bắn chiêu đó theo hướng ngắm ---
+  const SAMPLES = { 'dien:kiem_phi:all:kim': ['Vạn Kiếm Trận', 'Kim, cả phe: kiếm khí tụ thành vòng, xoay nhanh dần rồi tỏa ra, vòng chém quét hết vùng'], 'dien:no_bao:single:hoa': ['Hỏa Long', 'Hỏa, một mục tiêu: rồng lửa bay tới, quấn quanh địch rồi nổ'], 'dien:loi_giang:all:loi': ['Vạn Lôi Giáng', 'Lôi, cả phe: trời tối, sét đuổi từ ngoài vào, tia lớn chốt ở giữa'] };
+  const SAMPLE_WAIT = 1.4; // giây giữa hai lần ra chiêu mẫu khi giữ chuột
+  let held = null, lastCd = 0; // held: đòn đang giữ; false là đang dựng
+  const build = (name) => { held = false; return tryStyle(name).then((h) => { if (saved.sample === name) held = h; }); };
+  const pick = async (name) => {
+    saved.sample = name; held = null;
+    if (!name) { c.applyTiers(); return; }
+    if (!game.playing || !game.mode.training) c.start('training');
+    await build(name);
+  };
+  /** Mỗi khung hình: giữ chiêu mẫu ở chuột trái, vì đổi bậc hay vào lại sân thì lõi dựng lại chiêu gốc. */
+  const holdSample = () => {
+    const i = c.skills.findIndex((s) => s.key === 'mouse'), s = c.skills[i];
+    if (!saved.sample || !s || !game.me || !game.playing || !game.mode.training) return;
+    if (!held) { if (held === null) build(saved.sample); return; }
+    if (s.atk !== held.atk) Object.assign(s, { atk: held.atk, shape: held.shape });
+    if (game.me.cds[i] > lastCd) game.me.cds[i] = SAMPLE_WAIT;
+    lastCd = game.me.cds[i];
+  };
+  const drawSamples = (body, { button, row, show, note }) => {
+    body.append(row('', ...Object.entries(SAMPLES).map(([name, [title]]) => button(title, () => { pick(name).then(show); }, () => saved.sample === name)), button('Chiêu cũ', () => { pick(null).then(show); }, () => !saved.sample)),
+      note(SAMPLES[saved.sample]?.[1] ?? 'Chọn một chiêu ở trên.'), note('Bấm hoặc giữ chuột trái trong sân để bắn theo hướng ngắm. Muốn xem kỹ thì chỉnh Tốc độ.'));
   };
 
   // --- thẻ trong bảng dev ---
@@ -114,10 +141,11 @@ export function makeGallery(c) {
   };
   /** Tự chạy. Trả true khi vừa sang chiêu khác. */
   const frame = () => {
+    holdSample();
     if (game.time + WAIT < nextAt) nextAt = 0; // trận mới, giờ chạy lại từ đầu
     if (!saved.auto || !game.playing || game.paused || !game.mode.training || game.time < nextAt) return false;
     go(1);
     return true;
   };
-  return { list, tries: Object.keys(TRIES), chats, styles, tryFx, fire, ready, play, stats, spot, draw, frame };
+  return { face: (deg) => { turn = deg * Math.PI / 180; }, list, tries: Object.keys(TRIES), chats, styles, tryFx, fire, ready, play, stats, spot, draw, drawSamples, pick, frame };
 }

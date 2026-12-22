@@ -33,13 +33,15 @@ export function makeView(c) {
   // --- nhịp máy quay của đại chiêu ---
   const beat = { x: 0, y: 0, zoom: 0, dim: 0, dimT: 0, froze: -9 };
   /**
-   * kick: độ giật, đi theo góc angle. zoom: phóng thêm mấy phần, 0.06 là vừa. dim: độ tối của màn 0 tới 0.6, giữ trong dimSeconds.
+   * kick: độ giật, đi theo góc angle. zoom: phóng thêm mấy phần, 0.06 là vừa. dim: độ tối của màn 0 tới 0.6, giữ trong dimSeconds. paper: thay vì tối thì cảnh nhạt đi như tờ giấy trắng, 0 tới 0.8.
    * freeze: khựng hình mấy giây, nhiều nhất 0,08. Bật "Giảm chớp và rung" thì chỉ còn zoom.
    */
-  const camera = ({ kick = 0, angle = Math.random() * 6.283, zoom = 0, dim = 0, dimSeconds = 0.35, freeze = 0 } = {}) => {
+  const camera = ({ kick = 0, angle = Math.random() * 6.283, zoom = 0, dim = 0, dimSeconds = 0.35, freeze = 0, paper = 0 } = {}) => {
     beat.zoom = Math.max(beat.zoom, Math.min(0.12, zoom));
     if (settings.calm) return;
     if (kick) { const k = Math.min(26, kick); beat.x = Math.cos(angle) * k; beat.y = Math.sin(angle) * k; }
+    if (dim || paper) dark.tint = paper ? 0xf3efe5 : 0x14110d;
+    if (paper) { beat.dim = Math.max(beat.dimT > 0 ? beat.dim : 0, Math.min(0.8, paper)); beat.dimT = Math.max(beat.dimT, dimSeconds); }
     if (dim) { beat.dim = Math.max(beat.dimT > 0 ? beat.dim : 0, Math.min(0.6, dim)); beat.dimT = Math.max(beat.dimT, dimSeconds); }
     if (freeze && game.time - beat.froze > 0.4) { beat.froze = game.time; game.freeze = Math.min(0.08, freeze); } // không khựng liên tiếp
   };

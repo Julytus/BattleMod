@@ -72,13 +72,14 @@ export function check({ RULES, BALANCE, MODES, SKILLS, LOADOUT, EFFECTS, LOOKS, 
     if (!HE.includes(he)) bad(where, `không có hệ này. Có: ${HE.join(', ')}`);
     for (const k of ['mau', 'dam', 'sang']) if (!pos(m[k])) bad(where, `thiếu màu ${k}`);
     if (onPaper(m.dam) < 4.5) bad(where, 'màu dam quá nhạt, không đọc rõ trên nền giấy');
-    for (const k of CHAT_PICS) {
+    for (const k of [...CHAT_PICS, ...['linh', 'tuong'].filter((x) => m[x])]) {
       const p = m[k];
       if (typeof p?.image !== 'string') { bad(where, `${k} phải là { image: 'tên hình' }`); continue; }
-      for (const x in p) if (!['image', 'frames', 'thay', 'color', 'dai', 'roi'].includes(x)) bad(where, `${k}.${x} không dùng được. Có: image, frames, thay, color, dai, roi`);
+      for (const x in p) if (!['image', 'frames', 'thay', 'color', 'dai', 'roi', 'kieu'].includes(x)) bad(where, `${k}.${x} không dùng được. Có: image, frames, thay, color, dai, roi, kieu`);
       if (p.frames !== undefined && !(Array.isArray(p.frames) && p.frames.length === 2 && p.frames.every((v) => Number.isInteger(v) && v > 0))) bad(where, `${k}.frames phải là [số cột, số hàng]`);
       if (p.image.startsWith('img/qcbh/') && !p.thay) bad(where, `${k} dùng hình trong img/qcbh thì phải ghi thay: hình mực của game dùng khi thiếu`);
     }
+    if (m.tuong && !['roi', 'moc'].includes(m.tuong.kieu)) bad(where, 'tuong.kieu phải là roi hoặc moc');
     if (!m.hat || typeof m.hat !== 'object') bad(where, 'thiếu hat');
     for (const k in m.hat) if (!CHAT_HAT.includes(k)) bad(where, `hat.${k} không dùng được. Có: ${CHAT_HAT.join(', ')}`);
     for (const k of ['ra', 'trung', 'dai']) if (typeof m.tieng?.[k] !== 'string') bad(where, `thiếu tieng.${k}`);

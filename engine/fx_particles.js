@@ -29,13 +29,13 @@ export function makeParticles(c) {
       puffs.push({ s, x: x + Math.cos(w) * r, y: y + Math.sin(w) * r, vx: Math.cos(a) * v, vy: Math.sin(a) * v, gravity, drag, spin: rand(-spin, spin) * RAD, from: from * rand(0.7, 1.2) / t.width, to: to / t.width, color, color2, alpha, face, t: 0, life: seconds * rand(0.7, 1.2) });
     }
   };
-  /** Một hình đi thẳng từ a tới b: kiếm rơi, cầu ném. size: [cỡ đầu, cỡ cuối], turn (độ): bù cho hình không chĩa sang phải, angle: góc cố định thay cho hướng bay, spin: độ mỗi giây, ease: số mũ, 2 là nhanh dần, 0.5 là chậm dần. */
-  const move = (name, a, b, { size = 90, seconds = 0.25, turn = 0, angle, spin = 0, ease = 1, color, alpha = 1, add = false, frames = 1 } = {}) => {
+  /** Một hình đi thẳng từ a tới b: kiếm rơi, cầu ném. size: [cỡ đầu, cỡ cuối], turn (độ): bù cho hình không chĩa sang phải, angle: góc cố định thay cho hướng bay, spin: độ mỗi giây, flip: quay sang trái thì lật cho khỏi lộn ngược, ease: số mũ, 2 là nhanh dần, 0.5 là chậm dần. */
+  const move = (name, a, b, { size = 90, seconds = 0.25, turn = 0, angle, spin = 0, ease = 1, color, alpha = 1, add = false, flip = false, frames = 1 } = {}) => {
     const list = listOf(name, frames), [from, to] = pair(size);
     if (!list || movers.length >= 120) return;
     const s = sprite('mover', add ? glow : fx), t = list[Math.floor(Math.random() * list.length)];
     s.texture = t; s.tint = color ?? 0xffffff; s.rotation = (angle ?? Math.atan2(b.y - a.y, b.x - a.x)) + turn * RAD;
-    movers.push({ s, ax: a.x, ay: a.y, bx: b.x, by: b.y, from: from / t.width, to: to / t.width, spin: spin * RAD, ease, alpha, t: 0, life: seconds });
+    movers.push({ s, up: flip && Math.cos(s.rotation) < -0.01 ? -1 : 1, ax: a.x, ay: a.y, bx: b.x, by: b.y, from: from / t.width, to: to / t.width, spin: spin * RAD, ease, alpha, t: 0, life: seconds });
   };
   /** Bảng nhiều khung dạng lưới cột × hàng. count: số khung dùng, loop: số lượt chạy, from và to: bề ngang đầu và cuối. */
   const sheet = (name, x, y, { cols = 1, rows = 1, count = cols * rows, from = 140, to = from, seconds = 0.6, loop = 1, angle = 0, color, alpha = 1, add = false } = {}) => {
@@ -90,7 +90,7 @@ export function makeParticles(c) {
     movers = movers.filter((w) => {
       const k = (w.t += dt) / w.life, on = k ** w.ease;
       if (k >= 1) { give('mover', w.s); return false; }
-      w.s.position.set(w.ax + (w.bx - w.ax) * on, w.ay + (w.by - w.ay) * on); w.s.scale.set(w.from + (w.to - w.from) * k); w.s.rotation += w.spin * dt; w.s.alpha = w.alpha * Math.min(1, k * 8);
+      w.s.position.set(w.ax + (w.bx - w.ax) * on, w.ay + (w.by - w.ay) * on); const size = w.from + (w.to - w.from) * k; w.s.scale.set(size, size * w.up); w.s.rotation += w.spin * dt; w.s.alpha = w.alpha * Math.min(1, k * 8);
       return true;
     });
     sheets = sheets.filter((w) => {

@@ -4,7 +4,7 @@ export function makeForm(tt, data) {
   const glyphOf = (skill) => { try { return art.skillGlyph(skill)?.url; } catch { return undefined; } };
   const nameIn = (url) => url?.match(/\/dang\/([\w-]+)\.webp$/)?.[1];
   /** Chất liệu theo hệ. Hình mực của game chưa ghi color thì nhuộm màu chính của hệ. */
-  const PICS = ['dan', 'vet', 'no', 'manh', 'khoi', 'nen'], chats = Object.fromEntries(Object.entries(CHAT).map(([he, m]) => [he, { ...m, ...Object.fromEntries(PICS.map((k) => [k, m[k].image.includes('.') ? m[k] : { color: m.mau, ...m[k] }])) }]));
+  const PICS = ['dan', 'vet', 'no', 'manh', 'khoi', 'nen', 'linh', 'tuong'], chats = Object.fromEntries(Object.entries(CHAT).map(([he, m]) => [he, { ...m, ...Object.fromEntries(PICS.filter((k) => m[k]).map((k) => [k, m[k].image.includes('.') ? m[k] : { color: m.mau, ...m[k] }])) }]));
   const chatOf = (skill) => chats[[skill.he].flat()[0]] ?? chats.vo_sac;
   /** Màu của chiêu, và hình mực của nó để làm biểu tượng. */
   const styleOf = (skill) => ({ color: chatOf(skill).mau, image: nameIn(glyphOf(skill)) ?? chatOf(skill).dan.thay ?? 'no' });
@@ -31,7 +31,7 @@ export function makeForm(tt, data) {
   /** Hình của chiêu không cần ngắm. */
   const directLook = (u, skill) => ({ look: { cast: DIEN[loiOf(skill)].direct }, ...dressOf(u, skill) });
   /** Mọi hình một chiêu cần, để tải trước trận: [{ image, frames }]. */
-  const picturesOf = (skill) => [...(DIEN[loiOf(skill)].hinh ?? []).map((image) => ({ image })), ...PICS.map((k) => chatOf(skill)[k])];
+  const picturesOf = (skill) => [...(DIEN[loiOf(skill)].hinh ?? []).map((image) => ({ image })), ...PICS.map((k) => chatOf(skill)[k]).filter(Boolean)];
   /** Chiêu lan trúng mỗi người một lúc (đạn xuyên, lao) thì đợi bấy nhiêu giây từ người đầu tiên rồi mới tính luật một lượt. */
   const gatherOf = (skill, { type, gather }) => (isWide(skill) ? gather ?? (['bolt', 'charge'].includes(type) ? 0.35 : 0) : 0);
   /** Đòn để đưa vào perform. land(mục tiêu gần nhất, mọi người trúng) do trận thật gọi khi trúng. */

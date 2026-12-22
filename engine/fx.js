@@ -22,12 +22,12 @@ export function makeFx(c) {
     }
   };
   /** Hình hiện ra rồi tan. from, to: bề ngang theo đơn vị sân. stretch: kéo dài theo chiều dọc mấy lần. */
-  const image = (name, x, y, { color, angle = 0, from = 60, to = from * 1.6, seconds = 0.3, alpha = 0.9, frames = 1, stretch = 1 } = {}) => {
+  const image = (name, x, y, { color, angle = 0, from = 60, to = from * 1.6, seconds = 0.3, alpha = 0.9, frames = 1, stretch = 1, flip = false } = {}) => {
     const p = picture(name, color !== undefined && !name.includes('.'), frames); // hình riêng giữ nét, màu chỉ nhân lên
     if (!p.list) return; // hình đang tải, lần sau mới hiện
     const s = take('swing', () => { const n = new PIXI.Sprite(); n.anchor.set(0.5); fx.addChild(n); return n; });
     s.texture = p.list[0]; s.tint = color ?? 0xffffff; s.rotation = angle; s.position.set(x, y); s.alpha = 0;
-    swings.push({ s, list: p.list, from: from / p.list[0].width, to: to / p.list[0].width, t: 0, life: seconds, alpha, stretch });
+    swings.push({ s, list: p.list, from: from / p.list[0].width, to: to / p.list[0].width, t: 0, life: seconds, alpha, stretch: flip && Math.cos(angle) < -0.01 ? -stretch : stretch });
     fx.addChild(s); // hình lấy lại từ kho phải nằm trên hình có trước
   };
   /** Đường gấp khúc của tia sét: chia đôi nhiều lần, mỗi lần lệch ngang ít hơn. */
@@ -134,7 +134,7 @@ export function makeFx(c) {
   };
 
   // Phần hạt và phần shader nằm ở hai file riêng
-  const puffs = c.data.makeParticles({ ...c, take, give }), inks = c.data.makeShaders({ ...c, take, give, image, beam });
+  const puffs = c.data.makeParticles({ ...c, take, give }), inks = c.data.makeShaders({ ...c, take, give, image, beam }), airs = c.data.makeKhi({ ...c, take, give, flash });
   /** Hàm vẽ có hình nhận tên hình, hoặc một mục hình của chất liệu ({ image, frames, color }): khung và màu nhuộm khi đó lấy từ mục ấy. */
   const byPic = (f) => (p, a, b, o) => {
     if (typeof p === 'string' || Array.isArray(p)) { f(p, a, b, o); return; }
@@ -157,7 +157,7 @@ export function makeFx(c) {
   };
   const fxApi = {
     image: byPic(image), beam: byPic(beam), burst: byPic(burst), sheet: byPic(sheet), decal: byPic(decal), sweep: byPic(sweep), flow: byPic(flow),
-    move: byPic(move), blow, trail, ghost, camera: c.camera, lightning, flash, ring, after, text: float, sky: c.lightSky,
+    move: byPic(move), blow, khi: airs.api.khi, rong: airs.api.rong, trail, ghost, camera: c.camera, lightning, flash, ring, after, text: float, sky: c.lightSky,
     sparks: (x, y, color, n, o = {}) => spark(x, y, color, n, o.speed, o.seconds, o.size),
     shake: (n) => { game.shake = Math.max(game.shake, Math.min(10, n)); },
     sound: (id) => sfx(id),
@@ -166,7 +166,7 @@ export function makeFx(c) {
   const look = (atk, when, at) => { if (atk.look?.[when]) show(atk.look[when], { color: atk.color, tier: atk.tier, chat: atk.chat, co: atk.co, seed: atk.seed, evil: atk.evil, ...at }); };
 
   const drawFx = (dt) => {
-    puffs.draw(dt); inks.draw(dt);
+    puffs.draw(dt); inks.draw(dt); airs.draw(dt);
     if (waits.length) {
       const due = waits.filter((w) => (w.t -= dt) <= 0);
       waits = waits.filter((w) => w.t > 0);
@@ -201,12 +201,12 @@ export function makeFx(c) {
     floats = floats.filter((t) => !t.dead);
   };
   const clearFx = () => {
-    puffs.clear(); inks.clear(); c.clearBeat();
+    puffs.clear(); inks.clear(); airs.clear(); c.clearBeat();
     for (const s of sparks) give('spark', s.s);
     for (const s of swings) give(s.kind ?? 'swing', s.s);
     for (const t of floats) give('text', t.s);
     for (const w of arcs) dropArc(w);
     sparks = []; swings = []; floats = []; arcs = []; waits = [];
   };
-  return { take, give, spark, image, float, fxApi, show, look, drawFx, clearFx, sparkCount: () => sparks.length, /** Số hình đang có và số hình nằm chờ trong kho. */ fxCount: () => ({ ...puffs.count(), meshes: inks.count(), shader: inks.works, idle: Object.values(free).reduce((n, l) => n + l.length, 0) }) };
+  return { take, give, spark, image, float, fxApi, show, look, drawFx, clearFx, sparkCount: () => sparks.length, /** Số hình đang có và số hình nằm chờ trong kho. */ fxCount: () => ({ ...puffs.count(), meshes: inks.count() + airs.count(), shader: inks.works, idle: Object.values(free).reduce((n, l) => n + l.length, 0) }) };
 }

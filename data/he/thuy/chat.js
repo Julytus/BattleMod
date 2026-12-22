@@ -8,6 +8,8 @@ export const CHAT = {
     manh: { image: 'img/qcbh/thuy/manh.webp', frames: [2, 2], thay: 'mua' },
     khoi: { image: 'img/qcbh/thuy/khoi.webp', thay: 'phun_c' },
     nen: { image: 'img/qcbh/thuy/nen.webp', thay: 'nen_b' },
+    linh: { image: 'img/qcbh/thuy/rong_nuoc.webp', thay: 'song' },
+    tuong: { image: 'img/qcbh/thuy/thuy_long.webp', thay: 'song', kieu: 'moc' },
     hat: { count: 14, speed: [180, 400], angle: -Math.PI / 2, spread: 200, gravity: 900, drag: 1, size: [36, 20], seconds: 0.85 }, // giọt có trọng lực
     tieng: { ra: 'combat-hit-qi', trung: 'combat-hit', dai: 'combat-hit-qi' },
   },

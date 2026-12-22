@@ -81,7 +81,8 @@ export function makeCombat(c) {
   const bolt = (from, atk, angle, s) => {
     const own = s.image.includes('.'), p = picture(s.image, !own, s.frames ?? 1); // hình riêng giữ màu gốc
     const n = take('bolt', () => { const q = new PIXI.Sprite(); q.anchor.set(0.5); shots.addChild(q); return q; });
-    n.texture = p.list?.[s.still ? Math.floor(Math.random() * p.list.length) : 0] ?? art.dot; n.tint = own ? 0xffffff : atk.color; n.rotation = s.upright ? 0 : angle + s.turn; n.scale.set(s.size / n.texture.width);
+    if (s.hidden) n.visible = false; // hình của viên này do look.fly tự vẽ
+    n.texture = p.list?.[s.still ? Math.floor(Math.random() * p.list.length) : 0] ?? art.dot; n.tint = own ? 0xffffff : atk.color; n.rotation = s.upright ? 0 : angle + s.turn; n.scale.set(s.size / n.texture.width); if (s.flip && Math.cos(angle) < -0.01) n.scale.y *= -1; // linh thú bay sang trái không lộn ngược
     const b = { s: n, p, o: s, x: from.x + Math.cos(angle) * from.r, y: from.y + Math.sin(angle) * from.r, vx: Math.cos(angle) * s.speed, vy: Math.sin(angle) * s.speed, angle, r: s.radius ?? 13, atk, from, life: s.seconds ?? 1.6, all: s.seconds ?? 1.6, age: 0, trail: 0, hit: new Set() };
     game.bolts.push(b); if (atk.look?.fly) flying(b);
   };
@@ -103,8 +104,9 @@ export function makeCombat(c) {
   /** Vùng nổ có báo trước. done(z) chạy khi hết thời gian báo. pull: tốc độ kéo vào tâm, tới ngoài rìa một nửa bán kính. */
   const zone = (x, y, r, delay, color, done, follow, from, pull = 0) => {
     const g = new PIXI.Container(), edge = new PIXI.Graphics();
-    edge.circle(0, 0, r).fill({ color, alpha: 0.1 }).stroke({ color, width: 3, alpha: 0.7 });
-    const inner = new PIXI.Graphics(); inner.circle(0, 0, r).fill({ color, alpha: 0.18 }); inner.scale.set(0.01);
+    const own = from?.hero ? 0.3 : 1; // vùng của mình chỉ cần thấy mờ, nhường chỗ cho hình; vùng của địch phải rõ để né
+    edge.circle(0, 0, r).fill({ color, alpha: 0.1 * own }).stroke({ color, width: 3, alpha: 0.7 * (own + 1) / 2 });
+    const inner = new PIXI.Graphics(); inner.circle(0, 0, r).fill({ color, alpha: 0.18 * own }); inner.scale.set(0.01);
     g.addChild(edge, inner); g.position.set(x, y); marks.addChild(g);
     game.zones.push({ g, inner, x, y, r, t: 0, delay, done, follow, from, pull });
   };
@@ -168,7 +170,7 @@ export function makeCombat(c) {
       if (b.o.seek) seek(b, dt);
       b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt; b.age += dt; b.s.rotation += b.o.spin * dt;
       const big = swell(b); if (b.o.grow) { b.r = (b.o.radius ?? 13) * big; b.s.scale.set(b.o.size * big / b.s.texture.width); }
-      if (b.p.list && (b.s.texture === art.dot || (b.p.list.length > 1 && !b.o.still))) { b.s.texture = b.p.list[Math.floor(b.age * 12) % b.p.list.length]; b.s.scale.set(b.o.size * big / b.s.texture.width); }
+      if (b.p.list && (b.s.texture === art.dot || (b.p.list.length > 1 && !b.o.still))) { b.s.texture = b.p.list[Math.floor(b.age * 12) % b.p.list.length]; b.s.scale.set(b.o.size * big / b.s.texture.width); if (b.o.flip && Math.cos(b.angle) < -0.01) b.s.scale.y *= -1; }
       if (b.atk.look?.fly) { if ((b.trail += dt) > 0.05) { b.trail = 0; flying(b); } } else if (quality().trail && (b.trail += dt) > 0.05) { b.trail = 0; spark(b.x, b.y, b.atk.color, 1, 24, 0.35, 10); }
       if (blockList().some((o) => Math.hypot(Math.max(0, Math.abs(b.x - o.x) - o.half), b.y - o.y) < o.r + Math.min(b.r * 0.4, b.o.grow ? 16 : 99))) b.life = 0; // sóng rộng chỉ dừng khi phần giữa đâm vào vật cản
       if (b.life > 0) for (const t of targets(b.from)) {

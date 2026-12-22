@@ -1,6 +1,6 @@
 // Soi chiêu và đo trận bằng game thật trên save tạm, trình duyệt chạy ngầm. Không đụng save của người chơi.
 //   node tools/soi.mjs --dem                  đếm chiêu theo nhóm, chiêu còn dùng khuôn cũ
-//   node tools/soi.mjs --chup nguon=ta,he=loi chụp mỗi chiêu ba nhịp, ghép thành trang HTML. Lọc: nguon (ta, dich), he, dang, pham, nhom, loi; moi=1: mỗi nhóm một chiêu; luc=1.1|1.3|1.6: chụp ở giây khác (mặc định 0.12|0.42|0.62)
+//   node tools/soi.mjs --chup nguon=ta,he=loi chụp mỗi chiêu ba nhịp, ghép thành trang HTML. Lọc: nguon (ta, dich), he, dang, pham, nhom, loi; moi=1: mỗi nhóm một chiêu; luc=1.1|1.3|1.6: chụp ở giây khác (mặc định 0.12|0.42|0.62); xoay=90: địch đứng bên phải, -90: bên trái
 //   node tools/soi.mjs --chup dien=kiem_phi,pham=single chụp một lối diễn trên đủ 10 hệ. pham: single, body, spread, all, self, allies
 //   node tools/soi.mjs --chup ham=1           chụp từng hàm vẽ của fx. chat=1: chụp chất liệu của 10 hệ
 //   node tools/soi.mjs --toc                  đo hình/giây trong cửa sổ game thật: 50 quái, bắn mọi hàm vẽ 30 giây.
@@ -163,11 +163,11 @@ async function inPage() {
   };
   const paper = document.createElement('canvas'); paper.width = 480; paper.height = 312;
   /** Chụp chiêu thứ i, hoặc hàm vẽ có tên i, ở các mốc (giây sau khi ra chiêu). */
-  const shoot = async (i, beats) => {
+  const shoot = async (i, beats, turn = 0) => {
     const a = await training(), g = paper.getContext('2d'), out = [];
     let at = 0;
     if (typeof i === 'number') await a.dev.gallery.ready(i); // đồng hồ ảo chạy nhanh hơn lúc hình kịp tải
-    seed(i + 1);
+    seed(i + 1); a.dev.gallery.face(turn);
     try {
       if (typeof i === 'number') a.dev.gallery.play(i, true); else await a.dev.gallery.tryFx(i, true);
       for (const b of beats) {
@@ -262,13 +262,13 @@ async function countSkills() {
   } finally { await tab.close(); }
 }
 async function takeShots(name, filter) {
-  const { moi, luc, ...rest } = Object.fromEntries((filter ?? '').split(',').filter(Boolean).map((p) => p.split('='))), BEATS = luc ? luc.split('|').map(Number) : [0.12, 0.42, 0.62], first = new Set(), tab = await openTab();
+  const { moi, luc, xoay, ...rest } = Object.fromEntries((filter ?? '').split(',').filter(Boolean).map((p) => p.split('='))), BEATS = luc ? luc.split('|').map(Number) : [0.12, 0.42, 0.62], first = new Set(), tab = await openTab();
   let list;
   try { list = await tab.run(async (fx) => { const { gallery } = (await window.soi.training()).dev; return fx === 'dien' ? gallery.styles : fx ? gallery[fx === 'ham' ? 'tries' : 'chats'].map((i) => ({ i, ten: fx === 'ham' ? `fx.${i}` : i, nguon: 'ta', [fx]: '1' })) : gallery.list(); }, ['ham', 'chat', 'dien'].find((k) => k in rest)); } finally { await tab.close(); }
   for (const k in rest) if (!(k in list[0])) throw new Error(`Không lọc được theo "${k}". Có: ${Object.keys(list[0]).join(', ')}, moi`);
   const jobs = list.filter((s) => Object.entries(rest).every(([k, v]) => v.split('|').includes(String(s[k]))) && (!moi || (!first.has(s.nguon + s.nhom) && first.add(s.nguon + s.nhom))));
   if (!jobs.length) throw new Error('Không có chiêu nào khớp bộ lọc');
-  const shots = await spread(jobs, (t, s) => t.run((i, beats) => window.soi.shoot(i, beats), s.i, BEATS)), dir = path.join(OUT, name), text = (t) => String(t).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const shots = await spread(jobs, (t, s) => t.run((i, beats, turn) => window.soi.shoot(i, beats, turn), s.i, BEATS, Number(xoay ?? 0))), dir = path.join(OUT, name), text = (t) => String(t).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
   if (fs.existsSync(dir) && !fs.existsSync(path.join(dir, 'index.html'))) throw new Error(`${dir} không phải kết quả của soi, hãy chọn --ten khác`);
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
   const cards = jobs.map((s, n) => {

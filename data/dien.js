@@ -5,7 +5,7 @@
 // direct: hàm hình cho chiêu không cần ngắm (thủ, hồi, lệnh).
 // hinh: hình dùng chung mà lối này cần, để tải trước trận. Phải có trong HINH.
 
-const SWORD = 'img/qcbh/kim/dan.webp', CHAIN = 'img/qcbh/chung/xich.webp', SHIELD = 'img/qcbh/chung/khien.webp', LOTUS = 'img/qcbh/chung/hoa_sen.webp', STRIKE = 'img/qcbh/loi/no.webp';
+const SWORD = 'img/qcbh/kim/dan.webp', CHAIN = 'img/qcbh/chung/xich.webp', SHIELD = 'img/qcbh/chung/khien.webp', LOTUS = 'img/qcbh/chung/hoa_sen.webp', STRIKE = 'img/qcbh/loi/no.webp', CIRCLE = 'img/qcbh/chung/vong_tran.webp';
 
 /** Hình dùng chung mọi hệ. thay: hình mực của game khi thiếu file. grey: đổi sang xám sáng lúc tải để nhuộm được màu của hệ. */
 export const HINH = {
@@ -14,19 +14,20 @@ export const HINH = {
   [SHIELD]: { thay: 'khien_b', grey: true },
   [LOTUS]: { thay: 'hoi_xuan_b', grey: true },
   [STRIKE]: { thay: 'set', grey: true },
+  [CIRCLE]: { thay: 'vong_an', grey: true },
 };
 
 export const DIEN = {
   // Một thanh kiếm; lan: chùm kiếm phóng ra; cả phe: mưa kiếm
   kiem_phi: {
-    look: { cast: 'kiem_ra', fly: 'kiem_bay', hit: 'kiem_trung', end: 'kiem_het' }, hinh: [SWORD],
+    look: { cast: 'kiem_ra', fly: 'kiem_bay', hit: 'kiem_trung', end: 'kiem_het' },
     hero: {
-      single: { shape: { type: 'bolt', image: SWORD, speed: 950, size: 150, radius: 20, seconds: 0.9 } },
+      single: { shape: { type: 'bolt', image: SWORD, hidden: true, speed: 950, size: 230, radius: 20, seconds: 0.9 } },
       body: { look: { cast: 'dao_quet' } },
-      spread: { shape: { type: 'bolt', image: SWORD, speed: 1000, size: 122, radius: 18, seconds: 0.75, count: 6, spread: 46, pierce: true } },
+      spread: { shape: { type: 'bolt', image: SWORD, hidden: true, speed: 1000, size: 150, radius: 18, seconds: 0.75, count: 6, spread: 46, pierce: true } },
       all: { look: { cast: 'kiem_mua', boom: 'kiem_vang' } },
     },
-    foe: { single: { shape: { type: 'bolt', image: SWORD, speed: 600, size: 116, radius: 16, seconds: 2.2 } }, spread: { look: { cast: 'kiem_mua', boom: 'kiem_vang' } }, all: { look: { cast: 'kiem_mua', boom: 'kiem_vang' } } },
+    foe: { single: { shape: { type: 'bolt', image: SWORD, hidden: true, speed: 600, size: 116, radius: 16, seconds: 2.2 } }, spread: { look: { cast: 'kiem_mua', boom: 'kiem_vang' } }, all: { look: { cast: 'kiem_mua', boom: 'kiem_vang' } } },
   },
   // Vết chém lưỡi liềm bay đi, để lại rãnh trên đất
   dao_tram: {
@@ -71,7 +72,7 @@ export const DIEN = {
   },
   // Mây hửng rồi tia giáng xuống chỗ ngắm
   loi_giang: {
-    look: { cast: 'set_tu', boom: 'set_giang', hit: 'set_trung' }, hinh: [STRIKE],
+    look: { cast: 'set_tu', boom: 'set_giang', hit: 'set_trung' }, hinh: [STRIKE, CIRCLE],
     hero: { single: { shape: { type: 'blast', at: 'aim', radius: 85, delay: 0.2 } }, body: { look: { cast: 'quyen_dam' } } },
     foe: { single: { range: 520, windup: 0.3, hold: 0.3, shape: { type: 'blast', at: 'aim', radius: 90, delay: 0.75 } }, body: { look: { cast: 'chuong_ra' } } },
   },
@@ -93,8 +94,8 @@ export const DIEN = {
   },
   // Cầu năng lượng tụ, bay, nổ ba nhịp. Cũng là lối dự phòng của chiêu công
   no_bao: {
-    look: { cast: 'cau_tu', fly: 'cau_bay', hit: 'cau_no', end: 'cau_het' },
-    hero: { single: { shape: { type: 'bolt', speed: 860, size: 100, radius: 24, seconds: 0.95 } }, body: { look: { cast: 'quyen_dam' } }, spread: { look: { cast: 'cau_nem', boom: 'cau_vo' } }, all: { look: { cast: 'cau_nem', boom: 'cau_vo' } } },
+    look: { cast: 'cau_tu', fly: 'cau_bay', hit: 'cau_no', end: 'cau_het' }, hinh: [CIRCLE],
+    hero: { single: { shape: { type: 'bolt', hidden: true, speed: 860, size: 120, radius: 24, seconds: 0.95 } }, body: { look: { cast: 'quyen_dam' } }, spread: { look: { cast: 'cau_nem', boom: 'cau_vo' } }, all: { look: { cast: 'cau_nem', boom: 'cau_vo' } } },
     foe: { single: { shape: { type: 'bolt', speed: 600, size: 80, radius: 16, seconds: 2.2 } }, spread: { look: { cast: 'cau_nem', boom: 'cau_vo' } }, all: { look: { cast: 'cau_nem', boom: 'cau_vo' } } },
   },
   ho_than: { direct: 'ho_than', hinh: [SHIELD] },

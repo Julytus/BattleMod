@@ -23,9 +23,9 @@ export interface Point { x: number; y: number }
 /** Một mục hình của chất liệu. frames: [cột, hàng]. thay: hình của game dùng khi thiếu file. dai: dải ngang kéo dài được. roi: các khung là hình rời, không phải hoạt ảnh. */
 export interface Pic { image: string; frames?: [number, number]; thay?: string; color?: number; dai?: boolean; roi?: boolean }
 /** Chất liệu của một hệ, ở data/he/<hệ>/chat.js. */
-export interface Chat { mau: number; dam: number; sang: number; dan: Pic; vet: Pic; no: Pic; manh: Pic; khoi: Pic; nen: Pic; hat: object; tieng: { ra: string; trung: string; dai: string } }
+export interface Chat { mau: number; dam: number; sang: number; dan: Pic; vet: Pic; no: Pic; manh: Pic; khoi: Pic; nen: Pic; linh?: Pic; tuong?: Pic & { kieu: 'roi' | 'moc' }; hat: object; tieng: { ra: string; trung: string; dai: string } }
 export interface Fx {
-  image(name: string | Pic, x: number, y: number, o?: { color?: number; angle?: number; from?: number; to?: number; seconds?: number; alpha?: number; frames?: number; stretch?: number }): void;
+  image(name: string | Pic, x: number, y: number, o?: { color?: number; angle?: number; from?: number; to?: number; seconds?: number; alpha?: number; frames?: number; stretch?: number; /** Quay sang trái thì lật cho khỏi lộn ngược. */ flip?: boolean }): void;
   sparks(x: number, y: number, color: number, count: number, o?: { speed?: number; seconds?: number; size?: number }): void;
   lightning(from: Point, to: Point, o?: { color?: number; width?: number; seconds?: number; sway?: number; branches?: number }): void;
   beam(names: string | string[] | Pic, from: Point, to: Point, o?: { height?: number; seconds?: number; bend?: number; color?: number; shade?: number; shadeAlpha?: number; pinch?: number }): void;
@@ -42,7 +42,7 @@ export interface Fx {
   /** Bảng nhiều khung dạng lưới cols × rows. */
   sheet(name: string | Pic, x: number, y: number, o?: { cols?: number; rows?: number; count?: number; from?: number; to?: number; seconds?: number; loop?: number; angle?: number; color?: number; alpha?: number; add?: boolean }): void;
   /** Một hình đi thẳng từ a tới b. size: [đầu, cuối]. turn, spin: độ. ease: 2 nhanh dần, 0.5 chậm dần. */
-  move(name: string | Pic, from: Point, to: Point, o?: { size?: number | [number, number]; seconds?: number; turn?: number; angle?: number; spin?: number; ease?: number; color?: number; alpha?: number; add?: boolean; frames?: number | [number, number] }): void;
+  move(name: string | Pic, from: Point, to: Point, o?: { size?: number | [number, number]; seconds?: number; turn?: number; angle?: number; spin?: number; ease?: number; color?: number; alpha?: number; add?: boolean; flip?: boolean; frames?: number | [number, number] }): void;
   /** Nổ bằng chất liệu của hệ (at.chat). size: bán kính. core, smoke, shards, ground: nhân từng phần, 0 là bỏ. low: vết đất thấp hơn tâm. big: rung và nhịp máy quay cho đại chiêu. */
   blow(at: { x: number; y: number; size: number; chat: Chat; co?: number; evil?: boolean }, o?: { x?: number; y?: number; size?: number; core?: number; smoke?: number; shards?: number; ground?: number; low?: number; sound?: boolean; big?: boolean }): void;
   /** Hình hiện dần rồi tan như mực. by 'angle' quét theo góc (arc: số độ), 'length' chạy từ trái sang. dark: màu mép mực. */
@@ -56,14 +56,18 @@ export interface Fx {
   /** Tàn ảnh của người. */
   ghost(u: Unit, o?: { count?: number; every?: number; seconds?: number; alpha?: number; color?: number }): void;
   /** Nhịp máy quay, chỉ dành cho đại chiêu. kick: độ giật, dim: tối màn 0 tới 0.6, freeze: khựng tối đa 0.08 giây. */
-  camera(o: { kick?: number; angle?: number; zoom?: number; dim?: number; dimSeconds?: number; freeze?: number }): void;
+  camera(o: { kick?: number; angle?: number; zoom?: number; dim?: number; paper?: number; dimSeconds?: number; freeze?: number }): void;
+  /** Hình khí vẽ bằng shader, không dùng ảnh. kind: kiem (kiếm khí), no (cầu lửa), chem (vết chém), song (vòng sóng), tran (trận đồ), nut (đất nứt), cat (đường cắt), set (tia sét dọc), toe (vết mực bắn), guom (thanh kiếm lấy hình ở pic; bury: phần mũi cắm đất, tail: 0 là không vệt đuôi). */
+  khi(kind: 'kiem' | 'no' | 'chem' | 'song' | 'tran' | 'nut' | 'cat' | 'guom' | 'set' | 'toe', at: object, o?: { x?: number; y?: number; w?: number; h?: number; angle?: number; seconds?: number; follow?: Point; path?(k: number, seconds: number): { x: number; y: number; angle?: number; size?: number }; pic?: string; bury?: number; tail?: number; ground?: boolean; flat?: number; arc?: number; grow?: number; seed?: number; alpha?: number; color?: number; deep?: number; hot?: number }): void;
+  /** Rồng khí bám theo đạn, quấn quanh người trúng rồi gọi done. head: hình lấy dáng đầu. */
+  rong(thing: Point, at: object, o?: { head?: string; width?: number; long?: number; size?: number; coil?: number; angle?: number; done?(x: number, y: number): void }): void;
   sound(id: string): void;
   text(x: number, y: number, text: string, color: number, size?: number): void;
 }
 export type Look = (fx: Fx, at: { x: number; y: number; angle: number; color: number; size: number; from: Point; to: Point; tier?: number; chat: Chat; co?: number; seed?: number; evil?: boolean; age?: number; thing?: Point & { life?: number }; stay?: number; wait?: number; on?: Unit[] }) => void;
 export type Shape =
   | { type: 'arc'; range: number; angle: number; push?: number; lunge?: number }
-  | { type: 'bolt'; image: string; speed: number; size: number; turn?: number; radius?: number; seconds?: number; spin?: number; count?: number; spread?: number; pierce?: boolean; push?: number; frames?: number; grow?: number; seek?: number; gather?: number; upright?: boolean; still?: boolean }
+  | { type: 'bolt'; image: string; flip?: boolean; /** Không vẽ viên đạn, để look.fly tự vẽ. */ hidden?: boolean; speed: number; size: number; turn?: number; radius?: number; seconds?: number; spin?: number; count?: number; spread?: number; pierce?: boolean; push?: number; frames?: number; grow?: number; seek?: number; gather?: number; upright?: boolean; still?: boolean }
   | { type: 'beam'; range: number; width: number; delay: number; pierce?: boolean; push?: number }
   | { type: 'charge'; speed: number; seconds: number; width: number; image?: string; turn?: number; push?: number; safe?: boolean }
   | { type: 'blast'; at: 'self' | 'aim'; radius: number; delay: number; push?: number; pull?: number; stay?: number }

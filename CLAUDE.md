@@ -2,7 +2,7 @@
 
 Sân đấu thời gian thực cho game Myriad Fates / Vạn Kiếp Tu Tiên (Electron, thử trên 0.3.3). Bấm F10 để mở bản dev, F9 để mở bản trong game, tự di chuyển và ngắm chiêu bằng chuột. Chạy thẳng bằng JavaScript ES module, không có bước build, không có thư viện ngoài.
 
-Cách thêm chiêu, hiệu ứng, hình: xem `docs/SUA_MOD.md`. File này ghi cấu trúc, ràng buộc và cách thử.
+Cách thêm chiêu, hiệu ứng, hình: xem `docs/SUA_MOD.md`. Đang làm tới đâu: xem `docs/TIEN_DO.md`. File này ghi cấu trúc, ràng buộc và cách thử.
 
 ## Hai bản
 
@@ -38,6 +38,7 @@ Cách thêm chiêu, hiệu ứng, hình: xem `docs/SUA_MOD.md`. File này ghi c�
 | `dev/trial.js` | Trận thử theo luật thật ở bảng dev (thường, tinh anh, boss, tu sĩ), không ghi vào kiếp |
 | `dev/images.js` | Tên các hình có sẵn của game |
 | `types.d.ts`, `jsconfig.json` | Chỉ để VS Code gợi ý, game không đọc |
+| `img/kiem/`, `img/ve/` | Kiếm và đầu rồng nét bút lông, tự vẽ. Nguồn: `tools/ve_kiem.html`, `tools/ve_rong.html` |
 | `img/hud/` | Hình thanh máu, dải chiêu, ô chiêu. `hud.js` đưa vào CSS qua biến `--hud-<tên file>`; muốn đổi kiểu thì thay file và số cắt trong `border-image` ở `style.js` |
 | `img/<hệ>/` | Hình riêng. Nguồn và giấy phép ghi ở `img/CREDITS.md` |
 
@@ -77,6 +78,7 @@ Tên thư mục hệ theo mã của game: `kim moc thuy hoa tho loi bang phong a
 | `fx.js` | Hạt, hình phóng, tia, chớp, chữ bay; `fxApi`; kho dùng lại `take`, `give` |
 | `fx_particles.js` | Khói, tia, mảnh vỡ (`burst`), hoạt ảnh dạng lưới (`sheet`), vết trên đất (`decal`), vệt sau đạn (`trail`), bóng mờ (`ghost`) |
 | `fx_shader.js` | Nét quét dần rồi tan như mực (`sweep`), dải chảy (`flow`). Máy không chạy được shader thì tự dùng `image`, `beam` |
+| `fx_khi.js` | Hình vẽ bằng shader: `khi` (kiếm, vết chém, vòng sóng, trận đồ, cầu lửa, đất nứt, đường cắt), `rong` (rồng bám đạn rồi quấn người trúng). PIXI dịch theo GLSL cũ nên không dùng `dFdx`. Shader hỏng thì sân vẽ chấm sáng thay |
 | `form.js` | Chiêu ra hình gì: nhóm hình (`familyOf`), chất liệu (`chatOf`), hình phải tải trước trận (`picturesOf`), màu, cách ra đòn. Chỗ duy nhất quyết định việc này |
 | `kit.js` | Vũ khí đánh thường, phím chiêu: `makeKit` cho trận thật, `mountKit` là thẻ Mod trong bảng Nhân vật (K) |
 | `combat.js` | Hiệu ứng trạng thái, sát thương, đạn, vùng nổ, hẹn giờ, `api` |

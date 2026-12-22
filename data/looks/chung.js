@@ -21,6 +21,8 @@
 // fx.decal(tên hình, x, y, { size, seconds, … })   vết để lại trên đất      fx.trail(người hoặc đạn, { … })   vệt kéo sau      fx.ghost(người, { … })   bóng mờ
 // fx.move(tên hình, từ, tới, { size, seconds, turn, angle, spin, ease, color, alpha, frames })   một hình đi từ điểm này tới điểm kia
 // fx.blow(at, { x, y, size, core, smoke, shards, ground, low, sound, big })   vụ nổ đủ lớp theo chất liệu: lõi, khói, mảnh, vết đất
+// fx.khi(kiểu, at, { x, y, w, h, angle, seconds, follow, path, ground, … })   hình khí vẽ bằng shader, không cần ảnh: kiem, no, chem, song, tran, nut, cat
+// fx.rong(đạn, at, { head, width, long, size, coil, done })   rồng khí bám theo đạn rồi quấn quanh người trúng
 // fx.camera({ kick, angle, zoom, dim, dimSeconds, freeze })   nhịp máy quay, chỉ dành cho đại chiêu
 //      Đủ tham số của các hàm này: xem Fx trong types.d.ts
 // fx.shake(độ rung 0-10)      fx.sound(tên)      fx.text(x, y, chữ, color, cỡ)

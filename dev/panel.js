@@ -30,7 +30,7 @@ const HE = { kim: 'Kim', moc: 'Mộc', thuy: 'Thủy', hoa: 'Hỏa', tho: 'Thổ
 // Tên hiệu ứng của game mà mod chưa có
 const MISSING = { poison: 'Độc', mark: 'Ấn', shieldBreak: 'Phá thuẫn', regen: 'Hồi xuân', cleanse: 'Tịnh hóa', endure: 'Bất khuất', steal: 'Đoạt linh', detonate: 'Dẫn bạo', haste: 'Ngự phong', empower: 'Cường', decay: 'Tuyệt hồi', slow: 'Chậm chiêu', afterimage: 'Tàn ảnh', charge: 'Tụ thế', reflect: 'Phản đòn', righteous: 'Chính khí' };
 // Giữ qua các lần nạp lại file. File này được nạp lại nên phải để ở settings, vốn chỉ nạp một lần.
-const saved = settings.dev ??= { tab: 'chieu', he: 'loi', open: true, boxes: false, speed: 1, mouse: null, unfold: [] };
+const saved = settings.dev ??= { tab: 'mau', he: 'loi', open: true, boxes: false, speed: 1, mouse: null, unfold: [] };
 
 const num = (v, n = 1) => (Number.isFinite(v) ? v.toLocaleString('vi-VN', { maximumFractionDigits: v < 10 ? 2 : n }) : '–');
 const pct = (v) => `${Math.round(v * 100)}%`;
@@ -62,7 +62,7 @@ export function makeDev(c) {
   const setTier = (t) => { settings.tier = t; applyTiers(); show(); };
   const setOpen = (v) => { saved.open = v; panel.hidden = !v; root.classList.toggle('dev-closed', !v); };
   const gallery = c.data.makeGallery(c);
-  const TABS = { duyet: 'Duyệt chiêu', chieu: 'Chiêu', tran: 'Trận', phap: 'Công pháp', hinh: 'Hình' };
+  const TABS = { mau: 'Chiêu mẫu', duyet: 'Duyệt chiêu', chieu: 'Chiêu', tran: 'Trận', phap: 'Công pháp', hinh: 'Hình' };
   panel.append(
     perfLine,
     row('Trận thử', ...TRIALS.map((t) => button(t.name, () => { try { hooks.trial(makeTrial(c.tt, t, saved.sturdy)); } catch (e) { console.error(e); c.notice(`Không dựng được trận thử: ${e.message}`); } })), button('Máu mình ×10', () => { saved.sturdy = !saved.sturdy; }, () => !!saved.sturdy)),
@@ -88,6 +88,8 @@ export function makeDev(c) {
   // --- các thẻ ---
   const effectName = (k) => EFFECTS[k]?.name ?? MISSING[k] ?? k;
   const tabs = {
+    /** Vài chiêu đang làm mẫu, bắn bằng chuột trái. */
+    mau() { gallery.drawSamples(body, { button, row, show, note: (t) => el('p', '', t) }); },
     /** Xem lần lượt mọi chiêu của game, xem dev/gallery.js. */
     duyet() { gallery.draw(body, { button, row, show }); },
     /** Mọi chiêu trong mod, số đã tính theo nhân vật và bậc đang chọn. */
