@@ -38,7 +38,17 @@ function brushTexture(PIXI, w, h) {
   const { source } = PIXI.Texture.from(c, true);
   return [new PIXI.Texture({ source, frame: new PIXI.Rectangle(0, 0, cut, h) }), new PIXI.Texture({ source, frame: new PIXI.Rectangle(cut, 0, w - cut, h) })];
 }
-/** Kho hình của một lần mở sân. picture(tên, nhuộm, số khung) tải khi cần rồi giữ lại. */
+/** Dải mềm hai mép, dùng cho vệt bay. */
+function ribbonTexture(PIXI) {
+  const c = document.createElement('canvas'); c.width = 64; c.height = 32;
+  const g = c.getContext('2d'), side = g.createLinearGradient(0, 0, 0, 32);
+  side.addColorStop(0, 'rgba(255,255,255,0)'); side.addColorStop(0.5, '#fff'); side.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = side; g.fillRect(0, 0, 64, 32);
+  const long = g.createLinearGradient(0, 0, 64, 0); long.addColorStop(0, '#fff'); long.addColorStop(1, 'rgba(255,255,255,0)');
+  g.globalCompositeOperation = 'destination-in'; g.fillStyle = long; g.fillRect(0, 0, 64, 32);
+  return PIXI.Texture.from(c, true);
+}
+/** Kho hình của một lần mở sân. picture(tên, nhuộm, khung) tải khi cần rồi giữ lại. khung: số khung nằm ngang, hoặc [cột, hàng]. */
 export async function makeArt(c) {
   const { PIXI, tt, base, data, game, undo, notice } = c;
   const { SKILLS, FOES, ELEMENTS } = data;
@@ -47,24 +57,32 @@ export async function makeArt(c) {
   const keep = (t) => { own.push(t); return t; };
   const art = {};
   // Hình tải khi cần, giữ lại dùng tiếp. ink: hình của game đổi mực thành trắng để nhuộm màu.
-  const bank = new Map();
+  const raws = new Map(), bank = new Map(); // hình gốc theo tên, và khung cắt ra từ hình gốc: hình tải sẵn thì cắt kiểu nào cũng dùng được ngay
   const urlOf = (name) => (name.includes('.') ? `${base}${name}?v=${data.version}` : tt.assets.get('skill', `dang.${name}`) ?? `/img/chieu/dang/${name}.webp`);
   const missing = new Set();
+  const rawOf = (name, tinted) => {
+    const key = `${name}|${tinted}`;
+    let r = raws.get(key);
+    if (r) return r;
+    r = { tex: null }; raws.set(key, r);
+    r.ready = loadTexture(PIXI, urlOf(name), tinted).then((t) => { if (game.closed) t.destroy(true); else r.tex = keep(t); }).catch(() => { if (!missing.has(name)) { missing.add(name); notice(`Không tải được hình "${name}". Kiểm tra lại tên trong looks.js hoặc skills.js.`); } });
+    return r;
+  };
   const picture = (name, tinted, frames = 1) => {
-    const key = `${name}|${tinted}|${frames}`;
+    const [cols, rows = 1] = [frames].flat(), key = `${name}|${tinted}|${cols}x${rows}`;
     let p = bank.get(key);
     if (p) return p;
+    const r = rawOf(name, tinted), cut = () => {
+      const { tex } = r;
+      if (!tex) return;
+      const w = tex.width / cols, h = tex.height / rows;
+      p.list = cols * rows === 1 ? [tex] : Array.from({ length: cols * rows }, (_, i) => new PIXI.Texture({ source: tex.source, frame: new PIXI.Rectangle(i % cols * w, Math.floor(i / cols) * h, w, h) }));
+    };
     p = { list: null }; bank.set(key, p);
-    p.ready = loadTexture(PIXI, urlOf(name), tinted).then((t) => {
-      if (game.closed) { t.destroy(true); return; }
-      keep(t);
-      if (frames === 1) { p.list = [t]; return; }
-      const w = t.width / frames;
-      p.list = Array.from({ length: frames }, (_, i) => new PIXI.Texture({ source: t.source, frame: new PIXI.Rectangle(i * w, 0, w, t.height) }));
-    }).catch(() => { if (!missing.has(name)) { missing.add(name); notice(`Không tải được hình "${name}". Kiểm tra lại tên trong looks.js hoặc skills.js.`); } });
+    cut(); p.ready = p.list ? Promise.resolve() : r.ready.then(cut);
     return p;
   };
-  art.dot = keep(dotTexture(PIXI));
+  art.dot = keep(dotTexture(PIXI)); art.ribbon = keep(ribbonTexture(PIXI));
   art.brush = brushTexture(PIXI, 128, 18); art.bigBrush = brushTexture(PIXI, 640, 44);
   own.push(art.brush[0], art.bigBrush[0]);
   const HERO = '/img/dich/tu-si/kiem.webp';
@@ -74,8 +92,9 @@ export async function makeArt(c) {
     /** Bỏ các hình giữ màu gốc không dùng nữa. Cần lại thì picture tự tải lại. */
     release(names) {
       for (const n of new Set(names)) {
-        const key = `${n}|false|1`, t = bank.get(key)?.list?.[0];
-        bank.delete(key);
+        const t = raws.get(`${n}|false`)?.tex;
+        raws.delete(`${n}|false`);
+        for (const key of bank.keys()) if (key.startsWith(`${n}|false|`)) bank.delete(key);
         if (t) { own.splice(own.indexOf(t), 1); t.destroy(true); }
       }
     },

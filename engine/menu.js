@@ -19,6 +19,7 @@ export function makeMenu(c) {
   const choices = () => [
     choice('Hình mỗi giây', [[30, '30'], [60, '60']], 'fps', () => { app.ticker.maxFPS = settings.fps; perf.reset(); }),
     choice('Hiệu ứng', Object.entries(QUALITY).map(([k, q]) => [k, q.name]), 'quality', () => { app.renderer.resolution = resolution(); app.resize(); layout(); }),
+    choice('Giảm chớp và rung', [[false, 'Tắt'], [true, 'Bật']], 'calm', () => {}),
   ];
   const keysOf = () => {
     const list = el('ul', 'dt-keys');

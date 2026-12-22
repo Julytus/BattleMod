@@ -11,6 +11,13 @@
 // fx.ring(x, y, color, { from, to, seconds, alpha })   vòng sóng nở ra, from và to là bán kính
 // fx.sky(x, color, { power, seconds, size })   vùng mây trên trời quanh x đổi màu, trả về y của đáy mây
 // fx.after(giây, hàm)   vẽ tiếp sau một lúc, để hình có nhịp
+// fx.burst(tên hình, x, y, { count, color, size, speed, angle, spread, gravity, seconds, … })   ném ra nhiều hạt có hình
+// fx.sheet(tên hình, x, y, { cols, rows, from, to, seconds, … })   hoạt ảnh dạng lưới
+// fx.sweep(tên hình, x, y, { by, arc, mid, size, angle, flip, seconds, color, dark })   nét hiện dần rồi tan như mực
+// fx.flow(tên hình, từ, tới, { height, seconds, speed, bend, color })   dải hình chảy từ điểm này tới điểm kia
+// fx.decal(tên hình, x, y, { size, seconds, … })   vết để lại trên đất      fx.trail(người hoặc đạn, { … })   vệt kéo sau      fx.ghost(người, { … })   bóng mờ
+// fx.camera({ kick, angle, zoom, dim, dimSeconds, freeze })   nhịp máy quay, chỉ dành cho đại chiêu
+//      Đủ tham số của các hàm này: xem Fx trong types.d.ts
 // fx.shake(độ rung 0-10)      fx.sound(tên)      fx.text(x, y, chữ, color, cỡ)
 // Tiếng có sẵn: combat-hit, combat-hit-fire, combat-hit-qi, combat-heal, combat-shield, combat-block,
 //      combat-control, combat-kill, combat-win, combat-lose, breakthrough, teleport, equip, notify

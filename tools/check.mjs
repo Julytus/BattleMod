@@ -34,6 +34,18 @@ if (!problems.length) {
   }
   data.origin = (name, id) => from[name]?.[id] ?? name;
   problems.push(...data.check(data, { items: { get: (id) => id && { chieu: {} } } }));
+  // Shader: đặt sai tên biến ra thì PIXI không vẽ mà cũng không báo lỗi
+  let shaders = 0;
+  for (const f of walk('engine')) for (const [, text] of read(f).matchAll(/\/\* glsl fragment \*\/\s*`([^`]*)`/g)) { shaders++; if (!/\bfinalColor\b|#version 300 es/.test(text)) problems.push(`${f}: shader fragment phải ghi ra finalColor`); }
+  if (!shaders) problems.push('engine: không thấy shader nào có dấu /* glsl fragment */');
+  // Hàm vẽ nào đưa vào fxApi cũng phải khai báo ở Fx trong types.d.ts
+  const typed = /export interface Fx \{([\s\S]*?)\n\}/.exec(read('types.d.ts'))[1], drawers = new Set();
+  for (const f of ['engine/fx.js', 'engine/fx_particles.js', 'engine/fx_shader.js']) {
+    if (!fs.existsSync(path.join(ROOT, f))) { problems.push(`${f}: chưa có`); continue; }
+    for (const [, body] of read(f).matchAll(/const (?:fxApi|api) = \{([\s\S]*?)\n  \};/g)) for (const [, name] of body.replace(/\([^()]*\) => .*$/gm, '').replace(/\.\.\.[^,\n]*|:[^,\n]*/g, '').matchAll(/(?:^|[\s,])([a-z]\w*)(?=\s*[,:]|\s*$)/gim)) drawers.add(name);
+  }
+  for (const n of ['burst', 'sheet', 'sweep', 'flow', 'decal', 'trail', 'ghost', 'camera']) if (!drawers.has(n)) problems.push(`engine/fx: chưa có hàm vẽ ${n}`);
+  for (const n of drawers) if (!new RegExp(`^  ${n}\\(`, 'm').test(typed)) problems.push(`types.d.ts: Fx thiếu ${n}`);
   // Xếp nhóm hình của chiêu (engine/form.js), thử với bộ hình giả
   if (!fs.existsSync(path.join(ROOT, 'engine/form.js'))) problems.push('engine/form.js: chưa có');
   else {

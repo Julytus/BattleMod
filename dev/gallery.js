@@ -43,6 +43,27 @@ export function makeGallery(c) {
   /** Điểm giữa người chơi và bù nhìn, để chụp cho cân. */
   const spot = () => { const { x, y } = game.foes[Math.floor(game.foes.length / 2)] ?? game.me, me = stand.at?.[0] ?? [0, game.me.x, game.me.y]; return { x: (me[1] + x) / 2, y: (me[2] + y) / 2 }; };
 
+  // --- thử từng hàm vẽ ---
+  const PICS = ['chem_1', 'nen', 'manh_vo', 'img/ngoai/hoa/no.webp', 'img/loi/set_tim_1.webp'];
+  const TRIES = {
+    burst: (fx, me, foe) => fx.burst('manh_vo', foe.x, foe.y, { count: 22, speed: [120, 420], gravity: 500, spin: 360, size: [34, 12], seconds: 0.9, color: 0x7d5a2a, color2: 0x2b2b2b }),
+    sheet: (fx, me, foe) => fx.sheet('img/ngoai/hoa/no.webp', foe.x, foe.y, { cols: 5, rows: 5, from: 230, seconds: 0.8 }),
+    sweep: (fx, me, foe) => fx.sweep('chem_1', foe.x, foe.y, { arc: 250, mid: 135, size: 260, seconds: 0.9, color: 0x2f6fa8 }),
+    flow: (fx, me, foe) => fx.flow('img/loi/set_tim_1.webp', me, foe, { height: 90, seconds: 0.9 }),
+    decal: (fx, me, foe) => fx.decal('nen', foe.x, foe.y + 50, { size: 240, color: 0x2b2b2b }),
+    trail: (fx, me, foe) => { const p = { x: me.x, y: me.y, life: 1 }, go = () => { p.x += (foe.x - me.x) / 16 + 6; p.y += (foe.y - me.y) / 16; p.life -= 1 / 24; if (p.life > 0) fx.after(0.02, go); }; go(); fx.trail(p, { color: 0xc2401c, width: 44, long: 0.4 }); },
+    ghost: (fx, me) => { me.vx = 1500; fx.ghost(me, { count: 6, every: 0.04, seconds: 0.6 }); },
+    camera: (fx, me, foe) => { fx.camera({ kick: 22, zoom: 0.08, dim: 0.5, dimSeconds: 0.6, freeze: 0.08 }); fx.flash(foe.x, foe.y, 0xc2401c, 200); },
+  };
+  /** Bắn một hàm vẽ ngay tại quái gần giữa, không đổi chế độ. */
+  const fire = (name) => { const foe = game.foes[Math.floor(game.foes.length / 2)]; if (foe && name !== 'ghost') TRIES[name](api.fx, game.me, foe); else if (foe) api.fx.ghost(foe, { count: 2 }); };
+  const tryFx = async (name, fresh) => {
+    if (!game.playing || !game.mode.training) c.start('training');
+    await Promise.all(PICS.map((n) => c.picture(n, !n.includes('.')).ready));
+    if (fresh) reset();
+    TRIES[name](api.fx, game.me, game.foes[Math.floor(game.foes.length / 2)]);
+  };
+
   // --- thẻ trong bảng dev ---
   const matches = () => all.filter((s) => FILTERS.every(([k]) => !saved.filter[k] || s[k] === saved.filter[k]));
   let nextAt = 0;
@@ -53,6 +74,7 @@ export function makeGallery(c) {
     play(found[saved.at].i);
   };
   const draw = (body, { button, row, show }) => {
+    body.append(row('Hàm vẽ', ...Object.keys(TRIES).map((n) => button(n, () => tryFx(n)))));
     const found = matches(), now = found[saved.at = Math.min(saved.at, Math.max(0, found.length - 1))];
     for (const [k, name, words] of FILTERS) {
       const box = el('select'), values = [...new Set(all.map((s) => s[k]))].sort();
@@ -72,5 +94,5 @@ export function makeGallery(c) {
     go(1);
     return true;
   };
-  return { list, ready, play, stats, spot, draw, frame };
+  return { list, tries: Object.keys(TRIES), tryFx, fire, ready, play, stats, spot, draw, frame };
 }

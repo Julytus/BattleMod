@@ -1,13 +1,14 @@
 // Hiệu ứng hình: hạt, hình phóng to, tia sét, dải hình, chớp sáng, chữ bay. Mọi thứ dùng lại qua take và give.
 // Thêm hàm vẽ mới: viết ở đây, đưa vào fxApi, khai báo ở Fx trong types.d.ts.
+import { settings } from './settings.js';
 import { rand } from './util.js';
 
 export function makeFx(c) {
   const { PIXI, art, picture, game, quality, guard, sfx, origin, fx, texts } = c;
   const { LOOKS } = c.data;
   let sparks = [], floats = [], swings = [], arcs = [], waits = [];
-  const free = { bolt: [], spark: [], text: [], swing: [], ring: [], arc: [], beam: [] };
-  const take = (kind, make) => { const s = free[kind].pop() ?? make(); s.visible = true; return s; };
+  const free = {}; // kho dùng lại theo loại
+  const take = (kind, make) => { const s = (free[kind] ??= []).pop() ?? make(); s.visible = true; return s; };
   const give = (kind, s) => { s.visible = false; free[kind].push(s); };
 
   const spark = (x, y, color, n, speed = 160, life = 0.5, size = 9) => {
@@ -109,6 +110,7 @@ export function makeFx(c) {
   const dropArc = (w) => { if (w.beam) give('beam', w.g); else { w.g.clear(); give('arc', w.g); } };
   /** Chớp sáng tròn mờ dần. */
   const flash = (x, y, color, size = 80, seconds = 0.2, alpha = 0.6) => {
+    if (settings.calm) alpha /= 2;
     const s = take('swing', () => { const n = new PIXI.Sprite(); n.anchor.set(0.5); fx.addChild(n); return n; });
     s.texture = art.dot; s.tint = color; s.rotation = 0; s.position.set(x, y); s.alpha = 0;
     swings.push({ s, list: [art.dot], from: size * 0.5 / 32, to: size / 32, t: 0, life: seconds, alpha });
@@ -131,7 +133,10 @@ export function makeFx(c) {
     floats.push({ s, x: x + rand(-14, 14), y, t: 0 });
   };
 
+  // Phần hạt và phần shader nằm ở hai file riêng
+  const puffs = c.data.makeParticles({ ...c, take, give }), inks = c.data.makeShaders({ ...c, take, give, image, beam });
   const fxApi = {
+    ...puffs.api, ...inks.api, camera: c.camera,
     image, beam, lightning, flash, ring, after, text: float, sky: c.lightSky,
     sparks: (x, y, color, n, o = {}) => spark(x, y, color, n, o.speed, o.seconds, o.size),
     shake: (n) => { game.shake = Math.max(game.shake, Math.min(10, n)); },
@@ -141,6 +146,7 @@ export function makeFx(c) {
   const look = (atk, when, at) => { if (atk.look?.[when]) show(atk.look[when], { color: atk.color, tier: atk.tier, ...at }); };
 
   const drawFx = (dt) => {
+    puffs.draw(dt); inks.draw(dt);
     if (waits.length) {
       const due = waits.filter((w) => (w.t -= dt) <= 0);
       waits = waits.filter((w) => w.t > 0);
@@ -175,11 +181,12 @@ export function makeFx(c) {
     floats = floats.filter((t) => !t.dead);
   };
   const clearFx = () => {
+    puffs.clear(); inks.clear(); c.clearBeat();
     for (const s of sparks) give('spark', s.s);
     for (const s of swings) give(s.kind ?? 'swing', s.s);
     for (const t of floats) give('text', t.s);
     for (const w of arcs) dropArc(w);
     sparks = []; swings = []; floats = []; arcs = []; waits = [];
   };
-  return { take, give, spark, image, float, fxApi, show, look, drawFx, clearFx, sparkCount: () => sparks.length };
+  return { take, give, spark, image, float, fxApi, show, look, drawFx, clearFx, sparkCount: () => sparks.length, /** Số hình đang có và số hình nằm chờ trong kho. */ fxCount: () => ({ ...puffs.count(), meshes: inks.count(), shader: inks.works, idle: Object.values(free).reduce((n, l) => n + l.length, 0) }) };
 }

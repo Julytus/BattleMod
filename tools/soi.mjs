@@ -1,6 +1,8 @@
 // Soi chiêu và đo trận bằng game thật trên save tạm, trình duyệt chạy ngầm. Không đụng save của người chơi.
 //   node tools/soi.mjs --dem                  đếm chiêu theo nhóm, chiêu còn dùng khuôn cũ
 //   node tools/soi.mjs --chup nguon=ta,he=loi chụp mỗi chiêu ba nhịp, ghép thành trang HTML. Lọc: nguon (ta, dich), he, dang, pham, nhom; moi=1: mỗi nhóm một chiêu
+//   node tools/soi.mjs --chup ham=1           chụp từng hàm vẽ của fx
+//   node tools/soi.mjs --toc                  đo hình/giây trong cửa sổ game thật: 50 quái, bắn mọi hàm vẽ 30 giây.
 //   node tools/soi.mjs --do                   10 trận ở mỗi mức cảnh giới, né theo kịch bản cố định
 // Thêm --ten <tên> để đặt tên kết quả, --giu để lần sau dùng lại game đang mở, --tat để tắt game đã giữ.
 import fs from 'node:fs';
@@ -32,7 +34,7 @@ async function launch() {
   const dirs = ['game', 'chrome'].map((n) => fs.mkdtempSync(path.join(os.tmpdir(), `soi-${n}-`)));
   const run = (exe, list, env) => { const p = spawn(exe, list, { env: { ...process.env, ...env }, detached: true, stdio: 'ignore' }); p.unref(); return p.pid; };
   const session = { dirs, pids: [
-    run(path.join(GAME, 'MyriadFates.exe'), ['--remote-debugging-port=9333'], { TUTIEN_USER_DATA: dirs[0] }),
+    run(path.join(GAME, 'MyriadFates.exe'), ['--remote-debugging-port=9333', '--disable-features=CalculateNativeWinOcclusion', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling'], { TUTIEN_USER_DATA: dirs[0] }),
     run(CHROME, ['--headless=new', '--remote-debugging-port=9334', `--user-data-dir=${dirs[1]}`, '--window-size=1600,900', '--mute-audio', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Electron/38.0.0 Safari/537.36', 'about:blank']),
   ] };
   fs.writeFileSync(KEEP, JSON.stringify(session));
@@ -53,8 +55,8 @@ async function newWindow() {
 }
 
 /** Một trang của game. run(hàm, đồ truyền vào) chạy hàm trong trang; mọi lệnh có giới hạn giờ. */
-async function openTab() {
-  const target = await newWindow(), ws = new WebSocket(target.webSocketDebuggerUrl), waits = new Map();
+async function openTab(real) {
+  const target = real ? await until('cửa sổ game', async () => (await (await fetch('http://127.0.0.1:9333/json')).json()).find((t) => t.type === 'page' && t.url.startsWith(PAGE))) : await newWindow(), ws = new WebSocket(target.webSocketDebuggerUrl), waits = new Map();
   await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
   ws.onmessage = (m) => { const d = JSON.parse(m.data); waits.get(d.id)?.(d); waits.delete(d.id); };
   let id = 0;
@@ -80,6 +82,7 @@ async function openTab() {
     [...document.querySelectorAll('button')].find((b) => /Vào game/.test(b.textContent))?.click();
     return window.tuTien?.phase === 'ready' && !!window.dauTruongDev;
   }).catch(() => false));
+  if (real) { await run(async () => { if (!window.tuTien.state().run) await window.tuTien.game.newRun({ difficulty: 'normal', seed: 'soi' }); }); return { run, close: () => ws.close() }; } // đồng hồ thật
   await run(inPage);
   return { run, close: () => { ws.close(); return fetch(`${CDP}/json/close/${target.id}`).catch(() => {}); } };
 }
@@ -157,14 +160,14 @@ async function inPage() {
     return a;
   };
   const paper = document.createElement('canvas'); paper.width = 480; paper.height = 312;
-  /** Chụp chiêu thứ i ở các mốc (giây sau khi ra chiêu). */
+  /** Chụp chiêu thứ i, hoặc hàm vẽ có tên i, ở các mốc (giây sau khi ra chiêu). */
   const shoot = async (i, beats) => {
     const a = await training(), g = paper.getContext('2d'), out = [];
     let at = 0;
-    await a.dev.gallery.ready(i); // đồng hồ ảo chạy nhanh hơn lúc hình kịp tải
+    if (typeof i === 'number') await a.dev.gallery.ready(i); // đồng hồ ảo chạy nhanh hơn lúc hình kịp tải
     seed(i + 1);
     try {
-      a.dev.gallery.play(i, true);
+      if (typeof i === 'number') a.dev.gallery.play(i, true); else await a.dev.gallery.tryFx(i, true);
       for (const b of beats) {
         tick(Math.round((b - at) * 50), true); at = b;
         const view = root().querySelector('canvas'), k = view.width / view.clientWidth * a.scale, w = 860 * k, h = w * paper.height / paper.width, spot = a.dev.gallery.spot();
@@ -205,7 +208,7 @@ async function countSkills() {
 async function takeShots(name, filter) {
   const { moi, ...rest } = Object.fromEntries((filter ?? '').split(',').filter(Boolean).map((p) => p.split('='))), BEATS = [0.12, 0.42, 0.62], first = new Set(), tab = await openTab();
   let list;
-  try { list = await tab.run(async () => (await window.soi.training()).dev.gallery.list()); } finally { await tab.close(); }
+  try { list = await tab.run(async (fx) => { const { gallery } = (await window.soi.training()).dev; return fx ? gallery.tries.map((i) => ({ i, ten: `fx.${i}`, nguon: 'ta', ham: '1' })) : gallery.list(); }, 'ham' in rest); } finally { await tab.close(); }
   for (const k in rest) if (!(k in list[0])) throw new Error(`Không lọc được theo "${k}". Có: ${Object.keys(list[0]).join(', ')}, moi`);
   const jobs = list.filter((s) => Object.entries(rest).every(([k, v]) => String(s[k]) === v) && (!moi || (!first.has(s.nguon + s.nhom) && first.add(s.nguon + s.nhom))));
   if (!jobs.length) throw new Error('Không có chiêu nào khớp bộ lọc');
@@ -214,13 +217,44 @@ async function takeShots(name, filter) {
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
   const cards = jobs.map((s, n) => {
     const files = shots[n].shots.map((d, b) => { const f = `${s.i}-${b + 1}.webp`; fs.writeFileSync(path.join(dir, f), Buffer.from(d.split(',')[1], 'base64')); return f; });
-    return `<figure><figcaption><b>${text(s.ten)}</b> ${text([s.nguon === 'ta' ? 'người chơi' : 'địch', s.nhom, s.he, s.dang, s.pham, s.id].join(' · '))}${shots[n].error ? ` <em>${text(shots[n].error)}</em>` : ''}</figcaption>${files.map((f) => `<img loading="lazy" src="${f}" alt="">`).join('')}</figure>`;
+    return `<figure><figcaption><b>${text(s.ten)}</b> ${text([s.nguon === 'ta' ? 'người chơi' : 'địch', s.nhom, s.he, s.dang, s.pham, s.id].filter(Boolean).join(' · '))}${shots[n].error ? ` <em>${text(shots[n].error)}</em>` : ''}</figcaption>${files.map((f) => `<img loading="lazy" src="${f}" alt="">`).join('')}</figure>`;
   });
   fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><meta charset="utf-8"><title>Soi chiêu: ${text(name)}</title><style>body{font:14px system-ui;background:#ece5d6;color:#2b2b2b;margin:16px}figure{margin:0 0 14px}img{width:32.5%;margin-right:.6%;border:1px solid #b9ad95}figcaption{margin-bottom:4px}em{color:#9b1c1c}</style><h1>${text(name)}: ${jobs.length} chiêu, chụp ở ${BEATS.join(', ')} giây</h1>${cards.join('\n')}`);
   const bad = jobs.map((s, n) => [s, shots[n].error]).filter(([, e]) => e);
   console.log(`${jobs.length} chiêu, ${bad.length} lỗi: ${path.join(dir, 'index.html')}`);
   for (const [s, e] of bad.slice(0, 10)) console.log(`  ${s.id}: ${e}`);
   return !bad.length;
+}
+/** Hình mỗi giây và rò hình. Trình duyệt chạy ngầm cho số sai nên phải đo trong cửa sổ game. */
+async function speed() {
+  const tab = await openTab(true), SECONDS = 30;
+  try {
+    const texts = [], opens = [];
+    const cycle = async (last) => {
+      const press = () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'F10', code: 'F10' })), wait = async (f) => { for (let i = 0; i < 400; i++) { if (f()) return; await new Promise((ok) => setTimeout(ok, 25)); } throw new Error('Hết giờ mở sân'); }, arena = () => document.querySelector('.dt')?.arena;
+      const from = performance.now();
+      if (!arena()) press();
+      await wait(arena); const a = arena(), opened = Math.round(performance.now() - from);
+      if (!last) {
+        a.start('training');
+        for (const n of a.dev.gallery.tries) await a.dev.gallery.tryFx(n);
+        await new Promise((ok) => setTimeout(ok, 700)); const n = a.dev.textures(); document.querySelector('.dt').close(); return [n, opened];
+      }
+      a.start('stress'); a.perf.reset(); window.soiSpeed = { visible: document.visibilityState };
+      window.soiTimer = setInterval(() => { if (a.playing) for (const n of a.dev.gallery.tries) a.dev.gallery.fire(n); a.useSkill(0); }, 120);
+    };
+    for (let i = 0; i < 5; i++) { const [n, ms] = await tab.run(cycle, false); texts.push(n); opens.push(ms); } // mỗi lần dùng hết các hàm vẽ rồi đếm hình
+    await tab.run(cycle, true);
+    const reads = [];
+    for (let i = 0; i < SECONDS / 2; i++) { await sleep(2000); reads.push(await tab.run(() => { const a = document.querySelector('.dt').arena; return { ...a.perf.read(), all: a.perf.all * 1000 / a.perf.sum, playing: a.playing, paused: a.paused, ...a.counts, note: document.querySelector('.dt-note:not([hidden])')?.textContent }; })); }
+    const { visible } = await tab.run(() => { clearInterval(window.soiTimer); document.querySelector('.dt').close(); return window.soiSpeed; }), end = reads.at(-1), low = Math.min(...reads.map((r) => r.fps)), cpu = Math.max(...reads.map((r) => r.cpu)), errors = [...new Set(reads.map((r) => r.note).filter(Boolean))];
+    console.log(`${SECONDS} giây, cửa sổ ${visible}: trung bình ${end.all.toFixed(1)} hình/giây, đoạn thấp nhất ${low.toFixed(1)}; tính và vẽ cao nhất ${cpu.toFixed(1)} ms; shader ${end.shader ? 'chạy' : 'KHÔNG chạy'}`);
+    console.log(`Hình trên sân nhiều nhất: ${['puffs', 'sheets', 'stains', 'trails', 'meshes', 'sparks'].map((k) => `${k} ${Math.max(...reads.map((r) => r[k]))}`).join(', ')}`);
+    console.log(`Đóng mở 5 lần, số texture mỗi lần: ${texts.join(', ')}; mở mất ${opens.join(', ')} ms`);
+    for (const e of errors) console.log(`Lỗi trên sân: ${e}`);
+    if (reads.some((r) => r.paused || !r.playing)) console.log('Sân bị tạm dừng giữa chừng, số đo không dùng được.');
+    return end.all >= 57 && !errors.length && !reads.some((r) => r.paused || !r.playing) && texts.at(-1) <= texts[0];
+  } finally { tab.close(); }
 }
 async function measure(name) {
   const plan = ['Thường ×4', 'Thường ×4', 'Thường ×4', 'Thường ×4', 'Tinh anh', 'Tinh anh', 'Tinh anh', 'Boss', 'Boss', 'Boss'], REALMS = [1, 3, 5];
@@ -235,12 +269,13 @@ async function measure(name) {
 
 fs.mkdirSync(OUT, { recursive: true });
 if (has('--tat')) { if (fs.existsSync(KEEP)) stop(JSON.parse(fs.readFileSync(KEEP, 'utf8'))); process.exit(0); }
-if (!['--dem', '--chup', '--do'].some(has)) { console.log('Cách dùng: node tools/soi.mjs --dem | --chup <bộ lọc> | --do   [--ten <tên>] [--giu] [--tat]'); process.exit(1); }
+if (!['--dem', '--chup', '--do', '--toc'].some(has)) { console.log('Cách dùng: node tools/soi.mjs --dem | --chup <bộ lọc> | --do | --toc   [--ten <tên>] [--giu] [--tat]'); process.exit(1); }
 const session = await launch();
 let ok = true;
 try {
   if (has('--dem')) ok = await countSkills() && ok;
   if (has('--chup')) ok = await takeShots(valueOf('--ten') ?? 'chup', valueOf('--chup')) && ok;
+  if (has('--toc')) ok = await speed() && ok;
   if (has('--do')) ok = await measure(valueOf('--ten') ?? 'do') && ok;
 } catch (e) { console.error(e.message); ok = false; } finally { if (!has('--giu')) stop(session); }
 process.exit(ok ? 0 : 1);

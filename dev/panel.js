@@ -190,5 +190,7 @@ export function makeDev(c) {
     return true;
   };
   setOpen(saved.open); show();
-  return { key, hit, frame, gallery, keys: ['R: nạp lại file', 'T: đổi bậc', 'H: vùng va chạm', 'B: bảng dev'] };
+  /** Số texture đang nằm trong bộ nhớ hình của sân, để dò rò rỉ. */
+  const textures = () => c.app.renderer.texture.managedTextures.length;
+  return { key, hit, frame, gallery, textures, keys: ['R: nạp lại file', 'T: đổi bậc', 'H: vùng va chạm', 'B: bảng dev'] };
 }

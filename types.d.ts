@@ -33,6 +33,22 @@ export interface Fx {
   /** Vùng mây trên trời quanh x đổi màu một lúc. Trả về y của đáy mây. Kiểu mây do map chọn; trời quang thì trả về mép trên màn hình. */
   sky(x: number, color: number, o?: { power?: number; seconds?: number; size?: number }): number;
   shake(power: number): void;
+  /** Hạt có hình. name '' là chấm tròn. angle: radian, spread và spin: độ. face: quay theo hướng bay. add: cộng sáng. */
+  burst(name: string, x: number, y: number, o?: { count?: number; speed?: number | [number, number]; angle?: number; spread?: number; gravity?: number; drag?: number; spin?: number; size?: number | [number, number]; seconds?: number; color?: number; color2?: number; alpha?: number; face?: boolean; area?: number; add?: boolean; frames?: number | [number, number] }): void;
+  /** Bảng nhiều khung dạng lưới cols × rows. */
+  sheet(name: string, x: number, y: number, o: { cols: number; rows: number; count?: number; from?: number; to?: number; seconds?: number; loop?: number; angle?: number; color?: number; alpha?: number; add?: boolean }): void;
+  /** Hình hiện dần rồi tan như mực. by 'angle' quét theo góc (arc: số độ), 'length' chạy từ trái sang. dark: màu mép mực. */
+  sweep(name: string, x: number, y: number, o?: { by?: 'angle' | 'length'; arc?: number; mid?: number; size?: number; grow?: number; angle?: number; flip?: boolean; seconds?: number; color?: number; dark?: number; alpha?: number; add?: boolean }): void;
+  /** Dải hình nằm ngang chảy từ a tới b. */
+  flow(name: string, from: Point, to: Point, o?: { height?: number; seconds?: number; speed?: number; bend?: number; color?: number; dark?: number; alpha?: number; add?: boolean }): void;
+  /** Vết nằm trên đất, dưới chân. flat: ép dẹt theo chiều đứng. */
+  decal(name: string, x: number, y: number, o?: { size?: number; angle?: number; color?: number; alpha?: number; seconds?: number; flat?: number }): void;
+  /** Vệt bám theo đạn hoặc người tới khi vật đó mất. long: vệt dài bao nhiêu giây. */
+  trail(thing: Point, o?: { color?: number; width?: number; long?: number; seconds?: number; alpha?: number; add?: boolean }): void;
+  /** Tàn ảnh của người. */
+  ghost(u: Unit, o?: { count?: number; every?: number; seconds?: number; alpha?: number; color?: number }): void;
+  /** Nhịp máy quay, chỉ dành cho đại chiêu. kick: độ giật, dim: tối màn 0 tới 0.6, freeze: khựng tối đa 0.08 giây. */
+  camera(o: { kick?: number; angle?: number; zoom?: number; dim?: number; dimSeconds?: number; freeze?: number }): void;
   sound(id: string): void;
   text(x: number, y: number, text: string, color: number, size?: number): void;
 }
