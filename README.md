@@ -7,10 +7,11 @@ Mod sân đấu thời gian thực cho Myriad Fates / Vạn Kiếp Tu Tiên (th�
 Thư mục phải mang đúng tên `dau_truong` và nằm trong `mods/` của game:
 
 ```
+mkdir git
 git clone --separate-git-dir=git/dau_truong.git https://github.com/Julytus/BattleMod.git mods/dau_truong
 ```
 
-Chạy lệnh ở thư mục game. `--separate-git-dir` để kho git nằm ngoài `mods/`, vì game nạp mọi file trong thư mục mod, kể cả `.git`. Không dùng git thì tải ZIP, giải nén rồi đổi tên thư mục thành `dau_truong`.
+Chạy hai lệnh ở thư mục game. `--separate-git-dir` để kho git nằm ngoài `mods/`, vì game nạp mọi file trong thư mục mod, kể cả `.git`. Không dùng git thì tải ZIP, giải nén rồi đổi tên thư mục thành `dau_truong`.
 
 Mở game, vào **Cấu hình → Mods**, bật **Đấu trường**, bấm **Tải lại**. Vào một kiếp rồi bấm **F9**.
 
