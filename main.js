@@ -69,7 +69,7 @@ async function load(tt, { files, texts, stamp }) {
   if (problems.length) throw new Error(problems.slice(0, 6).join('\n') + (problems.length > 6 ? `\n… và ${problems.length - 6} lỗi nữa` : ''));
   // Hình tải sẵn: tên ở đầu mọi hàm vẽ có hình (fx.image, fx.burst…) và mọi file 'img/…' ở các file looks. Bỏ qua chú thích.
   const looks = texts.filter((_, i) => /^data\/.*looks/.test(files[i])).join('\n').replace(/^\s*\/\/.*$/gm, '');
-  data.usedImages = [...new Set([...looks.matchAll(/(?:fx\.(?:image|burst|sheet|sweep|flow|decal|beam)\(\s*|(?=['"]img\/))['"]([^'"]+)['"]/g)].map((m) => m[1]))].filter((n) => !n.startsWith('img/qcbh/')); // img/qcbh nặng, chỉ tải hình của chiêu có trong trận (picturesOf)
+  data.usedImages = [...new Set([...looks.matchAll(/(?:fx\.(?:image|burst|sheet|sweep|flow|decal|beam|move)\(\s*|(?=['"]img\/))['"]([^'"]+)['"]/g)].map((m) => m[1]))].filter((n) => !n.startsWith('img/qcbh/')); // img/qcbh nặng, chỉ tải hình của chiêu có trong trận (picturesOf)
   return data;
 }
 

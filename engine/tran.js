@@ -9,7 +9,7 @@ export function makeTran(c) {
   const link = c.hooks.tran;
   if (!link) return { tran: null };
   const { tt, content, core, hero, PIXI, art, urlOf, game, hud, undo, picture, load, float, sfx, look, makeUnit, freeSpot, die, keys, mouse, W, BOTTOM } = c;
-  const { TRAN, TRAN_FOE } = c.data, { glyphOf, styleOf, picturesOf, isWide, isDirect, heroForm, foeForm, directLook, makeAtk } = c.data.makeForm(tt, c.data);
+  const { TRAN, TRAN_FOE } = c.data, { glyphOf, styleOf, picturesOf, scopeOf, isWide, isDirect, heroForm, foeForm, directLook, makeAtk } = c.data.makeForm(tt, c.data);
   const lib = (n) => tt.src[`core/combat/${n}`];
   const dmg = lib('damage'), turn = lib('turn'), act = lib('actions'), perks = lib('perks'), board = lib('formationBattle'), rage = lib('intentBranch'), pets = lib('familiarBattle'), trait = lib('trait');
   const demon = lib('demonBattle'), aura = lib('familiarPassive'), round1 = lib('tables').lam1, combatArt = tt.src['hud/art/combatArt'];
@@ -109,7 +109,7 @@ export function makeTran(c) {
       if (!pending.has(cast)) { pending.set(cast, []); cast.due = game.time + (cast.gather ?? 0); }
       pending.get(cast).push(to);
     }
-    look(atk, 'hit', { x: to.x, y: to.y, angle, size: to.r });
+    look(atk, 'hit', { x: to.x, y: to.y, angle, size: to.r, thing: to });
   };
   const flush = () => {
     for (const [cast, list] of pending) {
@@ -123,6 +123,15 @@ export function makeTran(c) {
       if (ready !== undefined && u.st.hoi[id] > ready) u.st.hoi[id] = ready; // luật tính hồi từ lúc trúng, sân tính từ lúc ra chiêu
       sync(cast.color);
     }
+  };
+
+  /** Hình của chiêu không cần ngắm: hiện trên người ra chiêu và những đồng đội được hưởng. Trả về màu của chiêu. */
+  const showDirect = (u, skill) => {
+    const shown = directLook(u, skill), side = (u.hero || u.ally ? [game.me, ...game.allies] : game.foes).filter((x) => x.hp > 0 && !x.eye), scope = scopeOf(skill);
+    const on = scope === 'allies' ? side : scope === 'weakest' ? [side.reduce((a, b) => (b.hp / b.maxHp < a.hp / a.maxHp ? b : a), u)] : [u];
+    if (skill.dang === 'thu') for (const x of on) x.wall = shown.color; // vòng thuẫn quanh thân giữ màu này tới khi hết thuẫn
+    look(shown, 'cast', { x: u.x, y: u.y, angle: 0, size: 90, from: u, on });
+    return shown.color;
   };
 
   // --- người chơi ---
@@ -169,9 +178,8 @@ export function makeTran(c) {
     gapAt = game.time + TRAN.gap;
     s.ta.linhLuc = round1(s.ta.linhLuc - skill.phi); s.ta.hoi[skill.id] = s.hiep + skill.hoi + 1;
     if (isDirect(skill)) {
-      const shown = directLook(skill);
-      look(shown, 'cast', { x: me.x, y: me.y, angle: 0, size: 90 });
-      cast(st); sync(shown.color); return;
+      const color = showDirect(me, skill);
+      cast(st); sync(color); return;
     }
     const { atk, shape } = makeAtk(me, skill, heroForm(skill), (to, all) => (isWide(skill) ? only(all, s.dich, () => cast(to)) : cast(to)));
     if (shape.at === 'aim') atk.cast.at = c.api.aimPoint(me);
@@ -197,20 +205,20 @@ export function makeTran(c) {
     const move = (skill, form, land, more) => {
       const built = makeAtk(u, skill, form, land), near = form === TRAN_FOE.basic;
       if (near) built.shape.range += u.r;
-      return { ...built, range: near ? u.r + aim.r + form.range : form.range, windup: form.windup, hold: form.hold, every: 0.3, aims: form.shape.type !== 'blast', far: !near && ![TRAN_FOE.leap, TRAN_FOE.body, TRAN_FOE.all].includes(form), lead: form.shape.type === 'bolt' ? TRAN.lead / form.shape.speed : 0, ...more };
+      return { ...built, range: near ? u.r + aim.r + form.range : form.range, windup: form.windup, hold: form.hold, every: 0.3, aims: form.shape.type !== 'blast', far: form.far ?? (['bolt', 'beam', 'chain'].includes(form.shape.type) || form.shape.at === 'aim'), lead: form.shape.type === 'bolt' ? TRAN.lead / form.shape.speed : 0, ...more };
     };
     const close = Math.hypot(aim.x - u.x, aim.y - u.y) < u.r + aim.r + TRAN_FOE.basic.range * 1.6;
     if (step === 'quyen') return move(dmg.quyenCuoc(st), close ? TRAN_FOE.basic : TRAN_FOE.leap, (t) => { const k = dmg.quyenCuoc(st); dmg.raChieu(s, st, { ...k, uy: k.uy * power }, t); });
-    const now = () => { look({ look: { cast: 'war_cry' }, color: 0x2e6b5a }, 'cast', { x: u.x, y: u.y, angle: 0, size: 80 }); turn.buocAI(s, st, step, to); sync(); };
+    const now = (skill) => () => { const color = showDirect(u, skill); turn.buocAI(s, st, step, to); sync(color); };
     if (step.startsWith('item:')) {
       const thing = st.doDung?.find((g) => `item:${g.id}` === step && g.so > 0);
       if (!thing) return undefined;
       const fake = { id: thing.id, ten: thing.ten, dang: 'cong', he: [thing.he ?? 'vo_sac'] };
-      return ['attack', 'control'].includes(thing.kind) ? move(fake, TRAN_FOE.single, (t) => { turn.buocAI(s, st, step, t); }) : move(fake, TRAN_FOE.single, () => {}, { range: 9999, windup: 0.35, aims: false, now });
+      return ['attack', 'control'].includes(thing.kind) ? move(fake, foeForm(fake), (t) => { turn.buocAI(s, st, step, t); }) : move(fake, TRAN_FOE.single, () => {}, { range: 9999, windup: 0.35, aims: false, now: now({ ...fake, ...{ heal: { dang: 'hoi_phuc' }, burst: { lenh: true } }[thing.kind] ?? { dang: 'thu' } }) });
     }
     const skill = pickSkill(st, step);
     if (!skill) return undefined;
-    if (isDirect(skill)) return move(skill, TRAN_FOE.single, () => {}, { range: 9999, windup: 0.4, aims: false, now });
+    if (isDirect(skill)) return move(skill, TRAN_FOE.single, () => {}, { range: 9999, windup: 0.4, aims: false, now: now(skill) });
     const k = { ...skill, uy: skill.uy * power }, wide = isWide(skill);
     return move(skill, foeForm(skill), (t, all) => {
       if (!wide) dmg.raChieu(s, st, k, t);

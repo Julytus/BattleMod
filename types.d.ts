@@ -20,8 +20,8 @@ export interface Api {
   fx: Fx;
 }
 export interface Point { x: number; y: number }
-/** Một mục hình của chất liệu. frames: [cột, hàng]. thay: hình của game dùng khi thiếu file. dai: dải ngang kéo dài được. */
-export interface Pic { image: string; frames?: [number, number]; thay?: string; color?: number; dai?: boolean }
+/** Một mục hình của chất liệu. frames: [cột, hàng]. thay: hình của game dùng khi thiếu file. dai: dải ngang kéo dài được. roi: các khung là hình rời, không phải hoạt ảnh. */
+export interface Pic { image: string; frames?: [number, number]; thay?: string; color?: number; dai?: boolean; roi?: boolean }
 /** Chất liệu của một hệ, ở data/he/<hệ>/chat.js. */
 export interface Chat { mau: number; dam: number; sang: number; dan: Pic; vet: Pic; no: Pic; manh: Pic; khoi: Pic; nen: Pic; hat: object; tieng: { ra: string; trung: string; dai: string } }
 export interface Fx {
@@ -41,6 +41,10 @@ export interface Fx {
   burst(name: string | Pic, x: number, y: number, o?: { count?: number; speed?: number | [number, number]; angle?: number; spread?: number; gravity?: number; drag?: number; spin?: number; size?: number | [number, number]; seconds?: number; color?: number; color2?: number; alpha?: number; face?: boolean; area?: number; add?: boolean; frames?: number | [number, number] }): void;
   /** Bảng nhiều khung dạng lưới cols × rows. */
   sheet(name: string | Pic, x: number, y: number, o?: { cols?: number; rows?: number; count?: number; from?: number; to?: number; seconds?: number; loop?: number; angle?: number; color?: number; alpha?: number; add?: boolean }): void;
+  /** Một hình đi thẳng từ a tới b. size: [đầu, cuối]. turn, spin: độ. ease: 2 nhanh dần, 0.5 chậm dần. */
+  move(name: string | Pic, from: Point, to: Point, o?: { size?: number | [number, number]; seconds?: number; turn?: number; angle?: number; spin?: number; ease?: number; color?: number; alpha?: number; add?: boolean; frames?: number | [number, number] }): void;
+  /** Nổ bằng chất liệu của hệ (at.chat). size: bán kính. core, smoke, shards, ground: nhân từng phần, 0 là bỏ. low: vết đất thấp hơn tâm. big: rung và nhịp máy quay cho đại chiêu. */
+  blow(at: { x: number; y: number; size: number; chat: Chat; co?: number; evil?: boolean }, o?: { x?: number; y?: number; size?: number; core?: number; smoke?: number; shards?: number; ground?: number; low?: number; sound?: boolean; big?: boolean }): void;
   /** Hình hiện dần rồi tan như mực. by 'angle' quét theo góc (arc: số độ), 'length' chạy từ trái sang. dark: màu mép mực. */
   sweep(name: string | Pic, x: number, y: number, o?: { by?: 'angle' | 'length'; arc?: number; mid?: number; size?: number; grow?: number; angle?: number; flip?: boolean; seconds?: number; color?: number; dark?: number; alpha?: number; add?: boolean }): void;
   /** Dải hình nằm ngang chảy từ a tới b. */
@@ -56,10 +60,10 @@ export interface Fx {
   sound(id: string): void;
   text(x: number, y: number, text: string, color: number, size?: number): void;
 }
-export type Look = (fx: Fx, at: { x: number; y: number; angle: number; color: number; size: number; from: Point; to: Point; tier?: number; chat: Chat; co?: number; seed?: number; evil?: boolean; age?: number; thing?: Point; stay?: number }) => void;
+export type Look = (fx: Fx, at: { x: number; y: number; angle: number; color: number; size: number; from: Point; to: Point; tier?: number; chat: Chat; co?: number; seed?: number; evil?: boolean; age?: number; thing?: Point & { life?: number }; stay?: number; wait?: number; on?: Unit[] }) => void;
 export type Shape =
   | { type: 'arc'; range: number; angle: number; push?: number; lunge?: number }
-  | { type: 'bolt'; image: string; speed: number; size: number; turn?: number; radius?: number; seconds?: number; spin?: number; count?: number; spread?: number; pierce?: boolean; push?: number; frames?: number; grow?: number; seek?: number; gather?: number }
+  | { type: 'bolt'; image: string; speed: number; size: number; turn?: number; radius?: number; seconds?: number; spin?: number; count?: number; spread?: number; pierce?: boolean; push?: number; frames?: number; grow?: number; seek?: number; gather?: number; upright?: boolean; still?: boolean }
   | { type: 'beam'; range: number; width: number; delay: number; pierce?: boolean; push?: number }
   | { type: 'charge'; speed: number; seconds: number; width: number; image?: string; turn?: number; push?: number; safe?: boolean }
   | { type: 'blast'; at: 'self' | 'aim'; radius: number; delay: number; push?: number; pull?: number; stay?: number }

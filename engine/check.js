@@ -6,7 +6,7 @@ const HE = ['kim', 'moc', 'thuy', 'hoa', 'tho', 'loi', 'bang', 'phong', 'am', 'v
 const onPaper = (color) => { const lum = (c) => [[16, 0.2126], [8, 0.7152], [0, 0.0722]].reduce((n, [s, w]) => { const v = ((c >> s) & 255) / 255; return n + w * (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); }, 0.05); return lum(0xe2d9c4) / lum(color); };
 
 /** @returns {string[]} các lỗi, rỗng là ổn */
-export function check({ RULES, BALANCE, MODES, SKILLS, LOADOUT, EFFECTS, LOOKS, FOES, ELEMENTS, SHAPES, REQUIRED, TIERS, MAPS, SKIES, PHE_SKY, CHAT = {}, origin }, content) {
+export function check({ RULES, BALANCE, MODES, SKILLS, LOADOUT, EFFECTS, LOOKS, FOES, ELEMENTS, SHAPES, REQUIRED, TIERS, MAPS, SKIES, PHE_SKY, CHAT = {}, HO = {}, HO_DANG = {}, DIEN = {}, HINH = {}, RIENG = {}, TRAN_HERO, TRAN_FOE, origin }, content) {
   const out = [];
   const bad = (where, text) => out.push(`${where}: ${text}`);
   const attack = (where, a) => {
@@ -49,6 +49,23 @@ export function check({ RULES, BALANCE, MODES, SKILLS, LOADOUT, EFFECTS, LOOKS, 
       attack(at, { ...s, ...t, shape: { ...s.shape, ...t.shape }, look: { ...s.look, ...t.look } });
     });
   }
+  for (const [group, loi] of [...Object.entries(HO), ...Object.entries(HO_DANG)]) if (!DIEN[loi]) bad('data/ho.js', `nhóm hoặc dạng ${group} trỏ tới lối "${loi}", lối này không có trong DIEN. Có: ${list(DIEN)}`);
+  for (const k of ['cong', 'khong_che', 'thu', 'hoi_phuc', 'lenh']) if (!HO_DANG[k]) bad('data/ho.js', `HO_DANG thiếu lối dự phòng cho dạng ${k}`);
+  for (const k of ['cong', 'khong_che']) if (HO_DANG[k] && !DIEN[HO_DANG[k]]?.look) bad('data/ho.js', `lối dự phòng của ${k} phải có look`);
+  for (const k of ['thu', 'hoi_phuc', 'lenh']) if (HO_DANG[k] && !DIEN[HO_DANG[k]]?.direct) bad('data/ho.js', `lối dự phòng của ${k} phải có direct`);
+  for (const [loi, d] of Object.entries(DIEN)) {
+    const where = `${origin('DIEN', loi)}, lối ${loi}`;
+    for (const k in d) if (!['look', 'hero', 'foe', 'direct', 'hinh'].includes(k)) bad(where, `${k} không dùng được. Có: look, hero, foe, direct, hinh`);
+    if (!d.look && !d.direct) bad(where, 'phải có look (chiêu đánh) hoặc direct (chiêu thủ, hồi, lệnh)');
+    if (d.direct && !LOOKS[d.direct]) bad(where, `direct "${d.direct}" không có trong các file looks`);
+    for (const [side, usual] of [['hero', TRAN_HERO], ['foe', TRAN_FOE]]) {
+      for (const k in d[side] ?? {}) if (!['single', 'body', 'spread', 'all'].includes(k)) bad(where, `${side}.${k} không dùng được. Có: single, body, spread, all`);
+      if (d.look) for (const k of ['single', 'body', 'spread', 'all']) { const own = d[side]?.[k]; attack(`${where}, ${side}.${k}`, { shape: { image: 'no', ...(own?.shape ?? usual[k].shape) }, look: { ...d.look, ...own?.look } }); } // không ghi image thì dùng hình dan của chất liệu
+    }
+    for (const n of d.hinh ?? []) if (!HINH[n]) bad(where, `hinh "${n}" chưa ghi trong HINH`);
+  }
+  for (const [n, h] of Object.entries(HINH)) if (typeof h.thay !== 'string') bad('data/dien.js, HINH', `${n} thiếu thay: hình mực của game dùng khi thiếu file`);
+  for (const [id, r] of Object.entries(RIENG)) attack(`${origin('RIENG', id)}, chiêu riêng ${id}`, { ...r, shape: { image: 'no', ...r.shape } });
   for (const he of HE) if (!CHAT[he]) bad(`data/he/${he}/chat.js`, `thiếu CHAT.${he}`);
   for (const [he, m] of Object.entries(CHAT)) {
     const where = `${origin('CHAT', he)}, chất liệu ${he}`;
@@ -58,7 +75,7 @@ export function check({ RULES, BALANCE, MODES, SKILLS, LOADOUT, EFFECTS, LOOKS, 
     for (const k of CHAT_PICS) {
       const p = m[k];
       if (typeof p?.image !== 'string') { bad(where, `${k} phải là { image: 'tên hình' }`); continue; }
-      for (const x in p) if (!['image', 'frames', 'thay', 'color', 'dai'].includes(x)) bad(where, `${k}.${x} không dùng được. Có: image, frames, thay, color, dai`);
+      for (const x in p) if (!['image', 'frames', 'thay', 'color', 'dai', 'roi'].includes(x)) bad(where, `${k}.${x} không dùng được. Có: image, frames, thay, color, dai, roi`);
       if (p.frames !== undefined && !(Array.isArray(p.frames) && p.frames.length === 2 && p.frames.every((v) => Number.isInteger(v) && v > 0))) bad(where, `${k}.frames phải là [số cột, số hàng]`);
       if (p.image.startsWith('img/qcbh/') && !p.thay) bad(where, `${k} dùng hình trong img/qcbh thì phải ghi thay: hình mực của game dùng khi thiếu`);
     }

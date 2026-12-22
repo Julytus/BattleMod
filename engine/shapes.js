@@ -32,6 +32,7 @@ export const SHAPES = {
   /**
    * Đạn bay. count và spread (độ) để bắn chùm, spread 360 là bắn vòng. pierce: xuyên địch.
    * grow: tới cuối đường bay thì to gấp mấy lần (sóng). seek: mỗi giây bẻ hướng được bao nhiêu độ về phía mục tiêu gần chỗ ngắm nhất.
+   * upright: hình đứng thẳng, không quay theo hướng bay. still: bảng khung là nhiều hình rời, mỗi viên giữ một hình.
    * Hình đi theo đạn ở look.fly (gọi đều đặn, at.age là tuổi của đạn, at.thing là viên đạn), lúc đạn hết đường ở look.end.
    */
   bolt(api, u, atk, s) {
@@ -72,11 +73,12 @@ export const SHAPES = {
   },
   /**
    * Nổ vùng có vòng báo trước. at: 'self' quanh mình và đi theo, 'aim' tại chỗ ngắm.
+   * look.cast nhận at.wait: còn mấy giây thì nổ, at.from: người ra đòn, at.thing: người mà vùng nổ đi theo.
    * pull: tốc độ kéo người quanh đó vào tâm trước khi nổ. stay: hình còn lại mấy giây sau khi nổ, chỉ để nhìn (look.boom nhận ở at.stay).
    */
   blast(api, u, atk, s) {
     const p = s.at === 'self' ? u : api.aimPoint(u, s.delay);
-    api.look(atk, 'cast', { x: p.x, y: p.y, angle: 0, size: s.radius });
+    api.look(atk, 'cast', { x: p.x, y: p.y, angle: 0, size: s.radius, wait: s.delay, from: u, thing: s.at === 'self' ? u : undefined });
     api.zone(p.x, p.y, s.radius, s.delay, atk.color, (z) => {
       api.look(atk, 'boom', { x: z.x, y: z.y, angle: 0, size: s.radius, stay: s.stay ?? 0 });
       if (u.hp > 0) for (const t of api.inCircle(u, z.x, z.y, z.r)) api.strike(u, t, atk, Math.atan2(t.y - z.y, t.x - z.x), s.push);

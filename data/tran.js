@@ -1,5 +1,5 @@
 // TRẬN THẬT. Mọi trận của kiếp đang chơi đánh ở sân này; sát thương, hiệu ứng, thưởng phạt do luật gốc của game tính.
-// Ở đây chỉ định nhịp trận, cách ngắm và hình tạm theo kiểu chiêu. Chiêu lấy từ công pháp đang mang, không khai từng chiêu.
+// Ở đây chỉ định nhịp trận, cách ngắm theo phạm vi của chiêu. Hình và cách ra đòn riêng của từng loại chiêu: data/ho.js, data/dien.js. Chiêu lấy từ công pháp đang mang, không khai từng chiêu.
 
 export const TRAN = {
   turn: 3,           // giây mỗi hiệp: linh lực, hồi chiêu, hiệu ứng, số món đan phù đều tính theo hiệp của game
@@ -21,14 +21,7 @@ export const TRAN = {
   keep: 270,         // quái có đòn đánh xa giữ khoảng cách này
 };
 
-/** Màu và hình đạn tạm theo hệ. */
-export const TRAN_HE = {
-  kim: { color: 0xa07a1c, image: 'kiem_khi_1' }, moc: { color: 0x4d6b2f, image: 'phun' }, thuy: { color: 0x2f6fa8, image: 'song' }, hoa: { color: 0xc2401c, image: 'quy_hoa' },
-  tho: { color: 0x7d5a2a, image: 'phi_thach' }, loi: { color: 0x7b2fd6, image: 'set' }, bang: { color: 0x2f7fa8, image: 'bang' }, phong: { color: 0x2e6b5a, image: 'loc' },
-  am: { color: 0x3d2f5a, image: 'hon' }, vo_sac: { color: 0x4a4640, image: 'chuong_1' },
-};
-
-/** Cách ra đòn của người chơi theo kiểu chiêu: đơn, lan, cả phe, đòn thể tu. */
+/** Cách ra đòn mặc định của người chơi theo phạm vi: đơn, lan, cả phe, đòn thể tu. Lối diễn nào không ghi shape riêng thì dùng ở đây. */
 export const TRAN_HERO = {
   single: { shape: { type: 'bolt', speed: 900, size: 72, radius: 20, seconds: 0.95 }, look: { cast: 'whoosh', hit: 'hit' } },
   body: { shape: { type: 'arc', range: 190, angle: 110, lunge: 420 }, look: { cast: 'slash', hit: 'heavy_hit' } },
@@ -48,11 +41,6 @@ export const TRAN_BASIC = {
   trong_binh: { note: 'Nện gần, chậm mà nặng, đẩy lùi địch', times: 3, shape: { type: 'arc', range: 195, angle: 140, lunge: 120, push: 260 }, look: { cast: 'sweep', hit: 'heavy_hit' } },
   am_khi: { note: 'Phóng xa, đạn nhỏ, phải ngắm chuẩn', times: 5, shape: { type: 'bolt', image: 'am_khi_b', speed: 1100, size: 46, radius: 9, seconds: 0.58 }, look: { cast: 'whoosh', hit: 'hit' } },
   phap_bao: { note: 'Pháp khí bay thẳng, đạn to, bay chậm', times: 5, shape: { type: 'bolt', speed: 620, size: 60, radius: 20, seconds: 0.8 }, look: { cast: 'whoosh', hit: 'hit' } },
-};
-
-/** Công pháp đã có hình riêng: mã món → cách ra đòn, thay cho khuôn chung ở TRAN_HERO. Chỉ áp cho người chơi. */
-export const TRAN_SKILL = {
-  'item.kinh_loi_chi': { color: 0x7b2fd6, shape: { type: 'chain', range: 460, aimWidth: 45, bounces: 0, reach: 260, push: 40 }, look: { cast: 'spark_hand', link: 'purple_bolt', hit: 'shock' } }, // bounces: 0 vì ở trận thật mỗi con bị nảy trúng ăn đủ sát thương
 };
 
 /** Cách ra đòn của quái và đồng minh. range: tới gần cỡ này mới đánh, windup: giây lấy đà, hold: đứng yên sau đòn. */

@@ -2,7 +2,7 @@
 import { settings } from '../engine/settings.js';
 import { el } from '../engine/util.js';
 
-const FILTERS = [['nguon', 'Nguồn', { ta: 'Người chơi', dich: 'Địch' }], ['he', 'Hệ'], ['dang', 'Dạng', { cong: 'Công', khong_che: 'Khống chế', thu: 'Thủ', hoi_phuc: 'Hồi phục' }], ['pham', 'Phạm vi', { single: 'Đơn', spread: 'Lan', all: 'Cả phe địch', allies: 'Đồng đội', self: 'Bản thân', weakest: 'Người yếu nhất' }], ['nhom', 'Nhóm']];
+const FILTERS = [['nguon', 'Nguồn', { ta: 'Người chơi', dich: 'Địch' }], ['he', 'Hệ'], ['dang', 'Dạng', { cong: 'Công', khong_che: 'Khống chế', thu: 'Thủ', hoi_phuc: 'Hồi phục' }], ['pham', 'Phạm vi', { single: 'Đơn', spread: 'Lan', all: 'Cả phe địch', allies: 'Đồng đội', self: 'Bản thân', weakest: 'Người yếu nhất' }], ['nhom', 'Nhóm'], ['loi', 'Lối diễn']];
 const SHOWN = 120, WAIT = 1.3; // số dòng hiện trong bảng, giây giữa hai chiêu khi tự chạy
 
 export function makeGallery(c) {
@@ -11,7 +11,7 @@ export function makeGallery(c) {
 
   const heroSkill = (item) => ({ ...item.chieu, id: item.id, he: item.he, ...(item.tag?.includes('the') && item.chieu.dang === 'cong' ? { body: true } : {}) }); // body: đòn thể tu, xếp như luật gốc
   const all = [...[...content.items.values()].filter((i) => i.chieu && i.loai !== 'phu_luc').map((i) => ['ta', heroSkill(i)]), ...[...content.chieuDich.values()].map((k) => ['dich', { ...k, he: [k.he ?? 'vo_sac'].flat() }])]
-    .map(([nguon, skill], i) => ({ i, nguon, skill, id: skill.id, ten: skill.ten, he: skill.he[0] ?? 'vo_sac', dang: skill.dang, pham: form.scopeOf(skill), nhom: form.familyOf(skill) }));
+    .map(([nguon, skill], i) => ({ i, nguon, skill, id: skill.id, ten: skill.ten, he: skill.he[0] ?? 'vo_sac', dang: skill.dang, pham: form.scopeOf(skill), nhom: form.familyOf(skill), loi: form.loiOf(skill) }));
   const list = () => all.map(({ skill, ...rest }) => rest);
 
   let stand = {}; // chỗ đứng lúc đầu, để lần chụp nào cũng như nhau
@@ -25,21 +25,27 @@ export function makeGallery(c) {
   const load = ({ image, frames }) => c.picture(image, !image.includes('.'), frames).ready; // sân tập không có trận nên không ai tải trước hình của chất liệu
   /** Chờ hình của chiêu thứ i tải xong, để lần chụp đầu không thiếu hình. */
   const ready = async (i) => { const { image, frames } = buildAtk(all[i]).shape; await Promise.all([...(image ? [{ image, frames }] : []), ...form.picturesOf(all[i].skill)].map(load)); };
+  /** Ra một chiêu vào bù nhìn giữa. */
+  const cast = (skill, atk, shape) => {
+    const { me } = game;
+    if (!form.isDirect(skill)) { perform(me, atk, shape, `duyệt chiêu ${skill.id}`); return; }
+    const on = ['allies', 'weakest'].includes(form.scopeOf(skill)) ? [me, ...game.foes.slice(1, 4)] : [me]; // sân tập không có đồng đội nên mượn bù nhìn
+    api.look(form.directLook(me, skill), 'cast', { x: me.x, y: me.y, angle: 0, size: 90, from: me, on });
+  };
+  const aimAt = (foe) => { if (foe) { mouse.x = foe.x; mouse.y = foe.y; } };
   /** Nhân vật ra chiêu thứ i vào bù nhìn giữa. fresh: dọn sân và về chỗ cũ trước. */
   const play = (i, fresh) => {
     if (!game.playing || !game.mode.training) c.start('training');
     if (fresh) reset();
-    const { me } = game, { skill } = all[i], foe = game.foes[Math.floor(game.foes.length / 2)];
-    if (foe) { mouse.x = foe.x; mouse.y = foe.y; }
-    if (form.isDirect(skill)) { api.look(form.directLook(skill), 'cast', { x: me.x, y: me.y, angle: 0, size: 90 }); return; }
-    const { atk, shape } = buildAtk(all[i]);
-    perform(me, atk, shape, `duyệt chiêu ${skill.id}`);
+    const { skill } = all[i], { atk, shape } = buildAtk(all[i]);
+    aimAt(game.foes[Math.floor(game.foes.length / 2)]);
+    cast(skill, atk, shape);
   };
-  /** Số chiêu theo nhóm. lost: chiêu không có nhóm. old: chiêu còn dùng khuôn chung theo phạm vi. */
+  /** Số chiêu theo nhóm. lost: chiêu không có nhóm. old: chiêu không ra lối diễn nào. temp: chiêu đi tạm lối khác vì nhóm chưa có lối riêng. */
   const stats = () => Object.fromEntries(['ta', 'dich'].map((nguon) => {
     const own = all.filter((s) => s.nguon === nguon), families = {};
     for (const s of own) if (s.nhom) families[s.nhom] = (families[s.nhom] ?? 0) + 1;
-    return [nguon, { count: own.length, families, lost: own.filter((s) => !s.nhom).map((s) => s.id), old: own.filter((s) => nguon === 'dich' || !form.ownForm(s.skill)).length }];
+    return [nguon, { count: own.length, families, lost: own.filter((s) => !s.nhom).map((s) => s.id), old: own.filter((s) => !(nguon === 'ta' && form.ownForm(s.skill)) && !c.data.DIEN[s.loi]).length, temp: own.filter((s) => c.data.HO_TAM[s.nhom]).length }];
   }));
   /** Điểm giữa người chơi và bù nhìn, để chụp cho cân. */
   const spot = () => { const { x, y } = game.foes[Math.floor(game.foes.length / 2)] ?? game.me, me = stand.at?.[0] ?? [0, game.me.x, game.me.y]; return { x: (me[1] + x) / 2, y: (me[2] + y) / 2 }; };
@@ -59,9 +65,23 @@ export function makeGallery(c) {
   /** Bắn một hàm vẽ ngay tại quái gần giữa, không đổi chế độ. */
   const fire = (name) => { const foe = game.foes[Math.floor(game.foes.length / 2)]; if (foe && name !== 'ghost') TRIES[name](api.fx, game.me, foe); else if (foe) api.fx.ghost(foe, { count: 2 }); };
   const chats = Object.keys(c.data.CHAT).map((he) => `chat:${he}`);
+  // Mỗi lối diễn trên đủ mười hệ, mọi phạm vi, kể cả hệ mà game chưa có chiêu nào: để so các hệ cạnh nhau
+  const SCOPES = { direct: ['self', 'allies'], look: ['single', 'body', 'spread', 'all'] };
+  const DANG = Object.fromEntries(Object.entries(c.data.HO_DANG).map(([dang, loi]) => [loi, dang]));
+  const styles = Object.entries(c.data.DIEN).flatMap(([loi, d]) => SCOPES[d.direct ? 'direct' : 'look'].flatMap((pham) => Object.keys(c.data.CHAT).map((he) => ({ i: `dien:${loi}:${pham}:${he}`, ten: `${loi} ${he}`, nguon: 'ta', loi, dien: loi, pham, he }))));
+  const tryStyle = async (name) => {
+    const [, loi, pham, he] = name.split(':'), dien = c.data.DIEN[loi], body = pham === 'body', scope = body ? 'single' : pham;
+    // chiêu giả mang tên hệ và phạm vi; lối thì ép thẳng, không qua nhóm hình
+    const skill = { id: `thu.${loi}.${he}`, ten: 'Thử', dang: dien.direct ? DANG[loi] ?? 'thu' : 'cong', lenh: DANG[loi] === 'lenh', scope, he: [he], hoi: 2, phi: 6, body, loi };
+    await Promise.all(form.picturesOf(skill).map(load));
+    const { atk, shape } = form.makeAtk(game.me, skill, form.heroForm(skill), () => {});
+    if (shape.image) await load({ image: shape.image, frames: shape.frames });
+    return () => { aimAt(game.foes[Math.floor(game.foes.length / 2)]); cast(skill, atk, shape); };
+  };
   /** Thử một hàm vẽ, hoặc cả chất liệu của một hệ (tên có 'chat:' ở đầu). */
   const tryFx = async (name, fresh) => {
     if (!game.playing || !game.mode.training) c.start('training');
+    if (name.startsWith('dien:')) { const go = await tryStyle(name); if (fresh) reset(); go(); return; }
     const he = name.startsWith('chat:') ? [name.slice(5)] : null;
     await Promise.all(he ? form.picturesOf({ id: 'thu', he }).map(load) : PICS.map((image) => load({ image })));
     if (fresh) reset();
@@ -99,5 +119,5 @@ export function makeGallery(c) {
     go(1);
     return true;
   };
-  return { list, tries: Object.keys(TRIES), chats, tryFx, fire, ready, play, stats, spot, draw, frame };
+  return { list, tries: Object.keys(TRIES), chats, styles, tryFx, fire, ready, play, stats, spot, draw, frame };
 }

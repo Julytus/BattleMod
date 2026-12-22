@@ -2,7 +2,7 @@
 export const CHAT = {
   tho: {
     mau: 0x7d5a2a, dam: 0x46300f, sang: 0xc9a468,
-    dan: { image: 'img/qcbh/tho/dan.webp', frames: [3, 3], thay: 'phi_thach' },
+    dan: { image: 'img/qcbh/tho/dan.webp', frames: [3, 3], roi: true, thay: 'phi_thach' },
     vet: { image: 'img/qcbh/tho/vet.webp', thay: 'nen_b' },
     no: { image: 'img/qcbh/tho/no_dong.webp', frames: [2, 2], thay: 'no' },
     manh: { image: 'img/qcbh/tho/manh.webp', frames: [4, 4], thay: 'manh_vo' },

@@ -8,7 +8,7 @@ const mix = (a, b, k) => [16, 8, 0].reduce((n, s) => n | Math.round(((a >> s) & 
 
 export function makeParticles(c) {
   const { PIXI, art, picture, quality, take, give, soil, fx, glow } = c;
-  let puffs = [], sheets = [], stains = [], trails = [], ghosts = [];
+  let puffs = [], sheets = [], stains = [], trails = [], ghosts = [], movers = [];
   const sprite = (kind, layer) => {
     const s = take(kind, () => { const n = new PIXI.Sprite(); n.anchor.set(0.5); return n; });
     layer.addChild(s); s.blendMode = layer === glow ? 'add' : 'normal'; s.alpha = 0; s.tint = 0xffffff; // nằm trên hình có trước
@@ -28,6 +28,14 @@ export function makeParticles(c) {
       s.texture = t; s.rotation = face ? a : spin ? rand(0, 6.283) : 0; s.tint = color ?? 0xffffff;
       puffs.push({ s, x: x + Math.cos(w) * r, y: y + Math.sin(w) * r, vx: Math.cos(a) * v, vy: Math.sin(a) * v, gravity, drag, spin: rand(-spin, spin) * RAD, from: from * rand(0.7, 1.2) / t.width, to: to / t.width, color, color2, alpha, face, t: 0, life: seconds * rand(0.7, 1.2) });
     }
+  };
+  /** Một hình đi thẳng từ a tới b: kiếm rơi, cầu ném. size: [cỡ đầu, cỡ cuối], turn (độ): bù cho hình không chĩa sang phải, angle: góc cố định thay cho hướng bay, spin: độ mỗi giây, ease: số mũ, 2 là nhanh dần, 0.5 là chậm dần. */
+  const move = (name, a, b, { size = 90, seconds = 0.25, turn = 0, angle, spin = 0, ease = 1, color, alpha = 1, add = false, frames = 1 } = {}) => {
+    const list = listOf(name, frames), [from, to] = pair(size);
+    if (!list || movers.length >= 120) return;
+    const s = sprite('mover', add ? glow : fx), t = list[Math.floor(Math.random() * list.length)];
+    s.texture = t; s.tint = color ?? 0xffffff; s.rotation = (angle ?? Math.atan2(b.y - a.y, b.x - a.x)) + turn * RAD;
+    movers.push({ s, ax: a.x, ay: a.y, bx: b.x, by: b.y, from: from / t.width, to: to / t.width, spin: spin * RAD, ease, alpha, t: 0, life: seconds });
   };
   /** Bảng nhiều khung dạng lưới cột × hàng. count: số khung dùng, loop: số lượt chạy, from và to: bề ngang đầu và cuối. */
   const sheet = (name, x, y, { cols = 1, rows = 1, count = cols * rows, from = 140, to = from, seconds = 0.6, loop = 1, angle = 0, color, alpha = 1, add = false } = {}) => {
@@ -63,7 +71,7 @@ export function makeParticles(c) {
     const v = w.s.vertices, last = path.length - 1;
     for (let i = 0; i <= STEPS; i++) {
       const at = i / STEPS * last, n = Math.min(last, Math.floor(at)), a = path[n], b = path[Math.min(last, n + 1)], k = at - n, x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k;
-      const p = path[Math.max(0, n - 1)], q = path[Math.min(last, n + 1)], dx = p[0] - q[0], dy = p[1] - q[1], l = Math.hypot(dx, dy) || 1, half = w.width / 2 * (1 - i / STEPS);
+      const p = path[Math.max(0, n - 1)], q = path[Math.min(last, n + 1)], dx = p[0] - q[0], dy = p[1] - q[1], l = Math.hypot(dx, dy) || 1, half = w.width / 2 * (1 - i / STEPS) * Math.min(1, 0.15 + i * 0.4); // đầu vệt cũng thon, không cắt ngang qua viên đạn
       v[i * 4] = x - dy / l * half; v[i * 4 + 1] = y + dx / l * half; v[i * 4 + 2] = x + dy / l * half; v[i * 4 + 3] = y - dx / l * half;
     }
     w.s.geometry.getBuffer('aPosition').update(); w.s.alpha = w.alpha;
@@ -77,6 +85,12 @@ export function makeParticles(c) {
       if (p.face) p.s.rotation = Math.atan2(p.vy, p.vx); else p.s.rotation += p.spin * dt;
       if (p.color2 !== undefined) p.s.tint = mix(p.color ?? 0xffffff, p.color2, k);
       p.s.position.set(p.x, p.y); p.s.scale.set(p.from + (p.to - p.from) * k); p.s.alpha = p.alpha * (1 - k * k);
+      return true;
+    });
+    movers = movers.filter((w) => {
+      const k = (w.t += dt) / w.life, on = k ** w.ease;
+      if (k >= 1) { give('mover', w.s); return false; }
+      w.s.position.set(w.ax + (w.bx - w.ax) * on, w.ay + (w.by - w.ay) * on); w.s.scale.set(w.from + (w.to - w.from) * k); w.s.rotation += w.spin * dt; w.s.alpha = w.alpha * Math.min(1, k * 8);
       return true;
     });
     sheets = sheets.filter((w) => {
@@ -107,14 +121,15 @@ export function makeParticles(c) {
   };
   const clear = () => {
     for (const p of puffs) give('puff', p.s);
+    for (const w of movers) give('mover', w.s);
     for (const w of sheets) give('sheet', w.s);
     for (const w of stains) give('stain', w.box);
     for (const w of trails) give('trail', w.s);
     for (const w of ghosts) if (w.s) give('ghost', w.s);
-    puffs = []; sheets = []; stains = []; trails = []; ghosts = [];
+    puffs = []; sheets = []; stains = []; trails = []; ghosts = []; movers = [];
   };
   const api = {
-    burst, sheet, decal, trail, ghost,
+    burst, sheet, decal, trail, ghost, move,
   };
   return { api, draw, clear, count: () => ({ puffs: puffs.length, sheets: sheets.length, stains: stains.length, trails: trails.length, ghosts: ghosts.length }) };
 }

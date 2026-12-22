@@ -87,6 +87,7 @@ export function makeShaders(c) {
   const layFlow = (w) => {
     if (!w.a.gone) { w.ax = w.a.x; w.ay = w.a.y; }
     if (!w.b.gone) { w.bx = w.b.x; w.by = w.b.y; }
+    if (w.b.life <= 0) w.t = Math.max(w.t, w.life * 0.7); // đầu kia là viên đạn vừa tắt: tan sớm
     const dx = w.bx - w.ax, dy = w.by - w.ay, len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len, v = w.s.geometry.positions;
     for (let i = 0; i <= COLS; i++) { const k = i / COLS, off = Math.sin(k * Math.PI) * w.bend * len, x = w.ax + dx * k + nx * off, y = w.ay + dy * k + ny * off, h = w.height / 2; v.set([x - nx * h, y - ny * h, x + nx * h, y + ny * h], i * 4); }
     w.s.geometry.getBuffer('aPosition').update(); w.s.ink.uSpan = Math.max(0.2, len / (w.height * w.tex.width / w.tex.height));

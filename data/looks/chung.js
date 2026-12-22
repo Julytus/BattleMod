@@ -1,6 +1,8 @@
 // HÌNH VÀ TIẾNG DÙNG CHUNG cho mọi hệ. Hình riêng của một hệ nằm ở data/he/<hệ>/looks.js. Mỗi mục là một công thức, chiêu gọi bằng tên. Đổi ở đây thì mọi chiêu dùng nó đổi theo.
 //
-// at = { x, y, angle, color, size, tier, chat, evil }     chat: chất liệu của hệ (data/he/<hệ>/chat.js), chỉ có ở chiêu trận thật; evil: đòn của địch. size: bán kính hoặc cỡ của đòn. tier: bậc thuần thục 0 tới 4, chỉ có ở chiêu có bảng tiers
+// at = { x, y, angle, color, size, tier, chat, evil, co, seed, from, to, wait, thing, on }
+//      Chỉ có ở chiêu trận thật: co: cỡ chiêu 0 tới 2; seed: số riêng của chiêu, để hai chiêu cùng lối khác nhau chút ít; wait: số giây tới lúc nổ (blast);
+//      thing: người mà hình bám theo; on: những người được hưởng, ở chiêu thủ, hồi, lệnh. chat: chất liệu của hệ (data/he/<hệ>/chat.js), chỉ có ở chiêu trận thật; evil: đòn của địch. size: bán kính hoặc cỡ của đòn. tier: bậc thuần thục 0 tới 4, chỉ có ở chiêu có bảng tiers
 // fx.image(tên, x, y, { color, angle, from, to, seconds, alpha, frames, stretch })   hình hiện ra, phóng từ cỡ from tới to rồi tan
 //      tên: hình của game (bảng "Xem hình có sẵn" trong menu), hoặc file riêng 'img/<hệ>/ten.webp' đặt trong thư mục mod
 //      hoặc một mục hình của chất liệu: fx.image(at.chat.no, …), khi đó khung và màu nhuộm có sẵn. Mọi hàm có tên hình đều nhận được
@@ -17,6 +19,8 @@
 // fx.sweep(tên hình, x, y, { by, arc, mid, size, angle, flip, seconds, color, dark })   nét hiện dần rồi tan như mực
 // fx.flow(tên hình, từ, tới, { height, seconds, speed, bend, color })   dải hình chảy từ điểm này tới điểm kia
 // fx.decal(tên hình, x, y, { size, seconds, … })   vết để lại trên đất      fx.trail(người hoặc đạn, { … })   vệt kéo sau      fx.ghost(người, { … })   bóng mờ
+// fx.move(tên hình, từ, tới, { size, seconds, turn, angle, spin, ease, color, alpha, frames })   một hình đi từ điểm này tới điểm kia
+// fx.blow(at, { x, y, size, core, smoke, shards, ground, low, sound, big })   vụ nổ đủ lớp theo chất liệu: lõi, khói, mảnh, vết đất
 // fx.camera({ kick, angle, zoom, dim, dimSeconds, freeze })   nhịp máy quay, chỉ dành cho đại chiêu
 //      Đủ tham số của các hàm này: xem Fx trong types.d.ts
 // fx.shake(độ rung 0-10)      fx.sound(tên)      fx.text(x, y, chữ, color, cỡ)

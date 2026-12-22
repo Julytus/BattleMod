@@ -66,7 +66,7 @@ export function makeCombat(c) {
   const strike = (from, to, atk, angle = 0, shove = 0) => {
     if (to.safe > 0) { hurt(to, 0, atk); return; }
     if (c.tran) { c.tran.hit(to, atk, angle); if (shove) push(to, Math.cos(angle), Math.sin(angle), shove); return; } // trận thật: luật gốc của game tính
-    look(atk, 'hit', { x: to.x, y: to.y, angle, size: to.r });
+    look(atk, 'hit', { x: to.x, y: to.y, angle, size: to.r, thing: to });
     hurt(to, damage(from, atk), atk);
     for (const e of atk.effects ?? []) if (Math.random() < e.chance * atk.pace) addEffect(to, { ...e, base: atk.power * from.power }, from);
     if (atk.stun && Math.random() < atk.stun) addEffect(to, { kind: 'stun', seconds: STUN_SECONDS }, from);
@@ -81,19 +81,19 @@ export function makeCombat(c) {
   const bolt = (from, atk, angle, s) => {
     const own = s.image.includes('.'), p = picture(s.image, !own, s.frames ?? 1); // hình riêng giữ màu gốc
     const n = take('bolt', () => { const q = new PIXI.Sprite(); q.anchor.set(0.5); shots.addChild(q); return q; });
-    n.texture = p.list?.[0] ?? art.dot; n.tint = own ? 0xffffff : atk.color; n.rotation = angle + s.turn; n.scale.set(s.size / n.texture.width);
+    n.texture = p.list?.[s.still ? Math.floor(Math.random() * p.list.length) : 0] ?? art.dot; n.tint = own ? 0xffffff : atk.color; n.rotation = s.upright ? 0 : angle + s.turn; n.scale.set(s.size / n.texture.width);
     const b = { s: n, p, o: s, x: from.x + Math.cos(angle) * from.r, y: from.y + Math.sin(angle) * from.r, vx: Math.cos(angle) * s.speed, vy: Math.sin(angle) * s.speed, angle, r: s.radius ?? 13, atk, from, life: s.seconds ?? 1.6, all: s.seconds ?? 1.6, age: 0, trail: 0, hit: new Set() };
     game.bolts.push(b); if (atk.look?.fly) flying(b);
   };
   /** Đạn nở rộng (grow) thì ở tuổi age to gấp mấy lần lúc bắn. */
   const swell = (b, age = b.age) => (b.o.grow ? 1 + (b.o.grow - 1) * Math.min(1, age / b.all) : 1);
-  const flying = (b) => look(b.atk, 'fly', { x: b.x, y: b.y, angle: b.angle, size: b.o.size * swell(b), age: b.age, thing: b });
+  const flying = (b) => look(b.atk, 'fly', { x: b.x, y: b.y, angle: b.angle, size: b.o.size * swell(b), age: b.age, thing: b, from: b.from });
   /** Bẻ hướng đạn về mục tiêu gần chỗ ngắm nhất. */
   const seek = (b, dt) => {
     const p = api.aimPoint(b.from), far = (t) => Math.hypot(t.x - p.x, t.y - p.y), to = targets(b.from).reduce((m, t) => (!b.hit.has(t) && (!m || far(t) < far(m)) ? t : m), null);
     if (!to) return;
     const off = Math.atan2(to.y - b.y, to.x - b.x) - b.angle, turn = clamp(Math.atan2(Math.sin(off), Math.cos(off)), -b.o.seek * dt, b.o.seek * dt), v = Math.hypot(b.vx, b.vy);
-    b.angle += turn; b.s.rotation += turn; b.vx = Math.cos(b.angle) * v; b.vy = Math.sin(b.angle) * v;
+    b.angle += turn; if (!b.o.upright) b.s.rotation += turn; b.vx = Math.cos(b.angle) * v; b.vy = Math.sin(b.angle) * v;
   };
   /** Tia sắp bắn: vạch mảnh đi theo người ra đòn, hết giờ thì gọi done. */
   const beam = (from, angle, s, color, done) => {
@@ -168,7 +168,7 @@ export function makeCombat(c) {
       if (b.o.seek) seek(b, dt);
       b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt; b.age += dt; b.s.rotation += b.o.spin * dt;
       const big = swell(b); if (b.o.grow) { b.r = (b.o.radius ?? 13) * big; b.s.scale.set(b.o.size * big / b.s.texture.width); }
-      if (b.p.list && (b.s.texture === art.dot || b.p.list.length > 1)) { b.s.texture = b.p.list[Math.floor(b.age * 12) % b.p.list.length]; b.s.scale.set(b.o.size * big / b.s.texture.width); }
+      if (b.p.list && (b.s.texture === art.dot || (b.p.list.length > 1 && !b.o.still))) { b.s.texture = b.p.list[Math.floor(b.age * 12) % b.p.list.length]; b.s.scale.set(b.o.size * big / b.s.texture.width); }
       if (b.atk.look?.fly) { if ((b.trail += dt) > 0.05) { b.trail = 0; flying(b); } } else if (quality().trail && (b.trail += dt) > 0.05) { b.trail = 0; spark(b.x, b.y, b.atk.color, 1, 24, 0.35, 10); }
       if (blockList().some((o) => Math.hypot(Math.max(0, Math.abs(b.x - o.x) - o.half), b.y - o.y) < o.r + Math.min(b.r * 0.4, b.o.grow ? 16 : 99))) b.life = 0; // sóng rộng chỉ dừng khi phần giữa đâm vào vật cản
       if (b.life > 0) for (const t of targets(b.from)) {

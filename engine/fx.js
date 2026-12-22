@@ -23,7 +23,7 @@ export function makeFx(c) {
   };
   /** Hình hiện ra rồi tan. from, to: bề ngang theo đơn vị sân. stretch: kéo dài theo chiều dọc mấy lần. */
   const image = (name, x, y, { color, angle = 0, from = 60, to = from * 1.6, seconds = 0.3, alpha = 0.9, frames = 1, stretch = 1 } = {}) => {
-    const p = picture(name, color !== undefined, frames);
+    const p = picture(name, color !== undefined && !name.includes('.'), frames); // hình riêng giữ nét, màu chỉ nhân lên
     if (!p.list) return; // hình đang tải, lần sau mới hiện
     const s = take('swing', () => { const n = new PIXI.Sprite(); n.anchor.set(0.5); fx.addChild(n); return n; });
     s.texture = p.list[0]; s.tint = color ?? 0xffffff; s.rotation = angle; s.position.set(x, y); s.alpha = 0;
@@ -141,10 +141,23 @@ export function makeFx(c) {
     const { image: name, frames = [1, 1], color } = p;
     f(name, a, b, { frames, cols: frames[0], rows: frames[1], ...(color !== undefined && { color }), ...o });
   };
-  const { burst, sheet, decal, trail, ghost } = puffs.api, { sweep, flow } = inks.api;
+  const { burst, sheet, decal, trail, ghost, move } = puffs.api, { sweep, flow } = inks.api;
+  /**
+   * Nổ bằng chất liệu của hệ: vết đất, khói, thân nổ, mảnh văng, tiếng. size: bán kính. core, smoke, shards, ground: nhân cỡ hoặc số lượng của từng phần, 0 là bỏ.
+   * low: vết đất thấp hơn tâm bao nhiêu. big: đại chiêu của phe người chơi thì thêm nhịp máy quay.
+   */
+  const blow = (at, { x = at.x, y = at.y, size = at.size, core = 1, smoke = 1, shards = 1, ground = 1, low = 0, sound = true, big = false } = {}) => {
+    const { chat, co = 0 } = at, k = Math.max(0.6, Math.min(1.6, size / 90));
+    if (ground) fxApi.decal(chat.nen, x, y + low, { size: size * 2.1 * ground, seconds: 2.2 + co * 0.8 });
+    if (smoke) fxApi.burst(chat.khoi, x, y, { count: (3 + co) * smoke, speed: [20 * k, 90 * k], size: [size * 0.6, size * 1.25], seconds: 0.9, alpha: 0.42, area: size * 0.4 });
+    if (core) fxApi.sheet(chat.no, x, y, { from: size * 1.45 * core, to: size * 1.95 * core, seconds: 0.5 });
+    if (shards) { const { hat } = chat, [a, b] = [hat.size].flat(); fxApi.burst(chat.manh, x, y, { ...hat, count: hat.count * (0.55 + 0.25 * co) * shards, size: [a * k, (b ?? a) * k] }); }
+    if (sound) sfx(chat.tieng.trung);
+    if (big) { fxApi.shake(3 + co * 2); if (co > 1 && !at.evil) c.camera({ kick: 7, zoom: 0.03, dim: 0.22, dimSeconds: 0.35, freeze: 0.04 }); }
+  };
   const fxApi = {
     image: byPic(image), beam: byPic(beam), burst: byPic(burst), sheet: byPic(sheet), decal: byPic(decal), sweep: byPic(sweep), flow: byPic(flow),
-    trail, ghost, camera: c.camera, lightning, flash, ring, after, text: float, sky: c.lightSky,
+    move: byPic(move), blow, trail, ghost, camera: c.camera, lightning, flash, ring, after, text: float, sky: c.lightSky,
     sparks: (x, y, color, n, o = {}) => spark(x, y, color, n, o.speed, o.seconds, o.size),
     shake: (n) => { game.shake = Math.max(game.shake, Math.min(10, n)); },
     sound: (id) => sfx(id),

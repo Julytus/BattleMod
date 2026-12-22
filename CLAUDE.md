@@ -30,7 +30,7 @@ Cách thêm chiêu, hiệu ứng, hình: xem `docs/SUA_MOD.md`. File này ghi c�
 | `main.js` | Đăng ký mod, phím F9, nạp, gộp và nạp lại file. Danh sách file lõi: `ENGINE` |
 | `tools/build.mjs` | Xuất bản trong game |
 | `tools/check.mjs` | Kiểm nhanh ngoài game: cú pháp, danh sách file, mã trùng, dữ liệu, hình bị thiếu |
-| `tools/soi.mjs` | Chạy game thật trên save tạm: `--dem` đếm chiêu theo nhóm, `--chup <lọc>` chụp chiêu thành trang HTML, `--toc` đo hình/giây và rò hình trong cửa sổ game, `--luat` dựng tình huống đánh rồi kiểm số lần gọi luật, vật cản, quái né, `--do` đo 30 trận theo kịch bản cố định (chạy lại ra đúng số cũ). Kết quả ở `../../harness/data/soi/` |
+| `tools/soi.mjs` | Chạy game thật trên save tạm: `--dem` đếm chiêu theo nhóm, `--chup <lọc>` chụp chiêu thành trang HTML (`dien=<lối>` chụp một lối trên 10 hệ, `luc=1.3` đổi giây chụp), `--toc` đo hình/giây và rò hình trong cửa sổ game, `--luat` dựng tình huống đánh rồi kiểm số lần gọi luật, vật cản, quái né, `--do` đo 30 trận theo kịch bản cố định (chạy lại ra đúng số cũ). Kết quả ở `../../harness/data/soi/` |
 | `tools/ai/` | Cài harness (`setup.py`), bản đang ghim (`harness.lock`) |
 | `dev/panel.js` | Bảng dev, phím dev, vùng va chạm, kiểu dáng của bảng |
 | `dev/gallery.js` | Thẻ Duyệt chiêu: xem mọi chiêu của game ở Bãi tập. `soi.mjs` gọi qua `arena.dev.gallery` |
@@ -45,7 +45,9 @@ Cách thêm chiêu, hiệu ứng, hình: xem `docs/SUA_MOD.md`. File này ghi c�
 
 | File | Việc |
 |---|---|
-| `tran.js` | Trận thật: giây mỗi hiệp, độ khó (`foePower`), phím, cách ra đòn và hình tạm theo kiểu chiêu. `TRAN_BASIC`: đánh thường theo loại pháp khí, chọn ở bảng Esc. `TRAN_SKILL`: hình riêng của từng công pháp |
+| `tran.js` | Trận thật: giây mỗi hiệp, độ khó (`foePower`), phím, cách ra đòn mặc định theo dạng và phạm vi (`TRAN_HERO`, `TRAN_FOE`). `TRAN_BASIC`: đánh thường theo loại pháp khí, chọn ở bảng Esc |
+| `ho.js` | `HO`: nhóm chiêu của game → lối diễn. `HO_TAM`: nhóm chưa có lối riêng, tạm đi theo `HO_DANG`. `CO`: ngưỡng cỡ hình |
+| `dien.js` | `DIEN`: mỗi lối ra đòn và gọi hình gì ở từng phạm vi, cho người chơi và địch. `HINH`: hình dùng chung mọi hệ và hình mực thay |
 | `index.js` | `FILES`: danh sách file nội dung, `HE`: các hệ đang có. File không ghi ở đây thì không được nạp |
 | `loadout.js` | `LOADOUT` (phím → chiêu) |
 | `rules.js` | `RULES` (cỡ sân, nhịp trận, chạy, lướt, thanh máu), `BALANCE`, `TIERS` (tên bậc), `MODES` |
@@ -54,6 +56,8 @@ Cách thêm chiêu, hiệu ứng, hình: xem `docs/SUA_MOD.md`. File này ghi c�
 | `he/<hệ>/skills.js` | `SKILLS`: chiêu của hệ |
 | `he/<hệ>/looks.js` | `LOOKS`: hình và tiếng riêng của hệ |
 | `he/<hệ>/chat.js` | `CHAT`: chất liệu của hệ (màu, sáu hình, cách mảnh văng, tiếng). Đủ 10 hệ, mẫu là `he/hoa/chat.js` |
+| `he/<hệ>/rieng.js` | `RIENG`: hình riêng của từng công pháp, đè lên lối chung, chỉ cho người chơi |
+| `looks/dien_*.js` | `LOOKS` của lối diễn: vũ khí, pháp thuật, hỗ trợ, yêu thú, thiên địa, tà đạo, âm ấn. Không nhắc tên hệ hay mã chiêu |
 | `looks/chung.js`, `looks/quai.js` | `LOOKS` dùng chung mọi hệ, và của đòn quái |
 | `effects/hai.js`, `khong_che.js`, `ho_tro.js` | `EFFECTS`: hại, khống chế, có lợi. `STUN_SECONDS` |
 

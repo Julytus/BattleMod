@@ -64,7 +64,7 @@ if (!problems.length) {
     if (!fs.existsSync(path.join(ROOT, f))) { problems.push(`${f}: chưa có`); continue; }
     for (const [, body] of read(f).matchAll(/const (?:fxApi|api) = \{([\s\S]*?)\n  \};/g)) for (const [, name] of body.replace(/\([^()]*\) => .*$/gm, '').replace(/\.\.\.[^,\n]*|:[^,\n]*/g, '').matchAll(/(?:^|[\s,])([a-z]\w*)(?=\s*[,:]|\s*$)/gim)) drawers.add(name);
   }
-  for (const n of ['burst', 'sheet', 'sweep', 'flow', 'decal', 'trail', 'ghost', 'camera']) if (!drawers.has(n)) problems.push(`engine/fx: chưa có hàm vẽ ${n}`);
+  for (const n of ['burst', 'sheet', 'sweep', 'flow', 'decal', 'trail', 'ghost', 'camera', 'move', 'blow']) if (!drawers.has(n)) problems.push(`engine/fx: chưa có hàm vẽ ${n}`);
   for (const n of drawers) if (!new RegExp(`^  ${n}\\(`, 'm').test(typed)) problems.push(`types.d.ts: Fx thiếu ${n}`);
   // Xếp nhóm hình của chiêu (engine/form.js), thử với bộ hình giả
   if (!fs.existsSync(path.join(ROOT, 'engine/form.js'))) problems.push('engine/form.js: chưa có');
@@ -82,6 +82,21 @@ if (!problems.length) {
       if (got?.mau !== data.CHAT?.[want]?.mau) problems.push(`engine/form.js: chatOf hệ "${he}" phải ra ${want}`);
       for (const k of ['dan', 'vet', 'no', 'manh', 'khoi', 'nen']) if (!names.includes(data.CHAT?.[want]?.[k]?.image)) problems.push(`engine/form.js: picturesOf hệ "${he}" thiếu hình ${k}`);
     }
+  }
+  // Mọi nhóm hình chiêu của game phải có lối diễn. Tên hình lấy từ phần đầu file app.asar của game, chỉ đọc
+  const ASAR = path.resolve(ROOT, '../../resources/app.asar'), groupOf = (n) => n.replace(/_[b-e]$/, '').replace(/_\d+$/, '_');
+  if (!data.HO || !data.DIEN) problems.push('data/ho.js, data/dien.js: chưa có HO, DIEN');
+  else {
+    let glyphs = [];
+    if (fs.existsSync(ASAR)) {
+      const file = fs.openSync(ASAR, 'r'), head = Buffer.alloc(16); fs.readSync(file, head, 0, 16, 0);
+      const text = Buffer.alloc(head.readUInt32LE(12)); fs.readSync(file, text, 0, text.length, 16); fs.closeSync(file);
+      const tree = JSON.parse(text.toString('utf8')), dang = 'dist/img/chieu/dang'.split('/').reduce((n, k) => n?.files?.[k], tree);
+      glyphs = Object.keys(dang?.files ?? {}).filter((n) => n.endsWith('.webp')).map((n) => n.slice(0, -5));
+      if (!glyphs.length) problems.push('app.asar: không thấy dist/img/chieu/dang, game đã đổi chỗ để hình chiêu');
+    } else warnings.push('không có ../../resources/app.asar nên chưa đối chiếu nhóm hình với game');
+    for (const g of new Set(glyphs.map(groupOf))) if (!data.HO[g] && !data.HO_TAM?.[g]) problems.push(`data/ho.js: nhóm "${g}" của game chưa có lối diễn`);
+    const temp = Object.keys(data.HO_TAM ?? {}); if (temp.length) warnings.push(`HO_TAM còn ${temp.length} nhóm đi tạm lối khác: ${temp.join(', ')}`);
   }
   // Hình của chất liệu: hình mực phải có trong game. img/qcbh không nằm trong git nên thiếu thì chỉ nhắc, sân dùng hình thay
   const { IMAGES } = await load('dev/images.js');

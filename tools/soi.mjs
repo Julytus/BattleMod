@@ -1,6 +1,7 @@
 // Soi chiêu và đo trận bằng game thật trên save tạm, trình duyệt chạy ngầm. Không đụng save của người chơi.
 //   node tools/soi.mjs --dem                  đếm chiêu theo nhóm, chiêu còn dùng khuôn cũ
-//   node tools/soi.mjs --chup nguon=ta,he=loi chụp mỗi chiêu ba nhịp, ghép thành trang HTML. Lọc: nguon (ta, dich), he, dang, pham, nhom; moi=1: mỗi nhóm một chiêu
+//   node tools/soi.mjs --chup nguon=ta,he=loi chụp mỗi chiêu ba nhịp, ghép thành trang HTML. Lọc: nguon (ta, dich), he, dang, pham, nhom, loi; moi=1: mỗi nhóm một chiêu; luc=1.1|1.3|1.6: chụp ở giây khác (mặc định 0.12|0.42|0.62)
+//   node tools/soi.mjs --chup dien=kiem_phi,pham=single chụp một lối diễn trên đủ 10 hệ. pham: single, body, spread, all, self, allies
 //   node tools/soi.mjs --chup ham=1           chụp từng hàm vẽ của fx. chat=1: chụp chất liệu của 10 hệ
 //   node tools/soi.mjs --toc                  đo hình/giây trong cửa sổ game thật: 50 quái, bắn mọi hàm vẽ 30 giây.
 //   node tools/soi.mjs --luat                 dựng tình huống trong trận: mỗi lần ra chiêu gọi luật mấy lần, vật cản có chặn, quái có né
@@ -253,7 +254,7 @@ async function countSkills() {
   const tab = await openTab();
   try {
     const { stats, error } = await tab.run(async () => { const a = await window.soi.training(); return { stats: a.dev.gallery.stats(), error: document.querySelector('.dt-note:not([hidden])')?.textContent }; });
-    for (const [n, k] of [['Người chơi', stats.ta], ['Địch', stats.dich]]) console.log(`${n}: ${k.count} chiêu, ${Object.keys(k.families).length} nhóm, ${k.lost.length} không có nhóm, ${k.old} dùng khuôn cũ\n  ${say(k.families)}`);
+    for (const [n, k] of [['Người chơi', stats.ta], ['Địch', stats.dich]]) console.log(`${n}: ${k.count} chiêu, ${Object.keys(k.families).length} nhóm, ${k.lost.length} không có nhóm, ${k.old} dùng khuôn cũ, ${k.temp} đi tạm lối khác\n  ${say(k.families)}`);
     const lost = [...stats.ta.lost, ...stats.dich.lost];
     if (lost.length) console.log(`Không có nhóm: ${lost.join(', ')}`);
     if (error) console.log(`Lỗi trên sân: ${error}`);
@@ -261,17 +262,17 @@ async function countSkills() {
   } finally { await tab.close(); }
 }
 async function takeShots(name, filter) {
-  const { moi, ...rest } = Object.fromEntries((filter ?? '').split(',').filter(Boolean).map((p) => p.split('='))), BEATS = [0.12, 0.42, 0.62], first = new Set(), tab = await openTab();
+  const { moi, luc, ...rest } = Object.fromEntries((filter ?? '').split(',').filter(Boolean).map((p) => p.split('='))), BEATS = luc ? luc.split('|').map(Number) : [0.12, 0.42, 0.62], first = new Set(), tab = await openTab();
   let list;
-  try { list = await tab.run(async (fx) => { const { gallery } = (await window.soi.training()).dev; return fx ? gallery[fx === 'ham' ? 'tries' : 'chats'].map((i) => ({ i, ten: fx === 'ham' ? `fx.${i}` : i, nguon: 'ta', [fx]: '1' })) : gallery.list(); }, ['ham', 'chat'].find((k) => k in rest)); } finally { await tab.close(); }
+  try { list = await tab.run(async (fx) => { const { gallery } = (await window.soi.training()).dev; return fx === 'dien' ? gallery.styles : fx ? gallery[fx === 'ham' ? 'tries' : 'chats'].map((i) => ({ i, ten: fx === 'ham' ? `fx.${i}` : i, nguon: 'ta', [fx]: '1' })) : gallery.list(); }, ['ham', 'chat', 'dien'].find((k) => k in rest)); } finally { await tab.close(); }
   for (const k in rest) if (!(k in list[0])) throw new Error(`Không lọc được theo "${k}". Có: ${Object.keys(list[0]).join(', ')}, moi`);
-  const jobs = list.filter((s) => Object.entries(rest).every(([k, v]) => String(s[k]) === v) && (!moi || (!first.has(s.nguon + s.nhom) && first.add(s.nguon + s.nhom))));
+  const jobs = list.filter((s) => Object.entries(rest).every(([k, v]) => v.split('|').includes(String(s[k]))) && (!moi || (!first.has(s.nguon + s.nhom) && first.add(s.nguon + s.nhom))));
   if (!jobs.length) throw new Error('Không có chiêu nào khớp bộ lọc');
   const shots = await spread(jobs, (t, s) => t.run((i, beats) => window.soi.shoot(i, beats), s.i, BEATS)), dir = path.join(OUT, name), text = (t) => String(t).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
   if (fs.existsSync(dir) && !fs.existsSync(path.join(dir, 'index.html'))) throw new Error(`${dir} không phải kết quả của soi, hãy chọn --ten khác`);
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
   const cards = jobs.map((s, n) => {
-    const files = shots[n].shots.map((d, b) => { const f = `${String(s.i).replace(':', '-')}-${b + 1}.webp`; fs.writeFileSync(path.join(dir, f), Buffer.from(d.split(',')[1], 'base64')); return f; });
+    const files = shots[n].shots.map((d, b) => { const f = `${String(s.i).replaceAll(':', '-')}-${b + 1}.webp`; fs.writeFileSync(path.join(dir, f), Buffer.from(d.split(',')[1], 'base64')); return f; });
     return `<figure><figcaption><b>${text(s.ten)}</b> ${text([s.nguon === 'ta' ? 'người chơi' : 'địch', s.nhom, s.he, s.dang, s.pham, s.id].filter(Boolean).join(' · '))}${shots[n].error ? ` <em>${text(shots[n].error)}</em>` : ''}</figcaption>${files.map((f) => `<img loading="lazy" src="${f}" alt="">`).join('')}</figure>`;
   });
   fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><meta charset="utf-8"><title>Soi chiêu: ${text(name)}</title><style>body{font:14px system-ui;background:#ece5d6;color:#2b2b2b;margin:16px}figure{margin:0 0 14px}img{width:32.5%;margin-right:.6%;border:1px solid #b9ad95}figcaption{margin-bottom:4px}em{color:#9b1c1c}</style><h1>${text(name)}: ${jobs.length} chiêu, chụp ở ${BEATS.join(', ')} giây</h1>${cards.join('\n')}`);

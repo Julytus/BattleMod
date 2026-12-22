@@ -24,10 +24,13 @@ Làm xong hình thật cho một chiêu thì ghi `done: true` vào chiêu đó.
 | Hình và tiếng riêng của một hệ | `data/he/<hệ>/looks.js` |
 | Hình và tiếng dùng chung, của quái | `data/looks/chung.js`, `data/looks/quai.js` |
 | Hiệu ứng hại, khống chế, có lợi | `data/effects/hai.js`, `khong_che.js`, `ho_tro.js` |
-| Trận thật: nhịp, độ khó, tầm và kiểu ra đòn, hình tạm theo hệ | `data/tran.js` |
+| Trận thật: nhịp, độ khó, tầm và kiểu ra đòn mặc định | `data/tran.js` |
+| Trận thật: loại chiêu nào diễn theo lối nào | `HO` trong `data/ho.js` |
+| Trận thật: một lối diễn ra đòn và hiện hình thế nào | `data/dien.js`, hàm hình ở `data/looks/dien_*.js` |
+| Trận thật: màu, hạt, tiếng của một hệ | `data/he/<hệ>/chat.js` |
 | Quái khôn tới đâu: né, đoán hướng, đi vòng | `AI` trong `data/rules.js` |
 | Trận thật: đánh thường theo loại pháp khí | `TRAN_BASIC` trong `data/tran.js` |
-| Trận thật: hình riêng cho một công pháp | `TRAN_SKILL` trong `data/tran.js` |
+| Trận thật: hình riêng cho một công pháp | `RIENG` trong `data/he/<hệ>/rieng.js` |
 | Quái và đòn của quái ở sân tập | `data/foes.js` |
 | Cỡ sân (`arena`), độ dài trận, tốc độ chạy, lướt né, chế độ chơi | `data/rules.js` |
 | Map, bầu trời (mây) | `data/maps.js` |
@@ -57,7 +60,7 @@ bang_vu: {
 | `shape.type` | Cách ra đòn |
 |---|---|
 | `arc` | chém quạt trước mặt |
-| `bolt` | đạn bay; `count` và `spread` để bắn chùm, `pierce: true` để xuyên, `grow` để nở rộng dần như sóng (số lần to lên ở cuối đường), `seek` để bẻ hướng về mục tiêu (độ mỗi giây) |
+| `bolt` | đạn bay; `count` và `spread` để bắn chùm, `pierce: true` để xuyên, `grow` để nở rộng dần như sóng (số lần to lên ở cuối đường), `seek` để bẻ hướng về mục tiêu (độ mỗi giây), `upright: true` để hình luôn đứng thẳng (lốc), `still: true` để mỗi viên giữ một khung hình thay vì chạy hoạt ảnh |
 | `beam` | tia thẳng trúng tức thì trong `range`, rộng `width`, dừng ở vật cản; `pierce: true` để trúng cả hàng, `delay` là số giây báo trước |
 | `charge` | lao thẳng |
 | `blast` | nổ vùng, quanh mình (`self`) hoặc tại chuột (`aim`); `pull` là tốc độ kéo địch vào tâm trước khi nổ, `stay` là số giây hình còn lại sau khi nổ |
@@ -66,6 +69,21 @@ bang_vu: {
 | `rally` | hồi máu hoặc ban hiệu ứng cho đồng đội quanh mình (chủ yếu cho quái) |
 
 `turn` xoay hình cho đúng hướng bay: hình vẽ chĩa sang phải thì 0, chĩa lên góc phải thì 45.
+
+## Chiêu ở trận thật: lối diễn
+
+Game có hơn 1.100 chiêu nên không làm tay từng chiêu. Hình của một chiêu ghép từ hai phần: **lối diễn** (kiếm bay, xích trói, lốc xoáy…) và **chất liệu** của hệ (màu, mảnh, khói, vết đất).
+
+1. Tên hình chiêu của game cho biết nhóm: `xich_c` là nhóm `xich`.
+2. `HO` trong `data/ho.js` cho biết nhóm đó dùng lối nào. Nhóm trong `HO_TAM` chưa có lối riêng, tạm đi theo `HO_DANG`.
+3. `DIEN` trong `data/dien.js` cho biết lối đó ra đòn thế nào ở từng phạm vi: `single` một người, `body` cả thân, `spread` lan, `all` cả phe.
+4. `CHAT` của hệ tô màu và cho mảnh văng.
+
+Thêm một lối: thêm mục vào `DIEN`, viết hàm hình vào một file `data/looks/dien_*.js`, rồi chuyển nhóm từ `HO_TAM` sang `HO`. Hàm hình chỉ dùng `at.chat`, `at.co` (cỡ 0 tới 2), `at.seed`, `at.color`, không nhắc tên hệ hay mã chiêu; như vậy một hàm dùng được cho cả 10 hệ. Hình dùng chung phải khai trong `HINH` và ghi vào `hinh` của lối để được tải trước trận.
+
+Muốn một công pháp khác hẳn: ghi mã món vào `RIENG` trong `data/he/<hệ>/rieng.js`. Phần này chỉ áp cho người chơi.
+
+Xem thử: F10 → Bãi tập → bảng dev → thẻ **Duyệt chiêu**, lọc theo lối. Chụp đủ 10 hệ: `node tools/soi.mjs --chup dien=kiem_phi`.
 
 ## Chiêu mạnh dần theo bậc
 
