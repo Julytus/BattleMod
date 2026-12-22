@@ -1,18 +1,36 @@
 // Người chơi: chiêu trên phím, linh lực, lướt, di chuyển.
+import { settings } from './settings.js';
 import { EDGE, TOP, clamp } from './util.js';
 
 export function makePlayer(c) {
-  const { PIXI, art, content, sheet, game, keys, mouse, origin, show, api, perform, factor, stopped, paceOf, tickUnit, rush, makeUnit, layout, W, H, BOTTOM } = c;
+  const { PIXI, art, content, hero, sheet, game, keys, mouse, origin, show, api, perform, factor, stopped, paceOf, tickUnit, rush, makeUnit, layout, unstick, W, H, BOTTOM } = c;
   const { RULES, SKILLS, LOADOUT, EFFECTS } = c.data;
 
+  /** Bậc thuần thục 0 tới 4 của một công pháp, tính như game. Chỉ đọc. Chưa từng luyện thì là bậc 0. */
+  const tierOf = (item) => {
+    const k = hero.kinhMach ?? {}, worn = k.wornYears?.[item] ?? 0, known = worn > 0 || k.manh?.some((m) => m.item === item);
+    const done = k.mastery?.[item] ?? (known ? 1 : 0); // luyện xong thì game xóa mục này
+    return done < 1 ? Math.min(2, Math.floor(done * 3)) : worn >= 500 ? 4 : 3;
+  };
   // Gộp số liệu món gốc với phần ghi trong skills.js của từng hệ
   const LABEL = { mouse: 'Chuột trái' };
   const skills = Object.entries(LOADOUT).map(([key, id]) => {
     const def = SKILLS[id], src = def.item ? content.items.get(def.item)?.chieu ?? {} : {};
     const known = (src.effects ?? []).filter((e) => EFFECTS[e.kind]).map((e) => ({ kind: e.kind, seconds: (e.turns ?? 1) * RULES.turn, ratio: e.ratio, chance: e.chance ?? 1 }));
-    const atk = { power: def.power ?? src.uy ?? 1, pace: def.pace ?? paceOf(def.cooldown), effects: def.effects ?? known, stun: def.stun ?? src.controlChance, color: def.color, look: def.look };
-    return { id, key, def, atk, label: LABEL[key] ?? key.replace(/^(Digit|Key)/, ''), name: def.name ?? src.ten ?? id };
+    const name = def.name ?? src.ten ?? id;
+    const atk = { name, power: def.power ?? src.uy ?? 1, pace: def.pace ?? paceOf(def.cooldown), effects: def.effects ?? known, stun: def.stun ?? src.controlChance, color: def.color, look: def.look };
+    return { id, key, def, atk, shape: def.shape, base: atk, tier: undefined, label: LABEL[key] ?? key.replace(/^(Digit|Key)/, ''), name };
   });
+  /** Áp bậc vào các chiêu có bảng tiers. Bản dev chọn được bậc thử (settings.tier). */
+  const applyTiers = () => {
+    for (const s of skills) {
+      if (!s.def.tiers) continue;
+      const tier = settings.tier !== null ? settings.tier : tierOf(s.def.mastery ?? s.def.item), t = s.def.tiers[tier];
+      s.tier = tier; s.shape = { ...s.def.shape, ...t.shape };
+      s.atk = { ...s.base, tier, power: s.base.power * (t.scale ?? 1), stun: t.stun ?? s.base.stun, effects: t.effects ?? s.base.effects, look: { ...s.base.look, ...t.look } };
+    }
+  };
+  applyTiers();
   const costOf = (s) => s.def.cost * sheet.spiritPerTurn;
   const useSkill = (i) => {
     const { me } = game;
@@ -20,7 +38,7 @@ export function makePlayer(c) {
     if (me.cds[i] > 0 || stopped(me) || me.charge || (!game.mode.training && me.spirit < costOf(s))) return;
     if (!game.mode.training) me.spirit -= costOf(s);
     me.cds[i] = game.mode.training ? Math.min(0.4, s.def.cooldown) : s.def.cooldown;
-    perform(me, s.atk, s.def.shape, `${origin('SKILLS', s.id)}, chiêu ${s.id}`);
+    perform(me, s.atk, s.shape, `${origin('SKILLS', s.id)}, chiêu ${s.id}`);
   };
   const dash = () => {
     const { me } = game;
@@ -40,6 +58,7 @@ export function makePlayer(c) {
   const mix = ([a, b]) => a + (b - a) * speedK;
   const speedK = clamp(sheet.speed / 150, 0, 1);
   const resetHero = () => {
+    applyTiers();
     if (game.me) game.me.node.destroy({ children: true });
     game.me = makeUnit(art.hero, 128, {
       hero: true, r: 20, maxHp: sheet.maxHp, hp: sheet.maxHp, power: sheet.spellPower, guard: sheet.guard ?? 0,
@@ -65,8 +84,9 @@ export function makePlayer(c) {
       else { [mx, my] = moveDir(); for (let i = 0; i < skills.length; i++) if (skills[i].key === 'mouse' ? mouse.down : keys.has(skills[i].key)) useSkill(i); }
       me.moving = !!(mx || my);
       me.x = clamp(me.x + mx * v * dt, EDGE, W - EDGE); me.y = clamp(me.y + my * v * dt, TOP, BOTTOM);
+      unstick(me);
       me.face = mouse.x >= me.x ? 1 : -1; me.lean = mx;
     }
   };
-  return { skills, costOf, useSkill, dash, resetHero, stepHero };
+  return { skills, applyTiers, costOf, useSkill, dash, resetHero, stepHero };
 }

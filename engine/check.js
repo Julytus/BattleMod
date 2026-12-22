@@ -3,7 +3,7 @@ const list = (o) => Object.keys(o).join(', ');
 const pos = (v) => typeof v === 'number' && v >= 0;
 
 /** @returns {string[]} các lỗi, rỗng là ổn */
-export function check({ RULES, MODES, SKILLS, LOADOUT, EFFECTS, LOOKS, FOES, ELEMENTS, SHAPES, REQUIRED, origin }, content) {
+export function check({ RULES, BALANCE, MODES, SKILLS, LOADOUT, EFFECTS, LOOKS, FOES, ELEMENTS, SHAPES, REQUIRED, TIERS, MAPS, SKIES, PHE_SKY, origin }, content) {
   const out = [];
   const bad = (where, text) => out.push(`${where}: ${text}`);
   const attack = (where, a) => {
@@ -11,9 +11,10 @@ export function check({ RULES, MODES, SKILLS, LOADOUT, EFFECTS, LOOKS, FOES, ELE
     if (!SHAPES[t]) bad(where, `shape.type "${t}" không có. Có: ${list(SHAPES)}`);
     else for (const k of REQUIRED[t] ?? []) if (a.shape[k] === undefined) bad(where, `shape "${t}" thiếu ${k}`);
     if (t === 'buff' && !EFFECTS[a.shape.effect]) bad(where, `shape.effect "${a.shape.effect}" không có. Có: ${list(EFFECTS)}`);
+    if (t === 'rally' && a.shape.effect && !EFFECTS[a.shape.effect]) bad(where, `shape.effect "${a.shape.effect}" không có. Có: ${list(EFFECTS)}`);
     if (t === 'blast' && !['self', 'aim'].includes(a.shape.at)) bad(where, 'shape.at phải là self hoặc aim');
     for (const [k, v] of Object.entries(a.look ?? {})) {
-      if (!['cast', 'hit', 'boom', 'link'].includes(k)) bad(where, `look.${k} không dùng được. Có: cast, hit, boom, link`);
+      if (!['cast', 'hit', 'boom', 'link', 'gather'].includes(k)) bad(where, `look.${k} không dùng được. Có: cast, hit, boom, link, gather`);
       else if (typeof v !== 'function' && !LOOKS[v]) bad(where, `look.${k} "${v}" không có trong các file looks. Có: ${list(LOOKS)}`);
     }
     if (a.effects !== undefined && a.effects !== 'element') {
@@ -32,6 +33,16 @@ export function check({ RULES, MODES, SKILLS, LOADOUT, EFFECTS, LOOKS, FOES, ELE
     for (const k of ['cooldown', 'cost', 'color']) if (!pos(s[k])) bad(where, `thiếu ${k}, hoặc ${k} không phải số`);
     if (!s.icon) bad(where, 'thiếu icon');
     attack(where, s);
+    if (s.tiers === undefined) continue;
+    const from = s.mastery ?? s.item;
+    if (!content.items.get(from)) bad(where, `có tiers thì mastery hoặc item phải là một món có trong game, đang là "${from}"`);
+    if (!Array.isArray(s.tiers) || s.tiers.length !== TIERS.length) { bad(where, `tiers phải có đủ ${TIERS.length} bậc`); continue; }
+    s.tiers.forEach((t, i) => {
+      const at = `${where}, bậc ${TIERS[i]}`;
+      for (const k in t) if (!['scale', 'shape', 'look', 'stun', 'effects'].includes(k)) bad(at, `${k} không dùng được. Có: scale, shape, look, stun, effects`);
+      for (const k of ['scale', 'stun']) if (t[k] !== undefined && !pos(t[k])) bad(at, `${k} phải là số`);
+      attack(at, { ...s, ...t, shape: { ...s.shape, ...t.shape }, look: { ...s.look, ...t.look } });
+    });
   }
   for (const [key, id] of Object.entries(LOADOUT)) if (!SKILLS[id]) bad('data/loadout.js', `phím ${key} trỏ tới "${id}", chiêu này không có`);
   for (const [id, e] of Object.entries(EFFECTS)) if (!e.name || !pos(e.color)) bad(`${origin('EFFECTS', id)}, ${id}`, 'thiếu name hoặc color');
@@ -45,8 +56,33 @@ export function check({ RULES, MODES, SKILLS, LOADOUT, EFFECTS, LOOKS, FOES, ELE
     });
   }
   ELEMENTS.forEach((e, i) => { for (const x of e.effects ?? []) if (!EFFECTS[x.kind]) bad(`foes.js, ELEMENTS ${i + 1}`, `hiệu ứng "${x.kind}" không có`); });
-  for (const [id, m] of Object.entries(MODES)) for (const [f] of m.foes) if (!FOES[f]) bad(`rules.js, chế độ ${id}`, `quái "${f}" không có. Có: ${list(FOES)}`);
+  for (const [id, m] of Object.entries(MODES)) for (const f of [...m.foes.map((x) => x[0]), ...(m.mix?.from ?? [])]) if (!FOES[f]) bad(`rules.js, chế độ ${id}`, `quái "${f}" không có. Có: ${list(FOES)}`);
   for (const [k, min] of [['width', 800], ['height', 600], ['view', 400]]) if (RULES.arena && !(RULES.arena[k] >= min && RULES.arena[k] <= 8000)) bad('rules.js', `arena.${k} phải là số từ ${min} đến 8000`);
+  if (!(BALANCE?.pull >= 0 && BALANCE.pull <= 1)) bad('rules.js', 'BALANCE.pull phải là số từ 0 đến 1');
+  for (const [id, m] of Object.entries(MODES)) for (const k of ['tough', 'hits']) if (m[k] !== undefined && !(m[k] > 0)) bad(`rules.js, chế độ ${id}`, `${k} phải là số lớn hơn 0`);
+  for (const [id, s] of Object.entries(SKIES)) {
+    const where = `${origin('SKIES', id)}, bầu trời ${id}`;
+    if (!Array.isArray(s.images) || !s.images.length) bad(where, 'images phải là danh sách tên hình, ít nhất một hình');
+    if (!Array.isArray(s.width) || s.width.length !== 2 || !s.width.every((v) => v >= 50)) bad(where, 'width phải là [nhỏ nhất, lớn nhất], từ 50 trở lên');
+    if (!(s.gap >= 30)) bad(where, 'gap phải là số từ 30 trở lên');
+    for (const k of ['depth', 'alpha', 'speed']) if (!pos(s[k])) bad(where, `thiếu ${k}`);
+  }
+  for (const [id, m] of Object.entries(MAPS)) {
+    const where = `${origin('MAPS', id)}, map ${id}`;
+    if (!m.name) bad(where, 'thiếu name');
+    for (const k of ['floor', 'flat', 'edge', 'inner']) if (m[k] !== undefined && !(Array.isArray(m[k].images) && m[k].images.length)) bad(where, `${k}.images phải là danh sách tên hình, ít nhất một hình`);
+    const props = [...(m.edge?.images ?? []), ...(m.inner?.images ?? [])].map((n) => n.match(/([^/]+)\.\w+$/)?.[1]);
+    for (const [k, v] of Object.entries(m.solid ?? {})) {
+      if (!props.includes(k)) bad(where, `solid: "${k}" không có trong edge hay inner`);
+      if (![v].flat().every(Number.isFinite) || !([v].flat()[0] > 0 && [v].flat()[0] <= 1)) bad(where, `solid.${k} phải là số từ 0 đến 1, hoặc [phần chắn, độ lệch]`);
+    }
+    if (m.edge?.gap !== undefined && !(m.edge.gap >= 60)) bad(where, 'edge.gap phải là số từ 60 trở lên');
+    if (m.floor?.size !== undefined && !(m.floor.size >= 100)) bad(where, 'floor.size phải là số từ 100 trở lên');
+    for (const [k, v] of Object.entries(m.when ?? {})) if (!['diaHinh', 'quocGia', 'phe', 'tocYeu'].includes(k) || !Array.isArray(v)) bad(where, `when.${k} không dùng được. Có: diaHinh, quocGia, phe, tocYeu, mỗi mục là một danh sách`);
+  }
+  for (const [k, s] of Object.entries(PHE_SKY)) if (!SKIES[s]) bad('PHE_SKY', `${k}: bầu trời "${s}" không có. Có: ${list(SKIES)}`);
+  for (const [id, m] of Object.entries(MAPS)) if (m.sky && !SKIES[m.sky]) bad(`${origin('MAPS', id)}, map ${id}`, `sky "${m.sky}" không có. Có: ${list(SKIES)}`);
+  for (const [where, id] of [['rules.js, RULES', RULES.map], ...Object.entries(MODES).filter(([, m]) => m.map !== undefined).map(([k, m]) => [`chế độ ${k}`, m.map])]) if (!MAPS[id]) bad(where, `map "${id}" không có. Có: ${list(MAPS)}`);
   if (!pos(RULES.turn) || !pos(RULES.tempo)) bad('rules.js', 'turn và tempo phải là số');
   return out;
 }

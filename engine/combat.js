@@ -2,7 +2,7 @@
 import { EDGE, TOP, clamp, rand, fmt } from './util.js';
 
 export function makeCombat(c) {
-  const { PIXI, art, picture, game, mouse, quality, guard, notice, sfx, origin, marks, shots, take, give, spark, image, float, fxApi, show, look, W, H, BOTTOM } = c;
+  const { PIXI, art, picture, game, mouse, quality, guard, notice, sfx, origin, marks, shots, take, give, spark, image, float, fxApi, show, look, unstick, sees, reach, blockList, W, H, BOTTOM } = c;
   const { RULES, EFFECTS, STUN_SECONDS, SHAPES } = c.data;
   const TRAIL = 0.9, SHOW = RULES.barSeconds ?? 3; // giây: vệt máu vừa mất, thời gian hiện thanh sau khi trúng đòn
   const paceOf = (cd) => Math.min(1, cd / RULES.turn);
@@ -36,7 +36,8 @@ export function makeCombat(c) {
     if (def.onFull && e.stacks >= max && before < max) guard(`${origin('EFFECTS', o.kind)}, ${o.kind}.onFull`, () => def.onFull(u, e, api));
     return true;
   };
-  const hurt = (u, amount, { color = 0x2b2b2b, direct = true } = {}) => {
+  const hurt = (u, amount, o = {}) => {
+    const { color = 0x2b2b2b, direct = true } = o;
     if (u.hp <= 0) return;
     if (direct) {
       if (u.safe > 0) { if (u.hero) float(u.x, u.y - 60, 'Né', 0x2e6b5a, 20); return; }
@@ -49,6 +50,7 @@ export function makeCombat(c) {
       if (eat && direct) sfx('combat-block');
       if (e.amount <= 0) removeEffect(u, k);
     }
+    c.dev?.hit(u, amount, o);
     if (amount <= 0) return;
     if (!u.hero) { u.seen = SHOW; if (!(u.trailT > 0)) u.trail = u.hp; u.trailT = TRAIL; }
     if (!(game.mode.safe && u.hero) && !u.spec?.dummy) u.hp -= amount;
@@ -93,10 +95,11 @@ export function makeCombat(c) {
   const targets = (u) => (u.hero ? game.foes : [game.me]).filter((t) => t.hp > 0);
   const api = {
     after: (seconds, f) => { game.timers.push({ t: seconds, f }); },
-    fx: fxApi, look, strike, hurt, heal, damage, addEffect, removeEffect, bolt, zone, targets,
-    aim: (u) => { const p = api.aimPoint(u); return Math.atan2(p.y - u.y, p.x - u.x); },
+    fx: fxApi, look, strike, hurt, heal, damage, addEffect, removeEffect, bolt, zone, targets, sees, reach,
+    allies: (u) => (u.hero ? [game.me] : game.foes).filter((t) => t.hp > 0),
+    aim: (u) => { if (u.act?.aim !== undefined) return u.act.aim; const p = api.aimPoint(u); return Math.atan2(p.y - u.y, p.x - u.x); },
     aimPoint: (u) => (u.hero ? { x: clamp(mouse.x, EDGE, W - EDGE), y: clamp(mouse.y, TOP, BOTTOM) } : { x: game.me.x, y: game.me.y }),
-    inCircle: (u, x, y, r) => targets(u).filter((t) => Math.hypot(t.x - x, t.y - y) < r + t.r * (t.hero ? 0.5 : 1)),
+    inCircle: (u, x, y, r) => targets(u).filter((t) => Math.hypot(t.x - x, t.y - y) < r + t.r * (t.hero ? 0.5 : 1) && sees({ x, y }, t)), // nấp sau vật cản thì không trúng
   };
   const perform = (u, atk, shape, where) => guard(where, () => SHAPES[shape.type](api, u, atk, shape));
 
@@ -108,7 +111,7 @@ export function makeCombat(c) {
       e.left -= dt; e.tick += dt;
       if (e.tick >= 1 - 1e-6) {
         e.tick -= 1;
-        if (e.dps) hurt(u, e.dps, { color: def.color, direct: false });
+        if (e.dps) hurt(u, e.dps, { name: def.name, color: def.color, direct: false });
         if (def.onSecond && u.hp > 0) guard(`${origin('EFFECTS', k)}, ${k}.onSecond`, () => def.onSecond(u, e, api));
         if (u.hp <= 0) return;
       }
@@ -122,9 +125,10 @@ export function makeCombat(c) {
   const rush = (u, dt) => {
     const c = u.charge, s = c.s, x = Math.cos(c.a), y = Math.sin(c.a);
     u.x = clamp(u.x + x * s.speed * dt, EDGE + u.r * 0.5, W - EDGE - u.r * 0.5); u.y = clamp(u.y + y * s.speed * dt, TOP, BOTTOM);
+    const crash = unstick(u, x, y); // đâm thẳng vào vật cản thì dừng, sượt qua thì trượt theo
     if (s.image) image(s.image, u.x, u.y, { color: s.image.includes('.') ? undefined : c.atk.color, angle: c.a + s.turn, from: 90, to: 110, seconds: 0.16, alpha: 0.35 });
     for (const t of api.inCircle(u, u.x, u.y, s.width)) if (!c.hit.has(t)) { c.hit.add(t); strike(u, t, c.atk, c.a + Math.PI / 2, s.push); }
-    if ((c.left -= dt) <= 0) u.charge = null;
+    if ((c.left -= dt) <= 0 || crash) u.charge = null;
   };
 
   /** Một bước của đạn, vùng nổ và hẹn giờ. */
@@ -134,7 +138,8 @@ export function makeCombat(c) {
       b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt; b.age += dt; b.s.rotation += b.o.spin * dt;
       if (b.p.list && (b.s.texture === art.dot || b.p.list.length > 1)) { b.s.texture = b.p.list[Math.floor(b.age * 12) % b.p.list.length]; b.s.scale.set(b.o.size / b.s.texture.width); }
       if (quality().trail && (b.trail += dt) > 0.05) { b.trail = 0; spark(b.x, b.y, b.atk.color, 1, 24, 0.35, 10); }
-      for (const t of targets(b.from)) {
+      if (blockList().some((o) => Math.hypot(Math.max(0, Math.abs(b.x - o.x) - o.half), b.y - o.y) < o.r + b.r * 0.4)) b.life = 0;
+      if (b.life > 0) for (const t of targets(b.from)) {
         if (b.hit.has(t) || t.safe > 0 || Math.hypot(t.x - b.x, t.y - b.y) >= t.r + b.r) continue;
         b.hit.add(t); strike(b.from, t, b.atk, b.angle, b.o.push);
         if (!b.o.pierce) { b.life = 0; break; }
@@ -146,6 +151,7 @@ export function makeCombat(c) {
     // vùng nổ
     for (const z of game.zones) {
       z.t += dt;
+      if (z.follow?.gone) { z.gone = true; z.g.destroy({ children: true }); continue; } // người ra đòn chết thì thôi nổ
       if (z.follow) { z.x = z.follow.x; z.y = z.follow.y; }
       if (z.t >= z.delay) { z.gone = true; z.g.destroy({ children: true }); if (game.me.hp > 0) z.done(z); }
     }
@@ -159,5 +165,5 @@ export function makeCombat(c) {
     for (const z of game.zones) z.g.destroy({ children: true });
     game.bolts = []; game.zones = []; game.timers = [];
   };
-  return { api, perform, factor, stopped, strike, paceOf, tickUnit, rush, stepShots, clearShots, TRAIL, SHOW };
+  return { api, die, perform, factor, stopped, strike, paceOf, tickUnit, rush, stepShots, clearShots, TRAIL, SHOW };
 }

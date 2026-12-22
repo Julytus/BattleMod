@@ -2,12 +2,12 @@
 import { clamp } from './util.js';
 
 export function makeView(c) {
-  const { PIXI, app, art, game, mouse, W, H, VIEW } = c;
+  const { PIXI, app, game, mouse, W, H, VIEW } = c;
   const view = { scale: 1 };
-  const world = new PIXI.Container(), ground = new PIXI.Sprite(art.ground);
-  const marks = new PIXI.Container(), units = new PIXI.Container(), shots = new PIXI.Container(), fx = new PIXI.Container(), texts = new PIXI.Container();
-  units.sortableChildren = true; ground.width = W; ground.height = H;
-  world.addChild(ground, marks, units, shots, fx, texts);
+  const world = new PIXI.Container(), ground = new PIXI.Sprite();
+  const marks = new PIXI.Container(), sky = new PIXI.Container(), units = new PIXI.Container(), shots = new PIXI.Container(), fx = new PIXI.Container(), texts = new PIXI.Container();
+  units.sortableChildren = true;
+  world.addChild(ground, marks, units, sky, shots, fx, texts); // mây che cây đá và quái, chiêu và chữ nằm trên mây
   const hints = new PIXI.Container(); // mũi tên chỉ quái ngoài màn hình
   app.stage.addChild(world, hints);
   const cam = { x: W / 2, y: H / 2 }; // tâm góc nhìn, theo đơn vị sân
@@ -46,5 +46,5 @@ export function makeView(c) {
     });
   };
 
-  return { view, cam, world, marks, units, shots, fx, texts, layout, moveCamera, drawHints, arrows };
+  return { view, cam, world, ground, sky, marks, units, shots, fx, texts, layout, moveCamera, drawHints, arrows };
 }

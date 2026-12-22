@@ -1,4 +1,4 @@
-// Bảng thông tin trong trận: khí huyết, linh lực, ô chiêu, tên quái, đo hiệu năng.
+// Bảng thông tin trong trận: khí huyết, linh lực, ô chiêu, tên quái. perf đo hiệu năng cho bản dev.
 import { clamp, el, hex, fmt } from './util.js';
 
 export function makeHud(c) {
@@ -16,23 +16,26 @@ export function makeHud(c) {
     },
   };
 
+  // --- hình của HUD: CSS dùng qua biến vì địa chỉ hình đổi theo bản ---
+  for (const n of ['thanh_nen', 'thanh_mau', 'thanh_linh_luc', 'dai_chieu', 'o_chieu']) hud.style.setProperty(`--hud-${n}`, `url("${new URL(urlOf(`img/hud/${n}.webp`), location.href)}")`);
+
   // --- bảng thông tin ---
   const meBox = el('div', 'dt-me'), name = el('b', '', hero.ten ?? 'Ngươi');
-  const bar = (color) => { const b = el('div', 'dt-bar'), i = el('i'), s = el('span'); b.style.setProperty('--c', color); b.append(i, s); return { b, set(k, t) { i.style.transform = `scaleX(${clamp(k, 0, 1)})`; if (s.textContent !== t) s.textContent = t; } }; };
-  const hpBar = bar('#8b2a22'), spBar = bar('#2e6b5a'), fxRow = el('div', 'dt-fx');
+  const bar = (cls) => { const b = el('div', `dt-bar ${cls}`), i = el('i'), s = el('span'); b.append(i, s); return { b, set(k, t) { i.style.setProperty('--k', clamp(k, 0, 1)); if (s.textContent !== t) s.textContent = t; } }; };
+  const hpBar = bar('mau'), spBar = bar('linh'), fxRow = el('div', 'dt-fx');
   meBox.append(name, hpBar.b, spBar.b, fxRow);
   const foeBox = el('div', 'dt-foe'), foeName = el('b'), foeHp = el('small', 'dt-foehp');
   foeBox.append(foeName, foeHp);
-  const top = el('div', 'dt-top'), perfText = el('div', 'dt-perf'), pauseBtn = el('button', '', 'Tạm dừng (Esc)');
+  const top = el('div', 'dt-top'), pauseBtn = el('button', '', 'Tạm dừng (Esc)');
   pauseBtn.onclick = () => c.showMenu();
-  top.append(perfText, pauseBtn);
+  top.append(pauseBtn);
   const skillRow = el('div', 'dt-skills');
   const slot = (icon, label, title) => {
     const b = el('div', 'dt-skill'), img = el('img'), i = el('i'); img.src = icon; img.alt = '';
     b.append(img, i, el('small', '', label)); b.title = title; skillRow.append(b);
     return { b, set(k, lack) { i.style.transform = `scaleY(${clamp(k, 0, 1)})`; b.classList.toggle('lack', lack); } };
   };
-  const slots = skills.map((s) => slot(urlOf(s.def.icon), s.label, s.name));
+  const slots = skills.map((s) => slot(urlOf(s.def.icon), s.key === 'mouse' ? 'Chuột' : s.label, s.name));
   const dashSlot = slot(tt.assets.get('skill', 'dang.u_anh') ?? '/img/chieu/dang/u_anh.webp', 'Space', 'Lướt né');
   hud.append(meBox, foeBox, top, skillRow);
   const trainingText = () => {
@@ -54,9 +57,6 @@ export function makeHud(c) {
     const boss = game.foes.length === 1 && game.mode?.foes[0][1] === 1 ? game.foes[0] : null, big = game.chief?.hp > 0;
     foeName.textContent = big ? game.chief.name : boss ? boss.name : game.mode?.training ? trainingText() : game.foes.length ? `Còn ${game.foes.length} quái` : '';
     foeHp.textContent = big ? `${fmt(game.chief.hp)} / ${fmt(game.chief.maxHp)}` : '';
-    const p = perf.read();
-    perfText.textContent = !p.fps ? '' : `${p.fps.toFixed(0)} hình/giây · thấp nhất ${p.low.toFixed(0)}\nTính và vẽ ${p.cpu.toFixed(1)} ms`;
   };
-  perfText.style.whiteSpace = 'pre-line';
   return { perf, drawHud };
 }

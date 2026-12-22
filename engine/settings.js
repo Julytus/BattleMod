@@ -5,7 +5,7 @@ export const QUALITY = {
   high: { name: 'Cao', particles: 1, cap: 1200, trail: true, dpr: 2 },
 };
 const SETTINGS_KEY = 'mod:dau_truong:settings';
-export const settings = { fps: 60, quality: 'mid' };
+export const settings = { fps: 60, quality: 'mid', tier: null }; // tier: bậc thử ở bản dev, null là theo nhân vật, không lưu lại
 try {
   const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? '{}');
   if (s.fps === 30 || s.fps === 60) settings.fps = s.fps;

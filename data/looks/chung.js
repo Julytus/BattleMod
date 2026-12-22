@@ -1,13 +1,16 @@
 // HÌNH VÀ TIẾNG DÙNG CHUNG cho mọi hệ. Hình riêng của một hệ nằm ở data/he/<hệ>/looks.js. Mỗi mục là một công thức, chiêu gọi bằng tên. Đổi ở đây thì mọi chiêu dùng nó đổi theo.
 //
-// at = { x, y, angle, color, size }     size: bán kính hoặc cỡ của đòn
-// fx.image(tên, x, y, { color, angle, from, to, seconds, alpha, frames })   hình hiện ra, phóng từ cỡ from tới to rồi tan
+// at = { x, y, angle, color, size, tier }     size: bán kính hoặc cỡ của đòn. tier: bậc thuần thục 0 tới 4, chỉ có ở chiêu có bảng tiers
+// fx.image(tên, x, y, { color, angle, from, to, seconds, alpha, frames, stretch })   hình hiện ra, phóng từ cỡ from tới to rồi tan
 //      tên: hình của game (bảng "Xem hình có sẵn" trong menu), hoặc file riêng 'img/<hệ>/ten.webp' đặt trong thư mục mod
 //      bỏ color thì giữ màu gốc. frames: số khung nếu hình là dải hoạt ảnh nằm ngang
 // fx.sparks(x, y, color, số hạt, { speed, seconds, size })
 // fx.lightning(từ, tới, { color, width, seconds, sway, branches })   tia sét giật liên tục; sway: độ ngoằn ngoèo
 // fx.beam(hình hoặc [các hình], từ, tới, { height, seconds, bend, color, shade })   kéo một dải hình ngang nối hai điểm
 // fx.flash(x, y, color, cỡ, giây, alpha)   chớp sáng tròn
+// fx.ring(x, y, color, { from, to, seconds, alpha })   vòng sóng nở ra, from và to là bán kính
+// fx.sky(x, color, { power, seconds, size })   vùng mây trên trời quanh x đổi màu, trả về y của đáy mây
+// fx.after(giây, hàm)   vẽ tiếp sau một lúc, để hình có nhịp
 // fx.shake(độ rung 0-10)      fx.sound(tên)      fx.text(x, y, chữ, color, cỡ)
 // Tiếng có sẵn: combat-hit, combat-hit-fire, combat-hit-qi, combat-heal, combat-shield, combat-block,
 //      combat-control, combat-kill, combat-win, combat-lose, breakthrough, teleport, equip, notify

@@ -2,13 +2,13 @@
 export function listenInput(c) {
   const { app, root, game, keys, mouse, view, cam, hooks, undo, close, box, dash, showMenu, resume } = c;
   const onKey = (e) => {
-    if (e.key === 'F9') return; // phím thoát xử lý bên ngoài
+    if (e.key === hooks.key) return; // phím thoát xử lý bên ngoài
     const inMenu = !box.hidden;
     if (inMenu && ['Tab', 'Enter', ' '].includes(e.key)) { e.stopPropagation(); return; }
     e.stopImmediatePropagation(); if (!/^F\d+$/.test(e.key)) e.preventDefault();
     if (e.type === 'keyup') { keys.delete(e.code); return; }
     if (e.repeat) return;
-    if (e.code === 'KeyR') { hooks.reload(); return; }
+    if (c.dev?.key(e.code)) return;
     if (e.key === 'Escape') { if (game.paused) resume(); else if (game.playing) showMenu(); else close(); return; }
     if (inMenu || !game.playing) return;
     keys.add(e.code);

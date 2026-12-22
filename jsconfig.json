@@ -1,1 +1,1 @@
-{ "compilerOptions": { "checkJs": true, "noEmit": true, "target": "es2022", "module": "es2022", "moduleResolution": "bundler", "lib": ["es2022", "dom"] }, "include": ["data", "types.d.ts"] }
+{ "compilerOptions": { "checkJs": true, "noEmit": true, "target": "es2022", "module": "es2022", "moduleResolution": "bundler", "lib": ["es2022", "dom"] }, "include": ["data", "dev/modes.js", "types.d.ts"] }

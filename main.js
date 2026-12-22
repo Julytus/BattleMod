@@ -1,7 +1,11 @@
 // Đấu trường thời gian thực. File này chỉ lo mở sân và nạp lại file; nội dung ở data/, lõi ở engine/. Xem README.md.
-const BASE = new URL('/mods/dau_truong/', location.href).href;
+// Bản dev và bản trong game dùng chung mã. tools/build.mjs xuất bản trong game, chỉ đổi dòng ID này.
+const ID = 'dau_truong_dev';
+const DEV = ID.endsWith('_dev'), KEY = DEV ? 'F10' : 'F9', TITLE = DEV ? 'Đấu trường (dev)' : 'Đấu trường';
+const BASE = new URL(`/mods/${ID}/`, location.href).href;
 const INDEX = 'data/index.js'; // danh sách file nội dung
-const ENGINE = ['shapes', 'check', 'style', 'textures', 'view', 'fx', 'combat', 'units', 'player', 'foes', 'hud', 'menu', 'input', 'arena'].map((n) => `engine/${n}.js`);
+const ENGINE = ['shapes', 'check', 'style', 'textures', 'view', 'block', 'map', 'fx', 'combat', 'units', 'player', 'foes', 'hud', 'menu', 'input', 'arena'].map((n) => `engine/${n}.js`)
+  .concat(DEV ? ['dev/modes.js', 'dev/panel.js'] : []);
 
 const readFile = async (f) => {
   const r = await fetch(BASE + f, { cache: 'no-store' });
@@ -46,10 +50,16 @@ function merge(files, parts) {
   return data;
 }
 
+const loaded = { stamp: null, version: 0, parts: null }; // mã đã nạp. Trình duyệt giữ mãi mọi bản từng nạp, nên chỉ nạp lại khi có file đổi
+
 /** Nạp mọi file bản mới nhất và kiểm tra dữ liệu. Sai thì ném lỗi có tên file. */
-async function load(tt, { files, texts }) {
-  const version = Date.now(), data = merge(files, await Promise.all(files.map((f) => importFile(f, version))));
-  data.version = version;
+async function load(tt, { files, texts, stamp }) {
+  if (stamp !== loaded.stamp) {
+    const version = Date.now(), parts = await Promise.all(files.map((f) => importFile(f, version)));
+    Object.assign(loaded, { stamp, version, parts });
+  }
+  const data = merge(files, loaded.parts);
+  data.version = DEV ? Date.now() : loaded.version; // gắn vào địa chỉ hình: bản dev luôn lấy hình mới, bản trong game dùng lại hình đã tải
   const problems = data.check(data, tt.content);
   if (problems.length) throw new Error(problems.slice(0, 6).join('\n') + (problems.length > 6 ? `\n… và ${problems.length - 6} lỗi nữa` : ''));
   // Hình tải sẵn: tên trong fx.image và mọi file 'img/…' ở các file looks. Bỏ qua chú thích.
@@ -59,15 +69,16 @@ async function load(tt, { files, texts }) {
 }
 
 (window.tuTienMods ??= []).push({
-  id: 'dau_truong',
+  id: ID,
   ready(tt, mod) {
     const style = document.head.appendChild(document.createElement('style'));
-    let busy = false, known = '', timer;
-    const current = () => document.querySelector('.dt');
+    let busy = false, known = '', timer, lastRead;
+    const anyOpen = () => document.querySelector('.dt'); // có thể là sân của bản kia
+    const current = () => document.querySelector(`.dt[data-mod=${ID}]`);
     const fail = (e) => {
-      console.error('[dau_truong]', e);
+      console.error(`[${ID}]`, e);
       const root = current();
-      if (root?.notice) root.notice(e.message); else tt.ui.toast(`Đấu trường: ${e.message}`);
+      if (root?.notice) root.notice(e.message); else tt.ui.toast(`${TITLE}: ${e.message}`);
     };
 
     /** Mở sân, hoặc mở lại với file mới và giữ chế độ đang chơi. Lỗi thì sân cũ vẫn chạy tiếp. */
@@ -75,14 +86,15 @@ async function load(tt, { files, texts }) {
       if (busy) return;
       busy = true;
       try {
-        const read = await readAll();
+        const read = !DEV && lastRead ? lastRead : lastRead = await readAll(); // bản trong game: file không đổi trong lúc chơi nên chỉ đọc một lần
         known = read.stamp;
         const data = await load(tt, read), old = current(), startMode = old?.arena?.playing ? old.arena.mode : undefined;
         old?.close();
-        style.textContent = data.CSS;
-        await data.openArena(tt, BASE, data, { startMode, reload: open, onClosed: () => clearInterval(timer) });
+        style.textContent = data.CSS + (data.DEV_CSS ?? '');
+        data.beforeOpen?.(data);
+        await data.openArena(tt, BASE, data, { id: ID, key: KEY, startMode, reload: open, onClosed: () => clearInterval(timer) });
         clearInterval(timer);
-        timer = setInterval(watch, 1000);
+        if (DEV) timer = setInterval(watch, 1000);
       } catch (e) { fail(e); } finally { busy = false; }
     };
     /** Ở Bãi tập: lưu file là nạp lại. Chế độ khác không theo dõi để khỏi ngắt trận. */
@@ -95,16 +107,17 @@ async function load(tt, { files, texts }) {
     const toggle = () => {
       const root = current();
       if (root) { root.close(); return; }
+      if (anyOpen()) return;
       const { run } = tt.state();
       if (!run || run.ketThuc) { tt.ui.toast('Vào một kiếp trước đã.'); return; }
       open();
     };
 
-    mod.ui.addPanel({ id: 'main', title: 'Đấu trường', mount(box) {
-      box.append(mod.ui.kit.button({ text: 'Vào đấu trường (F9)', kind: 'flat', block: true, onClick: toggle }));
+    mod.ui.addPanel({ id: 'main', title: TITLE, mount(box) {
+      box.append(mod.ui.kit.button({ text: `Vào ${TITLE.toLowerCase()} (${KEY})`, kind: 'flat', block: true, onClick: toggle }));
     } });
     window.addEventListener('keydown', (e) => {
-      if (e.key !== 'F9' || e.repeat) return;
+      if (e.key !== KEY || e.repeat) return;
       e.preventDefault();
       toggle();
     }, true);

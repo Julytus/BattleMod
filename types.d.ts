@@ -11,35 +11,49 @@ export interface Api {
   after(seconds: number, f: () => void): void;
   heal(u: Unit, amount: number): void;
   targets(u: Unit): Unit[];
+  allies(u: Unit): Unit[];
   inCircle(u: Unit, x: number, y: number, r: number): Unit[];
+  /** Giữa hai điểm có thông không. pad: bề ngang của thứ đi qua. */
+  sees(a: Point, b: Point, pad?: number): boolean;
+  /** Đi từ (x, y) theo góc được bao xa thì chạm vật cản, nhiều nhất là long. */
+  reach(x: number, y: number, angle: number, long: number, pad?: number): number;
   fx: Fx;
 }
 export interface Point { x: number; y: number }
 export interface Fx {
-  image(name: string, x: number, y: number, o?: { color?: number; angle?: number; from?: number; to?: number; seconds?: number; alpha?: number; frames?: number }): void;
+  image(name: string, x: number, y: number, o?: { color?: number; angle?: number; from?: number; to?: number; seconds?: number; alpha?: number; frames?: number; stretch?: number }): void;
   sparks(x: number, y: number, color: number, count: number, o?: { speed?: number; seconds?: number; size?: number }): void;
   lightning(from: Point, to: Point, o?: { color?: number; width?: number; seconds?: number; sway?: number; branches?: number }): void;
   beam(names: string | string[], from: Point, to: Point, o?: { height?: number; seconds?: number; bend?: number; color?: number; shade?: number; shadeAlpha?: number; pinch?: number }): void;
   flash(x: number, y: number, color: number, size?: number, seconds?: number, alpha?: number): void;
+  /** Vòng sóng nở ra. from, to: bán kính. */
+  ring(x: number, y: number, color: number, o?: { from?: number; to?: number; seconds?: number; alpha?: number }): void;
+  /** Vẽ tiếp sau một lúc. */
+  after(seconds: number, f: () => void): void;
+  /** Vùng mây trên trời quanh x đổi màu một lúc. Trả về y của đáy mây. Kiểu mây do map chọn; trời quang thì trả về mép trên màn hình. */
+  sky(x: number, color: number, o?: { power?: number; seconds?: number; size?: number }): number;
   shake(power: number): void;
   sound(id: string): void;
   text(x: number, y: number, text: string, color: number, size?: number): void;
 }
-export type Look = (fx: Fx, at: { x: number; y: number; angle: number; color: number; size: number; from: Point; to: Point }) => void;
+export type Look = (fx: Fx, at: { x: number; y: number; angle: number; color: number; size: number; from: Point; to: Point; tier?: number }) => void;
 export type Shape =
   | { type: 'arc'; range: number; angle: number; push?: number; lunge?: number }
   | { type: 'bolt'; image: string; speed: number; size: number; turn?: number; radius?: number; seconds?: number; spin?: number; count?: number; spread?: number; pierce?: boolean; push?: number; frames?: number }
   | { type: 'charge'; speed: number; seconds: number; width: number; image?: string; turn?: number; push?: number; safe?: boolean }
   | { type: 'blast'; at: 'self' | 'aim'; radius: number; delay: number; push?: number }
-  | { type: 'chain'; range: number; bounces: number; reach: number; falloff?: number; aimWidth?: number; gap?: number; push?: number }
-  | { type: 'buff'; effect: string; seconds: number; ratio?: number };
+  | { type: 'chain'; range: number; bounces: number; reach: number; falloff?: number; aimWidth?: number; gap?: number; push?: number; burst?: number; burstPower?: number; burstDelay?: number }
+  | { type: 'buff'; effect: string; seconds: number; ratio?: number; part?: number }
+  | { type: 'rally'; radius: number; heal?: number; effect?: string; seconds?: number; ratio?: number };
 export interface Attack {
   shape: Shape | { type: string; [k: string]: unknown };
-  look?: { cast?: string | Look; hit?: string | Look; boom?: string | Look; link?: string | Look };
+  look?: { cast?: string | Look; hit?: string | Look; boom?: string | Look; link?: string | Look; gather?: string | Look };
   power?: number; pace?: number; stun?: number;
 }
-export interface Skill extends Attack { item?: string; name?: string; icon: string; color: number; cooldown: number; cost: number; effects?: AppliedEffect[] }
-export interface FoeAttack extends Attack { power: number; windup: number; every: number; range?: number; hold?: number; color: number | 'element'; effects?: AppliedEffect[] | 'element' }
+/** Một bậc thuần thục: scale nhân uy lực, các trường khác đè lên trường cùng tên của chiêu. */
+export interface Tier { scale?: number; shape?: Record<string, unknown>; look?: Attack['look']; stun?: number; effects?: AppliedEffect[] }
+export interface Skill extends Attack { /** true: hình đã làm thật. Bỏ trống: đang dùng hình tạm. */ done?: boolean; mastery?: string; tiers?: Tier[]; item?: string; name?: string; icon: string; color: number; cooldown: number; cost: number; effects?: AppliedEffect[] }
+export interface FoeAttack extends Attack { power: number; windup: number; every: number; range?: number; hold?: number; lock?: boolean; dies?: boolean; color: number | 'element'; effects?: AppliedEffect[] | 'element' }
 export interface Foe { height: number; radius: number; speed: number; keep?: number; boss?: boolean; parts?: number; dummy?: boolean; attacks: FoeAttack[] }
 export interface Effect {
   name: string; color: number; tint?: number; max?: number; dot?: boolean; stops?: boolean; immune?: number; absorb?: boolean; ring?: boolean;
@@ -47,5 +61,14 @@ export interface Effect {
   onApply?(u: Unit, e: EffectState, api: Api): void; onSecond?(u: Unit, e: EffectState, api: Api): void;
   onFull?(u: Unit, e: EffectState, api: Api): void; onEnd?(u: Unit, e: EffectState, api: Api): void;
 }
-export interface Rules { barSeconds?: number; arena?: { width: number; height: number; view: number }; turn: number; tempo: number; spiritTurns: number; walk: number[]; dash: { time: number; speed: number; safe: number; every: number[] } }
-export interface Mode { name: string; note: string; foes: [string, number][]; rank: 'lau_la' | 'thuong' | 'tinh_anh' | 'boss'; hp: number; damage: number; safe?: boolean; training?: boolean }
+export interface Sky { name: string; images: string[]; width: [number, number]; gap: number; depth: number; alpha: number; speed: number; tint?: number }
+export interface ArenaMap {
+  name: string; sky?: string; paper?: string; grass?: boolean; scale?: number;
+  when?: { diaHinh?: string[]; quocGia?: string[]; phe?: string[]; tocYeu?: string[] };
+  floor?: { images: string[]; size?: number; alpha?: number }; flat?: { images: string[]; count?: number };
+  /** Vật cản: tên hình → phần bề ngang chắn đường, hoặc [phần chắn, độ lệch của gốc cây so với giữa hình]. */
+  solid?: Record<string, number | [number, number]>;
+  edge?: { images: string[]; gap?: number }; inner?: { images: string[]; count?: number };
+}
+export interface Rules { map: string; barSeconds?: number; arena?: { width: number; height: number; view: number }; turn: number; tempo: number; spiritTurns: number; walk: number[]; dash: { time: number; speed: number; safe: number; every: number[] } }
+export interface Mode { map?: string; name: string; note: string; foes: [string, number][]; mix?: { count: number; from: string[] }; rank: 'lau_la' | 'thuong' | 'tinh_anh' | 'boss'; hp: number; damage: number; tough?: number; hits?: number; safe?: boolean; training?: boolean }

@@ -5,6 +5,7 @@ const HE = ['kim', 'tho', 'hoa', 'loi', 'bang'];
 
 export const FILES = [
   'data/rules.js',
+  'data/maps.js',
   'data/loadout.js',
   'data/foes.js',
   'data/effects/hai.js',

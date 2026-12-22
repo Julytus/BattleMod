@@ -1,4 +1,4 @@
-// Chiêu hệ Thổ. Cách ghi từng trường: xem README.md.
+// Chiêu hệ Thổ. Cách ghi từng trường: xem docs/SUA_MOD.md.
 
 /** @type {Record<string, import('../../../types').Skill>} */
 export const SKILLS = {

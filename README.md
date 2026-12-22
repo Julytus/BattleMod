@@ -1,89 +1,89 @@
 # Đấu trường
 
-Mod sân đấu thời gian thực cho Myriad Fates / Vạn Kiếp Tu Tiên (thử trên bản 0.3.3).
+Mod thêm một sân đấu thời gian thực vào **Myriad Fates / Vạn Kiếp Tu Tiên**: tự chạy, tự né, ngắm chiêu bằng chuột, đánh bằng chính nhân vật bạn đang chơi. Thử trên bản game 0.3.3.
 
-## Cài
+![Map Thành trấn](docs/thanh_tran.webp)
 
-Thư mục phải mang đúng tên `dau_truong` và nằm trong `mods/` của game:
+## Mod tác động gì lên game
+
+**Thêm vào game**
+
+- Một nút trong bảng Mod và một phím tắt (F9, bản dev là F10) để mở sân đấu. Phải đang ở trong một kiếp.
+- Một màn hình đấu phủ lên trên bản đồ, có ba chế độ: Một quái, Bầy quái, Thủ lĩnh.
+
+**Đọc từ game, không sửa**
+
+| Mod đọc | Để làm gì |
+|---|---|
+| Chỉ số nhân vật | Khí huyết, sát thương, linh lực, tốc độ của bạn trong sân |
+| Độ thuần thục công pháp | Bậc của chiêu. Hiện chỉ Tử Lôi Chỉ đổi theo bậc, tính theo Kinh Lôi Chỉ |
+| Công pháp có sẵn | Tên và hiệu ứng của các chiêu còn lại |
+| Quái cùng cảnh giới | Chỉ số quái, sau đó kéo về mức vừa sức |
+| Nơi đang đứng trên bản đồ | Chọn map và màu mây |
+
+**Không đụng tới**
+
+- Kiếp đang chơi. Thắng không có thưởng, thua không mất gì. Đã so dữ liệu của kiếp trước và sau một trận thắng, một trận thua: giống hệt nhau.
+- Trận đánh theo lượt của game. Đấu trường là chỗ chơi riêng, không thay trận thật.
+- File gốc của game. Gỡ mod chỉ cần tắt hoặc xóa thư mục.
+
+**Trong lúc sân đang mở**
+
+- Bản đồ của game ngừng vẽ, đóng sân thì vẽ tiếp.
+- Phím tắt của game bị chặn để khỏi bấm nhầm.
+- Đồng hồ giờ chơi của game vẫn chạy.
+
+Mod chỉ lưu một thứ trên máy: mức hiệu ứng và số hình mỗi giây bạn chọn.
+
+## Map
+
+Vào sân ở đâu thì gặp map ở đó. Đá, cột và gốc cây lớn chặn được cả người, quái lẫn chiêu nên có thể dùng để nấp.
+
+| | |
+|---|---|
+| ![Tuyết nguyên](docs/tuyet_nguyen.webp)<br>**Tuyết nguyên** | ![Hoang mạc](docs/hoang_mac.webp)<br>**Hoang mạc** |
+| ![Yêu vực](docs/yeu_vuc.webp)<br>**Yêu vực** | ![Di tích](docs/di_tich.webp)<br>**Di tích** |
+| ![Ven nước](docs/ven_nuoc.webp)<br>**Ven nước** | ![Thành trấn](docs/thanh_tran.webp)<br>**Thành trấn** |
+
+Còn ba map nữa: **Rừng trúc**, **Núi đá**, **Đồng hoang**. Cùng một địa danh thì cây đá luôn nằm y chỗ cũ.
+
+## Điều khiển và chiêu
+
+**WASD** hoặc phím mũi tên để chạy, **Space** lướt né, **Esc** tạm dừng.
+
+| Phím | Chiêu | Hồi | Tác dụng |
+|---|---|---|---|
+| Chuột trái | Tử Lôi Chỉ | 0,55 giây | Sét tím, bậc càng cao nảy càng nhiều quái |
+| 1 | Hàn Giao Tiễn | 1,5 giây | Bắn tên băng, đẩy lùi |
+| 2 | Thiết Kỵ Xung Trận | 5 giây | Lao thẳng, trúng cả hàng |
+| 3 | Phần Thiên Liệt Diễm | 10 giây | Nổ lửa quanh mình |
+| 4 | Kim Cang Hộ Thể | 10 giây | Khiên đỡ sát thương |
+| 5 | Lôi Võng Phược Quần | 10 giây | Lưới sét tại chỗ con trỏ |
+
+Bộ chiêu này cố định, chưa lấy theo công pháp nhân vật đang mang. Riêng Tử Lôi Chỉ có hình làm xong, năm chiêu kia còn dùng hình tạm.
+
+## Cài đặt
+
+Cần Git và Node.js. Mở cửa sổ lệnh ở thư mục game:
 
 ```
 mkdir git
-git clone --separate-git-dir=git/dau_truong.git https://github.com/Julytus/BattleMod.git mods/dau_truong
+git clone --separate-git-dir=git/dau_truong.git https://github.com/Julytus/BattleMod.git mods/dau_truong_dev
+node mods/dau_truong_dev/tools/build.mjs
 ```
 
-Chạy hai lệnh ở thư mục game. `--separate-git-dir` để kho git nằm ngoài `mods/`, vì game nạp mọi file trong thư mục mod, kể cả `.git`. Không dùng git thì tải ZIP, giải nén rồi đổi tên thư mục thành `dau_truong`.
+Vào game, mở **Cấu hình → Mods**, bật **Đấu trường**, bấm **Tải lại**, vào một kiếp rồi bấm **F9**.
 
-Mở game, vào **Cấu hình → Mods**, bật **Đấu trường**, bấm **Tải lại**. Vào một kiếp rồi bấm **F9**.
+- Thư mục phải mang đúng tên `dau_truong_dev`, và kho git phải nằm ngoài `mods/` như lệnh trên, vì game nạp mọi file trong thư mục mod.
+- Đừng nén mod thành zip, game sẽ không đọc được các file con.
 
-# Cách sửa chiêu và hiệu ứng
+## Muốn sửa mod
 
-Mở thư mục này bằng VS Code để có gợi ý khi gõ. Trong game bấm **F9**, chọn **Bãi tập**, rồi sửa file và lưu: sân tự nạp lại sau khoảng một giây. Ở chế độ khác thì bấm **R**. Gõ sai thì lỗi hiện ở góc trái dưới, sân cũ vẫn chạy.
+Kho này là **bản dev** (F10), có thêm bảng chi tiết, bãi tập và tự nạp lại khi lưu file. Lệnh `node tools/build.mjs` xuất nó thành **bản chơi** ở `mods/dau_truong` (F9) và ghi đè toàn bộ thư mục đó, nên chỉ sửa ở bản dev.
 
-## Muốn đổi gì thì sửa ở đâu
+- [docs/SUA_MOD.md](docs/SUA_MOD.md): thêm chiêu, quái, map, hiệu ứng; bảng dev; cân bằng
+- [CLAUDE.md](CLAUDE.md): cấu trúc mã và cách thử
 
-| Muốn đổi | File |
-|---|---|
-| Phím nào ra chiêu nào | `data/loadout.js` |
-| Chiêu: uy lực, hồi chiêu, tầm, cách ra đòn | `data/he/<hệ>/skills.js` |
-| Hình và tiếng riêng của một hệ | `data/he/<hệ>/looks.js` |
-| Hình và tiếng dùng chung, của quái | `data/looks/chung.js`, `data/looks/quai.js` |
-| Hiệu ứng hại, khống chế, có lợi | `data/effects/hai.js`, `khong_che.js`, `ho_tro.js` |
-| Quái và đòn của quái | `data/foes.js` |
-| Cỡ sân (`arena`), độ dài trận, tốc độ chạy, lướt né, chế độ chơi | `data/rules.js` |
-| Kiểu ra đòn hoàn toàn mới | `engine/shapes.js` |
+## Nguồn hình
 
-## Thêm một hệ
-
-1. Tạo thư mục `data/he/moc/`, chép `skills.js` và `looks.js` từ `data/he/kim/` sang rồi thay nội dung.
-2. Thêm `'moc'` vào `HE` trong `data/index.js`.
-3. Hình riêng để ở `img/moc/`.
-
-Tên hệ: `kim moc thuy hoa tho loi bang phong am vo_sac`. Mã chiêu không được trùng giữa các hệ; trùng thì sân báo lỗi.
-
-## Thêm một chiêu
-
-Trong `data/he/<hệ>/skills.js`, thêm vào `SKILLS` rồi gán phím trong `data/loadout.js`:
-
-```js
-bang_vu: {
-  name: 'Băng Vũ', icon: 'bang', color: 0x2f7fa8, cooldown: 4, cost: 0.3, power: 0.9,
-  shape: { type: 'bolt', image: 'ten', turn: 45, count: 5, spread: 50, speed: 700, size: 50 },
-  effects: [{ kind: 'chill', seconds: 6, ratio: 0.1, chance: 0.8 }],
-  look: { cast: 'whoosh', hit: 'hit' },
-},
-```
-
-| `shape.type` | Cách ra đòn |
-|---|---|
-| `arc` | chém quạt trước mặt |
-| `bolt` | đạn bay; `count` và `spread` để bắn chùm, `pierce: true` để xuyên |
-| `charge` | lao thẳng |
-| `blast` | nổ vùng, quanh mình (`self`) hoặc tại chuột (`aim`) |
-| `chain` | tia giật trúng ngay rồi nảy sang con khác; `bounces` là số lần nảy |
-| `buff` | tự ban hiệu ứng cho mình |
-
-`turn` xoay hình cho đúng hướng bay: hình vẽ chĩa sang phải thì 0, chĩa lên góc phải thì 45.
-
-## Thêm một hiệu ứng
-
-Trong `data/effects/hai.js`. Ví dụ hút máu người dính mỗi giây:
-
-```js
-phe_huyet: {
-  name: 'Phệ huyết', color: 0x7a1f4a,
-  onSecond(u, e, api) { api.hurt(u, 10, { color: 0x7a1f4a, direct: false }); if (e.from) api.heal(e.from, 10); },
-},
-```
-
-Rồi ghi `{ kind: 'phe_huyet', seconds: 5, chance: 1 }` vào `effects` của chiêu.
-
-## Dùng hình riêng
-
-Đặt file vào `img/<hệ>/` rồi ghi `'img/<hệ>/ten.webp'` ở chỗ tên hình. Hình đạn riêng giữ màu gốc; ở `fx.image` thì bỏ `color` để giữ màu gốc. Hoạt ảnh nhiều khung: xếp các khung thành một hàng ngang rồi ghi `frames: 8`.
-
-Tên hình có sẵn: menu của sân, nút **Xem hình có sẵn**.
-
-## Lưu ý
-
-- Mod chỉ đọc chỉ số nhân vật, không ghi vào kiếp và không khóa Tỉ thí. Nếu sau này đổi luật trận thật thì cả hai điều này không còn đúng.
-- Mod phải để dạng thư mục, nén thành zip thì không nạp được các file con.
+Ghi đầy đủ ở [img/CREDITS.md](img/CREDITS.md). Hình map, mây và một phần tia sét trích từ game khác, **chưa có giấy phép**: đừng lấy dùng lại. Hình thanh chiêu của HOANTDZ chỉ được dùng trong game, không được phát tán riêng.

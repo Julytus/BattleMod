@@ -2,8 +2,10 @@
 import { EDGE, TOP, clamp, rand } from './util.js';
 
 export async function makeFoes(c) {
-  const { tt, core, content, hero, load, game, origin, perform, factor, stopped, strike, paceOf, tickUnit, rush, makeUnit, W, BOTTOM } = c;
-  const { FOES, ELEMENTS } = c.data;
+  const { PIXI, tt, core, content, hero, load, game, origin, marks, api, die, perform, factor, stopped, strike, paceOf, tickUnit, rush, makeUnit, unstick, sees, reach, steer, freeSpot, feet, W, BOTTOM } = c;
+  const DIRECT = { arc: () => 0, bolt: (f, s) => (s.radius ?? 13) * 0.4, charge: feet, chain: () => 0 }; // đòn phải thấy người chơi mới ra được, kèm bề ngang của đòn
+  const LOCK = 0.35; // giây trước khi ra đòn thì chốt hướng
+  const { FOES, ELEMENTS, RULES, BALANCE } = c.data;
 
   // Quái cùng cảnh giới, mỗi hình một con
   const realm = hero.canhGioi, seen = new Set(), pool = [];
@@ -16,29 +18,56 @@ export async function makeFoes(c) {
   if (!pool.length) for (const def of content.enemies.values()) { const url = tt.assets.get('enemy', def.id); if (url && pool.length < 6) pool.push({ def, url }); }
   if (!pool.length) throw new Error('Không tìm thấy quái cùng cảnh giới');
   pool.sort(() => Math.random() - 0.5);
-  const cast = pool.slice(0, 6);
-  await Promise.all(cast.map(async (c) => { c.tex = await load(c.url); }));
+  let cast = pool.slice(0, 8);
+  await Promise.all(cast.map(async (c) => { c.tex = await load(c.url).catch(() => null); }));
+  cast = cast.filter((c) => c.tex); // hình tải hỏng thì bỏ con đó
+  if (!cast.length) throw new Error('Không tải được hình quái nào. Có mod đang thay hình quái bằng ảnh trên mạng, hãy kiểm tra mạng.');
 
   const elementOf = (def) => ELEMENTS.find((e) => !e.he.length || e.he.some((h) => def.he?.includes(h))) ?? ELEMENTS.at(-1);
   /** Đòn của quái, thay 'element' bằng màu, hình, hiệu ứng theo hệ. */
-  const foeAttack = (a, el) => ({
-    ...a, shape: a.shape.image === 'element' ? { ...a.shape, image: el.image } : a.shape,
-    atk: { power: a.power, pace: a.pace ?? paceOf(a.every), stun: a.stun, color: a.color === 'element' ? el.color : a.color, effects: a.effects === 'element' ? el.effects : a.effects, look: a.look },
+  const foeAttack = (a, el, name) => ({
+    ...a, aims: a.shape.type === 'charge' || !!a.lock, shape: a.shape.image === 'element' ? { ...a.shape, image: el.image } : a.shape,
+    atk: { name, power: a.power, pace: a.pace ?? paceOf(a.every), stun: a.stun, color: a.color === 'element' ? el.color : a.color, effects: a.effects === 'element' ? el.effects : a.effects, look: a.look },
   });
+  /** Kéo số của game về mốc của chế độ, để cảnh giới nào cũng vừa sức. Trả về số nhân. */
+  const settle = (raw, goal) => (goal && raw > 0 && Number.isFinite(raw) ? (goal / raw) ** BALANCE.pull : 1);
+  const strength = (st) => {
+    const { me, mode } = game, guard = Math.min(0.4, st.guard ?? 0);
+    const maxHp = st.maxHp * mode.hp, power = st.spellPower * mode.damage;
+    return {
+      guard,
+      maxHp: Math.max(1, maxHp * settle(maxHp / (me.power * RULES.tempo * (1 - guard)), mode.tough)),
+      power: power / settle(me.maxHp / (power * RULES.tempo * (1 - clamp(me.guard, 0, 0.9))), mode.hits),
+    };
+  };
+  // Trong một trận mỗi loại quái một hình, để nhìn hình mà đoán đòn
+  let faces = new Map();
+  const faceOf = (kind) => {
+    if (!faces.has(kind)) faces.set(kind, cast[faces.size % cast.length]);
+    return faces.get(kind);
+  };
+  /** Thả đội hình của chế độ đang chơi. */
+  const spawnMode = () => {
+    const { foes, mix } = game.mode;
+    faces = new Map(); cast.sort(() => Math.random() - 0.5);
+    for (const [kind, n] of foes) spawn(kind, n);
+    if (mix) for (const kind of [...mix.from].sort(() => Math.random() - 0.5).slice(0, mix.count)) spawn(kind, 1);
+  };
   const spawn = (kind, n) => {
     const spec = FOES[kind];
     for (let i = 0; i < n; i++) {
-      const c = cast[Math.floor(Math.random() * cast.length)];
-      const st = core.enemySheet(c.def, content, game.mode.rank);
+      const c = faceOf(kind);
+      const st = strength(core.enemySheet(c.def, content, game.mode.rank));
       const f = makeUnit(c.tex, spec.height, {
-        kind, spec, bar: !spec.boss && !spec.dummy, boss: !!spec.boss, name: c.def.ten, r: spec.radius, maxHp: st.maxHp * game.mode.hp, hp: st.maxHp * game.mode.hp,
-        power: st.spellPower * game.mode.damage, guard: Math.min(0.4, st.guard ?? 0), run: spec.speed * rand(0.9, 1.1), moves: spec.attacks.map((a) => foeAttack(a, elementOf(c.def))), turn: 0, next: rand(0.8, 2.2),
+        kind, spec, bar: !spec.boss && !spec.dummy, boss: !!spec.boss, name: c.def.ten, r: spec.radius, maxHp: st.maxHp, hp: st.maxHp,
+        power: st.power, guard: st.guard, run: spec.speed * rand(0.9, 1.1), moves: spec.attacks.map((a, k) => foeAttack(a, elementOf(c.def), `${c.def.ten}, đòn ${k + 1}`)), turn: 0, next: rand(0.8, 2.2),
       });
       const a = rand(0, 6.283), far = rand(440, 640 + n * 12); // vòng quanh người chơi, đông thì tản rộng hơn
       f.x = clamp(game.me.x + Math.cos(a) * far, EDGE + 40, W - EDGE - 40);
       f.y = clamp(game.me.y + Math.sin(a) * far * 0.75, TOP + 20, BOTTOM - 20);
       if (f.boss) { f.x = game.me.x; f.y = Math.max(TOP + 60, game.me.y - 250); }
       if (spec.dummy) { f.x = game.me.x + (i - (n - 1) / 2) * 190; f.y = Math.max(TOP + 20, game.me.y - 255); }
+      if (!spec.dummy) Object.assign(f, freeSpot(f.x, f.y));
       if (f.boss) game.chief = f;
       game.foes.push(f);
     }
@@ -60,13 +89,15 @@ export async function makeFoes(c) {
       const move = f.moves[f.turn % f.moves.length];
       if (f.act) { // lấy đà, ra đòn, rồi đứng yên nếu có hold
         f.act.t -= dt;
-        if (f.act.t <= 0 && !f.act.done) { f.act.done = true; f.act.t = f.act.all = move.hold ?? 0; perform(f, move.atk, move.shape, `${origin('FOES', f.kind)}, ${f.kind}, đòn ${f.turn % f.moves.length + 1}`); }
+        if (move.aims && !f.act.done && (f.act.aim === undefined || f.act.t > LOCK)) f.act.aim = Math.atan2(dy, dx);
+        if (f.act.t <= 0 && !f.act.done) { f.act.done = true; f.act.t = f.act.all = move.hold ?? 0; perform(f, move.atk, move.shape, `${origin('FOES', f.kind)}, ${f.kind}, đòn ${f.turn % f.moves.length + 1}`); if (move.dies) api.after((move.shape.delay ?? 0) + 0.02, () => { if (f.hp > 0) { f.hp = 0; die(f); } }); }
         if (f.act && f.act.done && f.act.t <= 0) { f.act = null; f.turn++; f.next = move.every * rand(0.85, 1.2); }
         continue;
       }
-      if (move && f.next <= 0 && d < (move.range ?? 9999) + f.r * 0.3 && me.hp > 0) { f.act = { t: move.windup, all: move.windup }; continue; }
-      const keep = f.spec.keep, want = keep ? (d > (move?.range ?? keep * 1.5) * 0.85 ? 1 : d < keep ? -1 : 0) : d > f.r + me.r + 8 ? 1 : 0;
-      if (want) { const v = f.run * factor(f, 'speed'); f.x += dx / d * want * v * dt; f.y += dy / d * want * v * dt; f.moving = true; f.lean = dx / d * want; }
+      const need = DIRECT[move?.shape.type], clear = !need || sees(f, me, need(f, move.shape)); // bị vật cản che thì chạy tới chỗ thấy được đã
+      if (move && f.next <= 0 && d < (move.range ?? 9999) + f.r * 0.3 && me.hp > 0 && clear) { f.act = { t: move.windup, all: move.windup }; continue; }
+      const keep = f.spec.keep, want = keep ? (!clear ? 1 : d > (move?.range ?? keep * 1.5) * 0.85 ? 1 : d < keep ? -1 : 0) : d > f.r + me.r + 8 ? 1 : 0;
+      if (want) { const v = f.run * factor(f, 'speed'); const [x, y] = want > 0 ? steer(f) : [-dx / d, -dy / d]; f.x += x * v * dt; f.y += y * v * dt; f.moving = true; f.lean = x; }
     }
     for (let i = 0; i < game.foes.length; i++) for (let j = i + 1; j < game.foes.length; j++) { // không chồng lên nhau
       const a = game.foes[i], b = game.foes[j], dx = b.x - a.x, dy = b.y - a.y, min = (a.r + b.r) * 0.9, q = dx * dx + dy * dy;
@@ -80,6 +111,28 @@ export async function makeFoes(c) {
       const m = Math.min(min - d, 420 * dt);
       me.x = clamp(me.x + dx / d * m, EDGE, W - EDGE); me.y = clamp(me.y + dy / d * m, TOP, BOTTOM);
     }
+    for (const f of game.foes) if (f.hp > 0) unstick(f);
+    unstick(me);
   };
-  return { spawn, stepFoes };
+  /** Vạch và quạt báo hướng của đòn sắp ra. */
+  const aims = new PIXI.Graphics(); marks.addChild(aims);
+  let drawn = false;
+  const drawAims = () => {
+    if (drawn) aims.clear();
+    drawn = false;
+    for (const f of game.foes) {
+      const a = f.act?.aim, move = f.moves[f.turn % f.moves.length];
+      if (a === undefined || f.act.done || f.hp <= 0 || stopped(f)) continue;
+      const s = move.shape, color = move.atk.color, k = 1 - f.act.t / f.act.all, x = Math.cos(a), y = Math.sin(a), look = f.act.t <= LOCK ? 0.26 : 0.13;
+      if (s.type === 'charge') {
+        const w = s.width, long = reach(f.x, f.y, a, s.speed * s.seconds, feet(f)) + w, bar = (l) => [f.x - y * w, f.y + x * w, f.x - y * w + x * l, f.y + x * w + y * l, f.x + y * w + x * l, f.y - x * w + y * l, f.x + y * w, f.y - x * w];
+        aims.poly(bar(long)).fill({ color, alpha: 0.1 }).poly(bar(long * k)).fill({ color, alpha: look });
+      } else if (s.type === 'arc') {
+        const half = s.angle * Math.PI / 360, fan = (r) => aims.moveTo(f.x, f.y).arc(f.x, f.y, r, a - half, a + half).lineTo(f.x, f.y);
+        fan(s.range).fill({ color, alpha: 0.1 }); fan(s.range * k).fill({ color, alpha: look });
+      } else continue;
+      drawn = true;
+    }
+  };
+  return { spawnMode, stepFoes, drawAims };
 }

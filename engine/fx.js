@@ -5,8 +5,8 @@ import { rand } from './util.js';
 export function makeFx(c) {
   const { PIXI, art, picture, game, quality, guard, sfx, origin, fx, texts } = c;
   const { LOOKS } = c.data;
-  let sparks = [], floats = [], swings = [], arcs = [];
-  const free = { bolt: [], spark: [], text: [], swing: [], arc: [], beam: [] };
+  let sparks = [], floats = [], swings = [], arcs = [], waits = [];
+  const free = { bolt: [], spark: [], text: [], swing: [], ring: [], arc: [], beam: [] };
   const take = (kind, make) => { const s = free[kind].pop() ?? make(); s.visible = true; return s; };
   const give = (kind, s) => { s.visible = false; free[kind].push(s); };
 
@@ -20,13 +20,14 @@ export function makeFx(c) {
       sparks.push({ s, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, life: life * rand(0.6, 1.2), size: size * rand(0.6, 1.3) });
     }
   };
-  /** Hình hiện ra rồi tan. from, to: cỡ theo đơn vị sân. */
-  const image = (name, x, y, { color, angle = 0, from = 60, to = from * 1.6, seconds = 0.3, alpha = 0.9, frames = 1 } = {}) => {
+  /** Hình hiện ra rồi tan. from, to: bề ngang theo đơn vị sân. stretch: kéo dài theo chiều dọc mấy lần. */
+  const image = (name, x, y, { color, angle = 0, from = 60, to = from * 1.6, seconds = 0.3, alpha = 0.9, frames = 1, stretch = 1 } = {}) => {
     const p = picture(name, color !== undefined, frames);
     if (!p.list) return; // hình đang tải, lần sau mới hiện
     const s = take('swing', () => { const n = new PIXI.Sprite(); n.anchor.set(0.5); fx.addChild(n); return n; });
     s.texture = p.list[0]; s.tint = color ?? 0xffffff; s.rotation = angle; s.position.set(x, y); s.alpha = 0;
-    swings.push({ s, list: p.list, from: from / p.list[0].width, to: to / p.list[0].width, t: 0, life: seconds, alpha });
+    swings.push({ s, list: p.list, from: from / p.list[0].width, to: to / p.list[0].width, t: 0, life: seconds, alpha, stretch });
+    fx.addChild(s); // hình lấy lại từ kho phải nằm trên hình có trước
   };
   /** Đường gấp khúc của tia sét: chia đôi nhiều lần, mỗi lần lệch ngang ít hơn. */
   const jagged = (x1, y1, x2, y2, sway) => {
@@ -112,6 +113,14 @@ export function makeFx(c) {
     s.texture = art.dot; s.tint = color; s.rotation = 0; s.position.set(x, y); s.alpha = 0;
     swings.push({ s, list: [art.dot], from: size * 0.5 / 32, to: size / 32, t: 0, life: seconds, alpha });
   };
+  /** Vòng sóng nở ra rồi tan. from, to: bán kính theo đơn vị sân. */
+  const ring = (x, y, color, { from = 20, to = 100, seconds = 0.35, alpha = 0.7 } = {}) => {
+    const s = take('ring', () => { const n = new PIXI.Graphics(); n.circle(0, 0, 100).stroke({ color: 0xffffff, width: 5 }); fx.addChild(n); return n; });
+    s.tint = color; s.position.set(x, y); s.alpha = 0;
+    swings.push({ s, kind: 'ring', list: [], from: from / 100, to: to / 100, t: 0, life: seconds, alpha });
+  };
+  /** Vẽ tiếp sau một lúc, để hình có nhịp. Chỉ dùng cho hình; luật trận dùng api.after. */
+  const after = (seconds, f) => { waits.push({ t: seconds, f }); };
   const float = (x, y, text, color, size = 22) => {
     if (floats.length > 70) return;
     const s = take('text', () => {
@@ -123,15 +132,20 @@ export function makeFx(c) {
   };
 
   const fxApi = {
-    image, beam, lightning, flash, text: float,
+    image, beam, lightning, flash, ring, after, text: float, sky: c.lightSky,
     sparks: (x, y, color, n, o = {}) => spark(x, y, color, n, o.speed, o.seconds, o.size),
     shake: (n) => { game.shake = Math.max(game.shake, Math.min(10, n)); },
     sound: (id) => sfx(id),
   };
   const show = (look, at) => { const f = typeof look === 'function' ? look : LOOKS[look]; if (f) guard(typeof look === 'string' ? `${origin('LOOKS', look)}, ${look}` : 'hàm look trong chiêu', () => f(fxApi, at)); };
-  const look = (atk, when, at) => { if (atk.look?.[when]) show(atk.look[when], { color: atk.color, ...at }); };
+  const look = (atk, when, at) => { if (atk.look?.[when]) show(atk.look[when], { color: atk.color, tier: atk.tier, ...at }); };
 
   const drawFx = (dt) => {
+    if (waits.length) {
+      const due = waits.filter((w) => (w.t -= dt) <= 0);
+      waits = waits.filter((w) => w.t > 0);
+      for (const w of due) guard('fx.after trong hàm look', w.f);
+    }
     for (const p of sparks) {
       p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.94; p.vy *= 0.94;
       const k = 1 - p.t / p.life;
@@ -141,9 +155,9 @@ export function makeFx(c) {
     sparks = sparks.filter((p) => !p.dead);
     for (const w of swings) {
       w.t += dt; const k = w.t / w.life;
-      if (k >= 1) { w.dead = true; give('swing', w.s); continue; }
+      if (k >= 1) { w.dead = true; give(w.kind ?? 'swing', w.s); continue; }
       if (w.list.length > 1) w.s.texture = w.list[Math.floor(k * w.list.length)];
-      w.s.scale.set(w.from + (w.to - w.from) * (1 - (1 - k) ** 2)); w.s.alpha = w.alpha * (1 - k * k);
+      const size = w.from + (w.to - w.from) * (1 - (1 - k) ** 2); w.s.scale.set(size, size * (w.stretch ?? 1)); w.s.alpha = w.alpha * (1 - k * k);
     }
     swings = swings.filter((w) => !w.dead);
     for (const w of arcs) {
@@ -162,10 +176,10 @@ export function makeFx(c) {
   };
   const clearFx = () => {
     for (const s of sparks) give('spark', s.s);
-    for (const s of swings) give('swing', s.s);
+    for (const s of swings) give(s.kind ?? 'swing', s.s);
     for (const t of floats) give('text', t.s);
     for (const w of arcs) dropArc(w);
-    sparks = []; swings = []; floats = []; arcs = [];
+    sparks = []; swings = []; floats = []; arcs = []; waits = [];
   };
   return { take, give, spark, image, float, fxApi, show, look, drawFx, clearFx, sparkCount: () => sparks.length };
 }

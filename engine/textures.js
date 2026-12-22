@@ -1,9 +1,10 @@
-// Hình: tải hình của game và hình riêng, vẽ sẵn nền giấy và nét cọ.
-import { EDGE, TOP, rand } from './util.js';
+// Hình: tải hình của game và hình riêng, vẽ sẵn nét cọ.
+import { rand } from './util.js';
 
 /** Tải hình của game thành texture riêng. ink: đổi mực đen thành trắng để nhuộm màu theo hệ được. */
 async function loadTexture(PIXI, url, ink) {
   const img = new Image();
+  img.crossOrigin = 'anonymous'; // mod khác có thể thay bằng ảnh trên mạng, thiếu dòng này thì WebGL từ chối và sân sập
   img.src = url;
   await img.decode();
   const c = document.createElement('canvas');
@@ -37,47 +38,9 @@ function brushTexture(PIXI, w, h) {
   const { source } = PIXI.Texture.from(c, true);
   return [new PIXI.Texture({ source, frame: new PIXI.Rectangle(0, 0, cut, h) }), new PIXI.Texture({ source, frame: new PIXI.Rectangle(cut, 0, w - cut, h) })];
 }
-/** Nền giấy của sân. Vẽ nhỏ hơn cỡ thật khi sân lớn để nhẹ bộ nhớ, sprite kéo ra lại. */
-function groundTexture(PIXI, W, H, BOTTOM) {
-  const k = Math.min(1, 2400 / Math.max(W, H)), c = document.createElement('canvas');
-  c.width = Math.round(W * k); c.height = Math.round(H * k);
-  const g = c.getContext('2d'), area = W * H / 1.12e6, cx = W / 2, cy = (TOP + BOTTOM) / 2;
-  g.scale(c.width / W, c.height / H);
-  g.fillStyle = '#efe6cf'; g.fillRect(0, 0, W, H);
-  for (let i = 0; i < Math.min(500, 90 * area); i++) { // vệt mực loang rất nhạt
-    const x = rand(0, W), y = rand(0, H), r = rand(30, 190), a = g.createRadialGradient(x, y, 0, x, y, r);
-    a.addColorStop(0, `rgba(96,84,60,${rand(0.015, 0.05)})`); a.addColorStop(1, 'rgba(96,84,60,0)');
-    g.fillStyle = a; g.fillRect(x - r, y - r, r * 2, r * 2);
-  }
-  g.lineCap = 'round';
-  const inside = () => [rand(EDGE, W - EDGE), rand(TOP, BOTTOM)];
-  for (let i = 0; i < Math.min(300, 16 * area); i++) { // bụi cỏ nét mực, làm mốc để thấy mình đang di chuyển
-    const [x, y] = inside(), n = 3 + Math.floor(rand(0, 4));
-    g.strokeStyle = `rgba(43,43,43,${rand(0.12, 0.24)})`;
-    for (let j = 0; j < n; j++) {
-      const lean = (j - (n - 1) / 2) * 5 + rand(-3, 3), h = rand(9, 22);
-      g.lineWidth = rand(1, 2.2); g.beginPath(); g.moveTo(x + j * 3, y); g.quadraticCurveTo(x + j * 3 + lean * 0.3, y - h * 0.6, x + j * 3 + lean, y - h); g.stroke();
-    }
-  }
-  for (let i = 0; i < Math.min(160, 7 * area); i++) { // sỏi
-    const [x, y] = inside(), r = rand(4, 12);
-    g.fillStyle = `rgba(60,54,42,${rand(0.08, 0.16)})`; g.beginPath(); g.ellipse(x, y, r, r * 0.55, rand(-0.3, 0.3), 0, 6.283); g.fill();
-  }
-  const R = Math.min(W * 0.17, (BOTTOM - TOP) * 0.4);
-  for (let i = 0; i < 14; i++) { // vòng tròn thư pháp giữa sân
-    g.strokeStyle = `rgba(43,43,43,${rand(0.02, 0.05)})`; g.lineWidth = rand(2, 9);
-    g.beginPath(); g.arc(cx + rand(-4, 4), cy + rand(-4, 4), R + rand(-12, 12), rand(-0.4, 0.1), rand(5.2, 5.9)); g.stroke();
-  }
-  for (let i = 0; i < 5; i++) { // viền sân
-    g.strokeStyle = `rgba(43,43,43,${0.1 + i * 0.05})`; g.lineWidth = rand(1, 5);
-    g.strokeRect(EDGE - 22 + rand(-3, 3), TOP - 34 + rand(-3, 3), W - 2 * EDGE + 44, BOTTOM - TOP + 68);
-  }
-  return PIXI.Texture.from(c, true);
-}
-
 /** Kho hình của một lần mở sân. picture(tên, nhuộm, số khung) tải khi cần rồi giữ lại. */
 export async function makeArt(c) {
-  const { PIXI, tt, base, data, game, undo, notice, W, H, BOTTOM } = c;
+  const { PIXI, tt, base, data, game, undo, notice } = c;
   const { SKILLS, FOES, ELEMENTS } = data;
   const own = [];
   undo.push(() => own.forEach((t) => t.destroy(true)));
@@ -104,10 +67,18 @@ export async function makeArt(c) {
   art.dot = keep(dotTexture(PIXI));
   art.brush = brushTexture(PIXI, 128, 18); art.bigBrush = brushTexture(PIXI, 640, 44);
   own.push(art.brush[0], art.bigBrush[0]);
-  art.ground = keep(groundTexture(PIXI, W, H, BOTTOM));
-  art.hero = keep(await loadTexture(PIXI, tt.assets.get('portrait', 'tu_si.kiem') ?? '/img/dich/tu-si/kiem.webp', false));
+  const HERO = '/img/dich/tu-si/kiem.webp';
+  art.hero = keep(await loadTexture(PIXI, tt.assets.get('portrait', 'tu_si.kiem') ?? HERO, false).catch(() => loadTexture(PIXI, HERO, false)));
   return {
     art, picture, urlOf,
+    /** Bỏ các hình giữ màu gốc không dùng nữa. Cần lại thì picture tự tải lại. */
+    release(names) {
+      for (const n of new Set(names)) {
+        const key = `${n}|false|1`, t = bank.get(key)?.list?.[0];
+        bank.delete(key);
+        if (t) { own.splice(own.indexOf(t), 1); t.destroy(true); }
+      }
+    },
     load: async (url) => keep(await loadTexture(PIXI, url, false)),
     async preload() {  
       // Hình của chiêu và đạn: tải sẵn cho lần đánh đầu khỏi thiếu hình
