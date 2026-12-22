@@ -1,0 +1,34 @@
+// HÌNH VÀ TIẾNG DÙNG CHUNG cho mọi hệ. Hình riêng của một hệ nằm ở data/he/<hệ>/looks.js. Mỗi mục là một công thức, chiêu gọi bằng tên. Đổi ở đây thì mọi chiêu dùng nó đổi theo.
+//
+// at = { x, y, angle, color, size }     size: bán kính hoặc cỡ của đòn
+// fx.image(tên, x, y, { color, angle, from, to, seconds, alpha, frames })   hình hiện ra, phóng từ cỡ from tới to rồi tan
+//      tên: hình của game (bảng "Xem hình có sẵn" trong menu), hoặc file riêng 'img/<hệ>/ten.webp' đặt trong thư mục mod
+//      bỏ color thì giữ màu gốc. frames: số khung nếu hình là dải hoạt ảnh nằm ngang
+// fx.sparks(x, y, color, số hạt, { speed, seconds, size })
+// fx.lightning(từ, tới, { color, width, seconds, sway, branches })   tia sét giật liên tục; sway: độ ngoằn ngoèo
+// fx.beam(hình hoặc [các hình], từ, tới, { height, seconds, bend, color, shade })   kéo một dải hình ngang nối hai điểm
+// fx.flash(x, y, color, cỡ, giây, alpha)   chớp sáng tròn
+// fx.shake(độ rung 0-10)      fx.sound(tên)      fx.text(x, y, chữ, color, cỡ)
+// Tiếng có sẵn: combat-hit, combat-hit-fire, combat-hit-qi, combat-heal, combat-shield, combat-block,
+//      combat-control, combat-kill, combat-win, combat-lose, breakthrough, teleport, equip, notify
+
+const PAPER_GREY = 0x6b6558, INK = 0x2b2b2b;
+
+/** @type {Record<string, import('../../types').Look>} */
+export const LOOKS = {
+  slash(fx, at) {
+    const flip = Math.random() < 0.5 ? Math.PI : 0;
+    fx.image('chem_1', at.x + Math.cos(at.angle) * 58, at.y + Math.sin(at.angle) * 58, { color: at.color, angle: at.angle + flip, from: 70, to: 125, seconds: 0.18 });
+  },
+  whoosh(fx) { fx.sound('combat-hit-qi'); },
+  hit(fx, at) { fx.sparks(at.x, at.y, at.color, 6, { speed: 150, seconds: 0.35 }); fx.sound('combat-hit'); },
+  heavy_hit(fx, at) { fx.sparks(at.x, at.y, at.color, 14, { speed: 220 }); fx.shake(4); fx.sound('combat-hit'); },
+  shield_up(fx, at) { fx.image('khien', at.x, at.y, { color: at.color, from: 60, to: 190, seconds: 0.45 }); fx.sound('combat-shield'); },
+  // Hai mục dưới do lõi gọi, giữ nguyên tên
+  dash(fx, at) { fx.sparks(at.x, at.y + 40, PAPER_GREY, 10, { speed: 120, seconds: 0.4 }); },
+  death(fx, at) {
+    fx.sparks(at.x, at.y, INK, 26, { speed: 220, seconds: 0.7, size: 14 });
+    fx.image('no', at.x, at.y, { color: INK, from: 40, to: at.size * 1.2, seconds: 0.35, alpha: 0.5 });
+    fx.sound('combat-kill');
+  },
+};

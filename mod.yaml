@@ -1,0 +1,10 @@
+id: dau_truong
+name: Đấu trường (bản thử)
+version: 0.7.0
+api_version: 1
+author: JulytusChu
+description: |
+  Sân đấu thử kiểu hành động: tự di chuyển, lướt né, ngắm chiêu bằng chuột. Chỉ số lấy từ nhân vật đang chơi.
+  Mở bằng phím F9 hoặc nút Mod góc phải dưới. Không thay trận đánh theo lượt, không ghi gì vào kiếp đang chơi.
+  Thử trên bản 0.3.3.
+script: main.js

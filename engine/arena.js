@@ -1,0 +1,143 @@
+// Mở sân và vòng lặp. File này chỉ ghép các phần lại; luật, hình, bảng thông tin nằm ở các file bên cạnh.
+import { QUALITY, settings } from './settings.js';
+import { el } from './util.js';
+
+const STEP = 1 / 60;
+
+/** data: mọi thứ export từ data/ và engine/. hooks: { onClosed, reload, startMode } */
+export async function openArena(tt, base, data, hooks) {
+  const { RULES, MODES } = data;
+  const { width: W, height: H, view: VIEW } = { width: 3000, height: 1800, view: 950, ...RULES.arena };
+  const PIXI = tt.pixi, core = tt.core.index, content = tt.content;
+  const hero = tt.state().run.nhanVat, sheet = core.playerSheet(hero, content);
+  const audio = tt.src['services/audio'], lastSound = {};
+  const sfx = (id, gap = 70) => {
+    const now = performance.now();
+    if (now - (lastSound[id] ?? 0) < gap) return;
+    lastSound[id] = now;
+    try { audio?.playSfx?.(id); } catch { /* bản game khác: bỏ tiếng */ }
+  };
+
+  // --- khung giao diện ---
+  const root = el('div', 'dt'), hud = el('div', 'dt-hud');
+  root.append(hud);
+  document.body.append(root);
+  document.activeElement?.blur?.();
+
+  // Báo lỗi dữ liệu ngay trên sân, không làm dừng trận
+  const note = el('div', 'dt-note'); note.hidden = true; root.append(note);
+  let noteTimer;
+  const notice = (text) => { note.textContent = text; note.hidden = false; clearTimeout(noteTimer); noteTimer = setTimeout(() => { note.hidden = true; }, 12000); };
+  root.notice = notice;
+  const guard = (what, f) => { try { return f(); } catch (e) { console.error('[dau_truong]', what, e); notice(`Lỗi ở ${what}: ${e.message}`); return undefined; } };
+
+  /** Trạng thái trận, mọi phần cùng đọc và ghi. */
+  const game = { closed: false, mode: null, playing: false, paused: false, time: 0, acc: 0, shake: 0, me: undefined, foes: [], bolts: [], zones: [], timers: [], chief: null };
+
+  const undo = []; // việc dọn khi đóng, chạy ngược
+  const close = () => {
+    if (game.closed) return;
+    game.closed = true;
+    for (const f of undo.reverse()) try { f(); } catch (e) { console.error('[dau_truong] dọn', e); }
+    root.remove();
+    hooks.onClosed();
+  };
+  root.close = close;
+
+  try {
+    // Dừng vẽ bản đồ trong lúc đấu
+    const mapTicker = tt.map?.app?.ticker;
+    if (mapTicker?.started) { mapTicker.stop(); undo.push(() => mapTicker.start()); }
+
+    const app = new PIXI.Application();
+    const quality = () => QUALITY[settings.quality];
+    const resolution = () => Math.min(window.devicePixelRatio || 1, quality().dpr);
+    await app.init({ preference: 'webgl', resizeTo: root, backgroundAlpha: 0, antialias: false, resolution: resolution(), autoDensity: true, autoStart: false });
+    undo.push(() => app.destroy({ removeView: true }, { children: true }));
+    root.prepend(app.canvas);
+
+    // --- ghép các phần ---
+    // c là túi đồ chung. Mỗi phần nhận c, trả về những thứ phần sau cần. Phần dưới dùng được đồ của phần trên.
+    const c = {
+      tt, base, data, hooks, PIXI, core, content, hero, sheet, app, root, hud, undo, close, game, quality, resolution, sfx, notice, guard,
+      origin: data.origin, W, H, VIEW, BOTTOM: H - 96, keys: new Set(), mouse: { x: W / 2, y: H / 2, down: false },
+    };
+    const add = (part) => {
+      for (const k in part) if (k in c) throw new Error(`engine: tên "${k}" bị trùng giữa hai phần`);
+      Object.assign(c, part);
+    };
+    add(await data.makeArt(c));
+    if (game.closed) return;
+    add(data.makeView(c));
+    add(data.makeFx(c));
+    add(data.makeCombat(c));
+    add(data.makeUnits(c));
+    add(data.makePlayer(c));
+    add(await data.makeFoes(c));
+    await c.preload();
+    if (game.closed) return;
+    add(data.makeHud(c));
+    add(data.makeMenu(c));
+
+    // --- một trận ---
+    const clearField = () => {
+      for (const f of game.foes) if (!f.gone) f.node.destroy({ children: true });
+      game.foes = [];
+      c.clearShots(); c.clearFx();
+    };
+    const start = (id) => {
+      clearField(); game.chief = null; c.keys.clear(); c.mouse.down = false;
+      game.mode = MODES[id]; game.mode.id = id; game.time = 0; game.shake = 0;
+      c.resetHero();
+      for (const [kind, n] of game.mode.foes) c.spawn(kind, n);
+      c.box.hidden = true; game.paused = false; game.playing = true; c.perf.reset();
+      root.focus?.();
+    };
+    add({ start });
+    data.listenInput(c);
+
+    /** Một bước tính, cố định 1/60 giây. */
+    const step = (dt) => {
+      game.time += dt;
+      c.stepHero(dt); c.stepFoes(dt); c.stepShots(dt);
+      game.foes = game.foes.filter((f) => !f.gone);
+      if (game.playing && game.me.hp <= 0) c.finish(false);
+      else if (game.playing && !game.foes.length && !game.mode.training) c.finish(true);
+    };
+    const draw = (dt) => {
+      c.drawUnits(dt);
+      for (const b of game.bolts) b.s.position.set(b.x, b.y);
+      for (const z of game.zones) { z.g.position.set(z.x, z.y); z.inner.scale.set(Math.max(0.01, Math.min(1, z.t / z.delay))); }
+      c.drawFx(dt);
+      const shake = game.shake = Math.max(0, game.shake - dt * 30), jolt = () => (Math.random() * 2 - 1) * shake * c.view.scale;
+      c.moveCamera(1 - Math.exp(-9 * dt)); c.drawHints();
+      if (shake) { c.world.x += jolt(); c.world.y += jolt(); }
+    };
+
+    // --- vòng lặp ---
+    app.ticker.maxFPS = settings.fps;
+    app.ticker.add((ticker) => {
+      try {
+        const t0 = performance.now(), dt = Math.min(0.1, ticker.elapsedMS / 1000);
+        if (!game.paused && game.me) {
+          if (game.playing) { game.acc += dt; let n = 0; while (game.acc >= STEP - 1e-4 && n++ < 6 && game.playing) { step(STEP); game.acc -= STEP; } if (n >= 6) game.acc = 0; }
+          draw(dt); c.drawHud(dt);
+        }
+        app.renderer.render(app.stage);
+        if (game.playing && !game.paused) c.perf.add(ticker.elapsedMS, performance.now() - t0);
+      } catch (e) { console.error('[dau_truong]', e); tt.ui.toast('Đấu trường gặp lỗi nên đã đóng.'); close(); }
+    });
+    app.ticker.remove(app.render, app); // tự vẽ trong vòng lặp để đo được
+    c.resetHero(); c.drawHud(1);
+    if (hooks.startMode && MODES[hooks.startMode]) start(hooks.startMode); else c.home();
+    app.ticker.start();
+    // Cửa để thử tự động từ ngoài, xem CLAUDE.md
+    root.arena = {
+      size: { W, H }, cam: c.cam, mouse: c.mouse, keys: c.keys, perf: c.perf, api: c.api, skills: c.skills, start, useSkill: c.useSkill, dash: c.dash,
+      get scale() { return c.view.scale; }, get arrows() { return c.arrows.filter((g) => g.visible).length; },
+      get me() { return game.me; }, get foes() { return game.foes; }, get time() { return game.time; }, get playing() { return game.playing; },
+      get mode() { return game.mode?.id; }, get paused() { return game.paused; },
+      get counts() { return { bolts: game.bolts.length, sparks: c.sparkCount(), zones: game.zones.length }; },
+    };
+  } catch (e) { close(); throw e; }
+}

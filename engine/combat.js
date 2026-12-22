@@ -1,0 +1,163 @@
+// Luật đánh: hiệu ứng trạng thái, sát thương, đạn, vùng nổ. Người chơi và quái dùng chung.
+import { EDGE, TOP, clamp, rand, fmt } from './util.js';
+
+export function makeCombat(c) {
+  const { PIXI, art, picture, game, mouse, quality, guard, notice, sfx, origin, marks, shots, take, give, spark, image, float, fxApi, show, look, W, H, BOTTOM } = c;
+  const { RULES, EFFECTS, STUN_SECONDS, SHAPES } = c.data;
+  const TRAIL = 0.9, SHOW = RULES.barSeconds ?? 3; // giây: vệt máu vừa mất, thời gian hiện thanh sau khi trúng đòn
+  const paceOf = (cd) => Math.min(1, cd / RULES.turn);
+
+  /** Nhân dồn một hệ số (taken, dealt, speed) của mọi hiệu ứng đang dính. */
+  const factor = (u, name) => {
+    let v = 1;
+    for (const k in u.effects) { const f = EFFECTS[k][name]; if (f) v *= guard(`${origin('EFFECTS', k)}, ${k}.${name}`, () => f(u.effects[k])) ?? 1; }
+    return Math.max(0, v);
+  };
+  const stopped = (u) => { for (const k in u.effects) if (EFFECTS[k].stops) return true; return false; };
+  const removeEffect = (u, kind) => {
+    const e = u.effects[kind];
+    if (!e) return;
+    delete u.effects[kind];
+    if (EFFECTS[kind].onEnd) guard(`${origin('EFFECTS', kind)}, ${kind}.onEnd`, () => EFFECTS[kind].onEnd(u, e, api));
+  };
+  const addEffect = (u, o, from) => {
+    const def = EFFECTS[o.kind];
+    if (!def) { notice(`Hiệu ứng "${o.kind}" không có trong data/effects.`); return false; }
+    if (u.hp <= 0 || (def.stops && u.immune > 0)) return false;
+    const e = u.effects[o.kind] ?? (u.effects[o.kind] = { left: 0, stacks: 0, ratio: 0, amount: 0, dps: 0, tick: 0 });
+    e.left = o.seconds; e.ratio = o.ratio ?? 0; e.from = from;
+    const before = e.stacks, max = def.max ?? 1;
+    e.stacks = Math.min(max, e.stacks + 1);
+    if (def.absorb) { e.amount = Math.max(e.amount, o.amount ?? 0); e.full = e.amount; }
+    if (def.dot) e.dps = Math.max(e.dps, e.ratio * (o.base ?? from?.power ?? 0) * RULES.tempo / RULES.turn);
+    if (def.stops) { u.immune = o.seconds + (def.immune ?? 0); u.act = null; u.charge = null; sfx('combat-control', 200); }
+    if (!def.absorb) float(u.x, u.y - u.height * 0.36, def.name, def.color, def.stops ? 20 : 17);
+    if (def.onApply) guard(`${origin('EFFECTS', o.kind)}, ${o.kind}.onApply`, () => def.onApply(u, e, api));
+    if (def.onFull && e.stacks >= max && before < max) guard(`${origin('EFFECTS', o.kind)}, ${o.kind}.onFull`, () => def.onFull(u, e, api));
+    return true;
+  };
+  const hurt = (u, amount, { color = 0x2b2b2b, direct = true } = {}) => {
+    if (u.hp <= 0) return;
+    if (direct) {
+      if (u.safe > 0) { if (u.hero) float(u.x, u.y - 60, 'Né', 0x2e6b5a, 20); return; }
+      amount *= (1 - clamp(u.guard, 0, 0.9)) * factor(u, 'taken') * rand(0.92, 1.08);
+    }
+    for (const k in u.effects) {
+      if (!EFFECTS[k].absorb) continue;
+      const e = u.effects[k], eat = Math.min(e.amount, amount);
+      e.amount -= eat; amount -= eat;
+      if (eat && direct) sfx('combat-block');
+      if (e.amount <= 0) removeEffect(u, k);
+    }
+    if (amount <= 0) return;
+    if (!u.hero) { u.seen = SHOW; if (!(u.trailT > 0)) u.trail = u.hp; u.trailT = TRAIL; }
+    if (!(game.mode.safe && u.hero) && !u.spec?.dummy) u.hp -= amount;
+    if (u.spec?.dummy) u.taken = (u.taken ?? 0) + amount;
+    if (direct) u.flash = 0.12;
+    float(u.x, u.y - (u.bar ? u.height * 0.64 + 12 : u.height * 0.3), fmt(Math.max(1, amount)), u.hero ? 0x9b1c1c : color, u.hero ? 24 : 21);
+    if (u.hero && direct) { game.shake = Math.min(10, game.shake + 5); sfx('combat-hit'); }
+    if (u.hp <= 0) die(u);
+  };
+  const heal = (u, amount) => { if (u.hp <= 0) return; u.hp = Math.min(u.maxHp, u.hp + amount); float(u.x, u.y - u.height * 0.3, `+${fmt(amount)}`, 0x2e6b5a, 21); sfx('combat-heal', 200); };
+  const damage = (from, atk) => atk.power * from.power * RULES.tempo * atk.pace * factor(from, 'dealt');
+  /** Một đòn trúng: hình lúc trúng, sát thương, hiệu ứng kèm, choáng, đẩy lùi. */
+  const strike = (from, to, atk, angle = 0, shove = 0) => {
+    if (to.safe > 0) { hurt(to, 0, atk); return; }
+    look(atk, 'hit', { x: to.x, y: to.y, angle, size: to.r });
+    hurt(to, damage(from, atk), atk);
+    for (const e of atk.effects ?? []) if (Math.random() < e.chance * atk.pace) addEffect(to, { ...e, base: atk.power * from.power }, from);
+    if (atk.stun && Math.random() < atk.stun) addEffect(to, { kind: 'stun', seconds: STUN_SECONDS }, from);
+    if (shove) push(to, Math.cos(angle), Math.sin(angle), shove);
+  };
+  const die = (u) => {
+    show('death', { x: u.x, y: u.y, angle: 0, color: 0x2b2b2b, size: u.height });
+    if (!u.hero) { u.node.destroy({ children: true }); u.gone = true; }
+  };
+  const push = (u, dx, dy, f) => { if (!u.boss && u.hp > 0) { u.vx += dx * f; u.vy += dy * f; } };
+
+  const bolt = (from, atk, angle, s) => {
+    const own = s.image.includes('.'), p = picture(s.image, !own, s.frames ?? 1); // hình riêng giữ màu gốc
+    const n = take('bolt', () => { const q = new PIXI.Sprite(); q.anchor.set(0.5); shots.addChild(q); return q; });
+    n.texture = p.list?.[0] ?? art.dot; n.tint = own ? 0xffffff : atk.color; n.rotation = angle + s.turn; n.scale.set(s.size / n.texture.width);
+    game.bolts.push({ s: n, p, o: s, x: from.x + Math.cos(angle) * from.r, y: from.y + Math.sin(angle) * from.r, vx: Math.cos(angle) * s.speed, vy: Math.sin(angle) * s.speed, angle, r: s.radius ?? 13, atk, from, life: s.seconds ?? 1.6, age: 0, trail: 0, hit: new Set() });
+  };
+  /** Vùng nổ có báo trước. done(z) chạy khi hết thời gian báo. */
+  const zone = (x, y, r, delay, color, done, follow) => {
+    const g = new PIXI.Container(), edge = new PIXI.Graphics();
+    edge.circle(0, 0, r).fill({ color, alpha: 0.1 }).stroke({ color, width: 3, alpha: 0.7 });
+    const inner = new PIXI.Graphics(); inner.circle(0, 0, r).fill({ color, alpha: 0.18 }); inner.scale.set(0.01);
+    g.addChild(edge, inner); g.position.set(x, y); marks.addChild(g);
+    game.zones.push({ g, inner, x, y, r, t: 0, delay, done, follow });
+  };
+
+  const targets = (u) => (u.hero ? game.foes : [game.me]).filter((t) => t.hp > 0);
+  const api = {
+    after: (seconds, f) => { game.timers.push({ t: seconds, f }); },
+    fx: fxApi, look, strike, hurt, heal, damage, addEffect, removeEffect, bolt, zone, targets,
+    aim: (u) => { const p = api.aimPoint(u); return Math.atan2(p.y - u.y, p.x - u.x); },
+    aimPoint: (u) => (u.hero ? { x: clamp(mouse.x, EDGE, W - EDGE), y: clamp(mouse.y, TOP, BOTTOM) } : { x: game.me.x, y: game.me.y }),
+    inCircle: (u, x, y, r) => targets(u).filter((t) => Math.hypot(t.x - x, t.y - y) < r + t.r * (t.hero ? 0.5 : 1)),
+  };
+  const perform = (u, atk, shape, where) => guard(where, () => SHAPES[shape.type](api, u, atk, shape));
+
+  const tickUnit = (u, dt) => {
+    u.immune = Math.max(0, u.immune - dt); u.flash = Math.max(0, u.flash - dt); u.safe = Math.max(0, u.safe - dt);
+    for (const k in u.effects) {
+      const e = u.effects[k], def = EFFECTS[k];
+      if (!e) continue; // vừa bị gỡ trong vòng này
+      e.left -= dt; e.tick += dt;
+      if (e.tick >= 1 - 1e-6) {
+        e.tick -= 1;
+        if (e.dps) hurt(u, e.dps, { color: def.color, direct: false });
+        if (def.onSecond && u.hp > 0) guard(`${origin('EFFECTS', k)}, ${k}.onSecond`, () => def.onSecond(u, e, api));
+        if (u.hp <= 0) return;
+      }
+      if (e.left <= 1e-6) removeEffect(u, k);
+    }
+    u.x = clamp(u.x + u.vx * dt, EDGE + u.r * 0.6, W - EDGE - u.r * 0.6);
+    u.y = clamp(u.y + u.vy * dt, TOP + u.r * 0.6, BOTTOM - u.r * 0.6);
+    const drag = Math.exp(-9 * dt); u.vx *= drag; u.vy *= drag;
+  };
+  /** Đang lao: dùng chung cho người chơi và quái. */
+  const rush = (u, dt) => {
+    const c = u.charge, s = c.s, x = Math.cos(c.a), y = Math.sin(c.a);
+    u.x = clamp(u.x + x * s.speed * dt, EDGE + u.r * 0.5, W - EDGE - u.r * 0.5); u.y = clamp(u.y + y * s.speed * dt, TOP, BOTTOM);
+    if (s.image) image(s.image, u.x, u.y, { color: s.image.includes('.') ? undefined : c.atk.color, angle: c.a + s.turn, from: 90, to: 110, seconds: 0.16, alpha: 0.35 });
+    for (const t of api.inCircle(u, u.x, u.y, s.width)) if (!c.hit.has(t)) { c.hit.add(t); strike(u, t, c.atk, c.a + Math.PI / 2, s.push); }
+    if ((c.left -= dt) <= 0) u.charge = null;
+  };
+
+  /** Một bước của đạn, vùng nổ và hẹn giờ. */
+  const stepShots = (dt) => {
+    // đạn
+    for (const b of game.bolts) {
+      b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt; b.age += dt; b.s.rotation += b.o.spin * dt;
+      if (b.p.list && (b.s.texture === art.dot || b.p.list.length > 1)) { b.s.texture = b.p.list[Math.floor(b.age * 12) % b.p.list.length]; b.s.scale.set(b.o.size / b.s.texture.width); }
+      if (quality().trail && (b.trail += dt) > 0.05) { b.trail = 0; spark(b.x, b.y, b.atk.color, 1, 24, 0.35, 10); }
+      for (const t of targets(b.from)) {
+        if (b.hit.has(t) || t.safe > 0 || Math.hypot(t.x - b.x, t.y - b.y) >= t.r + b.r) continue;
+        b.hit.add(t); strike(b.from, t, b.atk, b.angle, b.o.push);
+        if (!b.o.pierce) { b.life = 0; break; }
+      }
+      if (b.x < 20 || b.y < 20 || b.x > W - 20 || b.y > H - 20) b.life = 0;
+      if (b.life <= 0) { spark(b.x, b.y, b.atk.color, 6, 130, 0.3); give('bolt', b.s); }
+    }
+    game.bolts = game.bolts.filter((b) => b.life > 0);
+    // vùng nổ
+    for (const z of game.zones) {
+      z.t += dt;
+      if (z.follow) { z.x = z.follow.x; z.y = z.follow.y; }
+      if (z.t >= z.delay) { z.gone = true; z.g.destroy({ children: true }); if (game.me.hp > 0) z.done(z); }
+    }
+    game.zones = game.zones.filter((z) => !z.gone);
+    const due = game.timers.filter((t) => (t.t -= dt) <= 0);
+    game.timers = game.timers.filter((t) => t.t > 0);
+    for (const t of due) t.f();
+  };
+  const clearShots = () => {
+    for (const b of game.bolts) give('bolt', b.s);
+    for (const z of game.zones) z.g.destroy({ children: true });
+    game.bolts = []; game.zones = []; game.timers = [];
+  };
+  return { api, perform, factor, stopped, strike, paceOf, tickUnit, rush, stepShots, clearShots, TRAIL, SHOW };
+}

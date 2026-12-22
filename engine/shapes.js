@@ -1,0 +1,90 @@
+// CÁCH RA ĐÒN, dùng chung cho người chơi và quái. Thêm kiểu mới: thêm một hàm vào SHAPES rồi gọi bằng shape.type.
+// Mỗi hàm nhận (api, u, atk, s): u người ra đòn, atk đòn đã tính sẵn, s mục shape trong data.
+// api: aim(u) góc ngắm, aimPoint(u), targets(u), inCircle(u, x, y, r), strike(u, mục tiêu, atk, góc, push), bolt(…), zone(…), look(…)
+
+const rad = (deg) => (deg ?? 0) * Math.PI / 180;
+
+/** Trường nào của shape bắt buộc phải có. Bộ kiểm tra dữ liệu dùng bảng này. */
+export const REQUIRED = {
+  arc: ['range', 'angle'],
+  bolt: ['image', 'speed', 'size'],
+  charge: ['speed', 'seconds', 'width'],
+  blast: ['at', 'radius', 'delay'],
+  buff: ['effect', 'seconds'],
+  chain: ['range', 'bounces', 'reach'],
+};
+
+export const SHAPES = {
+  /** Chém quạt trước mặt. */
+  arc(api, u, atk, s) {
+    const a = api.aim(u);
+    if (s.lunge) { u.vx += Math.cos(a) * s.lunge; u.vy += Math.sin(a) * s.lunge; }
+    api.look(atk, 'cast', { x: u.x, y: u.y, angle: a, size: s.range });
+    for (const t of api.targets(u)) {
+      const d = Math.hypot(t.x - u.x, t.y - u.y), off = Math.atan2(t.y - u.y, t.x - u.x) - a;
+      const inside = Math.abs(Math.atan2(Math.sin(off), Math.cos(off))) < rad(s.angle) / 2;
+      if (d < s.range + t.r && (inside || d < u.r + t.r)) api.strike(u, t, atk, a, s.push);
+    }
+  },
+  /** Đạn bay. count và spread (độ) để bắn chùm, spread 360 là bắn vòng. pierce: xuyên địch. */
+  bolt(api, u, atk, s) {
+    const a = api.aim(u), n = s.count ?? 1, full = s.spread === 360;
+    api.look(atk, 'cast', { x: u.x, y: u.y, angle: a, size: s.size });
+    for (let i = 0; i < n; i++) {
+      const k = n === 1 ? 0 : full ? i / n : i / (n - 1) - 0.5;
+      api.bolt(u, atk, a + rad(s.spread) * k, { ...s, turn: rad(s.turn), spin: rad(s.spin) });
+    }
+  },
+  /** Lao thẳng, trúng mọi mục tiêu trên đường. safe: lúc lao không trúng đòn. */
+  charge(api, u, atk, s) {
+    const a = api.aim(u);
+    api.look(atk, 'cast', { x: u.x, y: u.y, angle: a, size: s.width });
+    u.charge = { a, left: s.seconds, hit: new Set(), atk, s: { ...s, turn: rad(s.turn) } };
+    if (s.safe) u.safe = Math.max(u.safe, s.seconds + 0.02);
+  },
+  /** Nổ vùng có vòng báo trước. at: 'self' quanh mình và đi theo, 'aim' tại chỗ ngắm. */
+  blast(api, u, atk, s) {
+    const p = s.at === 'self' ? u : api.aimPoint(u);
+    api.look(atk, 'cast', { x: p.x, y: p.y, angle: 0, size: s.radius });
+    api.zone(p.x, p.y, s.radius, s.delay, atk.color, (z) => {
+      api.look(atk, 'boom', { x: z.x, y: z.y, angle: 0, size: s.radius });
+      if (u.hp > 0) for (const t of api.inCircle(u, z.x, z.y, z.r)) api.strike(u, t, atk, Math.atan2(t.y - z.y, t.x - z.x), s.push);
+    }, s.at === 'self' ? u : null);
+  },
+  /**
+   * Tia giật trúng ngay con gần hướng ngắm nhất, rồi nảy sang con khác. bounces: số lần nảy, reach: tầm mỗi lần nảy,
+   * falloff: mỗi lần nảy còn bao nhiêu sát thương, aimWidth: ngắm lệch bao xa vẫn trúng, gap: giây giữa hai lần nảy.
+   * Hình của tia nằm ở look.link, nhận at.from và at.to.
+   */
+  chain(api, u, atk, s) {
+    const a = api.aim(u), cos = Math.cos(a), sin = Math.sin(a), hit = new Set();
+    const hand = { x: u.x + cos * u.r * 1.4, y: u.y + sin * u.r * 1.4 };
+    api.look(atk, 'cast', { ...hand, angle: a, size: s.range });
+    let first = null, best = Infinity;
+    for (const t of api.targets(u)) {
+      const dx = t.x - u.x, dy = t.y - u.y, along = dx * cos + dy * sin, off = Math.abs(dy * cos - dx * sin) - t.r;
+      if (along < 0 || along > s.range + t.r || off > (s.aimWidth ?? 40)) continue;
+      const score = along + Math.max(0, off) * 3;
+      if (score < best) { best = score; first = t; }
+    }
+    const link = (from, to) => api.look(atk, 'link', { x: from.x, y: from.y, from, to, angle: Math.atan2(to.y - from.y, to.x - from.x), size: s.reach });
+    if (!first) { link(hand, { x: u.x + cos * s.range, y: u.y + sin * s.range }); return; }
+    const jump = (from, to, n) => {
+      if (u.hp <= 0 || to.hp <= 0) return;
+      hit.add(to); link(from, to);
+      const spot = { x: to.x, y: to.y }; // con này có thể chết ngay, giữ chỗ để tia nảy tiếp
+      api.strike(u, to, { ...atk, power: atk.power * (s.falloff ?? 1) ** n }, Math.atan2(to.y - from.y, to.x - from.x), s.push);
+      if (n >= s.bounces) return;
+      api.after(s.gap ?? 0.07, () => {
+        const near = api.targets(u).filter((t) => !hit.has(t)).map((t) => [Math.hypot(t.x - spot.x, t.y - spot.y) - t.r, t]).filter(([d]) => d < s.reach).sort((x, y) => x[0] - y[0])[0];
+        if (near) jump(to.gone ? spot : to, near[1], n + 1);
+      });
+    };
+    jump(hand, first, 0);
+  },
+  /** Tự ban hiệu ứng cho mình. Hiệu ứng absorb nhận lượng thuẫn = uy × pháp lực. */
+  buff(api, u, atk, s) {
+    api.look(atk, 'cast', { x: u.x, y: u.y, angle: 0, size: u.r });
+    api.addEffect(u, { kind: s.effect, seconds: s.seconds, ratio: s.ratio ?? 0, amount: api.damage(u, atk) }, u);
+  },
+};
