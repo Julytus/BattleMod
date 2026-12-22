@@ -33,7 +33,7 @@ export async function openArena(tt, base, data, hooks) {
   const guard = (what, f) => { try { return f(); } catch (e) { console.error('[dau_truong]', what, e); notice(`Lỗi ở ${what}: ${e.message}`); return undefined; } };
 
   /** Trạng thái trận, mọi phần cùng đọc và ghi. */
-  const game = { closed: false, mode: null, playing: false, paused: false, time: 0, acc: 0, shake: 0, freeze: 0, me: undefined, foes: [], allies: [], bolts: [], zones: [], timers: [], chief: null, speed: 1 };
+  const game = { closed: false, mode: null, playing: false, paused: false, time: 0, acc: 0, shake: 0, freeze: 0, me: undefined, foes: [], allies: [], bolts: [], zones: [], beams: [], timers: [], chief: null, speed: 1 };
 
   const undo = []; // việc dọn khi đóng, chạy ngược
   const close = () => {

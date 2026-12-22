@@ -34,6 +34,26 @@ if (!problems.length) {
   }
   data.origin = (name, id) => from[name]?.[id] ?? name;
   problems.push(...data.check(data, { items: { get: (id) => id && { chieu: {} } } }));
+  // Kiểu beam với api giả: người ra đòn ở (0, 0) bắn sang phải, tầm 500
+  const beam = (shape, folk, wall = 9999) => {
+    const struck = [], waits = [], links = [], api = {
+      aim: () => 0, targets: () => folk, reach: (x, y, a, long) => Math.min(long, wall), sees: (a, b) => b.x < wall, strike: (u, t) => struck.push(t.n), after: (s, f) => waits.push([s, f]),
+      beam: (u, a, s, color, f) => waits.push([s.delay, f]), look: (atk, when, at) => { if (when === 'link') links.push(Math.round(at.to.x)); },
+    };
+    data.SHAPES.beam({ ...api }, { x: 0, y: 0, r: 30, hp: 1 }, {}, { type: 'beam', range: 500, width: 20, delay: 0, ...shape });
+    const early = struck.length;
+    for (const [, f] of waits) f();
+    return { hit: struck.join(''), early, delay: waits[0]?.[0] ?? 0, end: links[0] };
+  };
+  if (!data.SHAPES.beam) problems.push('engine/shapes.js: chưa có kiểu beam');
+  else {
+    const at = (n, x, y) => ({ n, x, y, r: 20, hp: 1 }), row = [at('b', 300, 0), at('a', 150, 10), at('x', 200, 60), at('s', -100, 0), at('c', 450, 0), at('q', 600, 0)];
+    for (const [what, got, want] of [
+      ['không xuyên thì trúng người gần nhất', beam({}, row).hit, 'a'], ['xuyên thì trúng cả hàng, theo thứ tự', beam({ pierce: true }, row).hit, 'abc'],
+      ['dừng ở vật cản', beam({ pierce: true }, row, 250).hit, 'a'], ['không ai trên đường thì tia dài hết tầm', beam({}, [row[2]]).end, 500], ['tia vẽ tới vật cản', beam({}, [], 250).end, 250],
+      ['delay: chưa hết giờ thì chưa trúng', beam({ delay: 0.2 }, row).early, 0], ['delay: hết giờ thì trúng', beam({ delay: 0.2 }, row).hit, 'a'],
+    ]) if (got !== want) problems.push(`engine/shapes.js, beam: ${what}: ra "${got}", phải là "${want}"`);
+  }
   // Shader: đặt sai tên biến ra thì PIXI không vẽ mà cũng không báo lỗi
   let shaders = 0;
   for (const f of walk('engine')) for (const [, text] of read(f).matchAll(/\/\* glsl fragment \*\/\s*`([^`]*)`/g)) { shaders++; if (!/\bfinalColor\b|#version 300 es/.test(text)) problems.push(`${f}: shader fragment phải ghi ra finalColor`); }

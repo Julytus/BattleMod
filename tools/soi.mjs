@@ -3,6 +3,7 @@
 //   node tools/soi.mjs --chup nguon=ta,he=loi chụp mỗi chiêu ba nhịp, ghép thành trang HTML. Lọc: nguon (ta, dich), he, dang, pham, nhom; moi=1: mỗi nhóm một chiêu
 //   node tools/soi.mjs --chup ham=1           chụp từng hàm vẽ của fx. chat=1: chụp chất liệu của 10 hệ
 //   node tools/soi.mjs --toc                  đo hình/giây trong cửa sổ game thật: 50 quái, bắn mọi hàm vẽ 30 giây.
+//   node tools/soi.mjs --luat                 dựng tình huống trong trận: mỗi lần ra chiêu gọi luật mấy lần, vật cản có chặn, quái có né
 //   node tools/soi.mjs --do                   10 trận ở mỗi mức cảnh giới, né theo kịch bản cố định
 // Thêm --ten <tên> để đặt tên kết quả, --giu để lần sau dùng lại game đang mở, --tat để tắt game đã giữ.
 import fs from 'node:fs';
@@ -82,7 +83,7 @@ async function openTab(real) {
     [...document.querySelectorAll('button')].find((b) => /Vào game/.test(b.textContent))?.click();
     return window.tuTien?.phase === 'ready' && !!window.dauTruongDev;
   }).catch(() => false));
-  if (real) { await run(async () => { if (!window.tuTien.state().run) await window.tuTien.game.newRun({ difficulty: 'normal', seed: 'soi' }); }); return { run, close: () => ws.close() }; } // đồng hồ thật
+  if (real) { await send('Emulation.setFocusEmulationEnabled', { enabled: true }); await run(async () => { if (!window.tuTien.state().run) await window.tuTien.game.newRun({ difficulty: 'normal', seed: 'soi' }); }); return { run, close: () => ws.close() }; } // đồng hồ thật
   await run(inPage);
   return { run, close: () => { ws.close(); return fetch(`${CDP}/json/close/${target.id}`).catch(() => {}); } };
 }
@@ -178,7 +179,61 @@ async function inPage() {
     } finally { Math.random = random; }
     return { shots: out, error: errorOf() };
   };
-  window.soi = { match, training, shoot };
+  // --- tình huống ---
+  /** Trận thử với bốn quái đứng yên. set(foes, me) xếp chỗ, rồi run(skill, shape, u) ra một đòn và trả về số người ở mỗi lần gọi luật. */
+  const scene = async (id) => {
+    seed(id); root()?.close(); await open(); seed(id);
+    const old = root(); clock = null;
+    [...old.querySelectorAll('.dt-dev button')].find((b) => b.textContent === 'Thường ×4').click();
+    await wait('vào trận', () => root() !== old && arena()?.tran && clock);
+    const base = '/mods/dau_truong_dev/', load = (f) => import(base + f), { FILES } = await load('data/index.js'), data = {};
+    for (const m of await Promise.all(FILES.map(load))) for (const [k, v] of Object.entries(m)) data[k] = v && Object.getPrototypeOf(v) === Object.prototype ? { ...data[k], ...v } : v;
+    const a = arena(), form = (await load('engine/form.js')).makeForm(tt, data), { SHAPES } = await load('engine/shapes.js'), dull = { dodge: -9, react: 9, every: 99, guess: 0, stroll: 0, flank: 0, wary: 1 };
+    const still = (u) => Object.assign(u, { run: 0, queue: [], wit: dull, vx: 0, vy: 0, act: null, next: 99, charge: null });
+    const skill = (scope) => ({ id: `soi.${scope}`, ten: 'Thử', dang: 'cong', scope, he: ['hoa'], uy: 1, phi: 0, hoi: 0 });
+    return { a, still, run: (scope, shape, u = a.me, ticks = 60, each) => {
+      const calls = [], { atk, shape: s } = form.makeAtk(u, skill(scope), { shape, look: {} }, (t, all) => calls.push(all.length));
+      SHAPES[s.type]?.(a.api, u, atk, s);
+      for (let i = 0; i < ticks; i++) { for (const f of a.foes) if (f.wit === dull) still(f); each?.(i); tick(); }
+      return SHAPES[s.type] ? { calls, touched: atk.cast.hit.size } : { calls: `chưa có kiểu ${s.type}` };
+    } };
+  };
+  const law = async (id) => {
+    const { a, still, run } = await scene(id), { me } = a, foes = [...a.foes], out = [], say = (what, got, ok) => out.push({ what, got: JSON.stringify(got), ok }), is = (r, want) => JSON.stringify(r.calls) === JSON.stringify(want);
+    // chỗ trống quanh giữa sân, không vướng vật cản
+    const free = (() => { for (let y = 500; y < 1500; y += 40) for (let x = 400; x < 2000; x += 40) if (a.map.blocks.every((b) => Math.hypot(Math.max(0, Math.abs(b.x - x - 300) - b.half - 420), b.y - y) > b.r + 130)) return { x, y }; throw new Error('Không có chỗ trống'); })();
+    const put = (u, x, y) => Object.assign(u, { x, y, vx: 0, vy: 0, goX: 0, goY: 0 }), line = (gap = 80) => { put(me, free.x, free.y); foes.forEach((f, i) => { still(f); put(f, free.x + 170 + i * gap, free.y); }); a.mouse.x = free.x + 600; a.mouse.y = free.y; a.keys.clear(); };
+    const hold = () => put(me, me.x, me.y);
+    line(); let r = run('spread', { type: 'bolt', image: 'song', speed: 800, size: 60, radius: 20, seconds: 0.8, pierce: true }); say('Chiêu lan bay xuyên bốn con lệch nhau 0,1 giây: gọi luật một lần, đủ bốn', r, is(r, [4]));
+    line(); r = run('single', { type: 'bolt', image: 'song', speed: 800, size: 60, radius: 20, seconds: 0.8, pierce: true }); say('Chiêu đơn bay xuyên bốn con: một người mất máu', r, is(r, [1]) && r.touched === 4);
+    line(); { // con thứ tư lao qua người chơi và một đồng minh
+      const ally = foes[0], u = foes.at(-1); foes.shift(); a.foes.splice(a.foes.indexOf(ally), 1); ally.ally = true; a.allies.push(ally); put(ally, free.x + 90, free.y); put(u, free.x + 420, free.y); u.target = me; foes.slice(0, -1).forEach((f, i) => put(f, free.x + 200 + i * 90, free.y + 120));
+      const free2 = u.wit; u.wit = null; Object.assign(u, { act: { aim: Math.PI } });
+      r = run('single', { type: 'charge', speed: 820, seconds: 0.85, width: 40 }, u, 50, () => { Object.assign(u, { act: null, queue: [], next: 99 }); still(ally); hold(); }); say('Địch lao qua người chơi và đồng minh, đòn đơn: một người mất máu', r, is(r, [1]) && r.touched === 2);
+      u.wit = free2; a.allies.splice(a.allies.indexOf(ally), 1); ally.ally = false; foes.unshift(ally); a.foes.unshift(ally);
+    }
+    line(); r = run('spread', { type: 'beam', range: 700, width: 30, delay: 0.2, pierce: true }); say('Tia xuyên: bốn con, một lần', r, is(r, [4]));
+    line(); r = run('single', { type: 'beam', range: 700, width: 30, delay: 0.2 }); say('Tia không xuyên: con đầu', r, is(r, [1]));
+    line(); r = run('spread', { type: 'bolt', image: 'song', speed: 800, size: 120, radius: 40, seconds: 0.9, pierce: true, grow: 3 }); say('Sóng nở rộng, nhanh đủ để qua bốn con trong 0,35 giây: một lần', r, is(r, [4]));
+    // vật cản đứng giữa
+    const rock = a.map.blocks.filter((b) => b.y > 420 && b.y < 1450 && a.map.blocks.every((o) => o === b || Math.hypot(o.x - b.x, o.y - b.y) > b.r + o.r + o.half + 200)).sort((x, y) => y.half + y.r - x.half - x.r)[0] ?? a.map.blocks[0];
+    const behind = () => { put(me, rock.x, rock.y - rock.r - 170); foes.forEach((f, i) => { still(f); put(f, rock.x + (i ? 700 + i * 90 : 0), i ? rock.y : rock.y + rock.r + 75); }); a.mouse.x = rock.x; a.mouse.y = rock.y + 500; };
+    for (const [what, shape] of [['tia', { type: 'beam', range: 700, width: 30, delay: 0.2, pierce: true }], ['sóng', { type: 'bolt', image: 'song', speed: 520, size: 120, radius: 40, seconds: 0.9, pierce: true, grow: 3 }]]) { behind(); r = run('spread', shape); say(`Vật cản chặn ${what}`, r, is(r, [])); }
+    // bẻ hướng: bắn lệch 25 độ vẫn tới
+    line(); foes.forEach((f, i) => put(f, free.x + 480, free.y + (i ? 260 + i * 90 : 0))); { const u = a.me, aim = () => { a.mouse.x = free.x + 480; a.mouse.y = free.y; }; a.mouse.y = free.y - 220; r = run('single', { type: 'bolt', image: 'song', speed: 520, size: 60, radius: 16, seconds: 1.3, seek: 160 }, u, 70, aim); say('Đạn bẻ hướng (seek) bắn lệch 25 độ vẫn trúng', r, is(r, [1])); }
+    // kéo vào tâm
+    line(); { const f = foes[0]; foes.forEach((x, i) => put(x, i ? free.x + 900 : free.x + 400 + 130, i ? free.y + i * 90 - 200 : free.y)); a.mouse.x = free.x + 400; const x0 = f.x; r = run('spread', { type: 'blast', at: 'aim', radius: 160, delay: 0.5, pull: 180 }, me, 26); const moved = Math.round(x0 - f.x); say('Vùng nổ kéo vào tâm (pull)', { ...r, moved }, moved > 40 && is(r, [1])); }
+    // quái né: cùng một đòn, quái khôn phải dính ít hơn hẳn quái đứng yên
+    const wit = { dodge: 1, react: 0.12, every: 0.2, guess: 0, stroll: 0.5, flank: 0, wary: 1, nimble: true }, speed = foes.map(() => 210);
+    for (const [what, shape, far] of [['sóng nở rộng', { type: 'bolt', image: 'song', speed: 520, size: 120, radius: 40, seconds: 0.9, pierce: true, grow: 3 }, 330], ['tia', { type: 'beam', range: 700, width: 30, delay: 0.35, pierce: true }, 330], ['vùng kéo', { type: 'blast', at: 'aim', radius: 150, delay: 0.8, pull: 120 }, 330]]) {
+      let hit = 0, sure = 0; const TIMES = 8;
+      for (let n = 0; n < TIMES * 2; n++) { const smart = n < TIMES; line(); foes.forEach((f, i) => { put(f, i ? free.x + 1100 : free.x + far, i ? free.y + i * 90 - 180 : free.y + (n % TIMES - 4) * 6); if (!i && smart) Object.assign(f, { wit, run: speed[i], next: 9, dodgeAt: 0 }); }); a.mouse.x = free.x + far; const got = run('spread', shape, me, 60, hold).touched ?? 1; if (smart) hit += got; else sure += got; }
+      say(`Quái né ${what}: số lần dính trong ${TIMES}, và khi đứng yên`, [hit, sure], hit <= TIMES * 0.4 && sure === TIMES);
+    }
+    const error = errorOf(); root()?.close(); Math.random = random;
+    return { out, error };
+  };
+  window.soi = { match, training, shoot, law };
 }
 
 /** Chia việc cho nhiều trang. Kết quả giữ đúng thứ tự. */
@@ -260,6 +315,15 @@ async function speed() {
     return end.all >= 57 && !errors.length && !reads.some((r) => r.paused || !r.playing) && texts.at(-1) <= texts[0];
   } finally { tab.close(); }
 }
+async function checkLaw() {
+  const tab = await openTab();
+  try {
+    const { out, error } = await tab.run(() => window.soi.law(11));
+    for (const { what, got, ok } of out) console.log(`${ok ? 'đạt ' : 'HỎNG'}  ${what}: ${got}`);
+    if (error) console.log(`Lỗi trên sân: ${error}`);
+    return !error && out.every((o) => o.ok);
+  } finally { await tab.close(); }
+}
 async function measure(name) {
   const plan = ['Thường ×4', 'Thường ×4', 'Thường ×4', 'Thường ×4', 'Tinh anh', 'Tinh anh', 'Tinh anh', 'Boss', 'Boss', 'Boss'], REALMS = [1, 3, 5];
   const rows = await spread(REALMS.flatMap((realm) => plan.map((trial, i) => ({ realm, trial, id: realm * 100 + i }))), (t, job) => t.run((j) => window.soi.match(j), job));
@@ -273,12 +337,13 @@ async function measure(name) {
 
 fs.mkdirSync(OUT, { recursive: true });
 if (has('--tat')) { if (fs.existsSync(KEEP)) stop(JSON.parse(fs.readFileSync(KEEP, 'utf8'))); process.exit(0); }
-if (!['--dem', '--chup', '--do', '--toc'].some(has)) { console.log('Cách dùng: node tools/soi.mjs --dem | --chup <bộ lọc> | --do | --toc   [--ten <tên>] [--giu] [--tat]'); process.exit(1); }
+if (!['--dem', '--chup', '--do', '--toc', '--luat'].some(has)) { console.log('Cách dùng: node tools/soi.mjs --dem | --chup <bộ lọc> | --do | --toc | --luat   [--ten <tên>] [--giu] [--tat]'); process.exit(1); }
 const session = await launch();
 let ok = true;
 try {
   if (has('--dem')) ok = await countSkills() && ok;
   if (has('--chup')) ok = await takeShots(valueOf('--ten') ?? 'chup', valueOf('--chup')) && ok;
+  if (has('--luat')) ok = await checkLaw() && ok;
   if (has('--toc')) ok = await speed() && ok;
   if (has('--do')) ok = await measure(valueOf('--ten') ?? 'do') && ok;
 } catch (e) { console.error(e.message); ok = false; } finally { if (!has('--giu')) stop(session); }

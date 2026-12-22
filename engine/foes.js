@@ -4,7 +4,7 @@ import { EDGE, TOP, clamp, rand } from './util.js';
 export async function makeFoes(c) {
   if (c.tran) await c.tran.ready();
   const { PIXI, tt, core, content, hero, load, game, origin, marks, api, die, perform, factor, stopped, strike, paceOf, tickUnit, rush, makeUnit, unstick, sees, reach, steer, freeSpot, feet, evade, circle, flank, wary, W, BOTTOM } = c;
-  const DIRECT = { arc: () => 0, bolt: (f, s) => (s.radius ?? 13) * 0.4, charge: feet, chain: () => 0 }; // đòn phải thấy người chơi mới ra được, kèm bề ngang của đòn
+  const DIRECT = { arc: () => 0, bolt: (f, s) => (s.radius ?? 13) * 0.4, charge: feet, beam: (f, s) => s.width * 0.3, chain: () => 0 }; // đòn phải thấy người chơi mới ra được, kèm bề ngang của đòn
   const LOCK = 0.35; // giây trước khi ra đòn thì chốt hướng
   const { FOES, ELEMENTS, RULES, BALANCE } = c.data;
 
@@ -135,6 +135,9 @@ export async function makeFoes(c) {
       if (s.type === 'charge') {
         const w = s.width, long = reach(f.x, f.y, a, s.speed * s.seconds, feet(f)) + w, bar = (l) => [f.x - y * w, f.y + x * w, f.x - y * w + x * l, f.y + x * w + y * l, f.x + y * w + x * l, f.y - x * w + y * l, f.x + y * w, f.y - x * w];
         aims.poly(bar(long)).fill({ color, alpha: 0.1 }).poly(bar(long * k)).fill({ color, alpha: look });
+      } else if (s.type === 'beam') {
+        const w = s.width / 2, long = reach(f.x, f.y, a, s.range), bar = (h) => [f.x - y * h, f.y + x * h, f.x - y * h + x * long, f.y + x * h + y * long, f.x + y * h + x * long, f.y - x * h + y * long, f.x + y * h, f.y - x * h];
+        aims.poly(bar(w)).fill({ color, alpha: 0.1 }).poly(bar(w * k)).fill({ color, alpha: look });
       } else if (s.type === 'arc') {
         const half = s.angle * Math.PI / 360, fan = (r) => aims.moveTo(f.x, f.y).arc(f.x, f.y, r, a - half, a + half).lineTo(f.x, f.y);
         fan(s.range).fill({ color, alpha: 0.1 }); fan(s.range * k).fill({ color, alpha: look });

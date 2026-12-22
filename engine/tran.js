@@ -98,19 +98,23 @@ export function makeTran(c) {
     if (pool === s.dich) for (const st of up) if (!alive(st)) trait.disperseSummons(s, st);
   };
 
-  // --- đòn trúng: gom theo từng lần ra chiêu, tính một lượt ở cuối bước ---
+  // --- đòn trúng: mỗi lần ra chiêu chỉ gọi luật một lần, tính cho mọi người trúng trong lúc gom (cast.gather giây, 0 là trong một bước) ---
+  // Đã tính rồi thì lần ra chiêu đó đóng lại: ai trúng sau chỉ có hình, không mất máu. Chiêu đơn vì vậy chỉ trúng một người dù đạn xuyên qua nhiều người.
   const pending = new Map();
   const hit = (to, atk, angle) => {
     const { cast } = atk;
     if (over || cast.hit.has(to)) return;
     cast.hit.add(to);
-    if (!pending.has(cast)) pending.set(cast, []);
-    pending.get(cast).push(to);
+    if (!cast.closed) {
+      if (!pending.has(cast)) { pending.set(cast, []); cast.due = game.time + (cast.gather ?? 0); }
+      pending.get(cast).push(to);
+    }
     look(atk, 'hit', { x: to.x, y: to.y, angle, size: to.r });
   };
   const flush = () => {
     for (const [cast, list] of pending) {
-      pending.delete(cast);
+      if (game.time < cast.due && !s.ketThuc) continue; // còn đang gom
+      pending.delete(cast); cast.closed = true;
       const { u } = cast, at = cast.at ?? u, near = list.filter((t) => t.hp > 0).sort((a, b) => Math.hypot(a.x - at.x, a.y - at.y) - Math.hypot(b.x - at.x, b.y - at.y));
       if (s.ketThuc || !near.length || !alive(u.st)) continue;
       const { id } = cast.skill, ready = u.st.hoi[id];

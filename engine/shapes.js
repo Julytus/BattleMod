@@ -1,7 +1,7 @@
 // CÁCH RA ĐÒN, dùng chung cho người chơi và quái. Thêm kiểu mới: thêm một hàm vào SHAPES rồi gọi bằng shape.type.
 // Mỗi hàm nhận (api, u, atk, s): u người ra đòn, atk đòn đã tính sẵn, s mục shape trong data.
-// api: aim(u) góc ngắm, aimPoint(u), targets(u), inCircle(u, x, y, r), strike(u, mục tiêu, atk, góc, push), sees(a, b) giữa hai điểm có thông không,
-// reach(x, y, góc, dài) đi được bao xa thì chạm vật cản, bolt(…), zone(…), look(…)
+// api: aim(u) góc ngắm, aimPoint(u), targets(u), inCircle(u, x, y, r), strike(u, mục tiêu, atk, góc, push), after(giây, hàm), sees(a, b) giữa hai điểm có thông không,
+// reach(x, y, góc, dài) đi được bao xa thì chạm vật cản, bolt(…), zone(…), beam(…), look(…)
 
 const rad = (deg) => (deg ?? 0) * Math.PI / 180;
 
@@ -11,6 +11,7 @@ export const REQUIRED = {
   bolt: ['image', 'speed', 'size'],
   charge: ['speed', 'seconds', 'width'],
   blast: ['at', 'radius', 'delay'],
+  beam: ['range', 'width', 'delay'],
   buff: ['effect', 'seconds'],
   chain: ['range', 'bounces', 'reach'],
   rally: ['radius'],
@@ -28,14 +29,39 @@ export const SHAPES = {
       if (d < s.range + t.r && (inside || d < u.r + t.r) && api.sees(u, t)) api.strike(u, t, atk, a, s.push);
     }
   },
-  /** Đạn bay. count và spread (độ) để bắn chùm, spread 360 là bắn vòng. pierce: xuyên địch. */
+  /**
+   * Đạn bay. count và spread (độ) để bắn chùm, spread 360 là bắn vòng. pierce: xuyên địch.
+   * grow: tới cuối đường bay thì to gấp mấy lần (sóng). seek: mỗi giây bẻ hướng được bao nhiêu độ về phía mục tiêu gần chỗ ngắm nhất.
+   * Hình đi theo đạn ở look.fly (gọi đều đặn, at.age là tuổi của đạn, at.thing là viên đạn), lúc đạn hết đường ở look.end.
+   */
   bolt(api, u, atk, s) {
     const a = api.aim(u), n = s.count ?? 1, full = s.spread === 360;
     api.look(atk, 'cast', { x: u.x, y: u.y, angle: a, size: s.size });
     for (let i = 0; i < n; i++) {
       const k = n === 1 ? 0 : full ? i / n : i / (n - 1) - 0.5;
-      api.bolt(u, atk, a + rad(s.spread) * k, { ...s, turn: rad(s.turn), spin: rad(s.spin) });
+      api.bolt(u, atk, a + rad(s.spread) * k, { ...s, turn: rad(s.turn), spin: rad(s.spin), seek: rad(s.seek) });
     }
+  },
+  /**
+   * Tia thẳng trúng tức thì, dừng ở vật cản. width: bề ngang, pierce: trúng cả hàng, bỏ trống thì chỉ trúng người gần nhất.
+   * delay: giây báo trước, hướng chốt từ lúc ra chiêu. Địch để 0 vì lúc lấy đà đã có vạch báo. Hình của tia ở look.link, nhận at.from và at.to.
+   */
+  beam(api, u, atk, s) {
+    const a = api.aim(u), cos = Math.cos(a), sin = Math.sin(a);
+    api.look(atk, 'cast', { x: u.x, y: u.y, angle: a, size: s.range });
+    const fire = () => {
+      if (u.hp <= 0) return;
+      const long = api.reach(u.x, u.y, a, s.range), on = [];
+      for (const t of api.targets(u)) {
+        const dx = t.x - u.x, dy = t.y - u.y, along = dx * cos + dy * sin;
+        if (along > 0 && along < long + t.r && Math.abs(dy * cos - dx * sin) < s.width / 2 + t.r && api.sees(u, t)) on.push([along, t]);
+      }
+      on.sort((x, y) => x[0] - y[0]);
+      const hit = s.pierce ? on : on.slice(0, 1), stop = s.pierce || !hit.length ? long : hit[0][0], from = { x: u.x + cos * u.r, y: u.y + sin * u.r }, to = { x: u.x + cos * stop, y: u.y + sin * stop };
+      api.look(atk, 'link', { ...from, from, to, angle: a, size: s.width });
+      for (const [, t] of hit) api.strike(u, t, atk, a, s.push);
+    };
+    if (s.delay > 0) api.beam(u, a, s, atk.color, fire); else fire();
   },
   /** Lao thẳng, trúng mọi mục tiêu trên đường. safe: lúc lao không trúng đòn. */
   charge(api, u, atk, s) {
@@ -44,14 +70,17 @@ export const SHAPES = {
     u.charge = { a, left: s.seconds, hit: new Set(), atk, s: { ...s, turn: rad(s.turn) } };
     if (s.safe) u.safe = Math.max(u.safe, s.seconds + 0.02);
   },
-  /** Nổ vùng có vòng báo trước. at: 'self' quanh mình và đi theo, 'aim' tại chỗ ngắm. */
+  /**
+   * Nổ vùng có vòng báo trước. at: 'self' quanh mình và đi theo, 'aim' tại chỗ ngắm.
+   * pull: tốc độ kéo người quanh đó vào tâm trước khi nổ. stay: hình còn lại mấy giây sau khi nổ, chỉ để nhìn (look.boom nhận ở at.stay).
+   */
   blast(api, u, atk, s) {
     const p = s.at === 'self' ? u : api.aimPoint(u, s.delay);
     api.look(atk, 'cast', { x: p.x, y: p.y, angle: 0, size: s.radius });
     api.zone(p.x, p.y, s.radius, s.delay, atk.color, (z) => {
-      api.look(atk, 'boom', { x: z.x, y: z.y, angle: 0, size: s.radius });
+      api.look(atk, 'boom', { x: z.x, y: z.y, angle: 0, size: s.radius, stay: s.stay ?? 0 });
       if (u.hp > 0) for (const t of api.inCircle(u, z.x, z.y, z.r)) api.strike(u, t, atk, Math.atan2(t.y - z.y, t.x - z.x), s.push);
-    }, s.at === 'self' ? u : null, u);
+    }, s.at === 'self' ? u : null, u, s.pull);
   },
   /**
    * Tia giật trúng ngay con gần hướng ngắm nhất, rồi nảy sang con khác. bounces: số lần nảy, reach: tầm mỗi lần nảy,

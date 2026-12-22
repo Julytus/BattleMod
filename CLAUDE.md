@@ -30,7 +30,7 @@ Cách thêm chiêu, hiệu ứng, hình: xem `docs/SUA_MOD.md`. File này ghi c�
 | `main.js` | Đăng ký mod, phím F9, nạp, gộp và nạp lại file. Danh sách file lõi: `ENGINE` |
 | `tools/build.mjs` | Xuất bản trong game |
 | `tools/check.mjs` | Kiểm nhanh ngoài game: cú pháp, danh sách file, mã trùng, dữ liệu, hình bị thiếu |
-| `tools/soi.mjs` | Chạy game thật trên save tạm: `--dem` đếm chiêu theo nhóm, `--chup <lọc>` chụp chiêu thành trang HTML, `--toc` đo hình/giây và rò hình trong cửa sổ game, `--do` đo 30 trận theo kịch bản cố định (chạy lại ra đúng số cũ). Kết quả ở `../../harness/data/soi/` |
+| `tools/soi.mjs` | Chạy game thật trên save tạm: `--dem` đếm chiêu theo nhóm, `--chup <lọc>` chụp chiêu thành trang HTML, `--toc` đo hình/giây và rò hình trong cửa sổ game, `--luat` dựng tình huống đánh rồi kiểm số lần gọi luật, vật cản, quái né, `--do` đo 30 trận theo kịch bản cố định (chạy lại ra đúng số cũ). Kết quả ở `../../harness/data/soi/` |
 | `tools/ai/` | Cài harness (`setup.py`), bản đang ghim (`harness.lock`) |
 | `dev/panel.js` | Bảng dev, phím dev, vùng va chạm, kiểu dáng của bảng |
 | `dev/gallery.js` | Thẻ Duyệt chiêu: xem mọi chiêu của game ở Bãi tập. `soi.mjs` gọi qua `arena.dev.gallery` |
@@ -96,7 +96,7 @@ Tên thư mục hệ theo mã của game: `kim moc thuy hoa tho loi bang phong a
 ## Quy ước
 
 - **Bảng Esc của trận thật** (`engine/tran_menu.js`): chỉ dựng hình. Danh sách món, lý do chưa dùng được và việc chạy khi bấm nằm ở `lists` trong `engine/tran.js`. Việc không lấy lại được thì khai `ask` để phải bấm hai lần.
-- **Trận thật** (`engine/tran.js`, `c.tran`; sân tập thì `c.tran` là null): `main.js` thay `tt.game.hanhDongTran` để bắt nút Giao chiến. `strike` chuyển qua `tran.hit`, gom theo từng lần ra chiêu (`atk.cast`), cuối bước mới gọi luật một lượt. Chiêu lan chỉ trúng một phần thì `only` tạm giấu những người ngoài vùng. Sau mỗi lần gọi luật phải gọi `sync` để hình khớp với `s`. Địch và đồng minh đánh theo `keHoach` của AI gốc.
+- **Trận thật** (`engine/tran.js`, `c.tran`; sân tập thì `c.tran` là null): `main.js` thay `tt.game.hanhDongTran` để bắt nút Giao chiến. `strike` chuyển qua `tran.hit`, gom theo từng lần ra chiêu (`atk.cast`), cuối bước mới gọi luật một lượt; chiêu lan bay hoặc lao thì gom tới 0,35 giây (`cast.gather`). Mỗi lần ra chiêu chỉ gọi luật một lần, ai trúng sau đó chỉ có hình. Chiêu lan chỉ trúng một phần thì `only` tạm giấu những người ngoài vùng. Sau mỗi lần gọi luật phải gọi `sync` để hình khớp với `s`. Địch và đồng minh đánh theo `keHoach` của AI gốc.
 - **Bậc thuần thục:** `tierOf` trong `player.js` đọc `hero.kinhMach` (`mastery`, `wornYears`, `manh`) theo đúng cách tính của game; `applyTiers` gộp `tiers` vào `s.atk`, `s.shape`. Khi ra đòn dùng `s.shape`, không dùng `s.def.shape`.
 - **Tọa độ** theo đơn vị sân, gốc ở góc trái trên. Cỡ sân là `RULES.arena.width × height`; `view` là bề cao nhìn thấy. `cam` là tâm góc nhìn, `mouse` cũng theo đơn vị sân.
 - **Đổi tọa độ:** `màn hình = (sân - cam) * scale + nửa màn hình`. Không giả định sân vừa một màn hình.

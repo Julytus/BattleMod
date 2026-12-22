@@ -22,9 +22,11 @@ export function makeForm(tt, data) {
   const heroForm = (skill) => ownForm(skill) ?? formOf(TRAN_HERO, skill), foeForm = (skill) => formOf(TRAN_FOE, skill);
   /** Hình của chiêu không cần ngắm. */
   const directLook = (skill) => ({ look: { cast: skill.dang === 'thu' ? 'shield_up' : skill.dang === 'hoi_phuc' ? 'mend' : 'war_cry' }, color: styleOf(skill).color });
+  /** Chiêu lan trúng mỗi người một lúc (đạn xuyên, lao) thì đợi bấy nhiêu giây từ người đầu tiên rồi mới tính luật một lượt. */
+  const gatherOf = (skill, { type, gather }) => (isWide(skill) ? gather ?? (['bolt', 'charge'].includes(type) ? 0.35 : 0) : 0);
   /** Đòn để đưa vào perform. land(mục tiêu gần nhất, mọi người trúng) do trận thật gọi khi trúng. */
   const makeAtk = (u, skill, form, land) => {
-    const style = styleOf(skill), color = form.color ?? style.color, cast = { u, skill, land, hit: new Set(), color };
+    const style = styleOf(skill), color = form.color ?? style.color, cast = { u, skill, land, hit: new Set(), color, gather: gatherOf(skill, form.shape) };
     const shape = { ...form.shape }; if (shape.type === 'bolt') shape.image ??= style.image;
     return { atk: { name: skill.ten, power: 1, pace: 1, color, look: form.look, cast, chat: chatOf(skill), evil: !(u.hero || u.ally) }, shape };
   };

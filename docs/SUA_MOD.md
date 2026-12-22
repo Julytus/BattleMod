@@ -57,9 +57,10 @@ bang_vu: {
 | `shape.type` | Cách ra đòn |
 |---|---|
 | `arc` | chém quạt trước mặt |
-| `bolt` | đạn bay; `count` và `spread` để bắn chùm, `pierce: true` để xuyên |
+| `bolt` | đạn bay; `count` và `spread` để bắn chùm, `pierce: true` để xuyên, `grow` để nở rộng dần như sóng (số lần to lên ở cuối đường), `seek` để bẻ hướng về mục tiêu (độ mỗi giây) |
+| `beam` | tia thẳng trúng tức thì trong `range`, rộng `width`, dừng ở vật cản; `pierce: true` để trúng cả hàng, `delay` là số giây báo trước |
 | `charge` | lao thẳng |
-| `blast` | nổ vùng, quanh mình (`self`) hoặc tại chuột (`aim`) |
+| `blast` | nổ vùng, quanh mình (`self`) hoặc tại chuột (`aim`); `pull` là tốc độ kéo địch vào tâm trước khi nổ, `stay` là số giây hình còn lại sau khi nổ |
 | `chain` | tia giật trúng ngay rồi nảy sang con khác; `bounces` là số lần nảy, `burst` là bán kính nổ thêm ở con cuối, `burstDelay` là số giây chờ trước khi nổ |
 | `buff` | tự ban hiệu ứng cho mình |
 | `rally` | hồi máu hoặc ban hiệu ứng cho đồng đội quanh mình (chủ yếu cho quái) |

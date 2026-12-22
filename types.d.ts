@@ -56,18 +56,19 @@ export interface Fx {
   sound(id: string): void;
   text(x: number, y: number, text: string, color: number, size?: number): void;
 }
-export type Look = (fx: Fx, at: { x: number; y: number; angle: number; color: number; size: number; from: Point; to: Point; tier?: number; chat: Chat; co?: number; seed?: number; evil?: boolean }) => void;
+export type Look = (fx: Fx, at: { x: number; y: number; angle: number; color: number; size: number; from: Point; to: Point; tier?: number; chat: Chat; co?: number; seed?: number; evil?: boolean; age?: number; thing?: Point; stay?: number }) => void;
 export type Shape =
   | { type: 'arc'; range: number; angle: number; push?: number; lunge?: number }
-  | { type: 'bolt'; image: string; speed: number; size: number; turn?: number; radius?: number; seconds?: number; spin?: number; count?: number; spread?: number; pierce?: boolean; push?: number; frames?: number }
+  | { type: 'bolt'; image: string; speed: number; size: number; turn?: number; radius?: number; seconds?: number; spin?: number; count?: number; spread?: number; pierce?: boolean; push?: number; frames?: number; grow?: number; seek?: number; gather?: number }
+  | { type: 'beam'; range: number; width: number; delay: number; pierce?: boolean; push?: number }
   | { type: 'charge'; speed: number; seconds: number; width: number; image?: string; turn?: number; push?: number; safe?: boolean }
-  | { type: 'blast'; at: 'self' | 'aim'; radius: number; delay: number; push?: number }
+  | { type: 'blast'; at: 'self' | 'aim'; radius: number; delay: number; push?: number; pull?: number; stay?: number }
   | { type: 'chain'; range: number; bounces: number; reach: number; falloff?: number; aimWidth?: number; gap?: number; push?: number; burst?: number; burstPower?: number; burstDelay?: number }
   | { type: 'buff'; effect: string; seconds: number; ratio?: number; part?: number }
   | { type: 'rally'; radius: number; heal?: number; effect?: string; seconds?: number; ratio?: number };
 export interface Attack {
   shape: Shape | { type: string; [k: string]: unknown };
-  look?: { cast?: string | Look; hit?: string | Look; boom?: string | Look; link?: string | Look; gather?: string | Look };
+  look?: { cast?: string | Look; fly?: string | Look; end?: string | Look; hit?: string | Look; boom?: string | Look; link?: string | Look; gather?: string | Look };
   power?: number; pace?: number; stun?: number;
 }
 /** Một bậc thuần thục: scale nhân uy lực, các trường khác đè lên trường cùng tên của chiêu. */

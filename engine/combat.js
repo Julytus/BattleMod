@@ -82,21 +82,45 @@ export function makeCombat(c) {
     const own = s.image.includes('.'), p = picture(s.image, !own, s.frames ?? 1); // hình riêng giữ màu gốc
     const n = take('bolt', () => { const q = new PIXI.Sprite(); q.anchor.set(0.5); shots.addChild(q); return q; });
     n.texture = p.list?.[0] ?? art.dot; n.tint = own ? 0xffffff : atk.color; n.rotation = angle + s.turn; n.scale.set(s.size / n.texture.width);
-    game.bolts.push({ s: n, p, o: s, x: from.x + Math.cos(angle) * from.r, y: from.y + Math.sin(angle) * from.r, vx: Math.cos(angle) * s.speed, vy: Math.sin(angle) * s.speed, angle, r: s.radius ?? 13, atk, from, life: s.seconds ?? 1.6, age: 0, trail: 0, hit: new Set() });
+    const b = { s: n, p, o: s, x: from.x + Math.cos(angle) * from.r, y: from.y + Math.sin(angle) * from.r, vx: Math.cos(angle) * s.speed, vy: Math.sin(angle) * s.speed, angle, r: s.radius ?? 13, atk, from, life: s.seconds ?? 1.6, all: s.seconds ?? 1.6, age: 0, trail: 0, hit: new Set() };
+    game.bolts.push(b); if (atk.look?.fly) flying(b);
   };
-  /** Vùng nổ có báo trước. done(z) chạy khi hết thời gian báo. */
-  const zone = (x, y, r, delay, color, done, follow, from) => {
+  /** Đạn nở rộng (grow) thì ở tuổi age to gấp mấy lần lúc bắn. */
+  const swell = (b, age = b.age) => (b.o.grow ? 1 + (b.o.grow - 1) * Math.min(1, age / b.all) : 1);
+  const flying = (b) => look(b.atk, 'fly', { x: b.x, y: b.y, angle: b.angle, size: b.o.size * swell(b), age: b.age, thing: b });
+  /** Bẻ hướng đạn về mục tiêu gần chỗ ngắm nhất. */
+  const seek = (b, dt) => {
+    const p = api.aimPoint(b.from), far = (t) => Math.hypot(t.x - p.x, t.y - p.y), to = targets(b.from).reduce((m, t) => (!b.hit.has(t) && (!m || far(t) < far(m)) ? t : m), null);
+    if (!to) return;
+    const off = Math.atan2(to.y - b.y, to.x - b.x) - b.angle, turn = clamp(Math.atan2(Math.sin(off), Math.cos(off)), -b.o.seek * dt, b.o.seek * dt), v = Math.hypot(b.vx, b.vy);
+    b.angle += turn; b.s.rotation += turn; b.vx = Math.cos(b.angle) * v; b.vy = Math.sin(b.angle) * v;
+  };
+  /** Tia sắp bắn: vạch mảnh đi theo người ra đòn, hết giờ thì gọi done. */
+  const beam = (from, angle, s, color, done) => {
+    const g = new PIXI.Graphics(); marks.addChild(g);
+    game.beams.push({ g, from, angle, range: s.range, width: s.width, delay: s.delay, t: 0, color, done });
+  };
+  /** Vùng nổ có báo trước. done(z) chạy khi hết thời gian báo. pull: tốc độ kéo vào tâm, tới ngoài rìa một nửa bán kính. */
+  const zone = (x, y, r, delay, color, done, follow, from, pull = 0) => {
     const g = new PIXI.Container(), edge = new PIXI.Graphics();
     edge.circle(0, 0, r).fill({ color, alpha: 0.1 }).stroke({ color, width: 3, alpha: 0.7 });
     const inner = new PIXI.Graphics(); inner.circle(0, 0, r).fill({ color, alpha: 0.18 }); inner.scale.set(0.01);
     g.addChild(edge, inner); g.position.set(x, y); marks.addChild(g);
-    game.zones.push({ g, inner, x, y, r, t: 0, delay, done, follow, from });
+    game.zones.push({ g, inner, x, y, r, t: 0, delay, done, follow, from, pull });
+  };
+  const PULL = 1.5; // vùng kéo rộng gấp mấy lần vùng nổ
+  const drag = (z, dt) => {
+    for (const t of targets(z.from)) {
+      const dx = z.x - t.x, dy = z.y - t.y, d = Math.hypot(dx, dy);
+      if (t.boss || t.eye || t.safe > 0 || d < 6 || d > z.r * PULL || !sees(z, t)) continue;
+      const k = Math.min(1, z.pull * dt / d); t.x += dx * k; t.y += dy * k; unstick(t);
+    }
   };
 
   const targets = (u) => (u.hero || u.ally ? game.foes : [game.me, ...game.allies]).filter((t) => t.hp > 0);
   const api = {
     after: (seconds, f) => { game.timers.push({ t: seconds, f }); },
-    fx: fxApi, look, strike, hurt, heal, damage, addEffect, removeEffect, bolt, zone, targets, sees, reach,
+    fx: fxApi, look, strike, hurt, heal, damage, addEffect, removeEffect, bolt, zone, beam, targets, sees, reach,
     allies: (u) => (u.hero || u.ally ? [game.me, ...game.allies] : game.foes).filter((t) => t.hp > 0),
     aim: (u) => { if (u.act?.aim !== undefined) return u.act.aim; const p = api.aimPoint(u); return Math.atan2(p.y - u.y, p.x - u.x); },
     /** ahead: giây nữa đòn mới nổ. Quái khôn thì nhắm chỗ mục tiêu sắp chạy tới. */
@@ -141,17 +165,19 @@ export function makeCombat(c) {
   const stepShots = (dt) => {
     // đạn
     for (const b of game.bolts) {
+      if (b.o.seek) seek(b, dt);
       b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt; b.age += dt; b.s.rotation += b.o.spin * dt;
-      if (b.p.list && (b.s.texture === art.dot || b.p.list.length > 1)) { b.s.texture = b.p.list[Math.floor(b.age * 12) % b.p.list.length]; b.s.scale.set(b.o.size / b.s.texture.width); }
-      if (quality().trail && (b.trail += dt) > 0.05) { b.trail = 0; spark(b.x, b.y, b.atk.color, 1, 24, 0.35, 10); }
-      if (blockList().some((o) => Math.hypot(Math.max(0, Math.abs(b.x - o.x) - o.half), b.y - o.y) < o.r + b.r * 0.4)) b.life = 0;
+      const big = swell(b); if (b.o.grow) { b.r = (b.o.radius ?? 13) * big; b.s.scale.set(b.o.size * big / b.s.texture.width); }
+      if (b.p.list && (b.s.texture === art.dot || b.p.list.length > 1)) { b.s.texture = b.p.list[Math.floor(b.age * 12) % b.p.list.length]; b.s.scale.set(b.o.size * big / b.s.texture.width); }
+      if (b.atk.look?.fly) { if ((b.trail += dt) > 0.05) { b.trail = 0; flying(b); } } else if (quality().trail && (b.trail += dt) > 0.05) { b.trail = 0; spark(b.x, b.y, b.atk.color, 1, 24, 0.35, 10); }
+      if (blockList().some((o) => Math.hypot(Math.max(0, Math.abs(b.x - o.x) - o.half), b.y - o.y) < o.r + Math.min(b.r * 0.4, b.o.grow ? 16 : 99))) b.life = 0; // sóng rộng chỉ dừng khi phần giữa đâm vào vật cản
       if (b.life > 0) for (const t of targets(b.from)) {
-        if (b.hit.has(t) || t.safe > 0 || Math.hypot(t.x - b.x, t.y - b.y) >= t.r + b.r) continue;
+        if (b.hit.has(t) || t.safe > 0 || Math.hypot(t.x - b.x, t.y - b.y) >= t.r + b.r || (b.o.grow && !sees(b, t))) continue; // nấp sau vật cản thì sóng không tới
         b.hit.add(t); strike(b.from, t, b.atk, b.angle, b.o.push);
         if (!b.o.pierce) { b.life = 0; break; }
       }
       if (b.x < 20 || b.y < 20 || b.x > W - 20 || b.y > H - 20) b.life = 0;
-      if (b.life <= 0) { spark(b.x, b.y, b.atk.color, 6, 130, 0.3); give('bolt', b.s); }
+      if (b.life <= 0) { if (b.atk.look?.end) look(b.atk, 'end', { x: b.x, y: b.y, angle: b.angle, size: b.o.size * big }); else spark(b.x, b.y, b.atk.color, 6, 130, 0.3); give('bolt', b.s); }
     }
     game.bolts = game.bolts.filter((b) => b.life > 0);
     // vùng nổ
@@ -159,9 +185,18 @@ export function makeCombat(c) {
       z.t += dt;
       if (z.follow?.gone) { z.gone = true; z.g.destroy({ children: true }); continue; } // người ra đòn chết thì thôi nổ
       if (z.follow) { z.x = z.follow.x; z.y = z.follow.y; }
+      if (z.pull) drag(z, dt);
       if (z.t >= z.delay) { z.gone = true; z.g.destroy({ children: true }); if (game.me.hp > 0) z.done(z); }
     }
     game.zones = game.zones.filter((z) => !z.gone);
+    // tia sắp bắn
+    for (const w of game.beams) {
+      w.t += dt; w.g.clear();
+      if (w.t >= w.delay || w.from.gone || w.from.hp <= 0) { w.over = true; w.g.destroy(); if (w.from.hp > 0) w.done(); continue; }
+      const { x, y } = w.from, long = reach(x, y, w.angle, w.range), k = w.t / w.delay;
+      w.g.moveTo(x, y).lineTo(x + Math.cos(w.angle) * long, y + Math.sin(w.angle) * long).stroke({ color: w.color, width: 1.5 + 2.5 * k, alpha: 0.25 + 0.4 * k });
+    }
+    game.beams = game.beams.filter((w) => !w.over);
     const due = game.timers.filter((t) => (t.t -= dt) <= 0);
     game.timers = game.timers.filter((t) => t.t > 0);
     for (const t of due) t.f();
@@ -169,7 +204,8 @@ export function makeCombat(c) {
   const clearShots = () => {
     for (const b of game.bolts) give('bolt', b.s);
     for (const z of game.zones) z.g.destroy({ children: true });
-    game.bolts = []; game.zones = []; game.timers = [];
+    for (const w of game.beams) w.g.destroy();
+    game.bolts = []; game.zones = []; game.beams = []; game.timers = [];
   };
-  return { api, die, perform, factor, stopped, strike, paceOf, tickUnit, rush, stepShots, clearShots, TRAIL, SHOW };
+  return { api, die, perform, factor, stopped, strike, paceOf, tickUnit, rush, stepShots, clearShots, swell, PULL, TRAIL, SHOW };
 }

@@ -15,9 +15,11 @@ export function check({ RULES, BALANCE, MODES, SKILLS, LOADOUT, EFFECTS, LOOKS, 
     else for (const k of REQUIRED[t] ?? []) if (a.shape[k] === undefined) bad(where, `shape "${t}" thiếu ${k}`);
     if (t === 'buff' && !EFFECTS[a.shape.effect]) bad(where, `shape.effect "${a.shape.effect}" không có. Có: ${list(EFFECTS)}`);
     if (t === 'rally' && a.shape.effect && !EFFECTS[a.shape.effect]) bad(where, `shape.effect "${a.shape.effect}" không có. Có: ${list(EFFECTS)}`);
+    if (a.shape?.gather !== undefined && !(pos(a.shape.gather) && a.shape.gather <= 0.35)) bad(where, 'shape.gather phải từ 0 đến 0,35 giây');
+    for (const k of ['grow', 'seek', 'pull', 'stay']) if (a.shape?.[k] !== undefined && !pos(a.shape[k])) bad(where, `shape.${k} phải là số từ 0 trở lên`);
     if (t === 'blast' && !['self', 'aim'].includes(a.shape.at)) bad(where, 'shape.at phải là self hoặc aim');
     for (const [k, v] of Object.entries(a.look ?? {})) {
-      if (!['cast', 'hit', 'boom', 'link', 'gather'].includes(k)) bad(where, `look.${k} không dùng được. Có: cast, hit, boom, link, gather`);
+      if (!['cast', 'fly', 'hit', 'end', 'boom', 'link', 'gather'].includes(k)) bad(where, `look.${k} không dùng được. Có: cast, fly, hit, end, boom, link, gather`);
       else if (typeof v !== 'function' && !LOOKS[v]) bad(where, `look.${k} "${v}" không có trong các file looks. Có: ${list(LOOKS)}`);
     }
     if (a.effects !== undefined && a.effects !== 'element') {
