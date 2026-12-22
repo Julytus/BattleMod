@@ -1,19 +1,20 @@
 # Chân dung ghép và Tạo hình nhân vật
 
-Hai mod cho *Vạn Kiếp Tu Tiên* (Myriad Fates), thử trên bản 0.3.3. Tác giả: **Julytus**. Nhánh này chỉ chứa hai mod này, không dính các mod khác trong kho.
+Hai mod cho *Vạn Kiếp Tu Tiên* (Myriad Fates), thử trên bản 0.3.4b. Tác giả: **Julytus**. Nhánh này chỉ chứa hai mod này, không dính các mod khác trong kho.
 
 > Hình trích từ *Quỷ Cốc Bát Hoang* và các mod của game đó. Chỉ để dùng riêng: giữ kho ở chế độ riêng tư, không phát hành lại.
 
 | Tệp | Mod | Bản |
 |---|---|---|
-| `chan_dung-0.4.1.zip` | Chân dung ghép | 0.4.1 |
-| `tao_hinh-0.2.2.zip` | Tạo hình nhân vật (cần Chân dung ghép) | 0.2.2 |
+| `chan_dung-0.5.0.zip` | Chân dung ghép | 0.5.0 |
+| `tao_hinh-0.3.0.zip` | Tạo hình nhân vật (cần Chân dung ghép) | 0.3.0 |
 
 ## Mới trong bản này
 
-- Hình vẽ trọn to bằng người ghép từng phần, canh theo cỡ đầu. Tay áo, vũ khí tràn khung thì mờ dần ở mép; bấm kính lúp để thấy trọn hình.
-- Chữ ký Julytus ở màn Nhân vật và màn Tạo hình.
-- Hai mod phải cập nhật cùng nhau thì cỡ hình mới đúng.
+- Sửa lỗi sập giao diện ("Thiên đạo rối loạn") khi thoát game giữa trận rồi vào lại. Bản 0.4.1 trở về trước đều bị, nên cập nhật.
+- Trong trận, mọi người giữ cùng một cỡ, đầu ngang nhau. Tay áo, vũ khí tràn khung thì mờ dần ở mép.
+- Tạo hình lưu vào dữ liệu của Chân dung ghép: gỡ mod Tạo hình thì hình đã chọn vẫn còn. Trước khi gỡ, mở game một lần với cả hai mod bản mới. Hình vẽ trọn được cất trên máy, chép save sang máy khác thì cần có mod Tạo hình ở đó.
+- Thử trên bản game 0.3.4b.
 
 ## Cài đặt
 
@@ -44,7 +45,7 @@ Nhân mạch:
 
 ![Nhân mạch](anh/nhan_mach.jpg)
 
-Màn trận, trước khi giao chiến (bên trái là hình vẽ trọn, bên phải là người ghép) và lúc ra chiêu:
+Màn trận, trước khi giao chiến (bên trái là hình vẽ trọn, bên phải là người ghép) và trong trận:
 
 ![Trước trận](anh/truoc_tran.jpg)
 ![Trong trận](anh/tran_dau.jpg)
