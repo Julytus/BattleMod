@@ -9,7 +9,7 @@ export function makeTran(c) {
   const link = c.hooks.tran;
   if (!link) return { tran: null };
   const { tt, content, core, hero, PIXI, art, urlOf, game, hud, undo, picture, load, float, sfx, look, makeUnit, freeSpot, die, keys, mouse, W, BOTTOM } = c;
-  const { TRAN, TRAN_HERO, TRAN_SKILL, TRAN_FOE } = c.data;
+  const { TRAN, TRAN_FOE } = c.data, { glyphOf, styleOf, isWide, isDirect, heroForm, foeForm, directLook, makeAtk } = c.data.makeForm(tt, c.data);
   const lib = (n) => tt.src[`core/combat/${n}`];
   const dmg = lib('damage'), turn = lib('turn'), act = lib('actions'), perks = lib('perks'), board = lib('formationBattle'), rage = lib('intentBranch'), pets = lib('familiarBattle'), trait = lib('trait');
   const demon = lib('demonBattle'), aura = lib('familiarPassive'), round1 = lib('tables').lam1, combatArt = tt.src['hud/art/combatArt'];
@@ -39,7 +39,7 @@ export function makeTran(c) {
     if (!textures.has(url)) textures.set(url, load(url).catch(() => null));
     return textures.get(url);
   };
-  const kit = c.data.makeKit(tt, c.data, s.ta.chieu), { glyphOf, styleOf, itemIdOf, iconOf, skillNote } = kit;
+  const kit = c.data.makeKit(tt, c.data, s.ta.chieu), { iconOf, skillNote } = kit;
 
   // --- người trên sân ---
   const speedOf = (st) => TRAN.walk[0] + (TRAN.walk[1] - TRAN.walk[0]) * clamp(((st.toc ?? 0) / Math.max(1, s.ta.toc) - 0.5) / 1, 0, 1);
@@ -97,7 +97,6 @@ export function makeTran(c) {
     if (s.ketThuc === 'thang') s.ketThuc = undefined;
     if (pool === s.dich) for (const st of up) if (!alive(st)) trait.disperseSummons(s, st);
   };
-  const isWide = (skill) => ['spread', 'all'].includes(dmg.scopeCua(skill));
 
   // --- đòn trúng: gom theo từng lần ra chiêu, tính một lượt ở cuối bước ---
   const pending = new Map();
@@ -121,15 +120,8 @@ export function makeTran(c) {
       sync(cast.color);
     }
   };
-  const makeAtk = (u, skill, form, land) => {
-    const style = styleOf(skill), color = form.color ?? style.color, cast = { u, skill, land, hit: new Set(), color };
-    const shape = { ...form.shape }; if (shape.type === 'bolt') shape.image ??= style.image;
-    return { atk: { name: skill.ten, power: 1, pace: 1, color, look: form.look, cast }, shape };
-  };
 
   // --- người chơi ---
-  const formOf = (table, skill) => table[isWide(skill) ? dmg.scopeCua(skill) : skill.body ? 'body' : 'single'];
-  const isDirect = (skill) => !!skill.lenh || skill.dang === 'thu' || skill.dang === 'hoi_phuc'; // không cần ngắm: hộ thể, hồi phục, chiêu lệnh
   const itemOf = (id) => content.items.get(id);
   let basic;
   const basicSkill = { id: 'quyen', key: 'mouse', basic: true, cost: 0, def: { icon: 'quyen' } };
@@ -173,11 +165,11 @@ export function makeTran(c) {
     gapAt = game.time + TRAN.gap;
     s.ta.linhLuc = round1(s.ta.linhLuc - skill.phi); s.ta.hoi[skill.id] = s.hiep + skill.hoi + 1;
     if (isDirect(skill)) {
-      const { color } = styleOf(skill);
-      look({ look: { cast: skill.dang === 'thu' ? 'shield_up' : skill.dang === 'hoi_phuc' ? 'mend' : 'war_cry' }, color }, 'cast', { x: me.x, y: me.y, angle: 0, size: 90 });
-      cast(st); sync(color); return;
+      const shown = directLook(skill);
+      look(shown, 'cast', { x: me.x, y: me.y, angle: 0, size: 90 });
+      cast(st); sync(shown.color); return;
     }
-    const { atk, shape } = makeAtk(me, skill, TRAN_SKILL[itemIdOf(skill)] ?? formOf(TRAN_HERO, skill), (to, all) => (isWide(skill) ? only(all, s.dich, () => cast(to)) : cast(to)));
+    const { atk, shape } = makeAtk(me, skill, heroForm(skill), (to, all) => (isWide(skill) ? only(all, s.dich, () => cast(to)) : cast(to)));
     if (shape.at === 'aim') atk.cast.at = c.api.aimPoint(me);
     c.perform(me, atk, shape, `chiêu ${skill.ten}`);
   };
@@ -216,7 +208,7 @@ export function makeTran(c) {
     if (!skill) return undefined;
     if (isDirect(skill)) return move(skill, TRAN_FOE.single, () => {}, { range: 9999, windup: 0.4, aims: false, now });
     const k = { ...skill, uy: skill.uy * power }, wide = isWide(skill);
-    return move(skill, formOf(TRAN_FOE, skill), (t, all) => {
+    return move(skill, foeForm(skill), (t, all) => {
       if (!wide) dmg.raChieu(s, st, k, t);
       else if (u.ally || all.includes(s.ta)) only(all, pool, () => dmg.raChieu(s, st, k, t));
       else { // người chơi né được mà đồng minh trúng: tính riêng từng người, đúng phần của chiêu

@@ -4,14 +4,9 @@ import { el, keyName } from './util.js';
 
 /** skills: danh sách chiêu của nhân vật do luật gốc dựng (s.ta.chieu). */
 export function makeKit(tt, data, skills) {
-  const { content } = tt, { TRAN, TRAN_HE, TRAN_BASIC } = data, art = tt.src['hud/art/combatArt'], say = tt.src['core/character/describe'];
+  const { content } = tt, { TRAN, TRAN_BASIC } = data, { glyphOf, styleOf } = data.makeForm(tt, data), say = tt.src['core/character/describe'];
   const itemIdOf = (skill) => skill.id.split('#')[0]; // mã chiêu là mã món kèm chỗ đứng trên lưới
   const iconOf = (id) => { try { return tt.src['hud/art/assets'].itemIcon(id); } catch { return undefined; } };
-  const glyphOf = (skill) => { try { return art.skillGlyph(skill)?.url; } catch { return undefined; } };
-  const styleOf = (skill) => {
-    const he = TRAN_HE[skill.he?.[0]] ?? TRAN_HE.vo_sac;
-    return { color: he.color, image: glyphOf(skill)?.match(/\/dang\/([\w-]+)\.webp$/)?.[1] ?? he.image };
-  };
   const skillNote = (k) => { let what = ''; try { what = say.moTaChieu(k, true).join(' · '); } catch { /* không có mô tả thì thôi */ } return [`${k.phi} linh lực, hồi ${(k.hoi + 1) * TRAN.turn} giây`, what].filter(Boolean).join(' · '); };
 
   /** Các cách đánh thường: tay không, rồi từng pháp khí đang mang. Pháp khí vẫn giữ chiêu riêng trên thanh chiêu. */
@@ -54,7 +49,7 @@ export function makeKit(tt, data, skills) {
   /** Cất khỏi thanh chiêu. Trong trận vẫn dùng được ở thẻ Thủ đoạn của bảng Esc. */
   const dropKey = (binds, i) => { setKey(binds[i], 'Esc'); settings.skillKeys[bindId(binds[i])] = 'Esc'; saveSettings(); };
   const resetKeys = (binds) => { for (const k of binds) delete settings.skillKeys[bindId(k)]; saveSettings(); dealKeys(binds); };
-  return { itemIdOf, iconOf, glyphOf, styleOf, skillNote, basics, basicNow, pickBasic, dealKeys, bindKey, dropKey, resetKeys };
+  return { iconOf, skillNote, basics, basicNow, pickBasic, dealKeys, bindKey, dropKey, resetKeys };
 }
 
 const KIT_CSS = `
@@ -73,10 +68,10 @@ const KIT_CSS = `
 
 /** Dựng thẻ trong bảng Nhân vật. Trả về hàm dọn. */
 export function mountKit(tt, data, box) {
-  const { TRAN } = data, me = tt.src['core/combat/setup'].taoBenTa(tt.state().run.nhanVat, tt.content), kit = makeKit(tt, data, me.chieu);
+  const { TRAN } = data, form = data.makeForm(tt, data), me = tt.src['core/combat/setup'].taoBenTa(tt.state().run.nhanVat, tt.content), kit = makeKit(tt, data, me.chieu);
   const picture = (name) => tt.assets.get('skill', `dang.${name}`) ?? `/img/chieu/dang/${name}.webp`;
   const binds = [
-    ...me.chieu.map((skill) => ({ id: skill.id, name: skill.ten, note: kit.skillNote(skill), icon: kit.glyphOf(skill) ?? picture(kit.styleOf(skill).image) })),
+    ...me.chieu.map((skill) => ({ id: skill.id, name: skill.ten, note: kit.skillNote(skill), icon: form.glyphOf(skill) ?? picture(form.styleOf(skill).image) })),
     ...(me.rage ? [{ id: 'bao_no', name: 'Bạo nộ', note: 'Thủ đoạn', icon: picture(TRAN.tricks.bao_no.icon) }] : []),
     { id: 'thieu_dot', name: 'Thiêu đốt thọ nguyên', note: 'Thủ đoạn: linh lực đầy, đòn nặng hơn, tốn thọ', icon: picture(TRAN.tricks.thieu_dot.icon) },
   ];

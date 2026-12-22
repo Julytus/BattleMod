@@ -1,0 +1,246 @@
+// Soi chiêu và đo trận bằng game thật trên save tạm, trình duyệt chạy ngầm. Không đụng save của người chơi.
+//   node tools/soi.mjs --dem                  đếm chiêu theo nhóm, chiêu còn dùng khuôn cũ
+//   node tools/soi.mjs --chup nguon=ta,he=loi chụp mỗi chiêu ba nhịp, ghép thành trang HTML. Lọc: nguon (ta, dich), he, dang, pham, nhom; moi=1: mỗi nhóm một chiêu
+//   node tools/soi.mjs --do                   10 trận ở mỗi mức cảnh giới, né theo kịch bản cố định
+// Thêm --ten <tên> để đặt tên kết quả, --giu để lần sau dùng lại game đang mở, --tat để tắt game đã giữ.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawn, spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), GAME = path.resolve(ROOT, '../..'), OUT = path.join(GAME, 'harness/data/soi'), KEEP = path.join(OUT, 'phien.json');
+const PAGE = 'http://127.0.0.1:38317/', CDP = 'http://127.0.0.1:9334', LIMIT = 25000, TABS = 3; // TABS: số trang chạy song song
+const CHROME = [process.env.CHROME, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe'].find((f) => f && fs.existsSync(f));
+const args = process.argv.slice(2), has = (n) => args.includes(n), valueOf = (n) => { const v = args[args.indexOf(n) + 1]; return has(n) && v && !v.startsWith('--') ? v : undefined; };
+const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms)), alive = (url) => fetch(url, { signal: AbortSignal.timeout(1500) }).then((r) => r.ok, () => false);
+const until = async (what, f, ms = LIMIT) => { for (const end = Date.now() + ms; Date.now() < end; await sleep(100)) { const v = await f(); if (v) return v; } throw new Error(`Hết giờ: ${what}`); };
+
+// --- mở và tắt ---
+const stop = ({ pids, dirs }) => {
+  for (const pid of pids) spawnSync('taskkill', ['/PID', String(pid), '/T', '/F'], { stdio: 'ignore' }); // chỉ hai tiến trình do lệnh này bật
+  for (const d of dirs) try { fs.rmSync(d, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }); } catch { /* còn bị khóa: để hệ điều hành dọn */ }
+  fs.rmSync(KEEP, { force: true });
+};
+async function launch() {
+  const kept = fs.existsSync(KEEP) && JSON.parse(fs.readFileSync(KEEP, 'utf8')), game = await alive(PAGE), chrome = await alive(`${CDP}/json/version`);
+  if (kept && game && chrome) return kept;
+  if (kept) throw new Error(`Phiên đã giữ không còn đủ (${KEEP}). Chạy --tat rồi thử lại.`);
+  if (game) throw new Error('Game đang mở sẵn (cổng 38317). Đóng game rồi chạy lại, để không thử trên save thật.');
+  if (chrome) throw new Error('Cổng 9334 đang có trình duyệt khác dùng.');
+  if (!CHROME) throw new Error('Không thấy Chrome. Đặt biến môi trường CHROME trỏ tới chrome.exe.');
+  const dirs = ['game', 'chrome'].map((n) => fs.mkdtempSync(path.join(os.tmpdir(), `soi-${n}-`)));
+  const run = (exe, list, env) => { const p = spawn(exe, list, { env: { ...process.env, ...env }, detached: true, stdio: 'ignore' }); p.unref(); return p.pid; };
+  const session = { dirs, pids: [
+    run(path.join(GAME, 'MyriadFates.exe'), ['--remote-debugging-port=9333'], { TUTIEN_USER_DATA: dirs[0] }),
+    run(CHROME, ['--headless=new', '--remote-debugging-port=9334', `--user-data-dir=${dirs[1]}`, '--window-size=1600,900', '--mute-audio', '--no-first-run', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Electron/38.0.0 Safari/537.36', 'about:blank']),
+  ] };
+  fs.writeFileSync(KEEP, JSON.stringify(session));
+  try { await until('mở game', () => alive(PAGE)); await until('mở Chrome', () => alive(`${CDP}/json/version`)); } catch (e) { stop(session); throw e; }
+  return session;
+}
+
+/** Mỗi trang một cửa sổ riêng: trang bị trang khác che thì trình duyệt không giải mã hình, sân không mở được. */
+async function newWindow() {
+  const ws = new WebSocket((await (await fetch(`${CDP}/json/version`)).json()).webSocketDebuggerUrl);
+  await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
+  const id = await new Promise((ok, no) => {
+    ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.error) no(new Error(d.error.message)); else ok(d.result.targetId); };
+    ws.send(JSON.stringify({ id: 1, method: 'Target.createTarget', params: { url: PAGE, newWindow: true } }));
+  });
+  ws.close();
+  return (await (await fetch(`${CDP}/json`)).json()).find((t) => t.id === id);
+}
+
+/** Một trang của game. run(hàm, đồ truyền vào) chạy hàm trong trang; mọi lệnh có giới hạn giờ. */
+async function openTab() {
+  const target = await newWindow(), ws = new WebSocket(target.webSocketDebuggerUrl), waits = new Map();
+  await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
+  ws.onmessage = (m) => { const d = JSON.parse(m.data); waits.get(d.id)?.(d); waits.delete(d.id); };
+  let id = 0;
+  const send = (method, params = {}) => new Promise((ok, no) => {
+    const n = ++id, timer = setTimeout(() => no(new Error(`Quá ${LIMIT / 1000} giây: ${method}`)), LIMIT);
+    waits.set(n, (d) => { clearTimeout(timer); if (d.error) no(new Error(d.error.message)); else ok(d.result); });
+    ws.send(JSON.stringify({ id: n, method, params }));
+  });
+  const run = async (f, ...given) => {
+    const r = await send('Runtime.evaluate', { expression: `(${f})(...${JSON.stringify(given)})`, awaitPromise: true, returnByValue: true });
+    if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
+    return r.result.value;
+  };
+  await until('trang game', () => run(() => location.protocol === 'http:' && document.readyState === 'complete').catch(() => false));
+  await run(() => {
+    localStorage.lang = 'vi';
+    localStorage['tu-tien:mods'] = JSON.stringify({ order: [], enabled: { dau_truong_dev: true, dau_truong: false, trainer: false }, options: {} });
+    localStorage['mod:dau_truong:settings'] = JSON.stringify({ fps: 60, quality: 'high' });
+    setTimeout(() => location.reload(), 0); window.stale = true;
+  });
+  await until('nạp game', () => run(() => {
+    if (window.stale) return false;
+    [...document.querySelectorAll('button')].find((b) => /Vào game/.test(b.textContent))?.click();
+    return window.tuTien?.phase === 'ready' && !!window.dauTruongDev;
+  }).catch(() => false));
+  await run(inPage);
+  return { run, close: () => { ws.close(); return fetch(`${CDP}/json/close/${target.id}`).catch(() => {}); } };
+}
+
+/** Chạy trong trang: đồng hồ ảo, mở sân, một trận đo, chụp một chiêu. */
+async function inPage() {
+  const tt = window.tuTien, wait = async (what, f) => { for (const end = Date.now() + 20000; Date.now() < end; await new Promise((ok) => setTimeout(ok, 20))) { const v = f(); if (v) return v; } throw new Error(`Hết giờ: ${what}`); };
+  if (!tt.state().run) await tt.game.newRun({ difficulty: 'normal', seed: 'soi' });
+  await wait('tạo kiếp', () => tt.state().run);
+  // Đồng hồ ảo: sân không tự chạy, soi bơm từng khung 20 ms. Kết quả không phụ thuộc máy nhanh hay chậm.
+  const { Ticker, AbstractRenderer } = tt.pixi, start = Ticker.prototype.start, update = Ticker.prototype.update, render = AbstractRenderer.prototype.render;
+  let clock, now = 0, drawing = false;
+  Ticker.prototype.start = function () { if (document.querySelector('.dt') && this !== tt.map?.app?.ticker) { clock = this; now = Math.max(0, this.lastTime); } else start.call(this); };
+  AbstractRenderer.prototype.render = function (...a) { if (drawing || !document.querySelector('.dt')) render.apply(this, a); };
+  const tick = (n = 1, show = false) => { for (let i = 0; i < n; i++) { drawing = show && i === n - 1; try { update.call(clock, now += 20); } finally { drawing = false; } } };
+  const random = Math.random, seed = (n) => { Math.random = () => { n = (n + 0x6d2b79f5) | 0; let t = Math.imul(n ^ (n >>> 15), 1 | n); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  const root = () => document.querySelector('.dt'), arena = () => root()?.arena;
+  const open = async () => { if (!root()) { clock = null; window.dispatchEvent(new KeyboardEvent('keydown', { key: 'F10', code: 'F10' })); } await wait('mở sân', () => arena() && clock); return arena(); };
+  const errorOf = () => { const n = document.querySelector('.dt-note'); return n && !n.hidden ? n.textContent : ''; };
+
+  // --- trận đo ---
+  const state = tt.state;
+  const heroes = new Map();
+  /** Nhân vật thử: cảnh giới chọn sẵn, mỗi loại chiêu một công pháp cùng cảnh giới, đặt vào ô nào kinh mạch nhận là được. */
+  const heroAt = (realm) => {
+    if (heroes.has(realm)) return heroes.get(realm);
+    const hero = structuredClone(state().run.nhanVat), k = hero.kinhMach, { taoBenTa } = tt.src['core/combat/setup'], wide = (i) => i.chieu.scope ?? 'single', skills = () => taoBenTa(hero, tt.content).chieu.length;
+    const all = [...tt.content.items.values()].filter((i) => i.loai === 'cong_phap' && i.chieu && !i.chieu.lenh && i.canh_gioi === realm).sort((a, b) => (a.id < b.id ? -1 : 1));
+    hero.canhGioi = realm; hero.tieuCanhGioi = 1; k.trangThai = k.trangThai.map(() => 'thong'); k.manh = []; k.daLinhNgo = all.map((i) => i.id);
+    const fit = (item) => {
+      const had = skills();
+      for (let n = 0; n < 81; n++) { k.manh.push({ item: item.id, x: n % 9, y: Math.floor(n / 9), xoay: 0 }); if (skills() > had) return true; k.manh.pop(); }
+      return false;
+    };
+    for (const kind of [(i) => i.chieu.dang === 'cong' && wide(i) === 'single', (i) => i.chieu.dang === 'cong' && wide(i) === 'spread', (i) => i.chieu.dang === 'cong' && wide(i) === 'all', (i) => i.chieu.dang === 'thu', (i) => i.chieu.dang === 'khong_che']) all.filter(kind).slice(0, 6).some(fit);
+    heroes.set(realm, hero);
+    return hero;
+  };
+  const match = async ({ realm, trial, id }) => {
+    const hero = heroAt(realm);
+    tt.state = () => ({ ...state(), run: { ...state().run, nhanVat: hero } });
+    try {
+      seed(id); root()?.close(); await open(); seed(id);
+      const old = root(); clock = null;
+      [...old.querySelectorAll('.dt-dev button')].find((b) => b.textContent === trial).click();
+      await wait('vào trận', () => root() !== old && arena()?.tran && clock);
+      const a = arena(), { tran, keys, mouse } = a, spent = () => a.time;
+      seed(id * 7919);
+      let used = 0, dashed = 0;
+      while (!tran.over && spent() < 240) {
+        const { me } = a, foe = a.foes.filter((f) => f.hp > 0).sort((x, y) => Math.hypot(x.x - me.x, x.y - me.y) - Math.hypot(y.x - me.x, y.y - me.y))[0], t = spent();
+        keys.clear();
+        if (foe) { // đi vòng quanh con gần nhất, đổi chiều mỗi 1,6 giây, giữ khoảng 300
+          const dx = foe.x - me.x, dy = foe.y - me.y, d = Math.hypot(dx, dy) || 1, side = Math.floor(t / 1.6) % 2 ? 1 : -1, near = d > 340 ? 0.8 : d < 260 ? -0.8 : 0, x = -dy / d * side + dx / d * near, y = dx / d * side + dy / d * near;
+          if (Math.abs(x) > 0.38) keys.add(x > 0 ? 'KeyD' : 'KeyA');
+          if (Math.abs(y) > 0.38) keys.add(y > 0 ? 'KeyS' : 'KeyW');
+          mouse.x = foe.x; mouse.y = foe.y; mouse.down = true;
+          if (t - dashed > 2.4) { dashed = t; a.dash(); }
+          if (t - used > 0.4) { used = t; for (let i = 1; i < a.skills.length; i++) if (tran.slotState(i).kind === '') { a.useSkill(i); break; } }
+        }
+        tick();
+      }
+      const { s, count } = tran;
+      return { realm, trial, id, skills: s.ta.chieu.length, end: s.ketThuc ?? 'het_gio', seconds: Math.round(spent() * 100) / 100, rounds: s.hiep, hp: Math.round(s.ta.khiHuyet / s.ta.khiHuyetToiDa * 1000) / 1000, ...count, error: errorOf() };
+    } finally { tt.state = state; Math.random = random; root()?.close(); }
+  };
+
+  // --- duyệt chiêu ---
+  const training = async () => {
+    if (!root()) seed(7); // trang nào cũng ra cùng bù nhìn, cùng bố cục
+    const a = await open();
+    if (!a.dev?.gallery) throw new Error('Sân chưa có arena.dev.gallery');
+    if (a.mode !== 'training') { a.start('training'); await new Promise((ok) => setTimeout(ok, 300)); tick(60); }
+    Math.random = random;
+    return a;
+  };
+  const paper = document.createElement('canvas'); paper.width = 480; paper.height = 312;
+  /** Chụp chiêu thứ i ở các mốc (giây sau khi ra chiêu). */
+  const shoot = async (i, beats) => {
+    const a = await training(), g = paper.getContext('2d'), out = [];
+    let at = 0;
+    await a.dev.gallery.ready(i); // đồng hồ ảo chạy nhanh hơn lúc hình kịp tải
+    seed(i + 1);
+    try {
+      a.dev.gallery.play(i, true);
+      for (const b of beats) {
+        tick(Math.round((b - at) * 50), true); at = b;
+        const view = root().querySelector('canvas'), k = view.width / view.clientWidth * a.scale, w = 860 * k, h = w * paper.height / paper.width, spot = a.dev.gallery.spot();
+        g.fillStyle = '#e9e1cf'; g.fillRect(0, 0, paper.width, paper.height);
+        g.drawImage(view, view.width / 2 + (spot.x - a.cam.x) * k - w / 2, view.height / 2 + (spot.y - a.cam.y) * k - h / 2, w, h, 0, 0, paper.width, paper.height);
+        out.push(paper.toDataURL('image/webp', 0.82));
+      }
+    } finally { Math.random = random; }
+    return { shots: out, error: errorOf() };
+  };
+  window.soi = { match, training, shoot };
+}
+
+/** Chia việc cho nhiều trang. Kết quả giữ đúng thứ tự. */
+async function spread(jobs, work) {
+  const out = [];
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(TABS, jobs.length) }, async () => {
+    const tab = await openTab();
+    try { while (next < jobs.length) { const i = next++; out[i] = await work(tab, jobs[i]); } } finally { await tab.close(); }
+  }));
+  return out;
+}
+
+// --- ba việc ---
+const say = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(', ');
+async function countSkills() {
+  const tab = await openTab();
+  try {
+    const { stats, error } = await tab.run(async () => { const a = await window.soi.training(); return { stats: a.dev.gallery.stats(), error: document.querySelector('.dt-note:not([hidden])')?.textContent }; });
+    for (const [n, k] of [['Người chơi', stats.ta], ['Địch', stats.dich]]) console.log(`${n}: ${k.count} chiêu, ${Object.keys(k.families).length} nhóm, ${k.lost.length} không có nhóm, ${k.old} dùng khuôn cũ\n  ${say(k.families)}`);
+    const lost = [...stats.ta.lost, ...stats.dich.lost];
+    if (lost.length) console.log(`Không có nhóm: ${lost.join(', ')}`);
+    if (error) console.log(`Lỗi trên sân: ${error}`);
+    return !lost.length && !error;
+  } finally { await tab.close(); }
+}
+async function takeShots(name, filter) {
+  const { moi, ...rest } = Object.fromEntries((filter ?? '').split(',').filter(Boolean).map((p) => p.split('='))), BEATS = [0.12, 0.42, 0.62], first = new Set(), tab = await openTab();
+  let list;
+  try { list = await tab.run(async () => (await window.soi.training()).dev.gallery.list()); } finally { await tab.close(); }
+  for (const k in rest) if (!(k in list[0])) throw new Error(`Không lọc được theo "${k}". Có: ${Object.keys(list[0]).join(', ')}, moi`);
+  const jobs = list.filter((s) => Object.entries(rest).every(([k, v]) => String(s[k]) === v) && (!moi || (!first.has(s.nguon + s.nhom) && first.add(s.nguon + s.nhom))));
+  if (!jobs.length) throw new Error('Không có chiêu nào khớp bộ lọc');
+  const shots = await spread(jobs, (t, s) => t.run((i, beats) => window.soi.shoot(i, beats), s.i, BEATS)), dir = path.join(OUT, name), text = (t) => String(t).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  if (fs.existsSync(dir) && !fs.existsSync(path.join(dir, 'index.html'))) throw new Error(`${dir} không phải kết quả của soi, hãy chọn --ten khác`);
+  fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+  const cards = jobs.map((s, n) => {
+    const files = shots[n].shots.map((d, b) => { const f = `${s.i}-${b + 1}.webp`; fs.writeFileSync(path.join(dir, f), Buffer.from(d.split(',')[1], 'base64')); return f; });
+    return `<figure><figcaption><b>${text(s.ten)}</b> ${text([s.nguon === 'ta' ? 'người chơi' : 'địch', s.nhom, s.he, s.dang, s.pham, s.id].join(' · '))}${shots[n].error ? ` <em>${text(shots[n].error)}</em>` : ''}</figcaption>${files.map((f) => `<img loading="lazy" src="${f}" alt="">`).join('')}</figure>`;
+  });
+  fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><meta charset="utf-8"><title>Soi chiêu: ${text(name)}</title><style>body{font:14px system-ui;background:#ece5d6;color:#2b2b2b;margin:16px}figure{margin:0 0 14px}img{width:32.5%;margin-right:.6%;border:1px solid #b9ad95}figcaption{margin-bottom:4px}em{color:#9b1c1c}</style><h1>${text(name)}: ${jobs.length} chiêu, chụp ở ${BEATS.join(', ')} giây</h1>${cards.join('\n')}`);
+  const bad = jobs.map((s, n) => [s, shots[n].error]).filter(([, e]) => e);
+  console.log(`${jobs.length} chiêu, ${bad.length} lỗi: ${path.join(dir, 'index.html')}`);
+  for (const [s, e] of bad.slice(0, 10)) console.log(`  ${s.id}: ${e}`);
+  return !bad.length;
+}
+async function measure(name) {
+  const plan = ['Thường ×4', 'Thường ×4', 'Thường ×4', 'Thường ×4', 'Tinh anh', 'Tinh anh', 'Tinh anh', 'Boss', 'Boss', 'Boss'], REALMS = [1, 3, 5];
+  const rows = await spread(REALMS.flatMap((realm) => plan.map((trial, i) => ({ realm, trial, id: realm * 100 + i }))), (t, job) => t.run((j) => window.soi.match(j), job));
+  fs.writeFileSync(path.join(OUT, `${name}.json`), JSON.stringify(rows, null, 1));
+  const mean = (l, k) => (l.reduce((n, r) => n + r[k], 0) / l.length).toFixed(1);
+  for (const realm of REALMS) { const l = rows.filter((r) => r.realm === realm); console.log(`Cảnh giới ${realm}: thắng ${l.filter((r) => r.end === 'thang').length}/${l.length}, trung bình ${mean(l, 'seconds')} giây, ${mean(l, 'rounds')} hiệp; đòn địch định ${mean(l, 'planned')}, ra ${mean(l, 'done')}, trúng ${mean(l, 'hit')}`); }
+  for (const r of rows.filter((x) => x.error || x.end === 'het_gio')) console.log(`  trận ${r.id} (${r.trial}): ${r.error || 'quá 240 giây chưa xong'}`);
+  console.log(path.join(OUT, `${name}.json`));
+  return !rows.some((r) => r.error);
+}
+
+fs.mkdirSync(OUT, { recursive: true });
+if (has('--tat')) { if (fs.existsSync(KEEP)) stop(JSON.parse(fs.readFileSync(KEEP, 'utf8'))); process.exit(0); }
+if (!['--dem', '--chup', '--do'].some(has)) { console.log('Cách dùng: node tools/soi.mjs --dem | --chup <bộ lọc> | --do   [--ten <tên>] [--giu] [--tat]'); process.exit(1); }
+const session = await launch();
+let ok = true;
+try {
+  if (has('--dem')) ok = await countSkills() && ok;
+  if (has('--chup')) ok = await takeShots(valueOf('--ten') ?? 'chup', valueOf('--chup')) && ok;
+  if (has('--do')) ok = await measure(valueOf('--ten') ?? 'do') && ok;
+} catch (e) { console.error(e.message); ok = false; } finally { if (!has('--giu')) stop(session); }
+process.exit(ok ? 0 : 1);

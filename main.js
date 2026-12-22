@@ -5,8 +5,8 @@ const DEV = ID.endsWith('_dev'), KEY = DEV ? 'F10' : 'F9', TITLE = DEV ? 'Đấu
 const BASE = new URL(`/mods/${ID}/`, location.href).href;
 const FIGHT_SCREEN = '.tran-than'; // màn đánh theo lượt của game
 const INDEX = 'data/index.js'; // danh sách file nội dung
-const ENGINE = ['shapes', 'check', 'style', 'textures', 'view', 'block', 'map', 'fx', 'combat', 'units', 'kit', 'tran', 'tran_menu', 'player', 'ai', 'foes', 'hud', 'menu', 'input', 'arena'].map((n) => `engine/${n}.js`)
-  .concat(DEV ? ['dev/modes.js', 'dev/trial.js', 'dev/panel.js'] : []);
+const ENGINE = ['shapes', 'check', 'style', 'textures', 'view', 'block', 'map', 'fx', 'combat', 'units', 'form', 'kit', 'tran', 'tran_menu', 'player', 'ai', 'foes', 'hud', 'menu', 'input', 'arena'].map((n) => `engine/${n}.js`)
+  .concat(DEV ? ['dev/modes.js', 'dev/trial.js', 'dev/gallery.js', 'dev/panel.js'] : []);
 
 if (DEV) window.dauTruongDev = true; // có bản dev thì bản dev giữ trận thật, bản trong game nhường
 

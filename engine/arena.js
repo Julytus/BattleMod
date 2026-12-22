@@ -160,6 +160,7 @@ export async function openArena(tt, base, data, hooks) {
       get map() { return { id: c.mapNow(), layout: c.mapLayout(), blocks: c.blockList() }; },
       get mode() { return game.mode?.id; }, get paused() { return game.paused; },
       get counts() { return { bolts: game.bolts.length, sparks: c.sparkCount(), zones: game.zones.length }; },
+      ...(c.dev && { dev: c.dev }), // chỉ có ở sân tập của bản dev
     };
   } catch (e) { close(); throw e; }
 }

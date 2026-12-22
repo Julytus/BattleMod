@@ -30,8 +30,10 @@ Cách thêm chiêu, hiệu ứng, hình: xem `docs/SUA_MOD.md`. File này ghi c�
 | `main.js` | Đăng ký mod, phím F9, nạp, gộp và nạp lại file. Danh sách file lõi: `ENGINE` |
 | `tools/build.mjs` | Xuất bản trong game |
 | `tools/check.mjs` | Kiểm nhanh ngoài game: cú pháp, danh sách file, mã trùng, dữ liệu, hình bị thiếu |
+| `tools/soi.mjs` | Chạy game thật trên save tạm: `--dem` đếm chiêu theo nhóm, `--chup <lọc>` chụp chiêu thành trang HTML, `--do` đo 30 trận theo kịch bản cố định (chạy lại ra đúng số cũ). Kết quả ở `../../harness/data/soi/` |
 | `tools/ai/` | Cài harness (`setup.py`), bản đang ghim (`harness.lock`) |
 | `dev/panel.js` | Bảng dev, phím dev, vùng va chạm, kiểu dáng của bảng |
+| `dev/gallery.js` | Thẻ Duyệt chiêu: xem mọi chiêu của game ở Bãi tập. `soi.mjs` gọi qua `arena.dev.gallery` |
 | `dev/modes.js` | `MODES` chỉ có ở bản dev: Bãi tập, Thả 50 quái |
 | `dev/trial.js` | Trận thử theo luật thật ở bảng dev (thường, tinh anh, boss, tu sĩ), không ghi vào kiếp |
 | `dev/images.js` | Tên các hình có sẵn của game |
@@ -68,6 +70,7 @@ Tên thư mục hệ theo mã của game: `kim moc thuy hoa tho loi bang phong a
 | `block.js` | Vật cản: đẩy ra, tầm nhìn (`sees`, `reach`), bản đồ dẫn đường cho quái (`steer`), chỗ thả quái (`freeSpot`) |
 | `map.js` | Chọn map theo nơi đang đứng (`tt.game.env.world.info`), vẽ nền, đặt cây đá, mây. Mây theo nơi đang đứng, lớp `sky` nằm trên `units`, dưới `shots` |
 | `fx.js` | Hạt, hình phóng, tia, chớp, chữ bay; `fxApi`; kho dùng lại `take`, `give` |
+| `form.js` | Chiêu ra hình gì: nhóm hình (`familyOf`), màu, cách ra đòn. Chỗ duy nhất quyết định việc này |
 | `kit.js` | Vũ khí đánh thường, phím chiêu: `makeKit` cho trận thật, `mountKit` là thẻ Mod trong bảng Nhân vật (K) |
 | `combat.js` | Hiệu ứng trạng thái, sát thương, đạn, vùng nổ, hẹn giờ, `api` |
 | `units.js` | Hình người và quái, thanh máu, vòng thuẫn |

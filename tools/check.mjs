@@ -34,6 +34,16 @@ if (!problems.length) {
   }
   data.origin = (name, id) => from[name]?.[id] ?? name;
   problems.push(...data.check(data, { items: { get: (id) => id && { chieu: {} } } }));
+  // Xếp nhóm hình của chiêu (engine/form.js), thử với bộ hình giả
+  if (!fs.existsSync(path.join(ROOT, 'engine/form.js'))) problems.push('engine/form.js: chưa có');
+  else {
+    const { makeForm } = await load('engine/form.js'), glyph = (k) => { if (!k.id.startsWith('dt.')) throw new Error('mã phải có dt. ở đầu'); k.he.map(String); return k.ten && { url: `/img/chieu/dang/${k.ten}.webp` }; };
+    const { familyOf } = makeForm({ content: { items: new Map() }, src: { 'hud/art/combatArt': { skillGlyph: glyph }, 'core/combat/damage': { scopeCua: (k) => k.scope ?? 'single' } } }, data);
+    for (const [ten, want, he] of [['kiem_khi_3', 'kiem_khi_', ['kim']], ['xich_c', 'xich', ['kim']], ['trao', 'trao', ['kim']], ['trao_2', 'trao_', ['kim']], ['set', 'set', 'loi'], ['bang', 'bang', undefined], ['', '', 'kim']]) {
+      const got = familyOf({ id: 'x', ten, he });
+      if (got !== want) problems.push(`engine/form.js: familyOf("${ten}") ra "${got}", phải là "${want}"`);
+    }
+  }
   for (const f of code) for (const [, img] of read(f).replace(/^\s*(\/\/|\*|\/\*).*$/gm, '').matchAll(/['"](img\/[^'"]+\.\w+)['"]/g)) if (!fs.existsSync(path.join(ROOT, img))) problems.push(`${f}: thiếu hình ${img}`);
 }
 

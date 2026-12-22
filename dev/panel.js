@@ -14,6 +14,7 @@ export const DEV_CSS = `
 .dt-dev-body { flex: 1; min-height: 0; overflow: auto; border-top: 1px solid var(--vien-hud); padding-top: 8px; }
 .dt-dev-perf { font-variant-numeric: tabular-nums; font-size: 12px; color: var(--muc-nhat); }
 .dt-dev details { border-bottom: 1px solid rgba(43,43,43,.15); padding: 5px 0; }
+.dt-dev select { font: inherit; font-size: 12px; color: var(--muc); background: var(--giay); border: 1px solid var(--vien-hud); max-width: 280px; }
 .dt-dev summary { cursor: pointer; }
 .dt-dev table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 12px; margin: 4px 0 8px; }
 .dt-dev td, .dt-dev th { text-align: left; padding: 2px 6px 2px 0; vertical-align: top; font-weight: 400; overflow-wrap: anywhere; }
@@ -60,7 +61,8 @@ export function makeDev(c) {
   const row = (label, ...items) => { const r = el('div', 'dt-dev-row'); if (label) r.append(el('span', '', label)); r.append(...items); return r; };
   const setTier = (t) => { settings.tier = t; applyTiers(); show(); };
   const setOpen = (v) => { saved.open = v; panel.hidden = !v; root.classList.toggle('dev-closed', !v); };
-  const TABS = { chieu: 'Chiêu', tran: 'Trận', phap: 'Công pháp', hinh: 'Hình' };
+  const gallery = c.data.makeGallery(c);
+  const TABS = { duyet: 'Duyệt chiêu', chieu: 'Chiêu', tran: 'Trận', phap: 'Công pháp', hinh: 'Hình' };
   panel.append(
     perfLine,
     row('Trận thử', ...TRIALS.map((t) => button(t.name, () => { try { hooks.trial(makeTrial(c.tt, t, saved.sturdy)); } catch (e) { console.error(e); c.notice(`Không dựng được trận thử: ${e.message}`); } })), button('Máu mình ×10', () => { saved.sturdy = !saved.sturdy; }, () => !!saved.sturdy)),
@@ -86,6 +88,8 @@ export function makeDev(c) {
   // --- các thẻ ---
   const effectName = (k) => EFFECTS[k]?.name ?? MISSING[k] ?? k;
   const tabs = {
+    /** Xem lần lượt mọi chiêu của game, xem dev/gallery.js. */
+    duyet() { gallery.draw(body, { button, row, show }); },
     /** Mọi chiêu trong mod, số đã tính theo nhân vật và bậc đang chọn. */
     chieu() {
       for (const [id, def] of Object.entries(SKILLS)) {
@@ -168,6 +172,7 @@ export function makeDev(c) {
   let next = 0;
   const frame = () => {
     drawBoxes();
+    if (gallery.frame() && saved.tab === 'duyet') show();
     if (game.time < lastTime) clearLog(); // trận mới
     lastTime = game.time;
     const now = performance.now();
@@ -185,5 +190,5 @@ export function makeDev(c) {
     return true;
   };
   setOpen(saved.open); show();
-  return { key, hit, frame, keys: ['R: nạp lại file', 'T: đổi bậc', 'H: vùng va chạm', 'B: bảng dev'] };
+  return { key, hit, frame, gallery, keys: ['R: nạp lại file', 'T: đổi bậc', 'H: vùng va chạm', 'B: bảng dev'] };
 }
