@@ -13,10 +13,10 @@ Cả hai chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chiế
 
 | Tệp | Mod | Bản | Cần có |
 |---|---|---|---|
-| `chan_dung-0.6.0.zip` | Chân dung ghép, máy tính | 0.6.0 | Chạy một mình được |
-| `tao_hinh-0.4.0.zip` | Tạo hình nhân vật, máy tính | 0.4.0 | Chân dung ghép 0.6.0 trở lên |
-| `chan_dung-0.6.0-dien_thoai.zip` | Chân dung ghép, điện thoại | 0.6.0 | Chạy một mình được |
-| `tao_hinh-0.4.0-dien_thoai.zip` | Tạo hình nhân vật, điện thoại | 0.4.0 | Chân dung ghép 0.6.0 trở lên |
+| `chan_dung.zip` | Chân dung ghép, máy tính | 0.6.0 | Chạy một mình được |
+| `tao_hinh.zip` | Tạo hình nhân vật, máy tính | 0.4.0 | Chân dung ghép 0.6.0 trở lên |
+| `chan_dung-dien_thoai.zip` | Chân dung ghép, điện thoại | 0.6.0 | Chạy một mình được |
+| `tao_hinh-dien_thoai.zip` | Tạo hình nhân vật, điện thoại | 0.4.0 | Chân dung ghép 0.6.0 trở lên |
 
 Bản điện thoại giống hệt bản máy tính, chỉ thu nhỏ ảnh của hình cử động cho nhẹ bộ nhớ. Save dùng chung được.
 
@@ -115,17 +115,49 @@ Chữ trong hai mod tự theo tiếng của game (Cấu hình → Chung → Ngô
 
 ## Cài đặt
 
-### Máy tính
+### Cài bằng link (dễ nhất)
+
+Dùng được trên cả máy tính và điện thoại, không phải tải tệp về.
+
+1. Mở game, vào **Cấu hình → Mods → Cài mod**.
+2. Dán link Chân dung ghép vào ô **Dán link tới .zip / .js**, bấm **Cài**, chờ tải xong rồi bấm **Cài** lần nữa để xác nhận.
+3. Làm lại với link Tạo hình, rồi bấm **Tải lại**.
+
+Máy tính:
+
+```
+https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip
+```
+
+```
+https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh.zip
+```
+
+Điện thoại:
+
+```
+https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip
+```
+
+```
+https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh-dien_thoai.zip
+```
+
+Khi có bản mới, vào **Mods**, bấm vào từng mod rồi bấm **Kiểm bản mới**. Trên máy tính, nếu trong thư mục `mods` của game còn `chan_dung` hoặc `tao_hinh` thì xóa đi trước, không thì game dùng bản trong thư mục.
+
+### Máy tính, cài bằng tệp
 
 1. Thoát game.
 2. Chép cả hai tệp zip vào thư mục `mods` của game, để nguyên không cần giải nén. Nếu trong `mods` đang có sẵn thư mục `chan_dung`, `tao_hinh` của bản cũ thì xóa đi trước, không thì game dùng bản cũ.
 3. Mở game, bật cả hai mod trong mục Mod.
 
-### Điện thoại
+### Điện thoại, cài bằng tệp
 
 1. Chép hai tệp có đuôi `-dien_thoai.zip` vào máy. Không giải nén.
 2. Mở game, vào **Cấu hình → Mods → Cài mod → Chọn tệp .zip / .js**.
 3. Cài Chân dung ghép trước, Tạo hình sau, rồi bấm **Tải lại**.
+
+### Lưu ý
 
 Trên iPhone cần iOS 16.4 trở lên và đừng mở game trong cửa sổ ẩn danh: Safari ẩn danh không cho lưu mod. Máy cần trống chừng 200 MB.
 

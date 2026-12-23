@@ -13,10 +13,10 @@ Both mods change only the art and the interface. Stats, combat strength, cultiva
 
 | File | Mod | Version | Requires |
 |---|---|---|---|
-| `chan_dung-0.6.0.zip` | Layered Portraits, desktop | 0.6.0 | Nothing, works on its own |
-| `tao_hinh-0.4.0.zip` | Character Appearance, desktop | 0.4.0 | Layered Portraits 0.6.0 or later |
-| `chan_dung-0.6.0-dien_thoai.zip` | Layered Portraits, phone | 0.6.0 | Nothing, works on its own |
-| `tao_hinh-0.4.0-dien_thoai.zip` | Character Appearance, phone | 0.4.0 | Layered Portraits 0.6.0 or later |
+| `chan_dung.zip` | Layered Portraits, desktop | 0.6.0 | Nothing, works on its own |
+| `tao_hinh.zip` | Character Appearance, desktop | 0.4.0 | Layered Portraits 0.6.0 or later |
+| `chan_dung-dien_thoai.zip` | Layered Portraits, phone | 0.6.0 | Nothing, works on its own |
+| `tao_hinh-dien_thoai.zip` | Character Appearance, phone | 0.4.0 | Layered Portraits 0.6.0 or later |
 
 The phone files are the same mods with smaller animation images, so they use less memory. Saves work with either version.
 
@@ -117,17 +117,49 @@ Both mods follow the game's language setting. Vietnamese shows Vietnamese text, 
 
 ## Installation
 
-### Desktop
+### Install from a link (easiest)
+
+This works on desktop and phones, with no files to download yourself.
+
+1. In the game, open **Settings → Mods → Install mod**.
+2. Paste the Layered Portraits link into **Paste a link to a .zip / .js** and click **Install**. When the download finishes, click **Install** again to confirm.
+3. Do the same with the Character Appearance link, then click **Reload**.
+
+Desktop:
+
+```
+https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip
+```
+
+```
+https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh.zip
+```
+
+Phone:
+
+```
+https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip
+```
+
+```
+https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh-dien_thoai.zip
+```
+
+To update later, open **Mods**, click each mod and choose **Check for update**. On desktop, if the game's `mods` folder still has `chan_dung` or `tao_hinh`, delete them first, or the game will use those copies instead.
+
+### Desktop, from files
 
 1. Close the game.
 2. Copy both zip files into the game's `mods` folder. There is no need to unzip them. If `mods` already has `chan_dung` and `tao_hinh` folders from an older version, delete those first, or the game will load the old version.
 3. Start the game and turn on both mods in the Mods screen.
 
-### Phone
+### Phone, from files
 
 1. Copy the two files ending in `-dien_thoai.zip` to your phone. Do not unzip them.
-2. In the game, open **Settings → Mods**, choose to install a mod, and pick the `.zip` file.
+2. In the game, open **Settings → Mods → Install mod** and pick the `.zip` file.
 3. Install Layered Portraits first, then Character Appearance, and reload the game when asked.
+
+### Notes
 
 iPhones need iOS 16.4 or later. Do not use a private browsing window, because Safari cannot save mods there. Keep about 200 MB of storage free.
 
