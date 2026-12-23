@@ -1,13 +1,14 @@
-# Chân dung ghép và Tạo hình nhân vật
+# Chân dung ghép, Tạo hình nhân vật và Địa điểm
 
 **Tiếng Việt** | [English](README.en.md)
 
-Hai mod cho *Vạn Kiếp Tu Tiên* (Myriad Fates), thử trên bản 0.3.4b. Tác giả: **Julytus**.
+Ba mod cho *Vạn Kiếp Tu Tiên* (Myriad Fates), thử trên bản 0.3.4b. Tác giả: **Julytus**.
 
 - **Chân dung ghép** đổi hình của mọi người trong thế giới sang phong cách *Quỷ Cốc Bát Hoang*: mỗi người một khuôn mặt riêng, biết cử động.
 - **Tạo hình nhân vật** cho bạn tự chọn mặt, tóc, áo của nhân vật mình.
+- **Địa điểm** đổi bảng hiện ra khi vào thành, trấn, thôn, kinh đô thành tranh có nhà cửa để bấm vào.
 
-Cả hai chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chiến đấu, tu luyện và kết quả sự kiện giữ nguyên như game gốc.
+Cả ba chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chiến đấu, tu luyện và kết quả sự kiện giữ nguyên như game gốc.
 
 ![Màn trận](anh/tran_dau.jpg)
 
@@ -15,10 +16,11 @@ Cả hai chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chiế
 |---|---|---|---|
 | `chan_dung.zip` | Chân dung ghép, máy tính | 0.8.0 | Chạy một mình được |
 | `tao_hinh.zip` | Tạo hình nhân vật, máy tính | 0.4.0 | Chân dung ghép 0.6.0 trở lên |
+| `dia_diem.zip` | Địa điểm, dùng chung máy tính và điện thoại | 0.1.0 | Chạy một mình được |
 | `chan_dung-dien_thoai.zip` | Chân dung ghép, điện thoại | 0.8.0 | Chạy một mình được |
 | `tao_hinh-dien_thoai.zip` | Tạo hình nhân vật, điện thoại | 0.4.0 | Chân dung ghép 0.6.0 trở lên |
 
-Bản điện thoại giống hệt bản máy tính, chỉ thu nhỏ ảnh của hình cử động cho nhẹ bộ nhớ. Save dùng chung được.
+Bản điện thoại của Chân dung ghép và Tạo hình giống hệt bản máy tính, chỉ thu nhỏ ảnh của hình cử động cho nhẹ bộ nhớ. Save dùng chung được.
 
 > Hình trích từ *Quỷ Cốc Bát Hoang* và các mod của game đó. Chỉ chia sẻ trong nhóm kín, vui lòng không phát hành lại.
 
@@ -104,6 +106,26 @@ Bấm thẳng vào một bậc, hoặc kéo thanh để cộng trừ điểm. C�
 - **Về hình tự động:** trở lại khuôn mặt bẩm sinh.
 - Gỡ mod Tạo hình thì hình đã lưu vẫn còn, chỉ là không đổi được nữa.
 
+## Địa điểm
+
+Bấm vào thành, trấn, thôn hay kinh đô thì hiện tranh toàn cảnh, mỗi việc là một ngôi nhà. Tông môn và nơi hoang dã chưa đổi.
+
+![Kinh đô](anh/dia_diem.jpg)
+
+- **Chia khu:** Phủ đệ, Sự vụ, Mua bán, Nghỉ chân, Đi lại... Màn hình không đủ chỗ thì có nút lọc theo khu.
+- **Chú giải:** rê chuột vào một nơi để biết ở đó làm được gì.
+- **Chuyện trước mắt** ở góc phải, kèm phím số.
+- **Người ở đó** là một hàng chân dung, chấm vàng là người có việc. Đông quá thì bấm nút "+N" để mở bảng có lọc và tìm tên.
+- Chỉ xếp lại bảng của game: mọi việc, điều kiện khóa và phím số giữ nguyên.
+
+![Chú giải khi rê chuột](anh/dia_diem_chu_giai.jpg)
+
+![Bảng khi đông người](anh/dia_diem_dong_nguoi.jpg)
+
+Trên điện thoại và cửa sổ nhỏ hơn 1280×700, bảng gốc được giữ lại, các việc thành ô có hình:
+
+![Địa điểm trên điện thoại](anh/dia_diem_dien_thoai.jpg)
+
 ## Trên điện thoại
 
 Chạy trên app Android và trên trình duyệt (Chrome Android, Safari iPhone / iPad).
@@ -122,7 +144,7 @@ Chạy trên app Android và trên trình duyệt (Chrome Android, Safari iPhone
 
 ## Ngôn ngữ
 
-Chữ trong hai mod tự theo tiếng của game (Cấu hình → Chung → Ngôn ngữ): tiếng Việt thì hiện tiếng Việt, tiếng khác thì hiện tiếng Anh. Đổi tiếng không làm đổi khuôn mặt của ai. Câu dịch nằm ở `tieng_anh.js` trong từng mod.
+Chữ trong các mod tự theo tiếng của game (Cấu hình → Chung → Ngôn ngữ): tiếng Việt thì hiện tiếng Việt, tiếng khác thì hiện tiếng Anh. Đổi tiếng không làm đổi khuôn mặt của ai. Câu dịch nằm ở `tieng_anh.js` trong từng mod.
 
 ## Cài đặt
 
@@ -142,6 +164,12 @@ https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/ch
 
 ```
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh.zip
+```
+
+Địa điểm, máy nào cũng dùng link này:
+
+```
+https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/dia_diem.zip
 ```
 
 Điện thoại:
@@ -191,6 +219,7 @@ Khi cập nhật, thay cả hai mod cùng lúc.
 
 ## Lịch sử
 
+- **Địa điểm 0.1.0:** bản đầu tiên, có thành, trấn, thôn và kinh đô.
 - **Chân dung ghép 0.8.0:** mục Kinh lịch trở lại màn Nhân vật, xem ngay trong cuộn giấy (chỉ trên máy tính); hết cảnh báo ở góc nhân vật lúc chưa vào ván.
 - **Chân dung ghép 0.7.1:** trên máy tính, góc nhân vật chuyển xuống góc dưới bên trái; sửa lỗi vòng chân dung bị lệch khi bấm; bỏ nút Kinh lịch ở màn Nhân vật.
 - **Chân dung ghép 0.7.0:** góc nhân vật trên bản đồ theo kiểu Quỷ Cốc Bát Hoang, có bản gọn cho điện thoại. Tạo hình không đổi.

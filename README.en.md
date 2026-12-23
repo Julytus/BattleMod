@@ -1,13 +1,14 @@
-# Layered Portraits and Character Appearance
+# Layered Portraits, Character Appearance and Places
 
 [Tiếng Việt](README.md) | **English**
 
-Two mods for *Myriad Fates* (Vạn Kiếp Tu Tiên), tested on version 0.3.4b. Author: **Julytus**.
+Three mods for *Myriad Fates* (Vạn Kiếp Tu Tiên), tested on version 0.3.4b. Author: **Julytus**.
 
 - **Layered Portraits** (`chan_dung`) redraws everyone in the world in the style of *Tale of Immortal*: each person gets their own animated face.
 - **Character Appearance** (`tao_hinh`) lets you choose your own character's face, hair and outfit.
+- **Places** (`dia_diem`) turns the panel for cities, towns, villages and capitals into a painted view with buildings to click.
 
-Both mods change only the art and the interface. Stats, combat strength, cultivation and event outcomes stay the same as in the base game.
+All three mods change only the art and the interface. Stats, combat strength, cultivation and event outcomes stay the same as in the base game.
 
 ![Combat](anh/tran_dau.jpg)
 
@@ -15,10 +16,11 @@ Both mods change only the art and the interface. Stats, combat strength, cultiva
 |---|---|---|---|
 | `chan_dung.zip` | Layered Portraits, desktop | 0.8.0 | Nothing, works on its own |
 | `tao_hinh.zip` | Character Appearance, desktop | 0.4.0 | Layered Portraits 0.6.0 or later |
+| `dia_diem.zip` | Places, desktop and phone | 0.1.0 | Nothing, works on its own |
 | `chan_dung-dien_thoai.zip` | Layered Portraits, phone | 0.8.0 | Nothing, works on its own |
 | `tao_hinh-dien_thoai.zip` | Character Appearance, phone | 0.4.0 | Layered Portraits 0.6.0 or later |
 
-The phone files are the same mods with smaller animation images, so they use less memory. Saves work with either version.
+The phone files of Layered Portraits and Character Appearance are the same mods with smaller animation images, so they use less memory. Saves work with either version.
 
 > The art is extracted from *Tale of Immortal* and mods for that game. It is shared with a closed group only, so please do not redistribute it.
 
@@ -106,6 +108,26 @@ Click a rank, or drag the slider to add or remove points. This is also for show 
 - **Use automatic look:** go back to the face you were born with.
 - If you remove Character Appearance, your saved look stays. You just can't change it any more.
 
+## Places
+
+Entering a city, town, village or capital opens a painted view where each activity is a building. Sects and wild places are not changed yet.
+
+![Capital](anh/dia_diem.jpg)
+
+- **Districts:** Manors, Affairs, Trade, Rest Stop, Travel and so on. When the screen is too small to fit them all, filter buttons appear.
+- **Hints:** hover over a place to see what you can do there.
+- **Current events** at the top right, with their number keys.
+- **People** are a row of portraits, and a yellow dot marks someone with a request. In a crowd, the "+N" button opens a list with filters and search.
+- It only rearranges the game's own panel: every action, lock and number key is unchanged.
+
+![Hint on hover](anh/dia_diem_chu_giai.jpg)
+
+![List of people](anh/dia_diem_dong_nguoi.jpg)
+
+Phones and windows smaller than 1280×700 keep the original panel, with picture tiles for the activities:
+
+![Places on a phone](anh/dia_diem_dien_thoai.jpg)
+
 ## On phones
 
 The mods run in the Android app and in phone browsers (Chrome on Android, Safari on iPhone and iPad).
@@ -144,6 +166,12 @@ https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/ch
 
 ```
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh.zip
+```
+
+Places, same link for every device:
+
+```
+https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/dia_diem.zip
 ```
 
 Phone:
@@ -193,6 +221,7 @@ When updating, replace both mods together.
 
 ## Changelog
 
+- **Places 0.1.0:** first version, covering cities, towns, villages and capitals.
 - **Layered Portraits 0.8.0:** the Journal is back on the Character screen and now opens inside the scroll (desktop only); removed a warning from the character corner when no run is loaded.
 - **Layered Portraits 0.7.1:** on desktop, the character corner moved to the bottom left; fixed the portrait ring shifting when clicked; removed the Journal button from the Character screen.
 - **Layered Portraits 0.7.0:** new character corner on the map in the style of *Tale of Immortal*, with a compact phone version. Character Appearance is unchanged.
