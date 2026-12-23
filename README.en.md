@@ -6,7 +6,7 @@ Three mods for *Myriad Fates* (Vạn Kiếp Tu Tiên), tested on version 0.3.4b.
 
 - **Layered Portraits** (`chan_dung`) redraws everyone in the world in the style of *Tale of Immortal*: each person gets their own animated face.
 - **Character Appearance** (`tao_hinh`) lets you choose your own character's face, hair and outfit.
-- **Places** (`dia_diem`) turns the panel for cities, towns, villages and capitals into a painted view with buildings to click.
+- **Places** (`dia_diem`) turns the panel for towns, sects, wild places and secret realms into a painted view with buildings to click.
 
 All three mods change only the art and the interface. Stats, combat strength, cultivation and event outcomes stay the same as in the base game.
 
@@ -16,7 +16,7 @@ All three mods change only the art and the interface. Stats, combat strength, cu
 |---|---|---|---|
 | `chan_dung.zip` | Layered Portraits, desktop | 0.8.0 | Nothing, works on its own |
 | `tao_hinh.zip` | Character Appearance, desktop | 0.4.0 | Layered Portraits 0.6.0 or later |
-| `dia_diem.zip` | Places, desktop and phone | 0.1.0 | Nothing, works on its own |
+| `dia_diem.zip` | Places, desktop and phone | 0.2.1 | Nothing, works on its own |
 | `chan_dung-dien_thoai.zip` | Layered Portraits, phone | 0.8.0 | Nothing, works on its own |
 | `tao_hinh-dien_thoai.zip` | Character Appearance, phone | 0.4.0 | Layered Portraits 0.6.0 or later |
 
@@ -110,7 +110,7 @@ Click a rank, or drag the slider to add or remove points. This is also for show 
 
 ## Places
 
-Entering a city, town, village or capital opens a painted view where each activity is a building. Sects and wild places are not changed yet.
+Entering a town, sect, wild place, ruin, secret realm or lair opens a painted view where each activity is a picture to click. Places at sea and your own cave dwelling keep the original panel.
 
 ![Capital](anh/dia_diem.jpg)
 
@@ -119,6 +119,8 @@ Entering a city, town, village or capital opens a painted view where each activi
 - **Current events** at the top right, with their number keys.
 - **People** are a row of portraits, and a yellow dot marks someone with a request. In a crowd, the "+N" button opens a list with filters and search.
 - It only rearranges the game's own panel: every action, lock and number key is unchanged.
+
+![Inside a sect](anh/dia_diem_tong_mon.jpg)
 
 ![Hint on hover](anh/dia_diem_chu_giai.jpg)
 
@@ -221,6 +223,7 @@ When updating, replace both mods together.
 
 ## Changelog
 
+- **Places 0.2.1:** added sects, wild places, secret realms and lairs; buildings and text scale with the window; hints for manors; fixed a crash when loading a save that was standing at a place.
 - **Places 0.1.0:** first version, covering cities, towns, villages and capitals.
 - **Layered Portraits 0.8.0:** the Journal is back on the Character screen and now opens inside the scroll (desktop only); removed a warning from the character corner when no run is loaded.
 - **Layered Portraits 0.7.1:** on desktop, the character corner moved to the bottom left; fixed the portrait ring shifting when clicked; removed the Journal button from the Character screen.

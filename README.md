@@ -6,7 +6,7 @@ Ba mod cho *Vạn Kiếp Tu Tiên* (Myriad Fates), thử trên bản 0.3.4b. Tá
 
 - **Chân dung ghép** đổi hình của mọi người trong thế giới sang phong cách *Quỷ Cốc Bát Hoang*: mỗi người một khuôn mặt riêng, biết cử động.
 - **Tạo hình nhân vật** cho bạn tự chọn mặt, tóc, áo của nhân vật mình.
-- **Địa điểm** đổi bảng hiện ra khi vào thành, trấn, thôn, kinh đô thành tranh có nhà cửa để bấm vào.
+- **Địa điểm** đổi bảng hiện ra khi vào thành trấn, tông môn, núi rừng, bí cảnh thành tranh có nhà cửa để bấm vào.
 
 Cả ba chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chiến đấu, tu luyện và kết quả sự kiện giữ nguyên như game gốc.
 
@@ -16,7 +16,7 @@ Cả ba chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chiến
 |---|---|---|---|
 | `chan_dung.zip` | Chân dung ghép, máy tính | 0.8.0 | Chạy một mình được |
 | `tao_hinh.zip` | Tạo hình nhân vật, máy tính | 0.4.0 | Chân dung ghép 0.6.0 trở lên |
-| `dia_diem.zip` | Địa điểm, dùng chung máy tính và điện thoại | 0.1.0 | Chạy một mình được |
+| `dia_diem.zip` | Địa điểm, dùng chung máy tính và điện thoại | 0.2.1 | Chạy một mình được |
 | `chan_dung-dien_thoai.zip` | Chân dung ghép, điện thoại | 0.8.0 | Chạy một mình được |
 | `tao_hinh-dien_thoai.zip` | Tạo hình nhân vật, điện thoại | 0.4.0 | Chân dung ghép 0.6.0 trở lên |
 
@@ -108,7 +108,7 @@ Bấm thẳng vào một bậc, hoặc kéo thanh để cộng trừ điểm. C�
 
 ## Địa điểm
 
-Bấm vào thành, trấn, thôn hay kinh đô thì hiện tranh toàn cảnh, mỗi việc là một ngôi nhà. Tông môn và nơi hoang dã chưa đổi.
+Vào thành trấn, tông môn, núi rừng, di tích, bí cảnh hay sào huyệt thì hiện tranh toàn cảnh, mỗi việc là một hình để bấm vào. Ngoài biển và động phủ riêng vẫn dùng bảng gốc.
 
 ![Kinh đô](anh/dia_diem.jpg)
 
@@ -117,6 +117,8 @@ Bấm vào thành, trấn, thôn hay kinh đô thì hiện tranh toàn cảnh, m
 - **Chuyện trước mắt** ở góc phải, kèm phím số.
 - **Người ở đó** là một hàng chân dung, chấm vàng là người có việc. Đông quá thì bấm nút "+N" để mở bảng có lọc và tìm tên.
 - Chỉ xếp lại bảng của game: mọi việc, điều kiện khóa và phím số giữ nguyên.
+
+![Trong tông môn](anh/dia_diem_tong_mon.jpg)
 
 ![Chú giải khi rê chuột](anh/dia_diem_chu_giai.jpg)
 
@@ -219,6 +221,7 @@ Khi cập nhật, thay cả hai mod cùng lúc.
 
 ## Lịch sử
 
+- **Địa điểm 0.2.1:** thêm tông môn, nơi hoang dã, bí cảnh, sào huyệt; nhà và chữ to theo màn hình; phủ đệ có chú giải; sửa lỗi sập giao diện khi mở save đang dừng ở một nơi.
 - **Địa điểm 0.1.0:** bản đầu tiên, có thành, trấn, thôn và kinh đô.
 - **Chân dung ghép 0.8.0:** mục Kinh lịch trở lại màn Nhân vật, xem ngay trong cuộn giấy (chỉ trên máy tính); hết cảnh báo ở góc nhân vật lúc chưa vào ván.
 - **Chân dung ghép 0.7.1:** trên máy tính, góc nhân vật chuyển xuống góc dưới bên trái; sửa lỗi vòng chân dung bị lệch khi bấm; bỏ nút Kinh lịch ở màn Nhân vật.
