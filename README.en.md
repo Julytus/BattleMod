@@ -17,11 +17,11 @@ All four mods change only the art and the interface. Stats, combat strength, cul
 
 | File | Mod | Version | Requires |
 |---|---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Layered Portraits, desktop | 0.8.1 | Nothing, works on its own |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Layered Portraits, desktop | 0.8.2 | Nothing, works on its own |
 | [`tao_hinh.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh.zip) | Character Appearance, desktop | 0.5.0 | Layered Portraits 0.8.1 or later |
 | [`hinh_tron.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron.zip) | Full Art, desktop | 0.1.0 | Layered Portraits 0.8.1 or later |
 | [`dia_diem.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/dia_diem.zip) | Places, desktop and phone | 0.2.1 | Nothing, works on its own |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Layered Portraits, phone | 0.8.1 | Nothing, works on its own |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Layered Portraits, phone | 0.8.2 | Nothing, works on its own |
 | [`tao_hinh-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh-dien_thoai.zip) | Character Appearance, phone | 0.5.0 | Layered Portraits 0.8.1 or later |
 | [`hinh_tron-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron-dien_thoai.zip) | Full Art, phone | 0.1.0 | Layered Portraits 0.8.1 or later |
 
@@ -255,6 +255,7 @@ When updating, replace Layered Portraits, Character Appearance and Full Art toge
 
 ## Changelog
 
+- **Layered Portraits 0.8.2:** fixed overlapping text in the character corner's bars when a bottleneck comes with an obstacle (such as "Obstacle of Fame"); the strip now widens to fit, and the Enter town box moves out of its way.
 - **Full Art 0.1.0, Character Appearance 0.5.0, Layered Portraits 0.8.1:** full art moved out of Character Appearance into its own mod; added 6 male characters and removed 7 female ones that did not suit the game.
 - **Places 0.2.1:** added sects, wild places, secret realms and lairs; buildings and text scale with the window; hints for manors; fixed a crash when loading a save that was standing at a place.
 - **Places 0.1.0:** first version, covering cities, towns, villages and capitals.

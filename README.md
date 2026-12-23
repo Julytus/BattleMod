@@ -17,11 +17,11 @@ Cả bốn chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chi�
 
 | Tệp | Mod | Bản | Cần có |
 |---|---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Chân dung ghép, máy tính | 0.8.1 | Chạy một mình được |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Chân dung ghép, máy tính | 0.8.2 | Chạy một mình được |
 | [`tao_hinh.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh.zip) | Tạo hình nhân vật, máy tính | 0.5.0 | Chân dung ghép 0.8.1 trở lên |
 | [`hinh_tron.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron.zip) | Hình trọn, máy tính | 0.1.0 | Chân dung ghép 0.8.1 trở lên |
 | [`dia_diem.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/dia_diem.zip) | Địa điểm, dùng chung máy tính và điện thoại | 0.2.1 | Chạy một mình được |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Chân dung ghép, điện thoại | 0.8.1 | Chạy một mình được |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Chân dung ghép, điện thoại | 0.8.2 | Chạy một mình được |
 | [`tao_hinh-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh-dien_thoai.zip) | Tạo hình nhân vật, điện thoại | 0.5.0 | Chân dung ghép 0.8.1 trở lên |
 | [`hinh_tron-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron-dien_thoai.zip) | Hình trọn, điện thoại | 0.1.0 | Chân dung ghép 0.8.1 trở lên |
 
@@ -253,6 +253,7 @@ Khi cập nhật, thay cả Chân dung ghép, Tạo hình và Hình trọn cùng
 
 ## Lịch sử
 
+- **Chân dung ghép 0.8.2:** sửa dải thanh ở góc nhân vật bị đè chữ khi kẹt bình cảnh có đạo chướng (như "Danh chướng"); dải tự nới theo nội dung, ô Vào trấn tự tránh ra.
 - **Hình trọn 0.1.0, Tạo hình 0.5.0, Chân dung ghép 0.8.1:** hình vẽ trọn tách khỏi Tạo hình thành mod riêng; thêm 6 hình nam, bỏ 7 hình nữ không hợp game.
 - **Địa điểm 0.2.1:** thêm tông môn, nơi hoang dã, bí cảnh, sào huyệt; nhà và chữ to theo màn hình; phủ đệ có chú giải; sửa lỗi sập giao diện khi mở save đang dừng ở một nơi.
 - **Địa điểm 0.1.0:** bản đầu tiên, có thành, trấn, thôn và kinh đô.
