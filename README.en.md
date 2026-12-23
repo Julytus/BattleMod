@@ -13,9 +13,9 @@ Both mods change only the art and the interface. Stats, combat strength, cultiva
 
 | File | Mod | Version | Requires |
 |---|---|---|---|
-| `chan_dung.zip` | Layered Portraits, desktop | 0.7.0 | Nothing, works on its own |
+| `chan_dung.zip` | Layered Portraits, desktop | 0.7.1 | Nothing, works on its own |
 | `tao_hinh.zip` | Character Appearance, desktop | 0.4.0 | Layered Portraits 0.6.0 or later |
-| `chan_dung-dien_thoai.zip` | Layered Portraits, phone | 0.7.0 | Nothing, works on its own |
+| `chan_dung-dien_thoai.zip` | Layered Portraits, phone | 0.7.1 | Nothing, works on its own |
 | `tao_hinh-dien_thoai.zip` | Character Appearance, phone | 0.4.0 | Layered Portraits 0.6.0 or later |
 
 The phone files are the same mods with smaller animation images, so they use less memory. Saves work with either version.
@@ -51,7 +51,7 @@ The screenshots show the game in Vietnamese. The mods also have English text, se
 
 ### New interface
 
-The **character corner on the map** has a portrait ring, plates for realm and date, the season, spirit stones, and a strip with vitality, cultivation and longevity bars. Click the ring to open the Character screen. The B, D and L keys work as before.
+The **character corner on the map** sits at the bottom left and has a portrait ring, plates for realm and date, the season, spirit stones, and a strip with vitality, cultivation and longevity bars. Click the ring to open the Character screen. The B, D and L keys work as before.
 
 ![Character corner on the map](anh/goc_ban_do.jpg)
 
@@ -108,7 +108,7 @@ The mods run in the Android app and in phone browsers (Chrome on Android, Safari
 
 ![On a phone](anh/dien_thoai.jpg)
 
-- The **character corner** has a compact version with stacked bars and labeled buttons, in portrait and landscape.
+- The **character corner** has a compact version at the top of the screen, with stacked bars and labeled buttons, in portrait and landscape.
 - **Appearance** has its own phone layout: the figure stays at the top while the options scroll below. In landscape, the figure is on the left.
 - The sliders for the eyes, brows, nose and mouth are inside each part's selection panel.
 - The **Character screen** keeps the game's own layout, with an Appearance button next to the close button.
@@ -189,6 +189,7 @@ When updating, replace both mods together.
 
 ## Changelog
 
+- **Layered Portraits 0.7.1:** on desktop, the character corner moved to the bottom left; fixed the portrait ring shifting when clicked; removed the Journal button from the Character screen.
 - **Layered Portraits 0.7.0:** new character corner on the map in the style of *Tale of Immortal*, with a compact phone version. Character Appearance is unchanged.
 - **Layered Portraits 0.6.0, Character Appearance 0.4.0:** both mods run in the Android app and phone browsers, with lighter phone files; the Appearance screen has a small-screen layout; text follows the game's language, with English added; the pin button no longer covers the beauty line on the relations screen.
 - **Layered Portraits 0.5.0, Character Appearance 0.3.0:** fixed an interface crash when quitting mid-combat and coming back; fighters are now the same size; removing Character Appearance keeps your saved look.
