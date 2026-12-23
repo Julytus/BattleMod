@@ -13,15 +13,17 @@ Cả bốn chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chi�
 
 ![Màn trận](anh/tran_dau.jpg)
 
+**Cài nhanh:** chép link ở mục [Cài đặt](#cài-đặt) rồi dán vào **Cấu hình → Mods → Cài mod** trong game. Bấm tên tệp trong bảng để tải về máy.
+
 | Tệp | Mod | Bản | Cần có |
 |---|---|---|---|
-| `chan_dung.zip` | Chân dung ghép, máy tính | 0.8.1 | Chạy một mình được |
-| `tao_hinh.zip` | Tạo hình nhân vật, máy tính | 0.5.0 | Chân dung ghép 0.8.1 trở lên |
-| `hinh_tron.zip` | Hình trọn, máy tính | 0.1.0 | Chân dung ghép 0.8.1 trở lên |
-| `dia_diem.zip` | Địa điểm, dùng chung máy tính và điện thoại | 0.2.1 | Chạy một mình được |
-| `chan_dung-dien_thoai.zip` | Chân dung ghép, điện thoại | 0.8.1 | Chạy một mình được |
-| `tao_hinh-dien_thoai.zip` | Tạo hình nhân vật, điện thoại | 0.5.0 | Chân dung ghép 0.8.1 trở lên |
-| `hinh_tron-dien_thoai.zip` | Hình trọn, điện thoại | 0.1.0 | Chân dung ghép 0.8.1 trở lên |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Chân dung ghép, máy tính | 0.8.1 | Chạy một mình được |
+| [`tao_hinh.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh.zip) | Tạo hình nhân vật, máy tính | 0.5.0 | Chân dung ghép 0.8.1 trở lên |
+| [`hinh_tron.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron.zip) | Hình trọn, máy tính | 0.1.0 | Chân dung ghép 0.8.1 trở lên |
+| [`dia_diem.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/dia_diem.zip) | Địa điểm, dùng chung máy tính và điện thoại | 0.2.1 | Chạy một mình được |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Chân dung ghép, điện thoại | 0.8.1 | Chạy một mình được |
+| [`tao_hinh-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh-dien_thoai.zip) | Tạo hình nhân vật, điện thoại | 0.5.0 | Chân dung ghép 0.8.1 trở lên |
+| [`hinh_tron-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron-dien_thoai.zip) | Hình trọn, điện thoại | 0.1.0 | Chân dung ghép 0.8.1 trở lên |
 
 Bản điện thoại của Chân dung ghép, Tạo hình và Hình trọn giống hệt bản máy tính, chỉ thu nhỏ ảnh của hình cử động cho nhẹ bộ nhớ. Save dùng chung được.
 
@@ -159,40 +161,58 @@ Dùng được trên cả máy tính và điện thoại, không phải tải t�
 
 1. Mở game, vào **Cấu hình → Mods → Cài mod**.
 2. Dán link Chân dung ghép vào ô **Dán link tới .zip / .js**, bấm **Cài**, chờ tải xong rồi bấm **Cài** lần nữa để xác nhận.
-3. Làm lại với link Tạo hình và link Hình trọn, rồi bấm **Tải lại**.
+3. Làm lại với link Tạo hình, Hình trọn và Địa điểm (mod nào không cần thì bỏ qua), rồi bấm **Tải lại**.
 
-Máy tính:
+#### Link cho máy tính
+
+**Chân dung ghép (cài trước)**
 
 ```
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip
 ```
 
+**Tạo hình nhân vật**
+
 ```
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh.zip
 ```
+
+**Hình trọn**
 
 ```
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron.zip
 ```
 
-Địa điểm, máy nào cũng dùng link này:
+**Địa điểm**
 
 ```
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/dia_diem.zip
 ```
 
-Điện thoại:
+#### Link cho điện thoại
+
+**Chân dung ghép (cài trước)**
 
 ```
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip
 ```
 
+**Tạo hình nhân vật**
+
 ```
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh-dien_thoai.zip
 ```
 
+**Hình trọn**
+
 ```
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron-dien_thoai.zip
+```
+
+**Địa điểm**
+
+```
+https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/dia_diem.zip
 ```
 
 Khi có bản mới, vào **Mods**, bấm vào từng mod rồi bấm **Kiểm bản mới**. Trên máy tính, nếu trong thư mục `mods` của game còn `chan_dung`, `tao_hinh` hoặc `hinh_tron` thì xóa đi trước, không thì game dùng bản trong thư mục.

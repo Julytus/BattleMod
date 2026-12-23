@@ -13,15 +13,17 @@ All four mods change only the art and the interface. Stats, combat strength, cul
 
 ![Combat](anh/tran_dau.jpg)
 
+**Quick install:** copy the links under [Installation](#installation) and paste them into **Settings → Mods → Install mod** in the game. Click a file name in the table to download it.
+
 | File | Mod | Version | Requires |
 |---|---|---|---|
-| `chan_dung.zip` | Layered Portraits, desktop | 0.8.1 | Nothing, works on its own |
-| `tao_hinh.zip` | Character Appearance, desktop | 0.5.0 | Layered Portraits 0.8.1 or later |
-| `hinh_tron.zip` | Full Art, desktop | 0.1.0 | Layered Portraits 0.8.1 or later |
-| `dia_diem.zip` | Places, desktop and phone | 0.2.1 | Nothing, works on its own |
-| `chan_dung-dien_thoai.zip` | Layered Portraits, phone | 0.8.1 | Nothing, works on its own |
-| `tao_hinh-dien_thoai.zip` | Character Appearance, phone | 0.5.0 | Layered Portraits 0.8.1 or later |
-| `hinh_tron-dien_thoai.zip` | Full Art, phone | 0.1.0 | Layered Portraits 0.8.1 or later |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Layered Portraits, desktop | 0.8.1 | Nothing, works on its own |
+| [`tao_hinh.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh.zip) | Character Appearance, desktop | 0.5.0 | Layered Portraits 0.8.1 or later |
+| [`hinh_tron.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron.zip) | Full Art, desktop | 0.1.0 | Layered Portraits 0.8.1 or later |
+| [`dia_diem.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/dia_diem.zip) | Places, desktop and phone | 0.2.1 | Nothing, works on its own |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Layered Portraits, phone | 0.8.1 | Nothing, works on its own |
+| [`tao_hinh-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh-dien_thoai.zip) | Character Appearance, phone | 0.5.0 | Layered Portraits 0.8.1 or later |
+| [`hinh_tron-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron-dien_thoai.zip) | Full Art, phone | 0.1.0 | Layered Portraits 0.8.1 or later |
 
 The phone files of Layered Portraits, Character Appearance and Full Art are the same mods with smaller animation images, so they use less memory. Saves work with either version.
 
@@ -161,40 +163,58 @@ This works on desktop and phones, with no files to download yourself.
 
 1. In the game, open **Settings → Mods → Install mod**.
 2. Paste the Layered Portraits link into **Paste a link to a .zip / .js** and click **Install**. When the download finishes, click **Install** again to confirm.
-3. Do the same with the Character Appearance and Full Art links, then click **Reload**.
+3. Do the same with the Character Appearance, Full Art and Places links (skip any you do not want), then click **Reload**.
 
-Desktop:
+#### Desktop links
+
+**Layered Portraits (install first)**
 
 ```
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip
 ```
 
+**Character Appearance**
+
 ```
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh.zip
 ```
+
+**Full Art**
 
 ```
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron.zip
 ```
 
-Places, same link for every device:
+**Places**
 
 ```
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/dia_diem.zip
 ```
 
-Phone:
+#### Phone links
+
+**Layered Portraits (install first)**
 
 ```
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip
 ```
 
+**Character Appearance**
+
 ```
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh-dien_thoai.zip
 ```
 
+**Full Art**
+
 ```
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron-dien_thoai.zip
+```
+
+**Places**
+
+```
+https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/dia_diem.zip
 ```
 
 To update later, open **Mods**, click each mod and choose **Check for update**. On desktop, if the game's `mods` folder still has `chan_dung`, `tao_hinh` or `hinh_tron`, delete them first, or the game will use those copies instead.
