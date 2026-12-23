@@ -13,9 +13,9 @@ Both mods change only the art and the interface. Stats, combat strength, cultiva
 
 | File | Mod | Version | Requires |
 |---|---|---|---|
-| `chan_dung.zip` | Layered Portraits, desktop | 0.7.1 | Nothing, works on its own |
+| `chan_dung.zip` | Layered Portraits, desktop | 0.8.0 | Nothing, works on its own |
 | `tao_hinh.zip` | Character Appearance, desktop | 0.4.0 | Layered Portraits 0.6.0 or later |
-| `chan_dung-dien_thoai.zip` | Layered Portraits, phone | 0.7.1 | Nothing, works on its own |
+| `chan_dung-dien_thoai.zip` | Layered Portraits, phone | 0.8.0 | Nothing, works on its own |
 | `tao_hinh-dien_thoai.zip` | Character Appearance, phone | 0.4.0 | Layered Portraits 0.6.0 or later |
 
 The phone files are the same mods with smaller animation images, so they use less memory. Saves work with either version.
@@ -58,6 +58,10 @@ The **character corner on the map** sits at the bottom left and has a portrait r
 The **Character screen** is a paper scroll with a large figure that blinks and moves gently. Click the magnifying glass to see the full figure.
 
 ![Character screen](anh/nhan_vat.jpg)
+
+The **Journal** tab opens inside the scroll. It lists past events by year, newest first, with an icon for each kind of event. The game only keeps the latest 200 events.
+
+![Journal](anh/kinh_lich.jpg)
 
 In **combat**, both sides are animated and stand level with each other, with new frames and health bars.
 
@@ -189,6 +193,7 @@ When updating, replace both mods together.
 
 ## Changelog
 
+- **Layered Portraits 0.8.0:** the Journal is back on the Character screen and now opens inside the scroll (desktop only); removed a warning from the character corner when no run is loaded.
 - **Layered Portraits 0.7.1:** on desktop, the character corner moved to the bottom left; fixed the portrait ring shifting when clicked; removed the Journal button from the Character screen.
 - **Layered Portraits 0.7.0:** new character corner on the map in the style of *Tale of Immortal*, with a compact phone version. Character Appearance is unchanged.
 - **Layered Portraits 0.6.0, Character Appearance 0.4.0:** both mods run in the Android app and phone browsers, with lighter phone files; the Appearance screen has a small-screen layout; text follows the game's language, with English added; the pin button no longer covers the beauty line on the relations screen.

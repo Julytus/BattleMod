@@ -13,9 +13,9 @@ Cả hai chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chiế
 
 | Tệp | Mod | Bản | Cần có |
 |---|---|---|---|
-| `chan_dung.zip` | Chân dung ghép, máy tính | 0.7.1 | Chạy một mình được |
+| `chan_dung.zip` | Chân dung ghép, máy tính | 0.8.0 | Chạy một mình được |
 | `tao_hinh.zip` | Tạo hình nhân vật, máy tính | 0.4.0 | Chân dung ghép 0.6.0 trở lên |
-| `chan_dung-dien_thoai.zip` | Chân dung ghép, điện thoại | 0.7.1 | Chạy một mình được |
+| `chan_dung-dien_thoai.zip` | Chân dung ghép, điện thoại | 0.8.0 | Chạy một mình được |
 | `tao_hinh-dien_thoai.zip` | Tạo hình nhân vật, điện thoại | 0.4.0 | Chân dung ghép 0.6.0 trở lên |
 
 Bản điện thoại giống hệt bản máy tính, chỉ thu nhỏ ảnh của hình cử động cho nhẹ bộ nhớ. Save dùng chung được.
@@ -56,6 +56,10 @@ Bản điện thoại giống hệt bản máy tính, chỉ thu nhỏ ảnh củ
 **Màn Nhân vật** dạng cuộn giấy, hình lớn chớp mắt và cử động nhẹ. Bấm kính lúp để xem trọn hình.
 
 ![Màn Nhân vật](anh/nhan_vat.jpg)
+
+Mục **Kinh lịch** nằm ngay trong cuộn giấy, ghi lại những việc đã qua theo từng năm, mới nhất ở trên, mỗi việc có hình riêng theo loại. Game chỉ giữ 200 việc gần nhất.
+
+![Kinh lịch](anh/kinh_lich.jpg)
 
 **Màn trận** có hai bên cùng cử động, đứng ngang nhau, kèm khung và thanh máu mới.
 
@@ -187,6 +191,7 @@ Khi cập nhật, thay cả hai mod cùng lúc.
 
 ## Lịch sử
 
+- **Chân dung ghép 0.8.0:** mục Kinh lịch trở lại màn Nhân vật, xem ngay trong cuộn giấy (chỉ trên máy tính); hết cảnh báo ở góc nhân vật lúc chưa vào ván.
 - **Chân dung ghép 0.7.1:** trên máy tính, góc nhân vật chuyển xuống góc dưới bên trái; sửa lỗi vòng chân dung bị lệch khi bấm; bỏ nút Kinh lịch ở màn Nhân vật.
 - **Chân dung ghép 0.7.0:** góc nhân vật trên bản đồ theo kiểu Quỷ Cốc Bát Hoang, có bản gọn cho điện thoại. Tạo hình không đổi.
 - **Chân dung ghép 0.6.0, Tạo hình 0.4.0:** chạy được trên app Android và trình duyệt điện thoại, có gói nhẹ riêng; màn Tạo hình có bố cục cho màn hình nhỏ; chữ tự theo tiếng của game, có tiếng Anh; dòng nhan sắc ở Nhân mạch không còn bị nút ghim đè.
