@@ -1,0 +1,156 @@
+# Layered Portraits and Character Appearance
+
+[Tiếng Việt](README.md) | **English**
+
+Two mods for *Myriad Fates* (Vạn Kiếp Tu Tiên), tested on version 0.3.4b. Author: **Julytus**.
+
+- **Layered Portraits** (`chan_dung`) redraws everyone in the world in the style of *Tale of Immortal*: each person gets their own animated face.
+- **Character Appearance** (`tao_hinh`) lets you choose your own character's face, hair and outfit.
+
+Both mods change only the art and the interface. Stats, combat strength, cultivation and event outcomes stay the same as in the base game.
+
+![Combat](anh/tran_dau.jpg)
+
+| File | Mod | Version | Requires |
+|---|---|---|---|
+| `chan_dung-0.6.0.zip` | Layered Portraits, desktop | 0.6.0 | Nothing, works on its own |
+| `tao_hinh-0.4.0.zip` | Character Appearance, desktop | 0.4.0 | Layered Portraits 0.6.0 or later |
+| `chan_dung-0.6.0-dien_thoai.zip` | Layered Portraits, phone | 0.6.0 | Nothing, works on its own |
+| `tao_hinh-0.4.0-dien_thoai.zip` | Character Appearance, phone | 0.4.0 | Layered Portraits 0.6.0 or later |
+
+The phone files are the same mods with smaller animation images, so they use less memory. Saves work with either version.
+
+> The art is extracted from *Tale of Immortal* and mods for that game. It is shared with a closed group only, so please do not redistribute it.
+
+The screenshots show the game in Vietnamese. The mods also have English text, see [Language](#language).
+
+## Layered Portraits
+
+### A face for everyone
+
+- Portraits are built from separate parts: face, eyes, brows, nose, mouth, hair, outfit, hat, jewelry and back item.
+- Applies to you, NPCs and human opponents. Beasts keep the game's original art.
+- More than 40 named story characters use hand-picked art.
+
+### True to who they are
+
+- Outfits follow sect, trade and realm. Older people look older.
+- Monks and nuns have no hair. People of the beast tribes carry the marks of their tribe.
+- Children under 16 keep the original art.
+
+### Fixed for life
+
+- Each face is drawn at random once and then kept. Aging, changing sect, reaching a new realm or reloading the game does not change it.
+- It changes only for a clear reason: changing gender, taking monastic vows or turning into a beast.
+
+### Beauty
+
+- Everyone has a rank: Ghastly, Ugly, Homely, Plain, Comely, Stunning or Celestial.
+- The score is worked out the way *Tale of Immortal* does it, by adding up the parts a person wears. It appears on the Character screen, person cards and the relations screen.
+- It is for show only and does not affect gameplay.
+
+### New interface
+
+The **Character screen** is a paper scroll with a large figure that blinks and moves gently. Click the magnifying glass to see the full figure.
+
+![Character screen](anh/nhan_vat.jpg)
+
+In **combat**, both sides are animated and stand level with each other, with new frames and health bars.
+
+![Before combat](anh/truoc_tran.jpg)
+
+**Person cards** have a dark background and a large figure:
+
+![Person card](anh/the_nguoi.jpg)
+
+The **relations screen** uses the same faces as person cards and combat:
+
+![Relations screen](anh/nhan_mach.jpg)
+
+## Character Appearance
+
+Open it from **Character (K) → Appearance**. It changes only the character you are playing.
+
+![Appearance screen](anh/tao_hinh.jpg)
+
+### Build your own look
+
+- Choose a hat, hairstyle, back hair, eyes, brows, mouth, nose, face, back item, outfit, jewelry and scar.
+- Change the color of outfits that come in several colors.
+- Move the eyes, brows, nose and mouth up or down with sliders.
+- Zoom in on the face. The dice draws a random look that suits your path and age.
+
+![Choosing a hairstyle](anh/chon_toc.jpg)
+
+### 164 full-art characters
+
+Use a finished character instead of building one: 59 female, 51 male, 31 beastfolk and 23 beasts.
+
+![Full art](anh/hinh_tron.jpg)
+
+### Beauty
+
+Click a rank, or drag the slider to add or remove points. This is also for show only.
+
+### Saving
+
+- **Save for this life:** each life has its own look, so a new life does not inherit the old one.
+- **Use automatic look:** go back to the face you were born with.
+- If you remove Character Appearance, your saved look stays. You just can't change it any more.
+
+## On phones
+
+The mods run in the Android app and in phone browsers (Chrome on Android, Safari on iPhone and iPad).
+
+![On a phone](anh/dien_thoai.jpg)
+
+- **Appearance** has its own phone layout: the figure stays at the top while the options scroll below. In landscape, the figure is on the left.
+- The sliders for the eyes, brows, nose and mouth are inside each part's selection panel.
+- The **Character screen** keeps the game's own layout, with an Appearance button next to the close button.
+- Animations run at about 30 frames per second to save battery and reduce heat.
+
+![Appearance in landscape](anh/dien_thoai_ngang.jpg)
+
+## Language
+
+Both mods follow the game's language setting. Vietnamese shows Vietnamese text, and any other language shows English. Changing the language never changes anyone's face. The translations are in `tieng_anh.js` inside each mod.
+
+## Installation
+
+### Desktop
+
+1. Close the game.
+2. Copy both zip files into the game's `mods` folder. There is no need to unzip them. If `mods` already has `chan_dung` and `tao_hinh` folders from an older version, delete those first, or the game will load the old version.
+3. Start the game and turn on both mods in the Mods screen.
+
+### Phone
+
+1. Copy the two files ending in `-dien_thoai.zip` to your phone. Do not unzip them.
+2. In the game, open **Settings → Mods**, choose to install a mod, and pick the `.zip` file.
+3. Install Layered Portraits first, then Character Appearance, and reload the game when asked.
+
+iPhones need iOS 16.4 or later. Do not use a private browsing window, because Safari cannot save mods there. Keep about 200 MB of storage free.
+
+When updating, replace both mods together.
+
+## Removing the mods
+
+| Remove | Result |
+|---|---|
+| Character Appearance | Your saved look stays. Before removing it, start the game once with both mods on so that full art can be stored. |
+| Both | All art goes back to the game's original, and your saves still work. |
+
+## Known limits
+
+- The game's Mods screen cannot translate mod names and descriptions, so they are written in both Vietnamese and English.
+- On screens smaller than 1100×620, the Character screen keeps the original layout, with the Appearance button next to the close button.
+- The phone version has only been tested in emulation (a simulated Android app and WebKit, the engine behind Safari), not on real phones.
+- Full art is stored on the device. If you copy a save to another device, that device needs Character Appearance too.
+- Beauty scores for full art are placeholders, because *Tale of Immortal* has none.
+
+## Changelog
+
+- **Layered Portraits 0.6.0, Character Appearance 0.4.0:** both mods run in the Android app and phone browsers, with lighter phone files; the Appearance screen has a small-screen layout; text follows the game's language, with English added; the pin button no longer covers the beauty line on the relations screen.
+- **Layered Portraits 0.5.0, Character Appearance 0.3.0:** fixed an interface crash when quitting mid-combat and coming back; fighters are now the same size; removing Character Appearance keeps your saved look.
+- **0.4.1 and 0.2.2:** full art is now the same size as built characters; added the Julytus signature.
+- **0.4.0 and 0.2.1:** first version in this repository.

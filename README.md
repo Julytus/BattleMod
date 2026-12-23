@@ -1,77 +1,154 @@
 # Chân dung ghép và Tạo hình nhân vật
 
-Hai mod cho *Vạn Kiếp Tu Tiên* (Myriad Fates), thử trên bản 0.3.4b. Tác giả: **Julytus**. Nhánh này chỉ chứa hai mod này, không dính các mod khác trong kho.
+**Tiếng Việt** | [English](README.en.md)
 
-> Hình trích từ *Quỷ Cốc Bát Hoang* và các mod của game đó. Chỉ để dùng riêng: giữ kho ở chế độ riêng tư, không phát hành lại.
+Hai mod cho *Vạn Kiếp Tu Tiên* (Myriad Fates), thử trên bản 0.3.4b. Tác giả: **Julytus**.
 
-| Tệp | Mod | Bản |
-|---|---|---|
-| `chan_dung-0.5.0.zip` | Chân dung ghép | 0.5.0 |
-| `tao_hinh-0.3.0.zip` | Tạo hình nhân vật (cần Chân dung ghép) | 0.3.0 |
+- **Chân dung ghép** đổi hình của mọi người trong thế giới sang phong cách *Quỷ Cốc Bát Hoang*: mỗi người một khuôn mặt riêng, biết cử động.
+- **Tạo hình nhân vật** cho bạn tự chọn mặt, tóc, áo của nhân vật mình.
 
-## Mới trong bản này
+Cả hai chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chiến đấu, tu luyện và kết quả sự kiện giữ nguyên như game gốc.
 
-- Sửa lỗi sập giao diện ("Thiên đạo rối loạn") khi thoát game giữa trận rồi vào lại. Bản 0.4.1 trở về trước đều bị, nên cập nhật.
-- Trong trận, mọi người giữ cùng một cỡ, đầu ngang nhau. Tay áo, vũ khí tràn khung thì mờ dần ở mép.
-- Tạo hình lưu vào dữ liệu của Chân dung ghép: gỡ mod Tạo hình thì hình đã chọn vẫn còn. Trước khi gỡ, mở game một lần với cả hai mod bản mới. Hình vẽ trọn được cất trên máy, chép save sang máy khác thì cần có mod Tạo hình ở đó.
-- Thử trên bản game 0.3.4b.
+![Màn trận](anh/tran_dau.jpg)
 
-## Cài đặt
+| Tệp | Mod | Bản | Cần có |
+|---|---|---|---|
+| `chan_dung-0.6.0.zip` | Chân dung ghép, máy tính | 0.6.0 | Chạy một mình được |
+| `tao_hinh-0.4.0.zip` | Tạo hình nhân vật, máy tính | 0.4.0 | Chân dung ghép 0.6.0 trở lên |
+| `chan_dung-0.6.0-dien_thoai.zip` | Chân dung ghép, điện thoại | 0.6.0 | Chạy một mình được |
+| `tao_hinh-0.4.0-dien_thoai.zip` | Tạo hình nhân vật, điện thoại | 0.4.0 | Chân dung ghép 0.6.0 trở lên |
 
-1. Thoát game.
-2. Giải nén cả hai tệp vào thư mục `mods` của game, để có `mods/chan_dung/mod.yaml` và `mods/tao_hinh/mod.yaml`. Phải giải nén, để nguyên tệp zip thì mod không tìm thấy hình.
-3. Mở game, bật cả hai mod trong mục Mod.
+Bản điện thoại giống hệt bản máy tính, chỉ thu nhỏ ảnh của hình cử động cho nhẹ bộ nhớ. Save dùng chung được.
 
-Gỡ mod thì mọi hình trở về ảnh gốc của game, save vẫn chơi được.
+> Hình trích từ *Quỷ Cốc Bát Hoang* và các mod của game đó. Chỉ chia sẻ trong nhóm kín, vui lòng không phát hành lại.
 
 ## Chân dung ghép
 
-Mỗi người có một khuôn mặt ghép riêng từ mặt, mắt, mày, mũi, miệng, tóc và trang phục.
+### Mỗi người một khuôn mặt
 
-- **Bẩm sinh:** chân dung rút ngẫu nhiên một lần theo môn phái, tộc, tuổi lúc mới gặp, rồi giữ nguyên cả đời. Già đi, đổi phái hay lên cảnh giới đều không đổi. Ngoại lệ: đổi giới, xuống tóc đi tu, hóa yêu.
-- **Đúng logic:** tăng ni không tóc, yêu tộc mang dấu của tộc, 42 người có tên dùng hình chọn tay. Trẻ dưới 16 tuổi giữ tranh gốc.
-- **Nhan sắc:** tính theo điểm của Quỷ Cốc Bát Hoang, chỉ để xem, không đổi luật chơi.
-- **Yêu thú** giữ tranh của game.
+- Chân dung ghép từ nhiều mảnh: khuôn mặt, mắt, lông mày, mũi, miệng, tóc, trang phục, mũ, trang sức, đồ đeo lưng.
+- Áp dụng cho người chơi, NPC và đối thủ là người. Yêu thú giữ tranh gốc của game.
+- Hơn 40 nhân vật có tên trong cốt truyện dùng hình chọn tay.
 
-Màn Nhân vật dạng cuộn giấy, người cử động nhẹ:
+### Đúng với thân phận
+
+- Trang phục theo môn phái, nghề và cảnh giới. Người lớn tuổi có nét già.
+- Tăng ni không có tóc. Người yêu tộc mang dấu của tộc mình.
+- Trẻ dưới 16 tuổi giữ tranh gốc.
+
+### Bẩm sinh, cố định cả đời
+
+- Khuôn mặt được rút ngẫu nhiên một lần rồi giữ nguyên. Già đi, đổi môn phái, lên cảnh giới hay tải lại game đều không đổi.
+- Chỉ đổi khi có lý do rõ ràng: đổi giới, xuống tóc đi tu, hóa yêu.
+
+### Nhan sắc
+
+- Mỗi người có một bậc: Quỷ kinh, Xấu xí, Khó coi, Bình thường, Ưa nhìn, Xuất chúng, Tiên tư.
+- Điểm tính theo cách của Quỷ Cốc Bát Hoang, cộng từ các mảnh đang mang. Hiện ở màn Nhân vật, thẻ người và Nhân mạch.
+- Chỉ để xem, không ảnh hưởng luật chơi.
+
+### Giao diện mới
+
+**Màn Nhân vật** dạng cuộn giấy, hình lớn chớp mắt và cử động nhẹ. Bấm kính lúp để xem trọn hình.
 
 ![Màn Nhân vật](anh/nhan_vat.jpg)
 
-Thẻ người:
+**Màn trận** có hai bên cùng cử động, đứng ngang nhau, kèm khung và thanh máu mới.
+
+![Trước trận](anh/truoc_tran.jpg)
+
+**Thẻ người** nền tối với hình lớn:
 
 ![Thẻ người](anh/the_nguoi.jpg)
 
-Nhân mạch:
+**Nhân mạch** dùng cùng khuôn mặt với thẻ người và màn trận:
 
 ![Nhân mạch](anh/nhan_mach.jpg)
 
-Màn trận, trước khi giao chiến (bên trái là hình vẽ trọn, bên phải là người ghép) và trong trận:
-
-![Trước trận](anh/truoc_tran.jpg)
-![Trong trận](anh/tran_dau.jpg)
-
 ## Tạo hình nhân vật
 
-Tự chọn chân dung cho nhân vật của mình, lưu riêng cho từng kiếp. Mở ở **Nhân vật → Tạo hình**.
+Mở ở **Nhân vật (phím K) → Tạo hình**. Chỉ đổi hình của nhân vật bạn đang chơi.
 
-- Bấm một nhãn mực để mở bảng chọn. **Xác nhận** để giữ, **Hủy bỏ** để trả lại như trước.
-- Ô màu dưới Trang phục đổi màu áo. Thanh trượt dưới mắt, mày, mũi, miệng nâng lên hoặc hạ xuống. Thanh dưới chân người kéo lại gần mặt.
-- Xúc xắc rút ngẫu nhiên một bộ hợp với phái và tuổi.
-- Nhan sắc: bấm một bậc hoặc kéo thanh trượt.
-- **Lưu cho kiếp này** để dùng, **Về hình tự động** để trở lại chân dung bẩm sinh.
+![Màn Tạo hình](anh/tao_hinh.jpg)
 
-![Màn tạo hình](anh/tao_hinh.jpg)
+### Ghép từng phần
 
-Chọn tóc:
+- Chọn mũ, kiểu tóc, tóc gáy, mắt, lông mày, miệng, mũi, khuôn mặt, đồ sau lưng, trang phục, trang sức, sẹo.
+- Đổi màu áo với những bộ có nhiều màu.
+- Nâng hoặc hạ mắt, lông mày, mũi, miệng bằng thanh trượt.
+- Kéo lại gần để ngắm mặt. Xúc xắc rút ngẫu nhiên một bộ hợp với phái và tuổi.
 
 ![Chọn tóc](anh/chon_toc.jpg)
 
-164 hình vẽ trọn, chia bốn nhóm Nữ, Nam, Người thú, Thú:
+### 164 hình vẽ trọn
 
-![Hình trọn](anh/hinh_tron.jpg)
+Dùng nguyên một hình có sẵn thay vì ghép: 59 nữ, 51 nam, 31 người thú, 23 thú.
+
+![Hình vẽ trọn](anh/hinh_tron.jpg)
+
+### Nhan sắc
+
+Bấm thẳng vào một bậc, hoặc kéo thanh để cộng trừ điểm. Cũng chỉ để xem.
+
+### Lưu
+
+- **Lưu cho kiếp này:** mỗi kiếp một tạo hình riêng, kiếp mới không bị dính hình cũ.
+- **Về hình tự động:** trở lại khuôn mặt bẩm sinh.
+- Gỡ mod Tạo hình thì hình đã lưu vẫn còn, chỉ là không đổi được nữa.
+
+## Trên điện thoại
+
+Chạy trên app Android và trên trình duyệt (Chrome Android, Safari iPhone / iPad).
+
+![Trên điện thoại](anh/dien_thoai.jpg)
+
+- **Tạo hình** có bố cục riêng: người đứng yên ở trên, phần chọn cuộn bên dưới. Xoay ngang thì người ở bên trái.
+- Thanh nâng hạ mắt, lông mày, mũi, miệng nằm trong bảng chọn của từng mục.
+- **Màn Nhân vật** giữ bố cục gốc của game, có thêm nút Tạo hình cạnh nút đóng.
+- Hình cử động vẽ khoảng 30 lần một giây để đỡ nóng máy và tốn pin.
+
+![Tạo hình khi xoay ngang](anh/dien_thoai_ngang.jpg)
+
+## Ngôn ngữ
+
+Chữ trong hai mod tự theo tiếng của game (Cấu hình → Chung → Ngôn ngữ): tiếng Việt thì hiện tiếng Việt, tiếng khác thì hiện tiếng Anh. Đổi tiếng không làm đổi khuôn mặt của ai. Câu dịch nằm ở `tieng_anh.js` trong từng mod.
+
+## Cài đặt
+
+### Máy tính
+
+1. Thoát game.
+2. Chép cả hai tệp zip vào thư mục `mods` của game, để nguyên không cần giải nén. Nếu trong `mods` đang có sẵn thư mục `chan_dung`, `tao_hinh` của bản cũ thì xóa đi trước, không thì game dùng bản cũ.
+3. Mở game, bật cả hai mod trong mục Mod.
+
+### Điện thoại
+
+1. Chép hai tệp có đuôi `-dien_thoai.zip` vào máy. Không giải nén.
+2. Mở game, vào **Cấu hình → Mods → Cài mod → Chọn tệp .zip / .js**.
+3. Cài Chân dung ghép trước, Tạo hình sau, rồi bấm **Tải lại**.
+
+Trên iPhone cần iOS 16.4 trở lên và đừng mở game trong cửa sổ ẩn danh: Safari ẩn danh không cho lưu mod. Máy cần trống chừng 200 MB.
+
+Khi cập nhật, thay cả hai mod cùng lúc.
+
+## Gỡ mod
+
+| Gỡ | Kết quả |
+|---|---|
+| Tạo hình nhân vật | Hình đã lưu vẫn còn. Trước khi gỡ, mở game một lần với cả hai mod để hình vẽ trọn kịp được cất lại. |
+| Cả hai | Mọi hình trở về tranh gốc của game, save vẫn chơi được. |
 
 ## Giới hạn đã biết
 
-- Chữ trong mod chỉ có tiếng Việt.
-- Cửa sổ nhỏ hơn 1100×620 thì màn Nhân vật giữ bố cục gốc, nút Tạo hình nằm cạnh nút đóng.
+- Màn Mod của game không dịch được tên và mô tả mod, nên hai chỗ đó ghi sẵn cả tiếng Việt lẫn tiếng Anh.
+- Màn hình nhỏ hơn 1100×620 thì màn Nhân vật giữ bố cục gốc, nút Tạo hình nằm cạnh nút đóng.
+- Bản điện thoại mới thử bằng máy giả lập (app Android giả lập và nhân WebKit của Safari), chưa thử trên máy thật.
+- Hình vẽ trọn được cất trên máy. Chép save sang máy khác thì máy đó cần có mod Tạo hình.
 - Điểm nhan sắc của hình vẽ trọn là số tạm đặt, vì Quỷ Cốc Bát Hoang không có.
+
+## Lịch sử
+
+- **Chân dung ghép 0.6.0, Tạo hình 0.4.0:** chạy được trên app Android và trình duyệt điện thoại, có gói nhẹ riêng; màn Tạo hình có bố cục cho màn hình nhỏ; chữ tự theo tiếng của game, có tiếng Anh; dòng nhan sắc ở Nhân mạch không còn bị nút ghim đè.
+- **Chân dung ghép 0.5.0, Tạo hình 0.3.0:** sửa lỗi sập giao diện khi thoát giữa trận rồi vào lại; người trong trận cùng cỡ; gỡ mod Tạo hình vẫn giữ hình đã lưu.
+- **0.4.1 và 0.2.2:** hình vẽ trọn to bằng người ghép; thêm chữ ký Julytus.
+- **0.4.0 và 0.2.1:** bản đầu tiên trên kho này.
