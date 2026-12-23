@@ -17,11 +17,11 @@ Cả bốn chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chi�
 
 | Tệp | Mod | Bản | Cần có |
 |---|---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Chân dung ghép, máy tính | 0.8.3 | Chạy một mình được |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Chân dung ghép, máy tính | 0.9.0 | Chạy một mình được |
 | [`tao_hinh.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh.zip) | Tạo hình nhân vật, máy tính | 0.5.0 | Chân dung ghép 0.8.1 trở lên |
 | [`hinh_tron.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron.zip) | Hình trọn, máy tính | 0.1.1 | Chân dung ghép 0.8.1 trở lên |
-| [`dia_diem.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/dia_diem.zip) | Địa điểm, dùng chung máy tính và điện thoại | 0.2.2 | Chạy một mình được |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Chân dung ghép, điện thoại | 0.8.3 | Chạy một mình được |
+| [`dia_diem.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/dia_diem.zip) | Địa điểm, dùng chung máy tính và điện thoại | 0.3.0 | Chạy một mình được |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Chân dung ghép, điện thoại | 0.9.0 | Chạy một mình được |
 | [`tao_hinh-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh-dien_thoai.zip) | Tạo hình nhân vật, điện thoại | 0.5.0 | Chân dung ghép 0.8.1 trở lên |
 | [`hinh_tron-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron-dien_thoai.zip) | Hình trọn, điện thoại | 0.1.1 | Chân dung ghép 0.8.1 trở lên |
 
@@ -253,6 +253,7 @@ Khi cập nhật, thay cả Chân dung ghép, Tạo hình và Hình trọn cùng
 
 ## Lịch sử
 
+- **Chân dung ghép 0.9.0, Địa điểm 0.3.0:** góc nhân vật trên bản đồ và tranh địa điểm chuyển sang cách thay màn hình chính thức của game, nên ít bị hỏng hơn khi game cập nhật; hình vẫn như cũ. Bản game cũ hơn vẫn dùng được.
 - **Chân dung ghép 0.8.3, Địa điểm 0.2.2:** sửa cho bản game cập nhật tối 23/12/2026: khung nhân vật ở góc bản đồ và tranh địa điểm hiện lại.
 - **Hình trọn 0.1.1:** 6 hình nam thêm ở bản 0.1.0 nay cử động nhẹ như các hình khác.
 - **Chân dung ghép 0.8.2:** sửa dải thanh ở góc nhân vật bị đè chữ khi kẹt bình cảnh có đạo chướng (như "Danh chướng"); dải tự nới theo nội dung, ô Vào trấn tự tránh ra.
