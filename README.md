@@ -1,26 +1,29 @@
-# Chân dung ghép, Tạo hình nhân vật và Địa điểm
+# Chân dung ghép, Tạo hình nhân vật, Hình trọn và Địa điểm
 
 **Tiếng Việt** | [English](README.en.md)
 
-Ba mod cho *Vạn Kiếp Tu Tiên* (Myriad Fates), thử trên bản 0.3.4b. Tác giả: **Julytus**.
+Bốn mod cho *Vạn Kiếp Tu Tiên* (Myriad Fates), thử trên bản 0.3.4b. Tác giả: **Julytus**.
 
 - **Chân dung ghép** đổi hình của mọi người trong thế giới sang phong cách *Quỷ Cốc Bát Hoang*: mỗi người một khuôn mặt riêng, biết cử động.
 - **Tạo hình nhân vật** cho bạn tự chọn mặt, tóc, áo của nhân vật mình.
+- **Hình trọn** là kho 163 hình vẽ nguyên người, chọn được trong màn Tạo hình.
 - **Địa điểm** đổi bảng hiện ra khi vào thành trấn, tông môn, núi rừng, bí cảnh thành tranh có nhà cửa để bấm vào.
 
-Cả ba chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chiến đấu, tu luyện và kết quả sự kiện giữ nguyên như game gốc.
+Cả bốn chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chiến đấu, tu luyện và kết quả sự kiện giữ nguyên như game gốc.
 
 ![Màn trận](anh/tran_dau.jpg)
 
 | Tệp | Mod | Bản | Cần có |
 |---|---|---|---|
-| `chan_dung.zip` | Chân dung ghép, máy tính | 0.8.0 | Chạy một mình được |
-| `tao_hinh.zip` | Tạo hình nhân vật, máy tính | 0.4.0 | Chân dung ghép 0.6.0 trở lên |
+| `chan_dung.zip` | Chân dung ghép, máy tính | 0.8.1 | Chạy một mình được |
+| `tao_hinh.zip` | Tạo hình nhân vật, máy tính | 0.5.0 | Chân dung ghép 0.8.1 trở lên |
+| `hinh_tron.zip` | Hình trọn, máy tính | 0.1.0 | Chân dung ghép 0.8.1 trở lên |
 | `dia_diem.zip` | Địa điểm, dùng chung máy tính và điện thoại | 0.2.1 | Chạy một mình được |
-| `chan_dung-dien_thoai.zip` | Chân dung ghép, điện thoại | 0.8.0 | Chạy một mình được |
-| `tao_hinh-dien_thoai.zip` | Tạo hình nhân vật, điện thoại | 0.4.0 | Chân dung ghép 0.6.0 trở lên |
+| `chan_dung-dien_thoai.zip` | Chân dung ghép, điện thoại | 0.8.1 | Chạy một mình được |
+| `tao_hinh-dien_thoai.zip` | Tạo hình nhân vật, điện thoại | 0.5.0 | Chân dung ghép 0.8.1 trở lên |
+| `hinh_tron-dien_thoai.zip` | Hình trọn, điện thoại | 0.1.0 | Chân dung ghép 0.8.1 trở lên |
 
-Bản điện thoại của Chân dung ghép và Tạo hình giống hệt bản máy tính, chỉ thu nhỏ ảnh của hình cử động cho nhẹ bộ nhớ. Save dùng chung được.
+Bản điện thoại của Chân dung ghép, Tạo hình và Hình trọn giống hệt bản máy tính, chỉ thu nhỏ ảnh của hình cử động cho nhẹ bộ nhớ. Save dùng chung được.
 
 > Hình trích từ *Quỷ Cốc Bát Hoang* và các mod của game đó. Chỉ chia sẻ trong nhóm kín, vui lòng không phát hành lại.
 
@@ -90,9 +93,9 @@ Mở ở **Nhân vật (phím K) → Tạo hình**. Chỉ đổi hình của nh�
 
 ![Chọn tóc](anh/chon_toc.jpg)
 
-### 164 hình vẽ trọn
+### 163 hình vẽ trọn
 
-Dùng nguyên một hình có sẵn thay vì ghép: 59 nữ, 51 nam, 31 người thú, 23 thú.
+Cần cài thêm mod Hình trọn. Dùng nguyên một hình có sẵn thay vì ghép: 52 nữ, 57 nam, 31 người thú, 23 thú.
 
 ![Hình vẽ trọn](anh/hinh_tron.jpg)
 
@@ -104,7 +107,7 @@ Bấm thẳng vào một bậc, hoặc kéo thanh để cộng trừ điểm. C�
 
 - **Lưu cho kiếp này:** mỗi kiếp một tạo hình riêng, kiếp mới không bị dính hình cũ.
 - **Về hình tự động:** trở lại khuôn mặt bẩm sinh.
-- Gỡ mod Tạo hình thì hình đã lưu vẫn còn, chỉ là không đổi được nữa.
+- Gỡ mod Tạo hình hay Hình trọn thì hình đã lưu vẫn còn, chỉ là không đổi được nữa.
 
 ## Địa điểm
 
@@ -156,7 +159,7 @@ Dùng được trên cả máy tính và điện thoại, không phải tải t�
 
 1. Mở game, vào **Cấu hình → Mods → Cài mod**.
 2. Dán link Chân dung ghép vào ô **Dán link tới .zip / .js**, bấm **Cài**, chờ tải xong rồi bấm **Cài** lần nữa để xác nhận.
-3. Làm lại với link Tạo hình, rồi bấm **Tải lại**.
+3. Làm lại với link Tạo hình và link Hình trọn, rồi bấm **Tải lại**.
 
 Máy tính:
 
@@ -166,6 +169,10 @@ https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/ch
 
 ```
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh.zip
+```
+
+```
+https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron.zip
 ```
 
 Địa điểm, máy nào cũng dùng link này:
@@ -184,43 +191,49 @@ https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/ch
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh-dien_thoai.zip
 ```
 
-Khi có bản mới, vào **Mods**, bấm vào từng mod rồi bấm **Kiểm bản mới**. Trên máy tính, nếu trong thư mục `mods` của game còn `chan_dung` hoặc `tao_hinh` thì xóa đi trước, không thì game dùng bản trong thư mục.
+```
+https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron-dien_thoai.zip
+```
+
+Khi có bản mới, vào **Mods**, bấm vào từng mod rồi bấm **Kiểm bản mới**. Trên máy tính, nếu trong thư mục `mods` của game còn `chan_dung`, `tao_hinh` hoặc `hinh_tron` thì xóa đi trước, không thì game dùng bản trong thư mục.
 
 ### Máy tính, cài bằng tệp
 
 1. Thoát game.
-2. Chép cả hai tệp zip vào thư mục `mods` của game, để nguyên không cần giải nén. Nếu trong `mods` đang có sẵn thư mục `chan_dung`, `tao_hinh` của bản cũ thì xóa đi trước, không thì game dùng bản cũ.
-3. Mở game, bật cả hai mod trong mục Mod.
+2. Chép các tệp zip vào thư mục `mods` của game, để nguyên không cần giải nén. Nếu trong `mods` đang có sẵn thư mục `chan_dung`, `tao_hinh` của bản cũ thì xóa đi trước, không thì game dùng bản cũ.
+3. Mở game, bật các mod trong mục Mod.
 
 ### Điện thoại, cài bằng tệp
 
-1. Chép hai tệp có đuôi `-dien_thoai.zip` vào máy. Không giải nén.
+1. Chép ba tệp có đuôi `-dien_thoai.zip` vào máy. Không giải nén.
 2. Mở game, vào **Cấu hình → Mods → Cài mod → Chọn tệp .zip / .js**.
-3. Cài Chân dung ghép trước, Tạo hình sau, rồi bấm **Tải lại**.
+3. Cài Chân dung ghép trước, rồi Tạo hình và Hình trọn, sau đó bấm **Tải lại**.
 
 ### Lưu ý
 
 Trên iPhone cần iOS 16.4 trở lên và đừng mở game trong cửa sổ ẩn danh: Safari ẩn danh không cho lưu mod. Máy cần trống chừng 200 MB.
 
-Khi cập nhật, thay cả hai mod cùng lúc.
+Khi cập nhật, thay cả Chân dung ghép, Tạo hình và Hình trọn cùng lúc. Từ Tạo hình 0.5.0, hình vẽ trọn nằm ở mod Hình trọn, nên ai đang dùng bản cũ cần cài thêm mod này.
 
 ## Gỡ mod
 
 | Gỡ | Kết quả |
 |---|---|
-| Tạo hình nhân vật | Hình đã lưu vẫn còn. Trước khi gỡ, mở game một lần với cả hai mod để hình vẽ trọn kịp được cất lại. |
-| Cả hai | Mọi hình trở về tranh gốc của game, save vẫn chơi được. |
+| Tạo hình nhân vật | Hình đã lưu vẫn còn, chỉ là không đổi được nữa. |
+| Hình trọn | Hình đang dùng vẫn còn, các hình khác không chọn được nữa. Trước khi gỡ, mở game một lần với đủ các mod để hình vẽ trọn kịp được cất lại. |
+| Tất cả | Mọi hình trở về tranh gốc của game, save vẫn chơi được. |
 
 ## Giới hạn đã biết
 
 - Màn Mod của game không dịch được tên và mô tả mod, nên hai chỗ đó ghi sẵn cả tiếng Việt lẫn tiếng Anh.
 - Màn hình nhỏ hơn 1100×620 thì màn Nhân vật giữ bố cục gốc, nút Tạo hình nằm cạnh nút đóng.
 - Bản điện thoại mới thử bằng máy giả lập (app Android giả lập và nhân WebKit của Safari), chưa thử trên máy thật.
-- Hình vẽ trọn được cất trên máy. Chép save sang máy khác thì máy đó cần có mod Tạo hình.
+- Hình vẽ trọn được cất trên máy. Chép save sang máy khác thì máy đó cần có mod Hình trọn.
 - Điểm nhan sắc của hình vẽ trọn là số tạm đặt, vì Quỷ Cốc Bát Hoang không có.
 
 ## Lịch sử
 
+- **Hình trọn 0.1.0, Tạo hình 0.5.0, Chân dung ghép 0.8.1:** hình vẽ trọn tách khỏi Tạo hình thành mod riêng; thêm 6 hình nam, bỏ 7 hình nữ không hợp game.
 - **Địa điểm 0.2.1:** thêm tông môn, nơi hoang dã, bí cảnh, sào huyệt; nhà và chữ to theo màn hình; phủ đệ có chú giải; sửa lỗi sập giao diện khi mở save đang dừng ở một nơi.
 - **Địa điểm 0.1.0:** bản đầu tiên, có thành, trấn, thôn và kinh đô.
 - **Chân dung ghép 0.8.0:** mục Kinh lịch trở lại màn Nhân vật, xem ngay trong cuộn giấy (chỉ trên máy tính); hết cảnh báo ở góc nhân vật lúc chưa vào ván.
