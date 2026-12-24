@@ -2,7 +2,7 @@
 
 [Tiếng Việt](README.md) | **English**
 
-A visual mod for *Myriad Fates* (Vạn Kiếp Tu Tiên), tested on version 0.3.5 with the game update of 24 December 2026. Author: **Julytus**. One mod with four parts that used to be four separate mods:
+A visual mod for *Myriad Fates* (Vạn Kiếp Tu Tiên), tested on version 0.3.5 with the game update of the evening of 24 December 2026. Author: **Julytus**. One mod with four parts that used to be four separate mods:
 
 - **Layered Portraits** redraws everyone in the world in the style of *Tale of Immortal*: each person gets their own animated face.
 - **Character Appearance** lets you choose your own character's face, hair and outfit.
@@ -17,8 +17,8 @@ The mod changes only the art and the interface. Stats, combat strength, cultivat
 
 | File | For | Version |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.1.4 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.1.4 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.1.5 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.1.5 |
 
 The install file is only about 3 MB. On first use the mod downloads its art (137 MB on desktop, 92 MB on phones) and keeps it on your device, so later starts work offline. You can play while it downloads; the game shows its original art until then. Saves work with either version.
 
@@ -67,6 +67,10 @@ The screenshots show the game in Vietnamese. The mod also has English text, see 
 The **character corner on the map** sits at the bottom left and has a portrait ring, plates for realm and date, the season, spirit stones, and a strip with vitality, cultivation and longevity bars. Click the ring to open the Character screen. The B, D and L keys work as before.
 
 ![Character corner on the map](anh/goc_ban_do.jpg)
+
+**Portrait on the map:** the marker showing where you stand is your character's face in a red frame instead of the red seal. It follows any change you make in Character Appearance. You can turn it off with **Portrait on the map** in the mod's options.
+
+![Portrait on the map](anh/mat_ban_do.jpg)
 
 The **Character screen** is a paper scroll with a large figure that blinks and moves gently. Click the magnifying glass to see the full figure.
 
@@ -225,7 +229,7 @@ iPhones need iOS 16.4 or later. Do not use a private browsing window, because Sa
 
 If the connection drops, press **Try again** on the download bar and the mod fetches only what is missing.
 
-To turn off Full Art, Places, right-click to go back, the ink and gold panels, the talent frames or the update reminder, open the mod's options in the Mods screen.
+To turn off Full Art, Places, right-click to go back, the ink and gold panels, the talent frames, the portrait on the map or the update reminder, open the mod's options in the Mods screen.
 
 This mod works alongside mods that recolor the interface, such as Thiên Hạ Họa Cảnh: its own screens keep their look, and the game's original panels follow the other mod.
 
@@ -244,6 +248,7 @@ All art goes back to the game's original, and your saves still work.
 
 ## Changelog
 
+- **Guigu Visuals 1.1.5:** the marker showing where you stand on the map is now your character's face, and can be turned off in the options; round portraits of 8 full-art characters (White-Robed Fairy, Dragon Maiden, Jingwei…) are no longer too small. Art files are unchanged, so nothing is downloaded again.
 - **Guigu Visuals 1.1.4:** fixed the Character screen turning solid black, with only the Appearance button left, in small windows or on phones when another interface mod such as Thiên Hạ Họa Cảnh is installed; the scroll, the character corner and the painted places now keep their look alongside such mods; talent rings are now a gold cloud frame for prodigies and a jade frame for geniuses. The art files are unchanged, so nothing is downloaded again.
 - **Guigu Visuals 1.1.3:** gold rings for prodigies and purple rings for geniuses whose roots you have probed; the mod now tells you when a new version is out. Both can be turned off in the options. Faces and art files are unchanged, so nothing is downloaded again.
 - **Guigu Visuals 1.1.2:** people of the Hawk, Tortoise, Rat and Spider Tribes and Merfolk now show their own tribe's look while they are still strangers, and no longer change faces when you get to know them; new looks for Wolf, Bear, Ape, Rat and Spider women, Tortoise and Toad men, and the Serpent and Scorpion Tribes, so each tribe looks the part; three warrior monk opponents no longer have hair; canceling the confirmation and then pressing the plain Accept button no longer starts directions. People you already know from the tribes with new looks will change faces once. The art files are unchanged, so nothing is downloaded again.

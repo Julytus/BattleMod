@@ -1,5 +1,5 @@
 {
- "ban": "1.1.4",
- "vi": "Sửa lỗi màn Nhân vật đen kín ở cửa sổ nhỏ khi cài cùng mod đổi giao diện khác; khung mây vàng cho thiên kiêu, khung ngọc cho thiên tài.",
- "en": "Fixed the Character screen going black in small windows alongside other interface mods; new gold cloud and jade frames for top talents."
+ "ban": "1.1.5",
+ "vi": "Dấu chỗ bạn đứng trên bản đồ nay là khuôn mặt nhân vật (tắt được trong tùy chọn); mặt trong khung tròn của 8 hình trọn không còn bị nhỏ.",
+ "en": "Your marker on the map now shows your character's face (can be turned off); round portraits of 8 full-art characters are no longer too small."
 }

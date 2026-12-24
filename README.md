@@ -2,7 +2,7 @@
 
 **Tiếng Việt** | [English](README.en.md)
 
-Mod hình ảnh cho *Vạn Kiếp Tu Tiên* (Myriad Fates), thử trên bản 0.3.5 cập nhật chiều 24/12/2026. Tác giả: **Julytus**. Một mod gồm đủ bốn phần, trước đây là bốn mod riêng:
+Mod hình ảnh cho *Vạn Kiếp Tu Tiên* (Myriad Fates), thử trên bản 0.3.5 cập nhật tối 24/12/2026. Tác giả: **Julytus**. Một mod gồm đủ bốn phần, trước đây là bốn mod riêng:
 
 - **Chân dung ghép** đổi hình của mọi người trong thế giới sang phong cách *Quỷ Cốc Bát Hoang*: mỗi người một khuôn mặt riêng, biết cử động.
 - **Tạo hình nhân vật** cho bạn tự chọn mặt, tóc, áo của nhân vật mình.
@@ -17,8 +17,8 @@ Mod chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chiến đ�
 
 | Tệp | Dùng cho | Bản |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.1.4 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.1.4 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.1.5 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.1.5 |
 
 Tệp cài chỉ khoảng 3 MB. Lần đầu bật, mod tải thêm hình (137 MB trên máy tính, 92 MB trên điện thoại) rồi cất trong máy, các lần sau không cần mạng. Trong lúc tải vẫn chơi được, game tạm dùng ảnh gốc. Save dùng chung được giữa hai bản.
 
@@ -65,6 +65,10 @@ Tệp cài chỉ khoảng 3 MB. Lần đầu bật, mod tải thêm hình (137 M
 **Góc nhân vật trên bản đồ**, nằm ở góc dưới bên trái, có vòng chân dung, thẻ cảnh giới, ngày tháng, mùa, linh thạch và dải ba thanh khí huyết, tu vi, thọ. Bấm vào vòng để mở màn Nhân vật. Phím B, D, L vẫn dùng như cũ.
 
 ![Góc nhân vật trên bản đồ](anh/goc_ban_do.jpg)
+
+**Khuôn mặt trên bản đồ:** dấu chỗ bạn đứng là khuôn mặt nhân vật trong khung son, thay cho ấn đỏ. Đổi hình ở màn Tạo hình thì dấu đổi theo. Tắt được ở mục **Khuôn mặt trên bản đồ** trong tùy chọn của mod.
+
+![Khuôn mặt trên bản đồ](anh/mat_ban_do.jpg)
 
 **Màn Nhân vật** dạng cuộn giấy, hình lớn chớp mắt và cử động nhẹ. Bấm kính lúp để xem trọn hình.
 
@@ -223,7 +227,7 @@ Trên iPhone cần iOS 16.4 trở lên và đừng mở game trong cửa sổ �
 
 Nếu mạng rớt giữa chừng, bấm **Thử lại** trên thanh báo, mod tải tiếp phần còn thiếu.
 
-Muốn tắt riêng Hình trọn, Địa điểm, chuột phải để lùi, bảng kiểu mực vàng, khung phẩm chất hoặc nhắc cập nhật thì vào tùy chọn của mod trong màn Mods.
+Muốn tắt riêng Hình trọn, Địa điểm, chuột phải để lùi, bảng kiểu mực vàng, khung phẩm chất, khuôn mặt trên bản đồ hoặc nhắc cập nhật thì vào tùy chọn của mod trong màn Mods.
 
 Dùng chung được với mod đổi màu giao diện như Thiên Hạ Họa Cảnh: các màn riêng của mod này giữ kiểu của mình, bảng gốc của game thì theo mod kia.
 
@@ -242,6 +246,7 @@ Gỡ mod thì mọi hình trở về tranh gốc của game, save vẫn chơi đ
 
 ## Lịch sử
 
+- **Quỷ Cốc Dị Dung 1.1.5:** dấu chỗ bạn đứng trên bản đồ là khuôn mặt nhân vật, tắt được trong tùy chọn; mặt trong khung tròn của 8 hình trọn (Bạch y tiên tử, Long nữ, Tinh Vệ…) không còn bị nhỏ. Kho hình không đổi nên không phải tải lại.
 - **Quỷ Cốc Dị Dung 1.1.4:** sửa lỗi màn Nhân vật đen kín, chỉ còn nút Tạo hình, khi chơi ở cửa sổ nhỏ hoặc điện thoại cùng mod đổi giao diện khác như Thiên Hạ Họa Cảnh; cuộn giấy, góc nhân vật và tranh địa điểm giữ đúng kiểu khi có mod đó; viền phẩm chất đổi thành khung mây vàng cho thiên kiêu, khung ngọc cho thiên tài. Kho hình không đổi nên không phải tải lại.
 - **Quỷ Cốc Dị Dung 1.1.3:** viền vàng cho thiên kiêu, viền tím cho thiên tài đã dò căn cốt; mod tự nhắc khi có bản mới. Cả hai tắt được trong tùy chọn. Khuôn mặt và kho hình không đổi nên không phải tải lại.
 - **Quỷ Cốc Dị Dung 1.1.2:** Ưng, Quy, Thử, Chu tộc và Ngư nhân mang đúng hình tộc mình ngay từ lúc còn là khách lạ, không còn đổi mặt khi thành người quen; chọn lại hình cho hợp dáng từng tộc: nữ của Lang, Hùng, Viên, Thử, Chu tộc, nam của Quy, Thiềm tộc, cả nam lẫn nữ của Xà, Hạt tộc; ba đối thủ võ tăng không còn tóc; hủy hộp hỏi rồi bấm Nhận thường thì không chỉ đường nữa. Người thuộc các tộc được chọn lại hình mà bạn đã quen sẽ đổi mặt một lần. Kho hình không đổi nên không phải tải lại.
