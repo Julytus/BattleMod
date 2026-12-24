@@ -88,7 +88,7 @@ export const TRUYEN = {
           { noi: ['td', 'Chuyện này, ngươi là người đầu tiên ta kể.', 'td_4e'], zh: '这件事，你是第一个……听我说的人。', cach: '年轻女子，声音清冷里透出温柔，缓慢，略带羞涩' },
           { noi: ['td', '(Hôm nay, {han} đứng gần hơn ba bước.)'], tham: 1 },
         ] },
-        { chu: 'Chuyện cũ rồi, tỷ đừng nghĩ nữa.', roi: [{ noi: ['td', 'Ừm. Nổi gió rồi, ngươi về trước đi.'], zh: '嗯。起风了，你先回去吧。', thieu: 'td_4g', cach: '年轻女子，声音清冷平淡，收起情绪，疏离，轻轻叹息' }] },
+        { chu: 'Chuyện cũ rồi, tỷ đừng nghĩ nữa.', roi: [{ noi: ['td', 'Ừm. Nổi gió rồi, ngươi về trước đi.', 'td_4g'], zh: '嗯。起风了，你先回去吧。', cach: '年轻女子，声音清冷平淡，收起情绪，疏离，轻轻叹息' }] },
       ] },
     ],
   },
