@@ -6,7 +6,7 @@ Four mods for *Myriad Fates* (Vạn Kiếp Tu Tiên), tested on version 0.3.4b. 
 
 - **Layered Portraits** (`chan_dung`) redraws everyone in the world in the style of *Tale of Immortal*: each person gets their own animated face.
 - **Character Appearance** (`tao_hinh`) lets you choose your own character's face, hair and outfit.
-- **Full Art** (`hinh_tron`) is a pack of 163 finished characters to pick from in the Appearance screen.
+- **Full Art** (`hinh_tron`) is a pack of 164 finished characters to pick from in the Appearance screen.
 - **Places** (`dia_diem`) turns the panel for towns, sects, wild places and secret realms into a painted view with buildings to click.
 
 All four mods change only the art and the interface. Stats, combat strength, cultivation and event outcomes stay the same as in the base game.
@@ -19,11 +19,11 @@ All four mods change only the art and the interface. Stats, combat strength, cul
 |---|---|---|---|
 | [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Layered Portraits, desktop | 0.9.0 | Nothing, works on its own |
 | [`tao_hinh.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh.zip) | Character Appearance, desktop | 0.5.0 | Layered Portraits 0.8.1 or later |
-| [`hinh_tron.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron.zip) | Full Art, desktop | 0.1.1 | Layered Portraits 0.8.1 or later |
+| [`hinh_tron.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron.zip) | Full Art, desktop | 0.1.2 | Layered Portraits 0.8.1 or later |
 | [`dia_diem.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/dia_diem.zip) | Places, desktop and phone | 0.3.0 | Nothing, works on its own |
 | [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Layered Portraits, phone | 0.9.0 | Nothing, works on its own |
 | [`tao_hinh-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh-dien_thoai.zip) | Character Appearance, phone | 0.5.0 | Layered Portraits 0.8.1 or later |
-| [`hinh_tron-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron-dien_thoai.zip) | Full Art, phone | 0.1.1 | Layered Portraits 0.8.1 or later |
+| [`hinh_tron-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron-dien_thoai.zip) | Full Art, phone | 0.1.2 | Layered Portraits 0.8.1 or later |
 
 The phone files of Layered Portraits, Character Appearance and Full Art are the same mods with smaller animation images, so they use less memory. Saves work with either version.
 
@@ -97,9 +97,9 @@ Open it from **Character (K) → Appearance**. It changes only the character you
 
 ![Choosing a hairstyle](anh/chon_toc.jpg)
 
-### 163 full-art characters
+### 164 full-art characters
 
-Needs the Full Art mod. Use a finished character instead of building one: 52 female, 57 male, 31 beastfolk and 23 beasts.
+Needs the Full Art mod. Use a finished character instead of building one: 52 female, 58 male, 31 beastfolk and 23 beasts.
 
 ![Full art](anh/hinh_tron.jpg)
 
@@ -255,6 +255,7 @@ When updating, replace Layered Portraits, Character Appearance and Full Art toge
 
 ## Changelog
 
+- **Full Art 0.1.2:** one new male character, Wang Lin.
 - **Layered Portraits 0.9.0, Places 0.3.0:** the character corner on the map and the painted place views now use the game's official screen replacement, so game updates are less likely to break them; the look is unchanged. Older game builds still work.
 - **Layered Portraits 0.8.3, Places 0.2.2:** fixed for the game update of the evening of 23 December 2026: the character corner on the map and the painted place views show again.
 - **Full Art 0.1.1:** the 6 male characters added in 0.1.0 now move gently like the others.

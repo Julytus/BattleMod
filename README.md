@@ -6,7 +6,7 @@ Bốn mod cho *Vạn Kiếp Tu Tiên* (Myriad Fates), thử trên bản 0.3.4b. 
 
 - **Chân dung ghép** đổi hình của mọi người trong thế giới sang phong cách *Quỷ Cốc Bát Hoang*: mỗi người một khuôn mặt riêng, biết cử động.
 - **Tạo hình nhân vật** cho bạn tự chọn mặt, tóc, áo của nhân vật mình.
-- **Hình trọn** là kho 163 hình vẽ nguyên người, chọn được trong màn Tạo hình.
+- **Hình trọn** là kho 164 hình vẽ nguyên người, chọn được trong màn Tạo hình.
 - **Địa điểm** đổi bảng hiện ra khi vào thành trấn, tông môn, núi rừng, bí cảnh thành tranh có nhà cửa để bấm vào.
 
 Cả bốn chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chiến đấu, tu luyện và kết quả sự kiện giữ nguyên như game gốc.
@@ -19,11 +19,11 @@ Cả bốn chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chi�
 |---|---|---|---|
 | [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Chân dung ghép, máy tính | 0.9.0 | Chạy một mình được |
 | [`tao_hinh.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh.zip) | Tạo hình nhân vật, máy tính | 0.5.0 | Chân dung ghép 0.8.1 trở lên |
-| [`hinh_tron.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron.zip) | Hình trọn, máy tính | 0.1.1 | Chân dung ghép 0.8.1 trở lên |
+| [`hinh_tron.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron.zip) | Hình trọn, máy tính | 0.1.2 | Chân dung ghép 0.8.1 trở lên |
 | [`dia_diem.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/dia_diem.zip) | Địa điểm, dùng chung máy tính và điện thoại | 0.3.0 | Chạy một mình được |
 | [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Chân dung ghép, điện thoại | 0.9.0 | Chạy một mình được |
 | [`tao_hinh-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh-dien_thoai.zip) | Tạo hình nhân vật, điện thoại | 0.5.0 | Chân dung ghép 0.8.1 trở lên |
-| [`hinh_tron-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron-dien_thoai.zip) | Hình trọn, điện thoại | 0.1.1 | Chân dung ghép 0.8.1 trở lên |
+| [`hinh_tron-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron-dien_thoai.zip) | Hình trọn, điện thoại | 0.1.2 | Chân dung ghép 0.8.1 trở lên |
 
 Bản điện thoại của Chân dung ghép, Tạo hình và Hình trọn giống hệt bản máy tính, chỉ thu nhỏ ảnh của hình cử động cho nhẹ bộ nhớ. Save dùng chung được.
 
@@ -95,9 +95,9 @@ Mở ở **Nhân vật (phím K) → Tạo hình**. Chỉ đổi hình của nh�
 
 ![Chọn tóc](anh/chon_toc.jpg)
 
-### 163 hình vẽ trọn
+### 164 hình vẽ trọn
 
-Cần cài thêm mod Hình trọn. Dùng nguyên một hình có sẵn thay vì ghép: 52 nữ, 57 nam, 31 người thú, 23 thú.
+Cần cài thêm mod Hình trọn. Dùng nguyên một hình có sẵn thay vì ghép: 52 nữ, 58 nam, 31 người thú, 23 thú.
 
 ![Hình vẽ trọn](anh/hinh_tron.jpg)
 
@@ -253,6 +253,7 @@ Khi cập nhật, thay cả Chân dung ghép, Tạo hình và Hình trọn cùng
 
 ## Lịch sử
 
+- **Hình trọn 0.1.2:** thêm một hình nam: Vương Lâm.
 - **Chân dung ghép 0.9.0, Địa điểm 0.3.0:** góc nhân vật trên bản đồ và tranh địa điểm chuyển sang cách thay màn hình chính thức của game, nên ít bị hỏng hơn khi game cập nhật; hình vẫn như cũ. Bản game cũ hơn vẫn dùng được.
 - **Chân dung ghép 0.8.3, Địa điểm 0.2.2:** sửa cho bản game cập nhật tối 23/12/2026: khung nhân vật ở góc bản đồ và tranh địa điểm hiện lại.
 - **Hình trọn 0.1.1:** 6 hình nam thêm ở bản 0.1.0 nay cử động nhẹ như các hình khác.
