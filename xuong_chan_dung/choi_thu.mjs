@@ -1,7 +1,7 @@
 // Mở cửa sổ game để tự tay chơi thử bản đang làm: node choi_thu.mjs. Kiếp mới, đã nhập tông, bật song_nguyet và Quỷ Cốc Dị Dung (lấy ở moc_game/sn_tam như thu54.sh).
-// Save tạm nằm riêng trong moc_game/choi_thu, không đụng save thật; mở lại thì chơi tiếp. MOI=1 (hoặc bấm đúp choi_thu_moi.bat): bỏ kiếp thử cũ, bắt đầu lại. Đóng cửa sổ là máy chủ tự tắt. Cửa sổ này bỏ khoảng nghỉ giữa các cảnh để thử cho nhanh; CHO=1 thì chờ như người chơi thật. AN=1: chạy ẩn với save riêng, báo số lớp hình rồi tự tắt, để kiểm chính tệp này.
+// Save tạm nằm riêng trong moc_game/choi_thu, không đụng save thật; mở lại thì chơi tiếp. MOI=1 (hoặc bấm đúp choi_thu_moi.bat): bỏ kiếp thử cũ, bắt đầu lại. Đóng cửa sổ là máy chủ tự tắt. Cửa sổ này bỏ khoảng nghỉ giữa các cảnh để thử cho nhanh; CHO=1 thì chờ như người chơi thật. DOAN=<mã sự kiện> (choi_thu_mo1.bat): kiếp mới, coi như đã qua các cảnh trước và mở luôn cảnh ấy; các kiếp này lưu riêng theo từng đoạn. AN=1: chạy ẩn với save riêng, báo số lớp hình rồi tự tắt, để kiểm chính tệp này.
 import fs from 'node:fs'; import net from 'node:net'; import path from 'node:path'; import { spawn } from 'node:child_process';
-const O = import.meta.dirname, TAM = path.join(O, 'moc_game/sn_tam/gop'), HO_SO = path.join(O, process.env.AN ? 'moc_game/choi_thu_an' : 'moc_game/choi_thu'), sleep = (ms) => new Promise((k) => setTimeout(k, ms));
+const O = import.meta.dirname, TAM = path.join(O, 'moc_game/sn_tam/gop'), HO_SO = path.join(O, `moc_game/choi_thu${process.env.AN ? '_an' : ''}${process.env.DOAN ? '_' + process.env.DOAN : ''}`), sleep = (ms) => new Promise((k) => setTimeout(k, ms));
 if (await new Promise((k) => { const s = net.connect(47150, '127.0.0.1', () => { s.destroy(); k(true); }).on('error', () => k(false)); })) { console.log('Cửa sổ thử cũ đang mở. Đóng nó rồi chạy lại.'); process.exit(1); }
 // Bản mod và máy chủ hình riêng (cổng 47151), không chung với thu54.sh: chạy bài thử cùng lúc cũng không làm cửa sổ này mất hình.
 const CONG_HINH = '47151', MODS = path.join(O, 'moc_game/choi_thu_hinh/mods'), NGUON = path.join(MODS, 'chan_dung/du_lieu.js');
@@ -27,9 +27,13 @@ try {
     await chay(async () => { await window.chanDung.sanSang; await window.tuTien.game.newRun({ difficulty: 'normal', seed: 'soi' }); }); await sleep(1500);
     await chay(() => { const t = window.tuTien, g = t.game, w = g.env.world, s = w.slots.find((s) => !s.an && w.info(s.id).diaDanh?.loai === 'tong_mon'); g.act((c) => { t.src['core/progress/tong_mon'].vaoTongMon(c, s.id); c.run.viTri = c.run.oNoi = s.id; t.src['core/world/suong'].moSuongQuanh(c); return 'khong_tick'; }); });
     await doi('cảnh 1.1', () => chay(() => document.querySelector('.sn-hop')?.dataset.canh === '1.1'));
+    if (process.env.DOAN) { // coi như đã chọn nút đầu ở mọi cảnh đứng trước
+      await chay(`() => { const S = window.songNguyet, g = window.tuTien.game; document.querySelector('.sn-dong')?.click(); const truoc = []; for (let k = S.truyen['${process.env.DOAN}'].sau; k; k = S.truyen[k].sau) truoc.unshift(k); for (const sk of truoc) g.modAction('song_nguyet', 'xong', { sk, chon: 0 }); }`);
+      await chay(async () => { await window.chanDung.sanSang; await window.taoHinh?.sanSang; await window.hinhTron?.sanSang; }); await sleep(800); await chay(`() => { window.songNguyet.moTruyen('${process.env.DOAN}'); }`); await doi('cảnh ' + process.env.DOAN, () => chay(`() => document.querySelector('.sn-hop:not(.khuat)')?.dataset.canh === '${process.env.DOAN}'`));
+    }
   }
   const lop = await Promise.race([chay(async () => { for (let i = 0; i < 150 && !window.hinhTron; i++) await new Promise((k) => setTimeout(k, 200)); return `${await window.chanDung?.sanSang} lớp, ${await window.taoHinh?.sanSang.then(() => window.hinhTron?.sanSang).then(() => window.hinhTron?.ds.length)} hình trọn`; }), sleep(40000).then(() => 'KHÔNG TẢI ĐƯỢC HÌNH')]); console.log('Quỷ Cốc Dị Dung:', lop);
-  ws.close(); console.log(moi ? 'SẴN SÀNG: kiếp mới, cảnh 1.1 đang mở' : 'SẴN SÀNG: chơi tiếp kiếp thử cũ');
+  ws.close(); console.log(moi ? `SẴN SÀNG: kiếp mới, cảnh ${process.env.DOAN ?? '1.1'} đang mở` : 'SẴN SÀNG: chơi tiếp kiếp thử cũ');
 } catch (e) { console.log('LỖI', e.message); }
 if (process.env.AN) p.kill();
 await het;

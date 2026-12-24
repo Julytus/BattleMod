@@ -1,7 +1,7 @@
-"""Tạo giọng Tuyết Dao không cần tải mô hình: nhân giọng từ tuyet_dao_goc.wav qua trang VoxCPM của OpenBMB trên Hugging Face (không tính lượt theo ngày). TRANG=qwen: trang Qwen3-TTS như các câu cũ, mỗi ngày chỉ được vài lượt.
+"""Tạo giọng nhân vật không cần tải mô hình: nhân giọng từ tuyet_dao_goc.wav qua trang VoxCPM của OpenBMB trên Hugging Face (không tính lượt theo ngày). TRANG=qwen: trang Qwen3-TTS như các câu cũ, mỗi ngày chỉ được vài lượt.
 python giong_mau/giong_web.py <thư mục ra> <tên câu, vd td_2a> ...   (câu tiếng Trung đọc từ zh trong truyen.js)
-Mỗi câu 3 bản wav và mp3 đã cắt lặng, chỉnh độ to như cảnh 1.1; in độ dài và cao độ để so với giọng gốc. Gửi giọng mẫu và lời ra ngoài: hỏi người dùng trước. Cần ffmpeg, numpy.
-Không ghi tên câu: làm mọi câu còn thieu trong truyen.js. SO=<số bản mỗi câu> (mặc định 3). HOI=1 (tao_giong_thieu.bat): hỏi mã Hugging Face lúc chạy để có thêm lượt; mã không hiện, không lưu. MAU=<tệp wav>|<lời tiếng Trung của tệp>: nhân từ một câu khác thay cho giọng gốc, để hai câu liền nhau cùng giọng điệu (mọi bản đều đọc theo mẫu). Bản nào cao độ lệch xa các câu cùng cảnh thì nghe lạc, đừng chọn. Hết lượt thì dừng ngay và báo phải chờ bao lâu."""
+Mỗi câu 3 bản wav và mp3 đã cắt lặng, chỉnh độ to như cảnh 1.1; in độ dài và cao độ để so với giọng gốc. Lời dặn cách đọc dễ làm giọng trôi khỏi mẫu (thấy rõ ở Mộ trưởng lão): đặt MAU để mọi bản đều theo mẫu. Gửi giọng mẫu và lời ra ngoài: hỏi người dùng trước. Cần ffmpeg, numpy.
+Không ghi tên câu: làm mọi câu còn thieu trong truyen.js. SO=<số bản mỗi câu> (mặc định 3). HOI=1: hỏi mã Hugging Face lúc chạy để có thêm lượt; mã không hiện, không lưu. MAU=<tệp wav>|<lời tiếng Trung của tệp>: nhân từ một câu khác thay cho giọng gốc, để hai câu liền nhau cùng giọng điệu (mọi bản đều đọc theo mẫu). Bản nào cao độ lệch xa các câu cùng cảnh thì nghe lạc, đừng chọn. Hết lượt thì dừng ngay và báo phải chờ bao lâu."""
 import concurrent.futures as cf, getpass, json, os, re, subprocess, sys, time, urllib.error, urllib.request, uuid
 import numpy as np
 sys.stdout.reconfigure(encoding="utf-8"); O = os.path.dirname(os.path.abspath(__file__)); VOX = os.environ.get("TRANG") != "qwen"; B = f"https://{'openbmb-voxcpm-demo' if VOX else 'qwen-qwen3-tts'}.hf.space/gradio_api"; SR = 24000
@@ -17,10 +17,12 @@ def goi(u, d=None, h={}, t=60):
 def ham(): return next(d["id"] for d in json.load(goi(B.replace("/gradio_api", "/config")))["dependencies"] if d.get("api_name") == ("generate" if VOX else "generate_voice_clone"))
 GOC = O + "/tuyet_dao_goc.wav"
 if os.environ.get("MAU"): GOC, T = os.environ["MAU"].split("|")
-def gui_mau():
+def mau_cua(ten): # (tệp mẫu, lời của mẫu): câu <nhân vật>_... có <nhân vật>_goc.wav và .txt (tao_goc.py) thì nhân từ đó, không thì là Tuyết Dao
+    f = f"{O}/{ten.split('_')[0]}_goc"; return (GOC, T) if os.environ.get("MAU") or not os.path.exists(f + ".wav") else (f + ".wav", open(f + ".txt", encoding="utf8").read().strip())
+def gui_mau(GOC=GOC):
     b = uuid.uuid4().hex; d = f'--{b}\r\nContent-Disposition: form-data; name="files"; filename="mau.wav"\r\nContent-Type: audio/wav\r\n\r\n'.encode() + open(GOC, "rb").read() + f"\r\n--{b}--\r\n".encode()
     return json.load(goi(B + "/upload", d, {"Content-Type": "multipart/form-data; boundary=" + b}))[0]
-def tao(mau, zh, ra, ta=""): # đi qua hàng đợi, vì đường /call chỉ trả "None" khi lỗi
+def tao(mau, zh, ra, ta="", T=T): # đi qua hàng đợi, vì đường /call chỉ trả "None" khi lỗi
     f = mau and {"path": mau, "meta": {"_type": "gradio.FileData"}}; p = uuid.uuid4().hex[:11]; goi(B + "/queue/join", json.dumps({"data": [zh, ta, f, bool(f) and not ta, T if f and not ta else "", 2.0, False, False] if VOX else [f, T, zh, "Chinese", False, "1.7B"], "fn_index": ham(), "session_hash": p}).encode(), {"Content-Type": "application/json"}).read()
     with goi(f"{B}/queue/data?session_hash={p}", t=100) as r:
         for l in r:
@@ -34,10 +36,10 @@ def tao(mau, zh, ra, ta=""): # đi qua hàng đợi, vì đường /call chỉ t
 def doc(f): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, "float32").copy()
 def cao(x): # cao độ giữa (Hz), tự tương quan
     ds = []
-    for i in range(0, len(x) - 960, 480):
-        k = x[i:i + 960]; k = k - k.mean()
+    for i in range(0, len(x) - 1440, 480):
+        k = x[i:i + 1440]; k = k - k.mean()
         if np.sqrt((k ** 2).mean()) < .02: continue
-        a = np.correlate(k, k, "full")[959:]; j = 48 + int(a[48:200].argmax())
+        a = np.correlate(k, k, "full")[1439:]; j = 48 + int(a[48:370].argmax()) # 65-500 Hz, đủ cho giọng nam trầm
         if a[j] > .5 * a[0]: ds.append(SR / j)
     return float(np.median(ds)) if ds else 0
 def sua(x): # như nhan_giong.py
@@ -50,11 +52,18 @@ if __name__ == "__main__":
     if os.environ.get("HOI"):
         m = getpass.getpass("Dán mã Hugging Face rồi Enter (không hiện chữ; bỏ trống thì dùng lượt khách): ").strip()
         if m: MA.update({"Authorization": "Bearer " + m})
-    mau = gui_mau(); print("giọng gốc:", round(cao(doc(O + "/tuyet_dao_goc.wav"))), "Hz", flush=True)
+    mau = {m: gui_mau(m[0]) for m in {mau_cua(t) for t in ten}}
+    for m in mau: print("giọng gốc:", os.path.basename(m[0]), round(cao(doc(m[0]))), "Hz", flush=True)
     def lam(v):
         t, k = v; f = f"{ra}/{t}_{k}"; g = time.time()
         try:
-            if not os.path.exists(f + "_goc.wav"): tao(mau, cau[t], f + "_goc.wav", "" if k % 2 or os.environ.get("MAU") else cach.get(t, ""))
+            m = mau_cua(t)
+            for lan in range(12): # trang đông thì từ chối ngay ("busy"): chờ rồi xếp hàng lại
+                if os.path.exists(f + "_goc.wav"): break
+                try: tao(mau[m], cau[t], f + "_goc.wav", "" if k % 2 or os.environ.get("MAU") else cach.get(t, ""), m[1])
+                except RuntimeError as e:
+                    if "busy" not in str(e) or lan == 11: raise
+                    time.sleep(20)
             x = sua(doc(f + "_goc.wav")); subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-b:a", "48k", f + ".mp3"], input=x.astype("float32").tobytes(), check=True)
             return f"{t}_{k} {len(x) / SR:.1f}s {cao(x):.0f} Hz, mất {time.time() - g:.0f}s"
         except HetLuot: raise

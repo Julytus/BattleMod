@@ -62,9 +62,20 @@ TD: Hóa ra canh này có vị gừng.
 ~ Cô quay mặt đi, vành tai đỏ lên. Hôm sau cô đứng chờ ở đúng chỗ đó, nói là tình cờ.
 ? (Đặt bát xuống rồi đi)
 ~ Khi bạn ngoảnh lại, bát canh đã thôi bốc khói. Cô vẫn uống hết.
+## MO1 Hai bài vị | Thẻ tranh, rồi đối thoại
+@ Tông môn của bạn (lời kể: gian nhà nhỏ sau điện)
+@ Trò chuyện với Mộ trưởng lão, ba tháng sau TD2
+~ Gian nhà nhỏ sau điện, cửa khép hờ. Mộ trưởng lão ngồi quay lưng ra ngoài, trước mặt là hai bài vị.
+MO: Vợ ta. Còn đây… là con gái ta.
+MO: Nếu còn sống, năm nay nó đã hơn hai mươi.
+? (Bước vào, thắp một nén hương cùng ông) | Nhân duyên thứ nhất. Game không báo gì
+MO: Hai mươi năm nay, ngươi là người đầu tiên thắp hương cho con bé mà không nói câu chia buồn nào.
+MO: …Đa tạ.
+? (Lặng lẽ khép cửa, đi ra)
+MO: …Khép chặt vào. Gió lùa thì hương tắt.
 ## TD4 Trước ngày giỗ | Đối thoại
 @ Tông môn, chỗ Tuyết Dao (lời kể: sau núi)
-@ Trò chuyện với cô, ba tháng sau TD2
+@ Trò chuyện với cô, ba tháng sau MO1
 ~ Sau núi, sư tỷ đứng thẫn thờ một mình, nhìn mãi về phía xa.
 ME: Sư tỷ, sao tỷ đứng đây một mình?
 TD: Hai mươi năm trước, cả một tòa thành chết trong một đêm. Chỉ mình ta còn sống.
@@ -76,18 +87,6 @@ TD: Chuyện này, ngươi là người đầu tiên ta kể.
 TD: (Hôm nay, {han} đứng gần hơn ba bước.)
 ? Chuyện cũ rồi, tỷ đừng nghĩ nữa.
 TD: Ừm. Nổi gió rồi, ngươi về trước đi.
-## MO1 Nén hương | Đối thoại
-@ Tông môn của bạn (lời kể: gian nhà nhỏ sau điện chính)
-@ Trò chuyện với Mộ trưởng lão, sau 1.1 và trước 5.4
-~ Cửa khép hờ. Mộ trưởng lão ngồi quay lưng ra ngoài, trước mặt là hai bài vị, một lớn một nhỏ. Lư hương đã tắt.
-~ Ông biết có người ở cửa, nhưng không quay lại.
-MO: Vợ ta. Còn đây là con gái ta. Nếu còn sống, năm nay nó đã hơn hai mươi.
-? (Bước vào, thắp một nén hương cùng ông) | Nhân duyên thứ nhất. Game không báo gì
-~ Bạn cắm nén hương xuống, không hỏi gì. Hai người ngồi tới khi hương tàn.
-MO: Hai mươi năm nay, ngươi là người đầu tiên thắp hương cho con bé mà không nói câu chia buồn nào.
-MO: …Đa tạ.
-? (Lặng lẽ khép cửa, đi ra)
-~ Phía sau cánh cửa, có tiếng đá lửa quẹt mãi mà không cháy.
 # Chương 2. Ngày giỗ
 ## 2.1 Lên đường | Đối thoại
 @ Tông môn của bạn

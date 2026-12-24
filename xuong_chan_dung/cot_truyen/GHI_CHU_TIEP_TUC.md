@@ -21,17 +21,14 @@
 | LL1, LL2 Lịch luyện (giữa 1.1 và TD2) | Dùng thẳng `xiangzhidianhuo` của QCBH, `tranh/ll.png`, Julytus chọn 25/12/2026 | Đã nối vào `truyen.js`, **lời chờ Julytus chơi thử rồi duyệt**. LL1 hẹn trong tông; LL2 mở ở vùng hoang gần tông nhất (đã mở mây), trước khi lại gần cô thì hỏi được đồng môn (`dm`, không có giọng: chỉ nhân vật chính có giọng), lại gần rồi thì thôi; **không tự đưa người chơi đi** (Julytus chốt 25/12/2026): bản đồ hiện dấu mặt Tuyết Dao kèm "!" ở nơi có chuyện (`dau.js`, dùng cho mọi sự kiện), người chơi tự tới. Giọng đủ 5 câu, tạo bằng `giong_mau/giong_web.py` (trang VoxCPM, xếp hàng chừng 3 phút mỗi câu), kiểm lời bằng `giong_mau/chep_loi.py`. Thử: `KB=ll bash cong_cu_song_nguyet/thu54.sh ll` |
 | TD2 Bát canh | Xong, `tranh/td2.png` (tranh cũ: `td2_cu.png`) | Đã duyệt, đã nối vào `truyen.js`, mở bằng dòng "có chuyện" ở cột Trước mắt hoặc Trò chuyện, sau LL2. Giọng: đã có 2 câu, câu vị gừng là suy nghĩ nên không cần, `td_2b` tạo bằng trang VoxCPM. Chơi thử: `choi_thu_moi.bat`. Thử: `KB=td2 bash cong_cu_song_nguyet/thu54.sh td2` |
 | TD3 Găng tay | Bỏ | **Bỏ hẳn** (Julytus chốt 25/12/2026). Các cảnh sau còn nhắc đôi găng (TD5, TD6, kết) phải sửa khi viết tới |
-| TD4 Trước ngày giỗ | Dùng thẳng `shuangshengbingdi13` của QCBH, `tranh/td4.png` | Đã duyệt, đã nối vào `truyen.js`, sau TD2. Thử: `KB=td4 bash cong_cu_song_nguyet/thu54.sh td4` |
-| MO1 Hai bài vị | Chờ tranh | Chưa viết lại theo thẻ tranh |
+| TD4 Trước ngày giỗ | Dùng thẳng `shuangshengbingdi13` của QCBH, `tranh/td4.png` | Đã duyệt, đã nối vào `truyen.js`, sau MO1 ba tháng. Thử: `KB=td4 bash cong_cu_song_nguyet/thu54.sh td4` |
+| MO1 Hai bài vị | Tranh `jianzhiqian` của QCBH, thay chồng sách bằng hai bài vị (`tranh/ve_mo1.py`), `tranh/mo1.png` | Đã nối vào `truyen.js`, sau TD2 và **trước TD4** (TD4 kết bằng "Ngày mai là giỗ" nên phải là cảnh cuối chương 1). Chờ người dùng chơi thử. Chơi thử thẳng cảnh này: `choi_thu_mo1.bat`. Thử: `KB=mo1 bash cong_cu_song_nguyet/thu54.sh mo1`. Mộ trưởng lão là NPC thật bậc trưởng lão, hình `npc/6110`; giọng nhân từ `giong_mau/mo_goc.wav`, tạo từ lời mô tả bằng `tao_goc.py` |
 
 ### TD2
 Thẻ tranh: "Bữa cơm đã tan từ lâu. Bát canh bên cạnh cô đã đóng băng." [Lại gần]
 - TD: Đồ ăn vào tay ta thì nguội. Ta quen rồi, không cần để ý.
 - Chọn 1 (Múc bát khác, đưa thìa tới miệng cô), +1 thân. Bạn: Tỷ đừng cầm. Há miệng ra. TD: Ngươi… còn ra thể thống gì nữa. TD: …Hóa ra canh này có vị gừng.
 - Chọn 2 (Đặt bát canh nóng xuống rồi đi). TD: …Ngươi để quên bát canh này.
-
-### Prompt MO1
-SCENE: an old father sits in silence before the memorial tablets of his wife and his little daughter. FRAMING: medium shot from behind; he sits at the left and fills about half of the picture height; the two completely blank tablets stand on a low altar at the right, one tall and one much smaller. CHARACTER: elderly man, stooped shoulders, grey topknot with a wooden hairpin, plain dark ancient Chinese robe. SETTING: small dim bare room, a small round bronze incense burner with no smoke.
 
 ### STYLE và AVOID dùng chung
 STYLE: minimalist black ink brush sketch, as few lines as possible, thick and thin uneven strokes with small gaps, flat mid-grey background, one flat darker grey tone, one soft blurred white glow behind the main subject, subtle paper grain, large empty space, match the simple line quality of the reference images but do not copy their content, 16:10 landscape, pure greyscale.

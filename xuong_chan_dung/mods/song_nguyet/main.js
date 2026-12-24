@@ -1,7 +1,7 @@
 // Tác giả: Julytus
 // Hai nữ tu tìm đến khi người chơi gia nhập tông môn. Lời và tên tệp tiếng ở loi.js, tiếng ở tieng/.
 // Không đổi luật: chỉ dùng addAction, sự kiện và patch trong hud/. Đừng thêm setBalance, addContent, modifier luật: Tỉ thí sẽ bị khóa.
-// Kiếp mới có cốt truyện (truyen.js): run.modData.song_nguyet = { truyen: 1, td: id, xong: { '1.1': nút đã chọn } }
+// Kiếp mới có cốt truyện (truyen.js): run.modData.song_nguyet = { truyen: 1, td: id, mo: id, xong: { '1.1': nút đã chọn } }
 // Kiếp bắt đầu từ bản beta 0.2 giữ hai người cũ: { suong: id, dao: id, da: { suong: 1, dao: 1 }, luot: { suong: n, dao: n } }
 import { NGUOI, LOI } from './loi.js';
 import { TRUYEN } from './truyen.js';
@@ -32,18 +32,21 @@ function tongKhac(ctx, F, slot, h) {
   return ds[Math.floor(h.random() * Math.min(4, ds.length))]?.id;
 }
 function taoNguoi(ctx, h, F, ai, slot) {
-  const info = F.sectInfo(ctx, slot), { ten, bac } = NGUOI[ai], realm = Math.max(1, F.realmRange(info, bac)[0]);
-  const id = h.createNpc({ realm, gender: 'nu', place: slot, name: ten }), n = ctx.run.npc[id];
-  if (NGUOI[ai].tuoi) { n.namSinh = ctx.run.nam - NGUOI[ai].tuoi; n.phamChat = NGUOI[ai].tuChat; /* 25 tuổi mà Trúc Cơ thì chỉ thiên kiêu mới kịp (npcMinAge: thiên kiêu 22, tư chất thường 56) */ n.menhDo = []; } // người của cốt truyện: mệnh đồ rỗng thì game coi như nhân vật cố định, không tử nạn dọc đường, không tự đi xa
-  else n.namSinh = ctx.run.nam - Math.max(18, tt.src['core/character/npc'].npcMinAge(realm, n.phamChat, 0) + 1); // game cho người của mod tuổi khá cao; đây là đệ tử trẻ
+  const info = F.sectInfo(ctx, slot), { ten, bac, gioi = 'nu', tuoi, tuChat } = NGUOI[ai], realm = Math.max(1, F.realmRange(info, bac)[0]);
+  const id = h.createNpc({ realm, gender: gioi, place: slot, name: ten }), n = ctx.run.npc[id];
+  const som = () => tt.src['core/character/npc'].npcMinAge(realm, n.phamChat, 0) + 1; // tuổi nhỏ nhất kịp tới tu vi này
+  if (tuChat) { n.namSinh = ctx.run.nam - tuoi; n.phamChat = tuChat; } // 25 tuổi mà Trúc Cơ thì chỉ thiên kiêu mới kịp (npcMinAge: thiên kiêu 22, tư chất thường 56)
+  else n.namSinh = ctx.run.nam - Math.max(tuoi ?? 18, som()); // game cho người của mod tuổi khá cao
+  if (tuoi) n.menhDo = []; // người của cốt truyện: mệnh đồ rỗng thì game coi như nhân vật cố định, không tử nạn dọc đường, không tự đi xa
   if (!F.placeInFaction(ctx, id, slot, bac)) throw new Error(`không xếp được ${ten} vào tông`);
   return id;
 }
 function hanhGap(ctx, a, h) {
   const slot = ctx.run.flags.mon_phai;
+  if (h.data()?.truyen && !h.data().mo && typeof slot === 'string') { h.setData({ ...JSON.parse(JSON.stringify(h.data())), mo: taoNguoi(ctx, h, tt.src['core/world/faction'], 'mo', slot) }); return giuThongBao(ctx, a); } // kiếp bắt đầu từ trước khi có Mộ trưởng lão
   if (h.data()?.suong || h.data()?.truyen || typeof slot !== 'string') return giuThongBao(ctx, a);
   const F = tt.src['core/world/faction'], d = { da: {}, luot: {} };
-  if (!a.cu) { h.setData({ truyen: 1, td: taoNguoi(ctx, h, F, 'td', slot), xong: {} }); return giuThongBao(ctx, a); } // cu: chỉ bài thử dùng, để dựng lại kiếp của bản beta
+  if (!a.cu) { h.setData({ truyen: 1, td: taoNguoi(ctx, h, F, 'td', slot), mo: taoNguoi(ctx, h, F, 'mo', slot), xong: {} }); return giuThongBao(ctx, a); } // cu: chỉ bài thử dùng, để dựng lại kiếp của bản beta
   d.suong = taoNguoi(ctx, h, F, 'suong', slot);
   const khac = tongKhac(ctx, F, slot, h);
   if (khac) { d.dao = taoNguoi(ctx, h, F, 'dao', khac); d.que = khac; }
@@ -226,16 +229,21 @@ function noiLich() {
 const dungCho = (sk) => { const T = TRUYEN[sk]; return T.noi_o ? !!nguoi(T.ai) && !!kiep().oNoi && kiep().oNoi === noiLich() : coMat(T.ai); };
 /** Người đang có chuyện ở nơi khác, để bản đồ hiện dấu của họ. */
 function viecXa() {
-  const d = duLieu(), r = kiep(); if (!d?.truyen || r.ketThuc || !nguoi('td')) return undefined; const sk = d.xong?.['1.1'] === undefined ? '1.1' : keTiep('td'); if (!sk) return undefined;
-  const slot = TRUYEN[sk].noi_o ? noiLich() : tt.src['core/character/npc_place'].npcLocation(tt.game.readCtx(), nguoi('td')); if (!slot || slot === r.viTri) return undefined;
-  const ct = congThuc('td'); return { slot, ten: NGUOI.td.ten, khoa: ct ?? 'goc', anh: async () => { if (!ct) return [anhGoc('td')]; await window.chanDung.sanSang; await window.hinhTron?.sanSang; return [await window.chanDung.layHinh(ct), [76, 46, 232]]; } }; // phần mặt trong ảnh ngực 384x480, như ghim.js của Quỷ Cốc Dị Dung
+  const r = kiep(); if (r?.ketThuc) return undefined;
+  for (const [ai, sk] of dangViec()) {
+    const slot = TRUYEN[sk].noi_o ? noiLich() : tt.src['core/character/npc_place'].npcLocation(tt.game.readCtx(), nguoi(ai)); if (!slot || slot === r.viTri) continue;
+    const ct = congThuc(ai); return { slot, ten: NGUOI[ai].ten, khoa: ai + (ct ?? ''), anh: async () => { if (!ct) return [anhGoc(ai)]; await window.chanDung.sanSang; await window.hinhTron?.sanSang; return [await window.chanDung.layHinh(ct), [76, 46, 232]]; } }; // phần mặt trong ảnh ngực 384x480, như ghim.js của Quỷ Cốc Dị Dung
+  }
+  return undefined;
 }
 /** Sự kiện kế tiếp của người này, mở bằng Trò chuyện: chưa qua, và sự kiện đứng trước đã xong. */
 const keTiep = (ai) => { const x = duLieu()?.xong ?? {}; return Object.keys(TRUYEN).find((k) => TRUYEN[k].ai === ai && TRUYEN[k].sau && x[k] === undefined && x[TRUYEN[k].sau] !== undefined && duNghi(k)); };
 /** Đã đủ khoảng nghỉ kể từ sự kiện đứng trước. Xong từ trước khi có khoảng nghỉ thì coi như đủ. localStorage['song_nguyet:bo_cho']: bỏ chờ, chỉ dùng khi thử. */
 function duNghi(k) { const { sau, nghi = 0 } = TRUYEN[k], luc = duLieu()?.luc?.[sau]; return !nghi || luc === undefined || kiep().nam >= luc + nghi - 1e-6 || !!localStorage.getItem('song_nguyet:bo_cho'); }
-/** Sự kiện đang chờ ở đúng nơi người chơi đứng, kể cả 1.1 đã đóng giữa chừng: hiện thành một dòng trong cột Trước mắt. */
-const dangCho = () => { const d = duLieu(); if (!d?.truyen) return []; return [...new Set(Object.values(TRUYEN).map((T) => T.ai))].map((ai) => [ai, d.xong?.['1.1'] === undefined ? '1.1' : keTiep(ai)]).filter(([ai, sk]) => sk && TRUYEN[sk].ai === ai && dungCho(sk)); };
+/** [người, sự kiện] đang chờ người chơi ở bất cứ đâu, kể cả 1.1 đã đóng giữa chừng. */
+const dangViec = () => { const d = duLieu(); if (!d?.truyen) return []; return [...new Set(Object.values(TRUYEN).map((T) => T.ai))].map((ai) => [ai, d.xong?.['1.1'] === undefined ? '1.1' : keTiep(ai)]).filter(([ai, sk]) => sk && TRUYEN[sk].ai === ai && nguoi(ai)); };
+/** Trong đó, việc mở được ngay chỗ người chơi đứng: hiện thành một dòng trong cột Trước mắt. */
+const dangCho = () => dangViec().filter(([, sk]) => dungCho(sk));
 /** Chạy một sự kiện của cốt truyện. Ghi lại khi đã chọn; đóng giữa chừng thì lần tới vào tông sẽ gặp lại từ đầu. */
 async function moTruyen(sk) {
   const T = TRUYEN[sk], ai = T?.ai; if (hop || !nguoi(ai)) return;
@@ -278,6 +286,7 @@ async function chayHang() {
   const r = kiep(); if (!ranh(r)) { if (r && (canGap(r) || hang.some((x) => coMat(x[0])))) xet(1200); return; }
   dangChay = true;
   try {
+    if (duLieu(r)?.truyen && !duLieu(r).mo && r.oNoi && r.oNoi === r.flags?.mon_phai) goi('gap');
     if (canGap(r)) {
       if (!duLieu(r)) goi('gap');
       if (duLieu()?.truyen) { await moTruyen('1.1'); boQua = duLieu()?.xong?.['1.1'] === undefined; return; }
@@ -316,7 +325,7 @@ function ready() {
   // Tới tận nơi, bấm vào người ấy rồi bấm Trò chuyện như với mọi NPC: hảo cảm và số lần do game tính, mod chỉ mở khung này thay cho dòng chữ trong thẻ.
   tt.on('notice', ({ text, kind }) => {
     if (kind !== 'say' || hop) return; const ai = Object.keys(NGUOI).find((k) => text?.startsWith(`${NGUOI[k].ten}:`));
-    if (ai && !LOI[ai]) { if (duLieu()?.xong?.['1.1'] === undefined && coMat(ai)) { boQua = false; xet(60); } else setTimeout(() => { const sk = !hop && !kiep()?.active && keTiep(ai); if (sk && dungCho(sk)) moTruyen(sk).catch((e) => console.error('[song_nguyet]', e)); }, 60); return; } // người của cốt truyện: còn sự kiện thì mở, hết thì để câu của game
+    if (ai && !LOI[ai]) { if (ai === 'td' && duLieu()?.xong?.['1.1'] === undefined && coMat(ai)) { boQua = false; xet(60); } else setTimeout(() => { const sk = !hop && !kiep()?.active && keTiep(ai); if (sk && dungCho(sk)) moTruyen(sk).catch((e) => console.error('[song_nguyet]', e)); }, 60); return; } // người của cốt truyện: còn sự kiện thì mở, hết thì để câu của game
     if (ai) setTimeout(() => { if (!hop && !kiep()?.active && coMat(ai)) mo(ai, !duLieu().da?.[ai] ? 'gap' : nguoi(ai).haoCam < 0 && LOI[ai].ghet ? 'ghet' : nguoi(ai).haoCam >= 40 ? 'than' : 'chuyen').catch((e) => console.error('[song_nguyet]', e)); }, 60); // chờ game xong lượt của nó
   });
   for (const x of ['pointerup', 'touchend', 'keydown']) addEventListener(x, moKhoa, { capture: true, passive: true });

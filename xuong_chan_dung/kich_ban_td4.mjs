@@ -1,4 +1,4 @@
-// Kịch bản: TD4 Trước ngày giỗ, sau Bát canh ba tháng: đúng tranh, đúng lời hai ngả, câu suy nghĩ theo giới tính người chơi, tệp giọng giải mã được. DT=1: điện thoại. LE=1: không có Quỷ Cốc Dị Dung.
+// Kịch bản: TD4 Trước ngày giỗ, sau Hai bài vị ba tháng: đúng tranh, đúng lời hai ngả, câu suy nghĩ theo giới tính người chơi, tệp giọng giải mã được. DT=1: điện thoại. LE=1: không có Quỷ Cốc Dị Dung.
 export default async ({ chay, chup, sleep, gui }) => {
   let hong = 0; const kiem = (t, ok, x) => { if (!ok) hong++; console.log(ok ? 'đạt' : 'HỎNG', t, ok ? '' : JSON.stringify(x)); };
   if (process.env.DT) await gui('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
@@ -8,8 +8,8 @@ export default async ({ chay, chup, sleep, gui }) => {
   await chay(() => { const t = window.tuTien, g = t.game, w = g.env.world, s = w.slots.find((s) => !s.an && w.info(s.id).diaDanh?.loai === 'tong_mon'); g.act((c) => { t.src['core/progress/tong_mon'].vaoTongMon(c, s.id); c.run.viTri = c.run.oNoi = s.id; return 'khong_tick'; }); });
   await doi(() => document.querySelector('.sn-hop')?.dataset.canh === '1.1'); await sleep(process.env.LE ? 300 : 3000);
   const dong = () => chay(() => [...document.querySelectorAll('button')].filter((b) => b.getClientRects().length && b.textContent.includes('có chuyện')).map((b) => b.textContent)), troi = (n) => chay((n) => { window.tuTien.game.act((c) => { c.run.nam += n; return 'khong_tick'; }); }, n);
-  await chay(() => { document.querySelector('.sn-dong')?.click(); for (const sk of ['1.1', 'LL1', 'LL2', 'TD2']) window.tuTien.game.modAction('song_nguyet', 'xong', { sk, chon: 0 }); }); await sleep(1500);
-  let d = await dong(); kiem('vừa xong Bát canh: chưa có gì', !d.length, d); await troi(0.26); await sleep(900); d = await dong(); kiem('ba tháng sau: có dòng Trước ngày giỗ', d.length === 1 && d[0].includes('Trước ngày giỗ'), d);
+  await chay(() => { document.querySelector('.sn-dong')?.click(); for (const sk of ['1.1', 'LL1', 'LL2', 'TD2', 'MO1']) window.tuTien.game.modAction('song_nguyet', 'xong', { sk, chon: 0 }); }); await sleep(1500);
+  let d = await dong(); kiem('vừa xong Hai bài vị: chưa có gì', !d.length, d); await troi(0.26); await sleep(900); d = await dong(); kiem('ba tháng sau: có dòng Trước ngày giỗ', d.length === 1 && d[0].includes('Trước ngày giỗ'), d);
   await chay(() => { [...document.querySelectorAll('button')].filter((b) => b.getClientRects().length && b.textContent.includes('có chuyện')).at(-1)?.click(); }); await sleep(500); kiem('bấm dòng thì TD4 mở', (await canh()) === 'TD4', await canh());
   const the = async (anh) => { await doi(() => document.querySelector('.sn-tranh:not(.khuat) button')); await sleep(700); const t = await chay(() => { const t = document.querySelector('.sn-tranh'), q = t.getBoundingClientRect(); return { w: t.querySelector('img').naturalWidth, ke: t.querySelector('p').textContent, gon: q.left >= 0 && q.right <= innerWidth && q.top >= 0 && q.bottom <= innerHeight }; }); if (anh) await chup(anh); await chay(() => document.querySelector('.sn-tranh button').click()); await doi(() => !document.querySelector('.sn-tranh')); return t; };
   const t = await the('tranh'); kiem('thẻ tranh đúng cỡ, đúng lời, gọn', t.w === 1120 && t.gon && t.ke.startsWith('Sau núi, sư tỷ đứng thẫn thờ'), t);

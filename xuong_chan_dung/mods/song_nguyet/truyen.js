@@ -74,8 +74,23 @@ export const TRUYEN = {
       ] },
     ],
   },
+  MO1: {
+    ten: 'Hai bài vị', ai: 'mo', sau: 'TD2', nghi: 0.25,
+    buoc: [
+      { tranh: 'mo1', ke: 'Gian nhà nhỏ sau điện, cửa khép hờ. Mộ trưởng lão ngồi quay lưng ra ngoài, trước mặt là hai bài vị.', nut: 'Dừng lại bên cửa' },
+      { noi: ['mo', 'Vợ ta. Còn đây… là con gái ta.', 'mo_1a'], zh: '那是我妻子。这个……是我女儿。', cach: '年长男性，低沉苍老，极慢，压抑着哀伤，说到女儿时停顿，声音发涩' },
+      { noi: ['mo', 'Nếu còn sống, năm nay nó đã hơn hai mươi.', 'mo_1b'], zh: '若是还活着，今年……也该二十多岁了。', cach: '年长男性，低沉苍老，像在自言自语，缓慢，尾音轻轻叹息' },
+      { hoi: [
+        { chu: '(Bước vào, thắp một nén hương cùng ông)', than: 1, roi: [
+          { noi: ['mo', 'Hai mươi năm nay, ngươi là người đầu tiên thắp hương cho con bé mà không nói câu chia buồn nào.', 'mo_1c'], zh: '二十年了。来给她上香，却不说一句节哀的人……你是头一个。', cach: '年长男性，低沉苍老，先沉默，克制而动容，语速很慢，句间停顿' },
+          { noi: ['mo', '…Đa tạ.', 'mo_1d'], zh: '……多谢你了。', cach: '年长男性，低沉苍老，很轻，微微哽咽，真诚' },
+        ] },
+        { chu: '(Lặng lẽ khép cửa, đi ra)', roi: [{ noi: ['mo', '…Khép chặt vào. Gió lùa thì hương tắt.', 'mo_1e'], zh: '……把门关紧。风一吹，香就灭了。', cach: '年长男性，低沉苍老，冷淡疲惫，没有回头，缓慢' }] },
+      ] },
+    ],
+  },
   TD4: {
-    ten: 'Trước ngày giỗ', ai: 'td', sau: 'TD2', nghi: 0.25,
+    ten: 'Trước ngày giỗ', ai: 'td', sau: 'MO1', nghi: 0.25,
     buoc: [
       { tranh: 'td4', ke: 'Sau núi, sư tỷ đứng thẫn thờ một mình, nhìn mãi về phía xa.', nut: 'Chạy tới hỏi' },
       { ta: 'Sư tỷ, sao tỷ đứng đây một mình?' },
