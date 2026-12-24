@@ -17,8 +17,8 @@ The mod changes only the art and the interface. Stats, combat strength, cultivat
 
 | File | For | Version |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.1.0 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.1.0 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.1.1 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.1.1 |
 
 The install file is only about 3 MB. On first use the mod downloads its art (137 MB on desktop, 92 MB on phones) and keeps it on your device, so later starts work offline. You can play while it downloads; the game shows its original art until then. Saves work with either version.
 
@@ -136,7 +136,7 @@ Phones and windows smaller than 1280×700 keep the original panel, with picture 
 
 ## Ink and gold panels
 
-The game's panels (events, shops, auctions, the Bounty Board, relations, combat, confirmations and so on) get an ink frame with gold trim, titles on a brush stroke, and dark buttons with gold text, on phones too. The paper background and the text inside stay as in the base game. To go back, turn off **Ink and gold panels** in the mod's options.
+The game's panels (events, shops, auctions, the Bounty Board, relations, combat, confirmations and so on) get an ink frame with gold trim, titles on a brush stroke, and dark buttons with gold text, on phones too. The menu bar, hint cards, the Enter town box, tabs and secondary buttons share the same look. The paper background and the text inside stay as in the base game. To go back, turn off **Ink and gold panels** in the mod's options.
 
 ![Shop](anh/bang_cua_tiem.jpg)
 
@@ -144,6 +144,10 @@ The game's panels (events, shops, auctions, the Bounty Board, relations, combat,
 - **Right-click to go back:** right-click closes the open panel, like the Esc key. It does nothing in combat, auctions and one-time events, so you cannot leave those by accident. You can turn it off in the options.
 
 ![Bounty Board](anh/bang_treo_thuong.jpg)
+
+On phones, the two accept buttons sit on their own row under the reward, and buttons are larger so they are easier to tap:
+
+![Ink and gold panels on a phone](anh/dien_thoai_muc_vang.jpg)
 
 ## On phones
 
@@ -226,6 +230,7 @@ All art goes back to the game's original, and your saves still work.
 
 ## Changelog
 
+- **Guigu Visuals 1.1.1:** the menu, hint cards, the Enter town box, tabs and secondary buttons now use the ink and gold look; on phones, the accept buttons are larger and have their own row, the Character screen gets the ink and gold frame, and the art download notice no longer covers names. The art is unchanged, so nothing is downloaded again.
 - **Guigu Visuals 1.1.0:** the game's panels get an ink and gold look; an Accept and guide me button on the Bounty Board; right-click to go back; job counts on the Bounty Board and sect duties; people's names are shown in full; locked places are tidier. The art is unchanged, so nothing is downloaded again.
 - **Guigu Visuals 1.0.1:** fixed the painted place view covering the map while exploring a secret realm.
 - **Guigu Visuals 1.0.0:** Layered Portraits, Character Appearance, Full Art and Places are now one mod. The install file is about 3 MB and the art downloads separately once, so updates are much faster. Portraits, the Character screen and combat figures now use the game's official mod functions, so game updates are less likely to break them. Faces are unchanged.

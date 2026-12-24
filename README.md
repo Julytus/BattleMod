@@ -17,8 +17,8 @@ Mod chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chiến đ�
 
 | Tệp | Dùng cho | Bản |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.1.0 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.1.0 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.1.1 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.1.1 |
 
 Tệp cài chỉ khoảng 3 MB. Lần đầu bật, mod tải thêm hình (137 MB trên máy tính, 92 MB trên điện thoại) rồi cất trong máy, các lần sau không cần mạng. Trong lúc tải vẫn chơi được, game tạm dùng ảnh gốc. Save dùng chung được giữa hai bản.
 
@@ -134,7 +134,7 @@ Trên điện thoại và cửa sổ nhỏ hơn 1280×700, bảng gốc được
 
 ## Bảng mực vàng
 
-Các bảng của game (sự kiện, cửa tiệm, đấu giá, bảng treo thưởng, nhân mạch, trận, hộp hỏi lại...) có viền mực chỉ vàng, tựa đề trên nét mực và nút mực chữ vàng, có trên cả điện thoại. Nền giấy và chữ bên trong giữ như game gốc. Không thích thì tắt **Bảng kiểu mực vàng** trong tùy chọn của mod.
+Các bảng của game (sự kiện, cửa tiệm, đấu giá, bảng treo thưởng, nhân mạch, trận, hộp hỏi lại...) có viền mực chỉ vàng, tựa đề trên nét mực và nút mực chữ vàng, có trên cả điện thoại. Thanh menu, thẻ gợi ý, ô Vào trấn, các tab và nút phụ cũng cùng một kiểu. Nền giấy và chữ bên trong giữ như game gốc. Không thích thì tắt **Bảng kiểu mực vàng** trong tùy chọn của mod.
 
 ![Cửa tiệm](anh/bang_cua_tiem.jpg)
 
@@ -142,6 +142,10 @@ Các bảng của game (sự kiện, cửa tiệm, đấu giá, bảng treo thư
 - **Chuột phải để lùi lại:** bấm chuột phải để đóng bảng đang mở, như phím Esc. Trong trận, phiên đấu giá và sự kiện chỉ gặp một lần thì chuột phải không làm gì, để khỏi lỡ tay. Tắt được trong tùy chọn.
 
 ![Bảng treo thưởng](anh/bang_treo_thuong.jpg)
+
+Trên điện thoại, hai nút nhận việc nằm riêng một hàng dưới phần thưởng, các nút to hơn để dễ bấm bằng ngón tay:
+
+![Bảng mực vàng trên điện thoại](anh/dien_thoai_muc_vang.jpg)
 
 ## Trên điện thoại
 
@@ -224,6 +228,7 @@ Gỡ mod thì mọi hình trở về tranh gốc của game, save vẫn chơi đ
 
 ## Lịch sử
 
+- **Quỷ Cốc Dị Dung 1.1.1:** menu, thẻ gợi ý, ô Vào trấn, tab và nút phụ cũng theo kiểu mực vàng; trên điện thoại, nút nhận việc nằm riêng một hàng và to hơn, bảng Nhân vật có viền mực vàng, dòng báo tải hình không còn che tên. Hình không đổi nên không phải tải lại.
 - **Quỷ Cốc Dị Dung 1.1.0:** các bảng của game khoác áo mực vàng; nút Nhận và chỉ đường trên bảng treo thưởng; bấm chuột phải để lùi lại; bảng treo thưởng và nhiệm vụ tông môn ghi sẵn số việc; tên người hiện đủ; nơi bị khóa gọn hơn. Hình không đổi nên không phải tải lại.
 - **Quỷ Cốc Dị Dung 1.0.1:** sửa lỗi tranh địa điểm che mất bản đồ khi đi trong bí cảnh.
 - **Quỷ Cốc Dị Dung 1.0.0:** gộp Chân dung ghép, Tạo hình, Hình trọn và Địa điểm thành một mod. Tệp cài còn khoảng 3 MB, hình tải riêng một lần nên cập nhật nhanh hơn nhiều. Chân dung, màn Nhân vật và hình trong trận chuyển sang hàm chính thức của game, ít bị hỏng hơn khi game cập nhật; khuôn mặt giữ nguyên.
