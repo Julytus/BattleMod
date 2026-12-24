@@ -28,6 +28,7 @@ Mở bảng bằng biểu tượng mảnh ghép ở góc dưới bên phải.
 
 - Tự đi đường, làm thuê, mua bí phương, lò và nguyên liệu, luyện, bán hàng, chữa thương, khảo hạch, khai động phủ, bế quan.
 - Từ Trúc Cơ, tự nhận việc trấn mỏ, chứng đấu ước, trấn tà có thưởng tu vi và săn yêu thú yếu hơn. Cách này nhanh hơn chỉ bế quan. Mod tự sắm vũ khí, giáp, đấu pháp cho việc đó.
+- Ở trong tông môn thì đổi đan phương, đồ phổ, dụng cụ bằng cống hiến ngay tại tông, đủ cống hiến thì mượn luôn lò của tông.
 - Trước khi đột phá, tự gom đan, tìm chỗ tốt và ra đại hội đấu giá mua đan hiếm.
 - Bán hàng do mod luyện, đồ mod đã mua và đồ nhặt được khi túi đầy. Đồ có sẵn trong túi trước khi bật mod thì không đụng tới.
 - Sự kiện có hậu quả thì mod dừng chờ bạn chọn, chọn xong mod chạy tiếp. Bấm **Dừng** lúc nào cũng được.
@@ -38,6 +39,7 @@ Mở bảng bằng biểu tượng mảnh ghép ở góc dưới bên phải.
 | Tự đánh những trận dự kiến thắng | Tắt |
 | Tự gom đan và đột phá | Tắt |
 | Chỉ đột phá khi tỉ lệ từ: linh hoạt, 50%, 60%, 75% hoặc 90% | Linh hoạt |
+| Dùng cống hiến tông môn | Bật |
 | Đi săn, trấn mỏ, trấn tà để tu nhanh | Bật |
 
 Muốn mod đi trọn đường tới Đan thánh thì bật hết các lựa chọn trên. Mức linh hoạt đòi tỉ lệ cao trước, chờ lâu mà không kiếm thêm được gì thì hạ dần.

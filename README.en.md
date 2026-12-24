@@ -28,6 +28,7 @@ Open the panel from the puzzle-piece icon in the bottom right corner.
 
 - Travels, works for hire, buys recipes, tools and ingredients, crafts, sells, heals, takes exams, opens a cave dwelling and meditates.
 - From Foundation, takes guard jobs that reward cultivation and hunts weaker beasts, which is faster than meditating alone. It buys the weapons, armor and combat arts for that.
+- In a sect, redeems recipes and tools with contribution right there, and borrows the sect furnace when there is enough contribution.
 - Before a breakthrough, gathers pills, finds a good spot and bids for rare pills at auctions.
 - Sells what it crafted, what it bought, and loot when the bag is full. Items you had before turning the mod on are left alone.
 - Stops and waits for you on events with consequences, then carries on. You can press **Stop** at any time.
@@ -38,6 +39,7 @@ Open the panel from the puzzle-piece icon in the bottom right corner.
 | Auto-fight battles forecast as wins | Off |
 | Prepare and break through automatically | Off |
 | Only break through at: flexible, 50%, 60%, 75% or 90% | Flexible |
+| Spend sect contribution | On |
 | Hunt and take guard jobs to cultivate faster | On |
 
 To have the mod go all the way to Alchemy Sage, turn every option on. Flexible asks for high odds first, then lowers the bar if a long wait brings nothing better.
