@@ -7,16 +7,21 @@
 
 ## Đã chốt
 - Lời kể 1–2 câu chỉ nằm trong thẻ tranh; khung đối thoại chỉ có lời nói. Hai nhân vật đứng yên. Không có vòng trang trí sau lưng.
+- Câu suy nghĩ: đặt trong ngoặc, chữ nghiêng (`tham: 1`), **không có giọng**.
 - Không đổi luật, không khóa Tỉ thí, không gắn cờ vào kiếp. Giọng tiếng Trung.
+- Khoảng nghỉ (`nghi`): 3 tháng trong game giữa hai cảnh, 1 năm giữa hai chương, cảnh nối ngay thì không nghỉ. Cửa sổ `choi_thu_moi.bat` bỏ chờ; `CHO=1` thì chờ như thật.
+- Chỉ nhân vật chính có giọng. Giọng cần nhấn nhá: ghi lời dặn cách đọc vào `cach` cạnh `thieu`.
+- Tranh QCBH có sẵn mà hợp thì dùng thẳng.
 - **Bỏ TD1 Vỏ kiếm.** TD5 và 5.2 còn nhắc buổi tập kiếm, phải sửa; tính lại điểm thân.
 - Tranh do Julytus tạo từ prompt; prompt phải kỹ ngay lần đầu, mẫu ở `tranh_dan_truyen.md`.
 
 ## Đang chờ
 | Cảnh | Tranh | Lời |
 |---|---|---|
-| TD2 Bát canh | Xong, `tranh/td2.png` | Bản nháp dưới đây, chờ duyệt |
-| TD3 Găng tay | Chờ tranh mới (bản A: trao găng, bản B: sửa cổ áo) | Bản nháp dưới đây, chờ duyệt |
-| TD4 Đêm trước ngày giỗ | Chờ tranh | Chưa viết lại theo thẻ tranh |
+| LL1, LL2 Lịch luyện (giữa 1.1 và TD2) | Dùng thẳng `xiangzhidianhuo` của QCBH, `tranh/ll.png`, Julytus chọn 25/12/2026 | Đã nối vào `truyen.js`, **lời chờ Julytus chơi thử rồi duyệt**. LL1 hẹn trong tông; LL2 mở ở vùng hoang gần tông nhất (đã mở mây), trước khi lại gần cô thì hỏi được đồng môn (`dm`, không có giọng: chỉ nhân vật chính có giọng), lại gần rồi thì thôi; **không tự đưa người chơi đi** (Julytus chốt 25/12/2026): bản đồ hiện dấu mặt Tuyết Dao kèm "!" ở nơi có chuyện (`dau.js`, dùng cho mọi sự kiện), người chơi tự tới. Giọng đủ 5 câu, tạo bằng `giong_mau/giong_web.py` (trang VoxCPM, xếp hàng chừng 3 phút mỗi câu), kiểm lời bằng `giong_mau/chep_loi.py`. Thử: `KB=ll bash cong_cu_song_nguyet/thu54.sh ll` |
+| TD2 Bát canh | Xong, `tranh/td2.png` (tranh cũ: `td2_cu.png`) | Đã duyệt, đã nối vào `truyen.js`, mở bằng dòng "có chuyện" ở cột Trước mắt hoặc Trò chuyện, sau LL2. Giọng: đã có 2 câu, câu vị gừng là suy nghĩ nên không cần, `td_2b` tạo bằng trang VoxCPM. Chơi thử: `choi_thu_moi.bat`. Thử: `KB=td2 bash cong_cu_song_nguyet/thu54.sh td2` |
+| TD3 Găng tay | Bỏ | **Bỏ hẳn** (Julytus chốt 25/12/2026). Các cảnh sau còn nhắc đôi găng (TD5, TD6, kết) phải sửa khi viết tới |
+| TD4 Trước ngày giỗ | Dùng thẳng `shuangshengbingdi13` của QCBH, `tranh/td4.png` | Đã duyệt, đã nối vào `truyen.js`, sau TD2. Thử: `KB=td4 bash cong_cu_song_nguyet/thu54.sh td4` |
 | MO1 Hai bài vị | Chờ tranh | Chưa viết lại theo thẻ tranh |
 
 ### TD2
@@ -24,23 +29,6 @@ Thẻ tranh: "Bữa cơm đã tan từ lâu. Bát canh bên cạnh cô đã đó
 - TD: Đồ ăn vào tay ta thì nguội. Ta quen rồi, không cần để ý.
 - Chọn 1 (Múc bát khác, đưa thìa tới miệng cô), +1 thân. Bạn: Tỷ đừng cầm. Há miệng ra. TD: Ngươi… còn ra thể thống gì nữa. TD: …Hóa ra canh này có vị gừng.
 - Chọn 2 (Đặt bát canh nóng xuống rồi đi). TD: …Ngươi để quên bát canh này.
-
-### TD3
-- TD: Cho ta? Bạn: Tỷ hay giấu tay trong tay áo. Đeo cái này thì khỏi phải giấu.
-- Thẻ tranh (bản B): "Cô đeo găng vào, ngần ngừ rất lâu, rồi đưa tay sửa lại cổ áo cho bạn." Nếu dùng tranh bản A thì thẻ lên đầu cảnh: "Bạn đưa cho cô một đôi găng tay, đường kim còn vụng.", đoạn sửa cổ áo thành lời: "Đứng yên. Cổ áo ngươi lệch."
-- TD: Có cách một lớp vải, chắc không sao.
-- Chọn 1 (Đứng yên), +1 thân. TD: Đứng yên… thêm một lúc nữa.
-- Chọn 2: Cổ áo ta lệch từ hôm nhập môn, giờ tỷ mới thấy à? TD: Hôm nào cũng thấy.
-
-### Prompt TD3
-Bản A:
-SCENE: a young man offers a pair of homemade gloves to a woman who always hides her hands in her sleeves. FRAMING: simple close-up, side view, eye level; his one open hand enters from the left edge, palm up, with a small pair of soft cloth mittens lying flat on it, in the center; from the right edge come only the ends of her two long wide white sleeves, hanging closed, her hands completely hidden inside; a clear empty gap between his hand and her sleeves. OBJECT: plain thick cotton mittens, rounded shape, one thumb each, simple folded cuff, no seams. SETTING: ancient Chinese wuxia world, empty background. Rồi thêm STYLE và AVOID bên dưới.
-
-Bản B:
-SCENE: a woman's mittened hand lightly touches the collar of a young man's robe. FRAMING: simple close-up of the chest only, front view, cropped below the neck; one single hand enters from the right edge and rests lightly on the crossed collar in the center, about one quarter of the picture width. OBJECT: a plain thick cotton mitten with one thumb, no seams; a wide white hanfu sleeve. SETTING: only the two crossed collar lines and the shoulder outline, empty background. Rồi thêm STYLE và AVOID bên dưới.
-
-### Prompt TD4
-SCENE: at night, a woman sits alone beside a bundle of unlit incense, looking down at the town where her family died. FRAMING: medium shot from behind at eye level; she sits slightly left of center and fills about half of the picture height; the incense bundle lies on the stone at her right. CHARACTER: slender young woman, very long straight black hair, small crown-shaped ancient Chinese hairpiece, layered white hanfu with wide sleeves, face not visible. SETTING: one rough stone step on a mountainside; far below, three or four tiny curved Chinese tiled roofs in mist; a pale full moon at the upper right.
 
 ### Prompt MO1
 SCENE: an old father sits in silence before the memorial tablets of his wife and his little daughter. FRAMING: medium shot from behind; he sits at the left and fills about half of the picture height; the two completely blank tablets stand on a low altar at the right, one tall and one much smaller. CHARACTER: elderly man, stooped shoulders, grey topknot with a wooden hairpin, plain dark ancient Chinese robe. SETTING: small dim bare room, a small round bronze incense burner with no smoke.

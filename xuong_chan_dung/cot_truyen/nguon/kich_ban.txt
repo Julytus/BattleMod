@@ -11,8 +11,7 @@ TD: …Bậc đá trơn. Nhìn đường mà đi.
 TD: Không phải chuyện ngươi cần biết.
 ~ Đi được một đoạn, cô ngoảnh lại nhìn bạn. Lâu lắm rồi không ai hỏi cô câu ấy.
 ? (Lùi lại đúng ba bước)
-~ Cô nhìn khoảng cách giữa hai người, khẽ gật đầu.
-TD: Được. Ngươi nghe lời hơn ta tưởng.
+~ Cô nhìn khoảng cách giữa hai người, rồi lặng lẽ bước đi.
 ? (Bước tới một bước)
 ~ Cô lập tức lùi một bước. Không phải vì giận. Trong mắt cô thoáng qua vẻ sợ.
 TD: Ta nói rồi. Ba bước.
@@ -31,9 +30,27 @@ TD: …Tới chân núi thì buông.
 ? Để ta tự sửa.
 ~ Bạn hạ khuỷu tay xuống. Cô thu vỏ kiếm về.
 TD: Ừm. Vậy thì tự tập đi.
+## LL Đêm lịch luyện | Đối thoại
+@ Hẹn ở tông môn, sau 1.1; gặp ở vùng hoang gần tông nhất
+TD: Ngày mai có đội xuống núi lịch luyện, tới {noi}. Ngươi đi cùng.
+TD: Đi sau ta. Ba bước.
+~ Đêm xuống, cả đội quây quanh một đống lửa. Cô ngồi một mình bên đống lửa khác, cách rất xa.
+? Hỏi đồng môn (chỉ có trước khi lại gần cô, hỏi xong thì về thẻ tranh)
+ME: Sao mọi người ngồi xa sư tỷ vậy?
+Đồng môn: Ngươi mới tới nên chưa biết. Ngồi gần tỷ ấy một lúc là tay chân tê cóng.
+ME: Tỷ ấy đã hại ai bao giờ chưa?
+Đồng môn: …Chưa. Nhưng có ai dám ngồi thử đâu.
+? Lại gần sư tỷ
+TD: Nhìn gì? Sang bên đó mà ngồi. Bên đó đông vui.
+? (Ngồi xuống, cách cô đúng ba bước) | +1 thân
+TD: …Bên này không có ai.
+ME: Có tỷ.
+TD: (Đúng ba bước. Không thiếu bước nào.)
+? (Quay về chỗ cả đội)
+TD: …Ừ. Bên đó ấm hơn.
 ## TD2 Bát canh nóng | Đối thoại
 @ Tông môn, chỗ Tuyết Dao (lời kể: hiên nhà ăn)
-@ Trò chuyện với cô, sau TD1
+@ Trò chuyện với cô, sau LL
 ~ Bữa cơm đã tan từ lâu. Cô ngồi một mình ở cuối hiên, trước mặt là bát canh đã đóng một lớp băng mỏng.
 TD: Đồ ăn vào tay ta thì nguội. Ta quen rồi, không cần để ý.
 ~ Bạn xuống bếp múc một bát khác, khói còn nghi ngút.
@@ -45,35 +62,20 @@ TD: Hóa ra canh này có vị gừng.
 ~ Cô quay mặt đi, vành tai đỏ lên. Hôm sau cô đứng chờ ở đúng chỗ đó, nói là tình cờ.
 ? (Đặt bát xuống rồi đi)
 ~ Khi bạn ngoảnh lại, bát canh đã thôi bốc khói. Cô vẫn uống hết.
-## TD3 Đôi găng tay | Đối thoại
-@ Tông môn, chỗ Tuyết Dao (lời kể: sân luyện kiếm)
-@ Trò chuyện với cô, sau TD2
-~ Bạn đưa cho cô một đôi găng tay dày, đường kim hơi vụng.
-TD: Cho ta?
-ME: Tỷ hay giấu tay trong tay áo. Đeo cái này thì khỏi phải giấu.
-~ Cô đeo vào, nắm tay lại rồi mở ra, làm mấy lần. Cô ngần ngừ rất lâu, rồi bước tới, sửa lại cổ áo cho bạn.
-TD: Có cách một lớp vải, chắc không sao.
-? (Đứng yên) | +1 thân
-TD: Đứng yên… thêm một lúc nữa.
-~ Cổ áo đã ngay ngắn từ lâu. Tay cô vẫn chưa rời đi.
-? Cổ áo ta lệch từ hôm nhập môn, giờ tỷ mới thấy à?
-TD: Hôm nào cũng thấy.
-~ Nói xong cô mới biết mình lỡ lời, vội rút tay về. Cô không tháo đôi găng.
-## TD4 Đêm trước ngày giỗ | Đối thoại
-@ Tông môn, chỗ Tuyết Dao (lời kể: bậc đá sau núi, ban đêm)
-@ Trò chuyện với cô, sau TD3
-~ Cô ngồi trên bậc đá, bên cạnh là một bó hương chưa đốt.
-TD: Ngày mai cả tông xuống [tên thành] dự giỗ. Hai mươi năm trước, cả thành ấy chết trong một đêm. Chỉ mình ta còn sống. Khi đó ta chừng năm tuổi.
-TD: Ta không nhớ tên cha mẹ. Năm nào cũng cầm hương mà không biết thắp cho ai.
-TD: Cả thành có biết bao nhiêu người. Ta chỉ muốn biết hai người nào là của ta.
+## TD4 Trước ngày giỗ | Đối thoại
+@ Tông môn, chỗ Tuyết Dao (lời kể: sau núi)
+@ Trò chuyện với cô, ba tháng sau TD2
+~ Sau núi, sư tỷ đứng thẫn thờ một mình, nhìn mãi về phía xa.
+ME: Sư tỷ, sao tỷ đứng đây một mình?
+TD: Hai mươi năm trước, cả một tòa thành chết trong một đêm. Chỉ mình ta còn sống.
+TD: Ngày mai là giỗ. Năm nào ta cũng cầm hương, mà không biết thắp cho ai.
+TD: Tên cha mẹ, ta quên rồi.
 ? Vậy thắp cho cả thành. Trong đó có họ. | +1 thân
-~ Cô nhìn bó hương trong tay, rất lâu.
 TD: …Ừm. Trong đó có họ.
-TD: Họ Mộ là họ của sư phụ. Tuyết Dao là viên ngọc trong tuyết, người tìm thấy ta giữa trời băng. Tên cha mẹ đặt cho ta thì ta quên rồi.
-TD: Chuyện này ta chưa kể với ai. Ngươi là người đầu tiên.
+TD: Chuyện này, ngươi là người đầu tiên ta kể.
+TD: (Hôm nay, {han} đứng gần hơn ba bước.)
 ? Chuyện cũ rồi, tỷ đừng nghĩ nữa.
-TD: Ừm. Muộn rồi, ngươi về ngủ đi.
-~ Đi được một quãng, bạn ngoảnh lại. Cô vẫn ngồi đó.
+TD: Ừm. Nổi gió rồi, ngươi về trước đi.
 ## MO1 Nén hương | Đối thoại
 @ Tông môn của bạn (lời kể: gian nhà nhỏ sau điện chính)
 @ Trò chuyện với Mộ trưởng lão, sau 1.1 và trước 5.4

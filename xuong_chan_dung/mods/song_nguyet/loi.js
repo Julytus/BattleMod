@@ -2,7 +2,7 @@
 // Mỗi câu của hai người đi cùng một tệp trong tieng/, câu Việt viết theo nghĩa câu tiếng Trung ấy: noi = [tệp, câu] nói lần lượt, dap = [câu bạn chọn, tệp, câu người ấy đáp].
 // Đổi lời thì chọn tệp có nghĩa hợp (lời máy nghe được của mọi câu: lay_tieng_nghia.json), rồi chạy lay_tieng.py để lấy tệp.
 export const NGUOI = {
-  td: { ten: 'Mộ Tuyết Dao', hinh: 'woman/body/10010103', bac: 'core_disciple', chuc: 'Đại đệ tử', tuoi: 25, mau: '#8fb8d8' }, // cốt truyện, lời ở truyen.js
+  td: { ten: 'Mộ Tuyết Dao', hinh: 'woman/body/10010103', bac: 'core_disciple', chuc: 'Đại đệ tử', tuoi: 25, tuChat: 'thien_kieu', mau: '#8fb8d8' }, // cốt truyện, lời ở truyen.js
   suong: { ten: 'Hàn Nguyệt Sương', hinh: 'woman/body/10010103', bac: 'core_disciple', mau: '#8fb8d8' },
   dao: { ten: 'Thư Nguyệt Dao', hinh: 'npc/jinhua_shuxian', bac: 'inner_disciple', mau: '#c9a86a' },
 };

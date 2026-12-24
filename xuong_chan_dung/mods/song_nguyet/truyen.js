@@ -1,7 +1,16 @@
 // Cốt truyện. Mỗi sự kiện là một chuỗi bước, main.js chạy lần lượt:
 //   noi: [người, câu, tệp tiếng] · ta: câu người chơi nói
 //   tranh: thẻ tranh, tên tệp trong tranh/ (webp 1120x700) · ke: lời kể 1-2 câu ngắn · nut: chữ trên nút
+//   sau: sự kiện phải xong trước; có sau thì mở khi người chơi tới tận nơi bấm Trò chuyện, không có thì tự mở khi vào tông
+//   nghi: số năm trong game phải trôi qua kể từ khi xong sự kiện đứng trước (0.25 là ba tháng; giữa hai chương để 1); không ghi là nối ngay
+//   {han} trong câu: hắn hoặc muội ấy, theo giới tính người chơi · cach: lời dặn cách đọc cho giong_web.py
+//   noi thiếu tệp tiếng: câu chưa có giọng, chỉ hiện chữ; thieu là tên tệp sẽ làm (giong_mau/giong_web.py), có tệp rồi thì chuyển tên vào noi · than: điểm thân của nút, tính lại được từ nút đã ghi trong xong
+//   tham: 1 là lời nghĩ thầm: câu đặt trong ngoặc, chữ nghiêng, KHÔNG có giọng (người dùng chốt 24/12/2026)
+//   di: người ấy lặng lẽ bỏ đi, không nói gì; đặt ở bước cuối
+//   noi_o: 'll': cảnh mở ở nơi lịch luyện (vùng hoang gần tông nhất, main.js tự chọn) chứ không ở chỗ người ấy; {noi} trong câu là tên nơi đó. Sự kiện không có hoi thì ghi xong khi đọc hết
 //   hoi: [{ chu, roi }] nút chọn; chữ đặt trong ngoặc tròn là hành động, không phải lời nói
+//   tranh kèm hoi: thẻ có nhiều nút thay cho nut, không ghi vào xong. lai: 1 là nói xong thì về lại thẻ, nút ấy biến mất
+//   người nói 'dm': đồng môn, người trẻ nhất đang ở tông của người chơi (main.js tự chọn), KHÔNG có giọng: chỉ nhân vật chính có giọng (người dùng chốt 25/12/2026)
 // Không viết lời kể trong khung đối thoại (người dùng chốt 24/12/2026): hai người đứng yên khi nói; việc gì cần thấy thì vẽ vào thẻ tranh. Lời kể chỉ nằm trong thẻ tranh, theo cách dẫn truyện của DLC Ngũ Đóa Kim Hoa.
 // zh là câu tiếng Trung của tệp tiếng (giong_mau/nhan_giong.py đọc từ đây).
 export const TRUYEN = {
@@ -15,8 +24,71 @@ export const TRUYEN = {
       { noi: ['td', '…Bậc đá trơn. Nhìn đường mà đi.', 'td_1_1c'], zh: '……台阶滑，走路看着点。' },
       { hoi: [
         { chu: 'Vì sao phải ba bước?', roi: [{ noi: ['td', 'Không phải chuyện ngươi cần biết.', 'td_1_1d'], zh: '这不是你该知道的事。' }] },
-        { chu: '(Lùi lại đúng ba bước)', roi: [{ noi: ['td', 'Được. Ngươi nghe lời hơn ta tưởng.', 'td_1_1e'], zh: '很好。你比我想的，要听话。' }] },
+        { chu: '(Lùi lại đúng ba bước)', roi: [{ di: 1 }] },
         { chu: '(Bước tới một bước)', roi: [{ noi: ['td', 'Ta nói rồi. Ba bước.', 'td_1_1f'], zh: '我说过了。三步。' }] },
+      ] },
+    ],
+  },
+  LL1: {
+    ten: 'Hẹn lịch luyện', ai: 'td', sau: '1.1', nghi: 0.25,
+    buoc: [
+      { noi: ['td', 'Ngày mai có đội xuống núi lịch luyện, tới {noi}. Ngươi đi cùng.', 'td_ll1a'], zh: '明天有队伍下山历练，你也一起去。' },
+      { noi: ['td', 'Đi sau ta. Ba bước.', 'td_ll1b'], zh: '跟在我后面。三步。' },
+    ],
+  },
+  LL2: {
+    ten: 'Đêm lịch luyện', ai: 'td', sau: 'LL1', noi_o: 'll',
+    buoc: [
+      { tranh: 'll', ke: 'Đêm xuống, cả đội quây quanh một đống lửa. Cô ngồi một mình bên đống lửa khác, cách rất xa.', hoi: [
+        { chu: 'Hỏi đồng môn', lai: 1, roi: [
+          { ta: 'Sao mọi người ngồi xa sư tỷ vậy?' },
+          { noi: ['dm', 'Ngươi mới tới nên chưa biết. Ngồi gần tỷ ấy một lúc là tay chân tê cóng.'] },
+          { ta: 'Tỷ ấy đã hại ai bao giờ chưa?' },
+          { noi: ['dm', '…Chưa. Nhưng có ai dám ngồi thử đâu.'] },
+        ] },
+        { chu: 'Lại gần sư tỷ', roi: [] },
+      ] },
+      { noi: ['td', 'Nhìn gì? Sang bên đó mà ngồi. Bên đó đông vui.', 'td_ll2a'], zh: '看什么？去那边坐。那边热闹。' },
+      { hoi: [
+        { chu: '(Ngồi xuống, cách cô đúng ba bước)', than: 1, roi: [
+          { noi: ['td', '…Bên này không có ai.', 'td_ll2b'], zh: '……这边没有人。' },
+          { ta: 'Có tỷ.' },
+          { noi: ['td', '(Đúng ba bước. Không thiếu bước nào.)'], tham: 1 },
+        ] },
+        { chu: '(Quay về chỗ cả đội)', roi: [{ noi: ['td', '…Ừ. Bên đó ấm hơn.', 'td_ll2c'], zh: '……嗯。那边暖和些。' }] },
+      ] },
+    ],
+  },
+  TD2: {
+    ten: 'Bát canh', ai: 'td', sau: 'LL2', nghi: 0.25,
+    buoc: [
+      { tranh: 'td2', ke: 'Bữa cơm đã tan từ lâu. Bát canh bên cạnh cô đã đóng băng.', nut: 'Lại gần' },
+      { noi: ['td', 'Đồ ăn vào tay ta thì nguội. Ta quen rồi, không cần để ý.', 'td_2a'], zh: '饭菜到了我手里就会凉。我习惯了，不必在意。' },
+      { hoi: [
+        { chu: '(Múc bát khác, đưa thìa tới miệng cô)', than: 1, roi: [
+          { ta: 'Tỷ đừng cầm. Há miệng ra.' },
+          { noi: ['td', 'Ngươi… còn ra thể thống gì nữa.', 'td_2b'], zh: '你……成何体统。' },
+          { noi: ['td', '(…Hóa ra canh này có vị gừng.)'], tham: 1 },
+        ] },
+        { chu: '(Đặt bát canh nóng xuống rồi đi)', roi: [{ noi: ['td', '…Ngươi để quên bát canh này.', 'td_2d'], zh: '……你的汤，忘了拿走。' }] },
+      ] },
+    ],
+  },
+  TD4: {
+    ten: 'Trước ngày giỗ', ai: 'td', sau: 'TD2', nghi: 0.25,
+    buoc: [
+      { tranh: 'td4', ke: 'Sau núi, sư tỷ đứng thẫn thờ một mình, nhìn mãi về phía xa.', nut: 'Chạy tới hỏi' },
+      { ta: 'Sư tỷ, sao tỷ đứng đây một mình?' },
+      { noi: ['td', 'Hai mươi năm trước, cả một tòa thành chết trong một đêm. Chỉ mình ta còn sống.', 'td_4a'], zh: '二十年前，整座城的人，一夜之间……都死了。只有我，活了下来。', cach: '年轻女子，声音清冷很轻，语速缓慢，像在回忆，压着悲伤，句间停顿' },
+      { noi: ['td', 'Ngày mai là giỗ. Năm nào ta cũng cầm hương, mà không biết thắp cho ai.', 'td_4b'], zh: '明天是忌日。每年我都拿着香，却不知道……该为谁点。', cach: '年轻女子，声音清冷很轻，语速缓慢，迷茫，说到最后声音渐弱' },
+      { noi: ['td', 'Tên cha mẹ, ta quên rồi.', 'td_4c'], zh: '爹娘的名字……我已经忘了。', cach: '年轻女子，声音清冷，近乎耳语，微微哽咽，很慢' },
+      { hoi: [
+        { chu: 'Vậy thắp cho cả thành. Trong đó có họ.', than: 1, roi: [
+          { noi: ['td', '…Ừm. Trong đó có họ.', 'td_4d'], zh: '……嗯。他们，也在其中。', cach: '年轻女子，声音很轻，先沉默再开口，释然，带一点温柔' },
+          { noi: ['td', 'Chuyện này, ngươi là người đầu tiên ta kể.', 'td_4e'], zh: '这件事，你是第一个……听我说的人。', cach: '年轻女子，声音清冷里透出温柔，缓慢，略带羞涩' },
+          { noi: ['td', '(Hôm nay, {han} đứng gần hơn ba bước.)'], tham: 1 },
+        ] },
+        { chu: 'Chuyện cũ rồi, tỷ đừng nghĩ nữa.', roi: [{ noi: ['td', 'Ừm. Nổi gió rồi, ngươi về trước đi.'], zh: '嗯。起风了，你先回去吧。', thieu: 'td_4g', cach: '年轻女子，声音清冷平淡，收起情绪，疏离，轻轻叹息' }] },
       ] },
     ],
   },

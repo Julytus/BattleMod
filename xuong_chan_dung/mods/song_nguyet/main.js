@@ -5,8 +5,9 @@
 // Kiếp bắt đầu từ bản beta 0.2 giữ hai người cũ: { suong: id, dao: id, da: { suong: 1, dao: 1 }, luot: { suong: n, dao: n } }
 import { NGUOI, LOI } from './loi.js';
 import { TRUYEN } from './truyen.js';
+import { dauNpc } from './dau.js';
 
-const ID = 'song_nguyet', DAU_HIEU = '#cd=';
+const ID = 'song_nguyet', DAU_HIEU = '#cd=', DONG = 'song_nguyet:'; // DONG: đầu mã của dòng mod thêm vào cột Trước mắt
 let tt, mod;
 const el = (ten, them, ...con) => { const e = Object.assign(document.createElement(ten), them); e.append(...con); return e; };
 const kiep = () => { try { return tt.state()?.run; } catch { return undefined; } }; // trước pha ready game chưa cho hỏi
@@ -33,7 +34,7 @@ function tongKhac(ctx, F, slot, h) {
 function taoNguoi(ctx, h, F, ai, slot) {
   const info = F.sectInfo(ctx, slot), { ten, bac } = NGUOI[ai], realm = Math.max(1, F.realmRange(info, bac)[0]);
   const id = h.createNpc({ realm, gender: 'nu', place: slot, name: ten }), n = ctx.run.npc[id];
-  if (NGUOI[ai].tuoi) { n.namSinh = ctx.run.nam - NGUOI[ai].tuoi; n.menhDo = []; } // người của cốt truyện: mệnh đồ rỗng thì game coi như nhân vật cố định, không tử nạn dọc đường, không tự đi xa
+  if (NGUOI[ai].tuoi) { n.namSinh = ctx.run.nam - NGUOI[ai].tuoi; n.phamChat = NGUOI[ai].tuChat; /* 25 tuổi mà Trúc Cơ thì chỉ thiên kiêu mới kịp (npcMinAge: thiên kiêu 22, tư chất thường 56) */ n.menhDo = []; } // người của cốt truyện: mệnh đồ rỗng thì game coi như nhân vật cố định, không tử nạn dọc đường, không tự đi xa
   else n.namSinh = ctx.run.nam - Math.max(18, tt.src['core/character/npc'].npcMinAge(realm, n.phamChat, 0) + 1); // game cho người của mod tuổi khá cao; đây là đệ tử trẻ
   if (!F.placeInFaction(ctx, id, slot, bac)) throw new Error(`không xếp được ${ten} vào tông`);
   return id;
@@ -61,13 +62,15 @@ function hanhNoi(ctx, a, h) {
 /** Ghi một sự kiện của cốt truyện đã qua, kèm nút đã chọn. */
 function hanhXong(ctx, a, h) {
   const d = JSON.parse(JSON.stringify(h.data() ?? {}));
-  if (d.truyen && TRUYEN[a.sk]) { (d.xong ??= {})[a.sk] = a.chon; h.setData(d); }
+  if (d.truyen && TRUYEN[a.sk]) { (d.xong ??= {})[a.sk] = a.chon; (d.luc ??= {})[a.sk] ??= ctx.run.nam; if (a.sk === 'LL1') d.noi = a.noi; h.setData(d); }
   return giuThongBao(ctx, a);
 }
 
 // --- giọng ---
 // Web Audio thay cho thẻ audio: hộp thoại tự mở, không nằm trong cú chạm nào, mà iPhone chỉ cho phát khi âm thanh đã mở khóa ở một lần chạm trước đó.
-let ac, dangKeu, luotKeu = 0; const mauTieng = new Map();
+const DUT = 0.06; // giây để câu cũ dứt hẳn trước khi câu mới cất lên
+let ac, dangKeu, luotKeu = 0; const conVang = new Set(); // mọi câu chưa tắt hẳn, kể cả câu đang nhỏ dần
+ const mauTieng = new Map();
 const moKhoa = () => { try { ac ??= new (window.AudioContext ?? window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume().catch(() => {}); } catch (e) { console.warn('[song_nguyet] máy không phát được tiếng', e); } };
 const napTieng = (tep) => { if (!mauTieng.has(tep)) mauTieng.set(tep, fetch(mod.assetUrl(`tieng/${tep}.mp3`)).then((r) => r.arrayBuffer()).then((b) => ac.decodeAudioData(b)).catch((e) => { mauTieng.delete(tep); throw e; })); return mauTieng.get(tep); };
 /** Cất một câu, theo âm lượng hiệu ứng của game nhân với tùy chọn của mod. */
@@ -75,28 +78,34 @@ async function keu(tep) {
   if (mod.options.tieng === false) return;
   let g = {}; try { g = JSON.parse(localStorage.getItem('tu-tien.audio') ?? '{}') ?? {}; } catch { /* chưa có cài đặt thì dùng mặc định */ }
   const to = Math.min(1, (g.sfxOn === false ? 0 : typeof g.sfx === 'number' ? g.sfx : 1) * (Number(mod.options.am_luong ?? 45) / 100)); if (!(to > 0)) return;
-  im(); const luot = luotKeu; moKhoa(); if (!ac) return; window.songNguyet.tieng.push(tep); if (window.songNguyet.tieng.length > 20) window.songNguyet.tieng.shift();
+  im(true); const luot = luotKeu; moKhoa(); if (!ac) return; window.songNguyet.tieng.push(tep); if (window.songNguyet.tieng.length > 20) window.songNguyet.tieng.shift();
   try {
     const mau = await napTieng(tep); if (luot !== luotKeu || ac.state !== 'running') return; // đã đóng hộp, hoặc chưa chạm vào trang lần nào
-    const nguon = ac.createBufferSource(), ra = ac.createGain(); nguon.buffer = mau; ra.gain.value = to; nguon.connect(ra).connect(ac.destination); nguon.start();
-    window.songNguyet.dangPhat = dangKeu = { tep, to, nguon, ra, luc: ac.currentTime };
+    const nguon = ac.createBufferSource(), ra = ac.createGain(); nguon.buffer = mau; ra.gain.value = to; nguon.connect(ra).connect(ac.destination);
+    const vang = catHet(), cau = { tep, to, nguon, ra, luc: ac.currentTime }; conVang.add(cau); nguon.onended = () => conVang.delete(cau); nguon.start(vang ? ac.currentTime + DUT : 0);
+    window.songNguyet.dangPhat = dangKeu = cau;
   } catch (e) { console.warn('[song_nguyet] không phát được giọng', tep, e.message); }
 }
-/** Tắt dần câu đang nói, không cắt ngang. */
-function im() {
-  luotKeu++; const a = dangKeu; dangKeu = undefined; if (!a) return;
+/** Dứt mọi câu còn vang trong DUT giây (nhỏ nhanh chứ không cắt phựt, kẻo có tiếng lụp bụp). Trả về có câu nào còn vang không. */
+function catHet() {
+  const t = ac?.currentTime; for (const a of conVang) { a.ra.gain.cancelScheduledValues(t); a.ra.gain.setTargetAtTime(0, t, DUT / 5); a.nguon.stop(t + DUT); }
+  return conVang.size > 0;
+}
+/** Tắt câu đang nói. nhanh: sắp có câu khác, dứt ngay để hai câu không đè nhau; không thì nhỏ dần. */
+function im(nhanh) {
+  luotKeu++; const a = dangKeu; dangKeu = undefined; if (nhanh) { catHet(); return; } if (!a) return;
   a.ra.gain.setTargetAtTime(0, ac.currentTime, 0.12); a.nguon.stop(ac.currentTime + 0.7);
 }
 
 // --- hình ---
 /** Công thức hình cả người nếu có mod Quỷ Cốc Dị Dung: hình trọn riêng, không có thì hình ghép của chính người ấy. */
 const hinhTron = (ai) => window.hinhTron?.ds?.find((x) => x.k === NGUOI[ai].hinh)?.ct;
-function congThuc(ai) {
-  const C = window.chanDung, r = kiep(); if (!C?.menu?.chay) return;
-  try { return hinhTron(ai) ?? C.matNpc(duLieu(r)[ai], r.npc[duLieu(r)[ai]]); } catch (e) { console.warn('[song_nguyet]', e); return undefined; }
+function congThuc(ai, id = duLieu()[ai]) {
+  const C = window.chanDung, r = kiep(); if (!C?.menu?.chay || !r.npc[id]) return;
+  try { return (NGUOI[ai] && hinhTron(ai)) ?? C.matNpc(id, r.npc[id]); } catch (e) { console.warn('[song_nguyet]', e); return undefined; }
 }
-function anhGoc(ai) {
-  const r = kiep(), id = duLieu(r)[ai], n = r.npc[id], c = tt.src['core/character/appearance'], tuoi = r.nam - n.namSinh;
+function anhGoc(ai, id = duLieu()[ai]) {
+  const r = kiep(), n = r.npc[id]; if (!n) return undefined; const c = tt.src['core/character/appearance'], tuoi = r.nam - n.namSinh;
   return tt.src['hud/art/combatArt'].npcFace(c.npcFaceKey(id, n), n.gioiTinh, c.npcFaceAge(n, tuoi), n.danhPhan, c.npcFaceGroup(n, tuoi), c.npcFaceTribe(tt.content, n))?.split('#')[0];
 }
 
@@ -106,8 +115,13 @@ const doi = (ms) => new Promise((k) => setTimeout(k, ms));
 function tenTong(r, slot) { try { return tt.game.env.world.info(slot).diaDanh?.ten; } catch { return undefined; } }
 function dien(cau) {
   const r = kiep(), d = duLieu(r), ta = r.nhanVat;
-  const bien = { ta: ta.ten, tong: tenTong(r, r.flags.mon_phai) ?? 'bản tông', que: tenTong(r, d.que) ?? 'tông ta' };
+  const bien = { han: ta.gioiTinh === 'nu' ? 'muội ấy' : 'hắn', noi: d.truyen && tenTong(r, noiLich()), ta: ta.ten, tong: tenTong(r, r.flags.mon_phai) ?? 'bản tông', que: tenTong(r, d.que) ?? 'tông ta' };
   return cau.replace(/\{(\w+)\}/g, (_, k) => bien[k] ?? '');
+}
+/** Đồng môn góp chuyện: người trẻ nhất đang ở tông của người chơi, không phải người của cốt truyện hay đối thủ. */
+function dongMon() {
+  const r = kiep(), tong = r.flags.mon_phai, L = tt.src['core/character/npc_place'].npcLocation, c = tt.game.readCtx();
+  return Object.entries(r.npc).filter(([id, n]) => n.song && !aiCua(id) && n.danhPhan !== 'doi_thu' && r.nam - n.namSinh >= 14 && L(c, n) === tong).sort((a, b) => b[1].namSinh - a[1].namSinh)[0]?.[0];
 }
 /** Người chơi: hình cả người nếu có Quỷ Cốc Dị Dung, không thì mặt của game. */
 const ctTa = () => { try { return window.chanDung?.menu?.chay && window.chanDung.matTa(); } catch (e) { console.warn('[song_nguyet]', e); return undefined; } };
@@ -127,7 +141,7 @@ function dungHop(ai, tenAi, ...chucAi) {
   goc.style.setProperty('--sn-mau', NGUOI[ai].mau);
   // Quỷ Cốc Dị Dung đang bật Bảng kiểu mực vàng: tên người nói nằm trên nét mực của mod ấy
   if (document.documentElement.classList.contains('qc-ao')) goc.style.setProperty('--sn-muc', `url("${window.chanDung.duong('dia_diem/hinh/muc.webp')}")`);
-  const dungHinh = []; let xong = false, chon, cham, ketThuc; const het = new Promise((k) => { ketThuc = k; });
+  const dungHinh = []; let vai = ai, xong = false, chon, cham, ketThuc; const het = new Promise((k) => { ketThuc = k; });
   const thoi = () => { if (xong) return; xong = true; chon?.(-1); cham?.(); im(); removeEventListener('keydown', phim, true); goc.classList.add('khuat'); setTimeout(() => { for (const f of dungHinh) f?.(); goc.remove(); if (hop === goc) hop = undefined; ketThuc(); }, 240); };
   const phim = (e) => {
     if (e.ctrlKey || e.altKey || e.metaKey) return;
@@ -141,14 +155,21 @@ function dungHop(ai, tenAi, ...chucAi) {
   goc.addEventListener('click', (e) => { e.stopPropagation(); if (!e.target.closest('button')) cham?.(); }); // chạm đâu cũng đi tiếp
   document.body.append(goc);
   const khungHinh = matchMedia('(min-width:701px) and (min-height:481px)').matches ? CA : NUA, cts = [ctTa(), congThuc(ai)], ghep = cts.every(Boolean); if (!ghep) goc.classList.add('mat'); // hai bên cùng một kiểu hình
-  [oTa, oAi].forEach((o, i) => {
-    if (ghep) { const c = el('canvas'), a = el('img', { alt: '' }); a.style.display = 'none'; o.append(c, a); dungHinh.push(window.chanDung.menu.chay(c, a, cts[i], khungHinh)); }
-    else { const u = i ? anhGoc(ai) : anhTa(); if (u) o.append(el('img', { src: u, alt: '' })); else o.remove(); }
-  });
+  const ve = (i, u) => {
+    const o = i ? oAi : oTa; dungHinh[i]?.(); dungHinh[i] = undefined; o.replaceChildren(); if (ghep && !cts[i]) return;
+    if (ghep) { const c = el('canvas'), a = el('img', { alt: '' }); a.style.display = 'none'; o.append(c, a); dungHinh[i] = window.chanDung.menu.chay(c, a, cts[i], khungHinh); }
+    else if (u) o.append(el('img', { src: u, alt: '' }));
+  };
+  ve(0, ghep ? undefined : anhTa()); ve(1, ghep ? undefined : anhGoc(ai));
   if (ghep) { goc.dataset.hinh = cts[1]; goc.dataset.hinhTa = cts[0]; }
   const nutCua = (muc, k) => { nut.classList.toggle('chon', muc[0][1] !== 'tiep'); return muc.map(([chu, kieu], i) => el('button', { type: 'button', className: kieu ?? '', textContent: chu, onclick: () => k?.(i) })); };
   return {
     goc, het, thoi, xong: () => xong,
+    /** Đổi người đứng bên phải: 'dm' là một đồng môn, còn lại là người của cốt truyện. */
+    doiVai(k) {
+      if (k === vai) return; vai = k; const id = k === 'dm' ? dongMon() : duLieu()[k], ten = k === 'dm' ? kiep().npc[id]?.ten ?? 'Đồng môn' : tenAi; cts[1] = congThuc(k, id); ve(1, ghep ? undefined : anhGoc(k, id));
+      goc.querySelector('.sn-ten.ai').replaceWith(the('ai', ten, k === 'dm' ? ['Đồng môn'] : chucAi)); goc.style.setProperty('--sn-mau', (NGUOI[k] ?? { mau: '#b8b09a' }).mau); goc.dataset.vai = k;
+    },
     /** Giữ sẵn chỗ cho câu dài nhất và đủ các nút, để hộp không đổi cỡ giữa chừng làm hai người nhảy lên xuống. */
     giuCho(cau, muc) {
       loi.style.minHeight = nut.style.minHeight = ''; let a = 0, b = 0; for (const c of cau) { loi.textContent = c; a = Math.max(a, loi.offsetHeight); } for (const m of muc) { nut.replaceChildren(...nutCua(m)); if (getComputedStyle(nut).position !== 'absolute') b = Math.max(b, nut.offsetHeight); }
@@ -161,13 +182,15 @@ function dungHop(ai, tenAi, ...chucAi) {
       for (let i = 1; i <= cau.length && !het && !xong; i++) { hien.data = cau.slice(0, i); an.textContent = cau.slice(i); await doi(/[,.…?!]/.test(cau[i - 1]) ? 110 : 22); }
       hien.data = cau; an.textContent = ''; cham = undefined;
     },
-    /** Thẻ tranh dẫn truyện: tranh ở trên, lời kể ngắn và một nút ở dưới; hai người khuất đi, đóng thẻ thì bước ra lại. */
-    async tranh(tep, ke, chu) {
+    /** Thẻ tranh dẫn truyện: tranh ở trên, lời kể ngắn và các nút ở dưới (chus); hai người khuất đi, đóng thẻ thì bước ra lại. Trả về nút đã bấm; truoc(i) chạy khi thẻ còn che màn. */
+    async tranh(tep, ke, chus, truoc) {
       im(); nut.replaceChildren(); loi.replaceChildren(); goc.classList.add('co-tranh');
       const a = el('img', { alt: '', src: mod.assetUrl(`tranh/${tep}.webp`) }); await Promise.race([a.decode().catch((e) => console.warn('[song_nguyet] không mở được tranh', tep, e.message)), doi(3000)]); if (xong) return;
-      const b = el('button', { type: 'button', textContent: chu }), t = el('div', { className: 'sn-tranh' }, a, el('div', { className: 'sn-tranh-chu' }, el('p', { textContent: ke }), el('div', { className: 'sn-tranh-nut' }, b))); goc.append(t);
-      await new Promise((k) => { chon = cham = b.onclick = () => k(); }); cham = undefined; t.classList.add('khuat'); if (xong) return; await doi(220); t.remove(); goc.classList.remove('co-tranh');
+      let k; const nuts = chus.map((c, i) => el('button', { type: 'button', textContent: c, onclick: () => k(i) })), t = el('div', { className: 'sn-tranh' }, a, el('div', { className: 'sn-tranh-chu' }, el('p', { textContent: ke }), el('div', { className: 'sn-tranh-nut' }, ...nuts))); goc.append(t);
+      const i = await new Promise((x) => { k = chon = x; if (chus.length === 1) cham = () => x(0); }); cham = undefined; if (!xong) truoc?.(i); t.classList.add('khuat'); if (xong) return -1; await doi(220); t.remove(); goc.classList.remove('co-tranh'); return i;
     },
+    /** Người kia lặng lẽ bỏ đi: hình và tên mờ dần, hộp chữ để trống. */
+    async di() { im(); nut.replaceChildren(); nut.classList.remove('chon'); loi.replaceChildren(); goc.dataset.noi = 'ai'; goc.classList.add('di'); await this.nghi(1300); },
     /** Nghỉ một nhịp, chạm thì bỏ qua. */
     nghi: (ms) => new Promise((k) => { const h = setTimeout(k, ms); cham = () => { clearTimeout(h); k(); }; }).then(() => { cham = undefined; }),
     /** muc: [chữ, kiểu nút]. chamDuoc: chạm đâu cũng tính là bấm nút đầu. */
@@ -193,27 +216,55 @@ async function mo(ai, canh) {
   return h.het;
 }
 
+/** Nơi lịch luyện: vùng hoang gần tông nhất đi bộ tới được, linh áp thấp cho người mới. Đã hẹn rồi thì giữ nơi đã hẹn. */
+function noiLich() {
+  const w = tt.game.env.world, d = duLieu(), tong = kiep()?.flags.mon_phai, co = (id) => w.slots.some((s) => s.id === id && !s.an); if (d?.noi && co(d.noi)) return d.noi; if (!tong || !co(tong)) return undefined;
+  const ds = w.slots.filter((s) => s.id !== tong && !s.an && !w.cachNuoc(tong, s.id) && w.info(s.id).diaDanh?.ten).sort((a, b) => w.distance(tong, a.id) - w.distance(tong, b.id)), daMo = ds.filter((s) => tt.src['core/world/suong'].slotDaMo(tt.game.readCtx(), s.id)), nhe = (daMo.length ? daMo : ds).filter((s) => s.cap_nen <= 1); // nơi còn mây phủ thì game không cho đi
+  return (nhe.find((s) => w.info(s.id).diaDanh.hoang_da) ?? nhe[0] ?? daMo[0] ?? ds[0])?.id;
+}
+/** Đang đứng đúng chỗ mở sự kiện này. */
+const dungCho = (sk) => { const T = TRUYEN[sk]; return T.noi_o ? !!nguoi(T.ai) && !!kiep().oNoi && kiep().oNoi === noiLich() : coMat(T.ai); };
+/** Người đang có chuyện ở nơi khác, để bản đồ hiện dấu của họ. */
+function viecXa() {
+  const d = duLieu(), r = kiep(); if (!d?.truyen || r.ketThuc || !nguoi('td')) return undefined; const sk = d.xong?.['1.1'] === undefined ? '1.1' : keTiep('td'); if (!sk) return undefined;
+  const slot = TRUYEN[sk].noi_o ? noiLich() : tt.src['core/character/npc_place'].npcLocation(tt.game.readCtx(), nguoi('td')); if (!slot || slot === r.viTri) return undefined;
+  const ct = congThuc('td'); return { slot, ten: NGUOI.td.ten, khoa: ct ?? 'goc', anh: async () => { if (!ct) return [anhGoc('td')]; await window.chanDung.sanSang; await window.hinhTron?.sanSang; return [await window.chanDung.layHinh(ct), [76, 46, 232]]; } }; // phần mặt trong ảnh ngực 384x480, như ghim.js của Quỷ Cốc Dị Dung
+}
+/** Sự kiện kế tiếp của người này, mở bằng Trò chuyện: chưa qua, và sự kiện đứng trước đã xong. */
+const keTiep = (ai) => { const x = duLieu()?.xong ?? {}; return Object.keys(TRUYEN).find((k) => TRUYEN[k].ai === ai && TRUYEN[k].sau && x[k] === undefined && x[TRUYEN[k].sau] !== undefined && duNghi(k)); };
+/** Đã đủ khoảng nghỉ kể từ sự kiện đứng trước. Xong từ trước khi có khoảng nghỉ thì coi như đủ. localStorage['song_nguyet:bo_cho']: bỏ chờ, chỉ dùng khi thử. */
+function duNghi(k) { const { sau, nghi = 0 } = TRUYEN[k], luc = duLieu()?.luc?.[sau]; return !nghi || luc === undefined || kiep().nam >= luc + nghi - 1e-6 || !!localStorage.getItem('song_nguyet:bo_cho'); }
+/** Sự kiện đang chờ ở đúng nơi người chơi đứng, kể cả 1.1 đã đóng giữa chừng: hiện thành một dòng trong cột Trước mắt. */
+const dangCho = () => { const d = duLieu(); if (!d?.truyen) return []; return [...new Set(Object.values(TRUYEN).map((T) => T.ai))].map((ai) => [ai, d.xong?.['1.1'] === undefined ? '1.1' : keTiep(ai)]).filter(([ai, sk]) => sk && TRUYEN[sk].ai === ai && dungCho(sk)); };
 /** Chạy một sự kiện của cốt truyện. Ghi lại khi đã chọn; đóng giữa chừng thì lần tới vào tông sẽ gặp lại từ đầu. */
 async function moTruyen(sk) {
   const T = TRUYEN[sk], ai = T?.ai; if (hop || !nguoi(ai)) return;
-  const phang = (ds) => ds.flatMap((b) => [b, ...(b.hoi ?? []).flatMap((n) => phang(n.roi))]), het = phang(T.buoc), TIEP = [['Tiếp', 'tiep']], hanhDong = (c) => c.startsWith('(');
+  const phang = (ds) => ds.flatMap((b) => [b, ...(b.hoi ?? []).flatMap((n) => phang(n.roi))]), het = phang(T.buoc), TIEP = [['Tiếp', 'tiep']], hanhDong = (c) => c.startsWith('('), vaiCua = (ds) => ds.find((b) => b.noi)?.noi[0];
   const h = dungHop(ai, NGUOI[ai].ten, NGUOI[ai].chuc, tenTong(kiep(), kiep().flags.mon_phai)); h.goc.dataset.ai = ai; h.goc.dataset.canh = sk;
-  h.giuCho(het.flatMap((b) => [b.ta, b.noi?.[1], ...(b.hoi ?? []).map((n) => n.chu)]).filter(Boolean).map(dien), [TIEP, ...het.filter((b) => b.hoi).map((b) => b.hoi.map((n) => [dien(n.chu)]))]);
-  if (mod.options.tieng !== false) { moKhoa(); if (ac) for (const b of het) if (b.noi) napTieng(b.noi[2]).catch(() => {}); }
+  h.giuCho(het.flatMap((b) => [b.ta, b.noi?.[1], ...(b.tranh ? [] : b.hoi ?? []).map((n) => n.chu)]).filter(Boolean).map(dien), [TIEP, ...het.filter((b) => b.hoi && !b.tranh).map((b) => b.hoi.map((n) => [dien(n.chu)]))]);
+  if (mod.options.tieng !== false) { moKhoa(); if (ac) for (const b of het) if (b.noi?.[2]) napTieng(b.noi[2]).catch(() => {}); }
   const chay = async (ds) => {
     for (const [k, b] of ds.entries()) {
       if (h.xong()) return;
+      if (b.tranh) {
+        let ds = b.hoi ?? [{ chu: b.nut, roi: [] }];
+        for (;;) { // nút lai: nghe xong thì quay về thẻ, nút ấy không còn
+          const i = await h.tranh(b.tranh, dien(b.ke), ds.map((n) => dien(n.chu)), (i) => h.doiVai(vaiCua(ds[i].roi) ?? ai)); if (h.xong()) return;
+          const n = ds[i]; await chay(n.roi); if (!n.lai || h.xong()) break; ds = ds.filter((x) => x !== n);
+        }
+        continue;
+      }
       if (b.hoi) {
         const i = await h.hoi(b.hoi.map((n) => [dien(n.chu)])); if (h.xong()) return; im(); goi('xong', { sk, chon: i });
         if (!hanhDong(b.hoi[i].chu)) { await h.noi('ta', dien(b.hoi[i].chu)); await h.nghi(900); }
         await chay(b.hoi[i].roi); continue;
       }
-      if (b.tranh) { await h.tranh(b.tranh, dien(b.ke), b.nut); continue; }
-      if (b.noi) { keu(b.noi[2]); await h.noi('ai', dien(b.noi[1])); } else { im(); await h.noi('ta', dien(b.ta)); }
+      if (b.di) { await h.di(); continue; }
+      h.goc.classList.toggle('tham', !!b.tham); if (b.noi) { if (b.noi[2]) keu(b.noi[2]); else im(); await h.noi('ai', dien(b.noi[1])); } else { im(); await h.noi('ta', dien(b.ta)); }
       if (!h.xong() && !ds[k + 1]?.hoi) await h.hoi(TIEP, true); // câu cuối trước khi hỏi: các câu trả lời hiện luôn
     }
   };
-  try { await chay(T.buoc); } finally { h.thoi(); }
+  try { await chay(T.buoc); if (!h.xong() && !het.some((b) => b.hoi && !b.tranh)) goi('xong', { sk, chon: 0, noi: sk === 'LL1' ? noiLich() : undefined }); } finally { h.thoi(); }
   return h.het;
 }
 
@@ -249,17 +300,23 @@ function boot(a, b) {
   mod.addAction('gap', hanhGap); mod.addAction('noi', hanhNoi); mod.addAction('xong', hanhXong);
   // Có hình trọn riêng thì mọi chỗ hiện mặt hai người (thẻ, Nhân mạch) dùng cùng hình với hộp thoại. Ảnh đã mang dấu của Quỷ Cốc Dị Dung thì mod ấy giữ nguyên.
   try {
+    mod.patch('hud/place/placeGroups', 'activitiesOf', (goc) => (ds, loai) => { const cu = goc(ds, loai); if (loai !== 'su_kien') return cu; try { return [...dangCho().map(([ai, sk]) => ({ id: DONG + sk, ten: `${NGUOI[ai].ten} có chuyện`, note: TRUYEN[sk].ten, loai })), ...cu]; } catch (e) { console.warn('[song_nguyet] không thêm được dòng Trước mắt', e); return cu; } });
+  } catch (e) { console.warn('[song_nguyet] không nối được vào cột Trước mắt, vẫn gặp được bằng Trò chuyện', e); }
+  try {
     mod.patch('hud/art/combatArt', 'npcFace', (goc) => (id, ...con) => { const u = goc(id, ...con), ai = u && window.hinhTron && aiCua(id), ct = ai && hinhTron(ai); return ct ? u.split('#')[0] + DAU_HIEU + ct : u; });
   } catch (e) { console.warn('[song_nguyet] không nối được vào ảnh NPC, thẻ người sẽ dùng mặt thường', e); }
 }
 function ready() {
+  try { window.songNguyet.dau = dauNpc(tt, viecXa); } catch (e) { console.warn('[song_nguyet] không thêm được dấu trên bản đồ', e); }
+  // Dòng của mod không phải sự kiện của game: bấm (hoặc phím số) thì mở truyện, mọi dòng khác giữ nguyên đường cũ.
+  const chon = tt.game.chooseActivity; tt.game.chooseActivity = function (id, ...con) { if (!String(id).startsWith(DONG)) return chon.call(this, id, ...con); moTruyen(String(id).slice(DONG.length)).catch((e) => console.error('[song_nguyet]', e)); };
   const css = el('style'); document.head.append(css); fetch(mod.assetUrl('hop.css')).then((x) => x.text()).then((x) => { css.textContent = x; }).catch((e) => mod.log('Không nạp được hop.css:', e.message)); // chép vào style: trong app tệp là blob không có kiểu, thẻ link sẽ bỏ qua
   tt.on('sectRankChange', ({ rank }) => { const cu = ready.bac; ready.bac = rank; if (cu !== undefined && rank > cu && nguoi('suong')?.que === kiep()?.flags.mon_phai) them('suong', 'thang'); xet(700); });
   tt.on('breakthrough', ({ success }) => { if (success) them('dao', 'dot_pha'); });
   // Tới tận nơi, bấm vào người ấy rồi bấm Trò chuyện như với mọi NPC: hảo cảm và số lần do game tính, mod chỉ mở khung này thay cho dòng chữ trong thẻ.
   tt.on('notice', ({ text, kind }) => {
     if (kind !== 'say' || hop) return; const ai = Object.keys(NGUOI).find((k) => text?.startsWith(`${NGUOI[k].ten}:`));
-    if (ai && !LOI[ai]) { if (duLieu()?.xong?.['1.1'] === undefined && coMat(ai)) { boQua = false; xet(60); } return; } // người của cốt truyện: còn sự kiện thì mở, hết thì để câu của game
+    if (ai && !LOI[ai]) { if (duLieu()?.xong?.['1.1'] === undefined && coMat(ai)) { boQua = false; xet(60); } else setTimeout(() => { const sk = !hop && !kiep()?.active && keTiep(ai); if (sk && dungCho(sk)) moTruyen(sk).catch((e) => console.error('[song_nguyet]', e)); }, 60); return; } // người của cốt truyện: còn sự kiện thì mở, hết thì để câu của game
     if (ai) setTimeout(() => { if (!hop && !kiep()?.active && coMat(ai)) mo(ai, !duLieu().da?.[ai] ? 'gap' : nguoi(ai).haoCam < 0 && LOI[ai].ghet ? 'ghet' : nguoi(ai).haoCam >= 40 ? 'than' : 'chuyen').catch((e) => console.error('[song_nguyet]', e)); }, 60); // chờ game xong lượt của nó
   });
   for (const x of ['pointerup', 'touchend', 'keydown']) addEventListener(x, moKhoa, { capture: true, passive: true });
