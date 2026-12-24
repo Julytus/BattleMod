@@ -28,7 +28,7 @@ Open the panel from the puzzle-piece icon in the bottom right corner.
 
 - Travels, works for hire, buys recipes, tools and ingredients, crafts, sells, heals, takes exams, opens a cave dwelling and meditates.
 - From Foundation, takes guard jobs that reward cultivation and hunts weaker beasts, which is faster than meditating alone. It buys the weapons, armor and combat arts for that.
-- In a sect, redeems recipes and tools with contribution right there, and borrows the sect furnace when there is enough contribution.
+- In a sect, redeems recipes and tools with contribution right there, then borrows the sect furnace. If contribution cannot cover every batch and furnace shops are far, it borrows first and buys its own furnace once contribution runs out.
 - Before a breakthrough, gathers pills, finds a good spot and bids for rare pills at auctions.
 - Sells what it crafted, what it bought, and loot when the bag is full. Items you had before turning the mod on are left alone.
 - Stops and waits for you on events with consequences, then carries on. You can press **Stop** at any time.
