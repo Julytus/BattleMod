@@ -2,7 +2,7 @@
 
 **Tiếng Việt** | [English](README.en.md)
 
-Mod hình ảnh cho *Vạn Kiếp Tu Tiên* (Myriad Fates), thử trên bản 0.3.5. Tác giả: **Julytus**. Một mod gồm đủ bốn phần, trước đây là bốn mod riêng:
+Mod hình ảnh cho *Vạn Kiếp Tu Tiên* (Myriad Fates), thử trên bản 0.3.5 cập nhật chiều 24/12/2026. Tác giả: **Julytus**. Một mod gồm đủ bốn phần, trước đây là bốn mod riêng:
 
 - **Chân dung ghép** đổi hình của mọi người trong thế giới sang phong cách *Quỷ Cốc Bát Hoang*: mỗi người một khuôn mặt riêng, biết cử động.
 - **Tạo hình nhân vật** cho bạn tự chọn mặt, tóc, áo của nhân vật mình.

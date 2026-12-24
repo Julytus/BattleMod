@@ -2,7 +2,7 @@
 
 [Tiếng Việt](README.md) | **English**
 
-A visual mod for *Myriad Fates* (Vạn Kiếp Tu Tiên), tested on version 0.3.5. Author: **Julytus**. One mod with four parts that used to be four separate mods:
+A visual mod for *Myriad Fates* (Vạn Kiếp Tu Tiên), tested on version 0.3.5 with the game update of 24 December 2026. Author: **Julytus**. One mod with four parts that used to be four separate mods:
 
 - **Layered Portraits** redraws everyone in the world in the style of *Tale of Immortal*: each person gets their own animated face.
 - **Character Appearance** lets you choose your own character's face, hair and outfit.
