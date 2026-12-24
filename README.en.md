@@ -1,35 +1,32 @@
-# Layered Portraits, Character Appearance, Full Art and Places
+# Quỷ Cốc Dị Dung · Guigu Visuals
 
 [Tiếng Việt](README.md) | **English**
 
-Four mods for *Myriad Fates* (Vạn Kiếp Tu Tiên), tested on version 0.3.4b. Author: **Julytus**.
+A visual mod for *Myriad Fates* (Vạn Kiếp Tu Tiên), tested on version 0.3.5. Author: **Julytus**. One mod with four parts that used to be four separate mods:
 
-- **Layered Portraits** (`chan_dung`) redraws everyone in the world in the style of *Tale of Immortal*: each person gets their own animated face.
-- **Character Appearance** (`tao_hinh`) lets you choose your own character's face, hair and outfit.
-- **Full Art** (`hinh_tron`) is a pack of 164 finished characters to pick from in the Appearance screen.
-- **Places** (`dia_diem`) turns the panel for towns, sects, wild places and secret realms into a painted view with buildings to click.
+- **Layered Portraits** redraws everyone in the world in the style of *Tale of Immortal*: each person gets their own animated face.
+- **Character Appearance** lets you choose your own character's face, hair and outfit.
+- **Full Art** is a pack of 164 finished characters to pick from in the Appearance screen.
+- **Places** turns the panel for towns, sects, wild places and secret realms into a painted view with buildings to click.
 
-All four mods change only the art and the interface. Stats, combat strength, cultivation and event outcomes stay the same as in the base game.
+The mod changes only the art and the interface. Stats, combat strength, cultivation and event outcomes stay the same as in the base game.
 
 ![Combat](anh/tran_dau.jpg)
 
-**Quick install:** copy the links under [Installation](#installation) and paste them into **Settings → Mods → Install mod** in the game. Click a file name in the table to download it.
+**Quick install:** copy one link under [Installation](#installation) and paste it into **Settings → Mods → Install mod** in the game. Click a file name in the table to download it.
 
-| File | Mod | Version | Requires |
-|---|---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Layered Portraits, desktop | 0.9.0 | Nothing, works on its own |
-| [`tao_hinh.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh.zip) | Character Appearance, desktop | 0.5.0 | Layered Portraits 0.8.1 or later |
-| [`hinh_tron.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron.zip) | Full Art, desktop | 0.1.2 | Layered Portraits 0.8.1 or later |
-| [`dia_diem.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/dia_diem.zip) | Places, desktop and phone | 0.3.0 | Nothing, works on its own |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Layered Portraits, phone | 0.9.0 | Nothing, works on its own |
-| [`tao_hinh-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh-dien_thoai.zip) | Character Appearance, phone | 0.5.0 | Layered Portraits 0.8.1 or later |
-| [`hinh_tron-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron-dien_thoai.zip) | Full Art, phone | 0.1.2 | Layered Portraits 0.8.1 or later |
+| File | For | Version |
+|---|---|---|
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.0.0 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.0.0 |
 
-The phone files of Layered Portraits, Character Appearance and Full Art are the same mods with smaller animation images, so they use less memory. Saves work with either version.
+The install file is only about 3 MB. On first use the mod downloads its art (137 MB on desktop, 92 MB on phones) and keeps it on your device, so later starts work offline. You can play while it downloads; the game shows its original art until then. Saves work with either version.
+
+**Already using the older mods?** See [Moving from the four older mods](#moving-from-the-four-older-mods).
 
 > The art is extracted from *Tale of Immortal* and mods for that game. It is shared with a closed group only, so please do not redistribute it.
 
-The screenshots show the game in Vietnamese. The mods also have English text, see [Language](#language).
+The screenshots show the game in Vietnamese. The mod also has English text, see [Language](#language).
 
 ## Layered Portraits
 
@@ -99,7 +96,7 @@ Open it from **Character (K) → Appearance**. It changes only the character you
 
 ### 164 full-art characters
 
-Needs the Full Art mod. Use a finished character instead of building one: 52 female, 58 male, 31 beastfolk and 23 beasts.
+Use a finished character instead of building one: 52 female, 58 male, 31 beastfolk and 23 beasts.
 
 ![Full art](anh/hinh_tron.jpg)
 
@@ -111,7 +108,6 @@ Click a rank, or drag the slider to add or remove points. This is also for show 
 
 - **Save for this life:** each life has its own look, so a new life does not inherit the old one.
 - **Use automatic look:** go back to the face you were born with.
-- If you remove Character Appearance or Full Art, your saved look stays. You just can't change it any more.
 
 ## Places
 
@@ -123,6 +119,7 @@ Entering a town, sect, wild place, ruin, secret realm or lair opens a painted vi
 - **Hints:** hover over a place to see what you can do there.
 - **Current events** at the top right, with their number keys.
 - **People** are a row of portraits, and a yellow dot marks someone with a request. In a crowd, the "+N" button opens a list with filters and search.
+- **Quick exit to the map:** right-click an empty spot of the painting to leave. Pressing the game's Directions button while inside a place takes you straight to the map.
 - It only rearranges the game's own panel: every action, lock and number key is unchanged.
 
 ![Inside a sect](anh/dia_diem_tong_mon.jpg)
@@ -137,7 +134,7 @@ Phones and windows smaller than 1280×700 keep the original panel, with picture 
 
 ## On phones
 
-The mods run in the Android app and in phone browsers (Chrome on Android, Safari on iPhone and iPad).
+The mod runs in the Android app and in phone browsers (Chrome on Android, Safari on iPhone and iPad).
 
 ![On a phone](anh/dien_thoai.jpg)
 
@@ -153,7 +150,7 @@ The mods run in the Android app and in phone browsers (Chrome on Android, Safari
 
 ## Language
 
-Both mods follow the game's language setting. Vietnamese shows Vietnamese text, and any other language shows English. Changing the language never changes anyone's face. The translations are in `tieng_anh.js` inside each mod.
+The mod follows the game's language setting. Vietnamese shows Vietnamese text, and any other language shows English. Changing the language never changes anyone's face. The translations are in the `tieng_anh.js` files inside the mod.
 
 ## Installation
 
@@ -162,99 +159,62 @@ Both mods follow the game's language setting. Vietnamese shows Vietnamese text, 
 This works on desktop and phones, with no files to download yourself.
 
 1. In the game, open **Settings → Mods → Install mod**.
-2. Paste the Layered Portraits link into **Paste a link to a .zip / .js** and click **Install**. When the download finishes, click **Install** again to confirm.
-3. Do the same with the Character Appearance, Full Art and Places links (skip any you do not want), then click **Reload**.
+2. Paste the link into **Paste a link to a .zip / .js** and click **Install**. When the download finishes, click **Install** again to confirm.
+3. Click **Reload** and stay online until the art download bar finishes.
 
-#### Desktop links
-
-**Layered Portraits (install first)**
+**Desktop**
 
 ```
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip
 ```
 
-**Character Appearance**
-
-```
-https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh.zip
-```
-
-**Full Art**
-
-```
-https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron.zip
-```
-
-**Places**
-
-```
-https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/dia_diem.zip
-```
-
-#### Phone links
-
-**Layered Portraits (install first)**
+**Phone**
 
 ```
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip
 ```
 
-**Character Appearance**
+To update later, open **Mods**, click the mod and choose **Check for update**. Only art that changed is downloaded again.
 
-```
-https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh-dien_thoai.zip
-```
+### Install from a file
 
-**Full Art**
+- **Desktop:** close the game and copy `chan_dung.zip` into the game's `mods` folder without unzipping it. Start the game and turn on the mod in the Mods screen.
+- **Phone:** copy `chan_dung-dien_thoai.zip` to your phone. In the game, open **Settings → Mods → Install mod**, pick the file, then reload the game when asked.
 
-```
-https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron-dien_thoai.zip
-```
+You still need to be online the first time so the art can download.
 
-**Places**
+### Moving from the four older mods
 
-```
-https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/dia_diem.zip
-```
+1. Open **Mods → Layered Portraits → Check for update** to get version 1.0.0 (or install from the link above). Everyone's faces and your saved look stay the same.
+2. Remove the separate Character Appearance, Full Art and Places mods, since this one includes them. The game reminds you if you miss one.
+3. On desktop, if the game's `mods` folder still has older copies of `chan_dung`, `tao_hinh`, `hinh_tron` or `dia_diem`, delete them, or the game will use those instead.
 
-To update later, open **Mods**, click each mod and choose **Check for update**. On desktop, if the game's `mods` folder still has `chan_dung`, `tao_hinh` or `hinh_tron`, delete them first, or the game will use those copies instead.
-
-### Desktop, from files
-
-1. Close the game.
-2. Copy the zip files into the game's `mods` folder. There is no need to unzip them. If `mods` already has `chan_dung` and `tao_hinh` folders from an older version, delete those first, or the game will load the old version.
-3. Start the game and turn on the mods in the Mods screen.
-
-### Phone, from files
-
-1. Copy the three files ending in `-dien_thoai.zip` to your phone. Do not unzip them.
-2. In the game, open **Settings → Mods → Install mod** and pick the `.zip` file.
-3. Install Layered Portraits first, then Character Appearance and Full Art, and reload the game when asked.
+The separate files stay here for anyone who only wants Places: [`dia_diem.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/dia_diem.zip) (0.3.2, desktop and phone). [`tao_hinh.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh.zip) and [`hinh_tron.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron.zip) are kept for people already using them; there is no need to install them now.
 
 ### Notes
 
 iPhones need iOS 16.4 or later. Do not use a private browsing window, because Safari cannot save mods there. Keep about 200 MB of storage free.
 
-When updating, replace Layered Portraits, Character Appearance and Full Art together. Since Character Appearance 0.5.0, full art lives in the Full Art mod, so anyone coming from an older version needs to install it too.
+If the connection drops, press **Try again** on the download bar and the mod fetches only what is missing.
 
-## Removing the mods
+To turn off just Full Art or Places, open the mod's options in the Mods screen.
 
-| Remove | Result |
-|---|---|
-| Character Appearance | Your saved look stays. You just can't change it any more. |
-| Full Art | The drawing you are using stays, but you can't pick others. Before removing it, start the game once with all the mods on so that full art can be stored. |
-| All | All art goes back to the game's original, and your saves still work. |
+## Removing the mod
+
+All art goes back to the game's original, and your saves still work.
 
 ## Known limits
 
 - The game's Mods screen cannot translate mod names and descriptions, so they are written in both Vietnamese and English.
 - On screens smaller than 1100×620, the Character screen keeps the original layout, with the Appearance button next to the close button.
 - The phone version has only been tested in emulation (a simulated Android app and WebKit, the engine behind Safari), not on real phones.
-- Full art is stored on the device. If you copy a save to another device, that device needs Full Art too.
+- Full art is stored on the device. If you copy a save to another device, that device needs this mod too.
 - Beauty scores for full art are placeholders, because *Tale of Immortal* has none.
 
 ## Changelog
 
+- **Guigu Visuals 1.0.0:** Layered Portraits, Character Appearance, Full Art and Places are now one mod. The install file is about 3 MB and the art downloads separately once, so updates are much faster. Portraits, the Character screen and combat figures now use the game's official mod functions, so game updates are less likely to break them. Faces are unchanged.
+- **Places 0.3.2** (included in the merged mod): pressing Directions while inside a place takes you straight to the map, and right-clicking an empty spot of the painting leaves the place.
 - **Full Art 0.1.2:** one new male character, Wang Lin.
 - **Layered Portraits 0.9.0, Places 0.3.0:** the character corner on the map and the painted place views now use the game's official screen replacement, so game updates are less likely to break them; the look is unchanged. Older game builds still work.
 - **Layered Portraits 0.8.3, Places 0.2.2:** fixed for the game update of the evening of 23 December 2026: the character corner on the map and the painted place views show again.
