@@ -2,7 +2,7 @@
 
 **Tiếng Việt** | [English](README.en.md)
 
-Mod cho *Vạn Kiếp Tu Tiên* (Myriad Fates), thử trên bản 0.3.4b. Tác giả: **Julytus**.
+Mod cho *Vạn Kiếp Tu Tiên* (Myriad Fates), thử trên bản 0.3.5. Tác giả: **Julytus**.
 
 Chọn mục tiêu, mod tính đường nhanh nhất theo số liệu của chính game và chỉ việc nên làm ngay. Bấm **Tự làm** thì mod làm thay bạn.
 
@@ -44,7 +44,7 @@ Muốn mod đi trọn đường tới Đan thánh thì bật hết các lựa ch
 
 ## Mất bao nhiêu năm
 
-Đo bằng cách cho mod chạy với mọi lựa chọn đều bật. Số năm là năm trong game, chỉ tính những kiếp tới đích.
+Đo trên game 0.3.4b, trước khi bản 0.3.5 làm lại phần luyện chế và khảo hạch, nên số năm bây giờ có thể khác. Mod chạy với mọi lựa chọn đều bật. Số năm là năm trong game, chỉ tính những kiếp tới đích.
 
 **Một đường từ kiếp mới tới Đan thánh, thử 8 kiếp**
 
@@ -76,6 +76,7 @@ Bảng này đo bằng các bản thử trước bản 0.2.0. Khi thử, chỗ m
 ## Nên biết trước
 
 - Đột phá có thể hỏng. Hỏng thì mất thọ, hỏng lúc lên Nguyên Anh có thể mất hơn trăm năm. Tỉ lệ lên Kết Đan và Nguyên Anh khi thử thường chỉ từ 30% tới 70%, nên linh căn tốt giúp rất nhiều.
+- Từ game 0.3.5, nghề luyện chế có tâm đắc. Chọn rồi không đổi được nên mod chỉ báo, bạn tự chọn ở màn Luyện chế.
 - Mod chưa chơi thay bạn hoàn toàn. Mỗi kiếp dài vẫn có khoảng 40 đến 70 sự kiện chờ bạn chọn.
 - Chế phù và Trận pháp cần vốn. Kiếp mới tay trắng nên học Luyện đan hoặc Luyện bảo trước.
 - Mod chỉ gọi các lệnh có sẵn của game, không cộng tiền hay chỉ số.

@@ -2,7 +2,7 @@
 
 [Tiếng Việt](README.md) | **English**
 
-A mod for *Myriad Fates* (Vạn Kiếp Tu Tiên), tested on 0.3.4b. Author: **Julytus**.
+A mod for *Myriad Fates* (Vạn Kiếp Tu Tiên), tested on 0.3.5. Author: **Julytus**.
 
 Pick a goal and the mod works out the fastest route from the game's own numbers, then shows what to do next. Press **Do it for me** and it plays the steps for you.
 
@@ -44,7 +44,7 @@ To have the mod go all the way to Alchemy Sage, turn every option on. Flexible a
 
 ## How many years it takes
 
-Measured by letting the mod play with every option on. Years are in-game years and only count lives that got there.
+Measured on game 0.3.4b, before 0.3.5 reworked crafting and exams, so the years may differ now. The mod played with every option on. Years are in-game years and only count lives that got there.
 
 **One route from a fresh life to Alchemy Sage, 8 lives**
 
@@ -76,6 +76,7 @@ This table comes from test builds before 0.2.0. Where the mod waits for the play
 ## Good to know
 
 - Breakthroughs can fail. A failure costs lifespan, and failing Nascent Soul can cost over a hundred years. Odds for Core Formation and Nascent Soul were mostly 30% to 70% in testing, so good spirit roots help a lot.
+- Since game 0.3.5, crafts have insights. They cannot be changed once picked, so the mod only tells you and you choose on the crafting screen.
 - The mod does not play entirely by itself. A long life still has about 40 to 70 events that wait for your choice.
 - Talismans and Formations need capital. On a fresh life with nothing, learn Alchemy or Forging first.
 - The mod only uses the game's normal commands. It never adds stones or stats.
