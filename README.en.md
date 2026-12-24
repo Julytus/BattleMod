@@ -17,8 +17,8 @@ The mod changes only the art and the interface. Stats, combat strength, cultivat
 
 | File | For | Version |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.1.1 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.1.1 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.1.2 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.1.2 |
 
 The install file is only about 3 MB. On first use the mod downloads its art (137 MB on desktop, 92 MB on phones) and keeps it on your device, so later starts work offline. You can play while it downloads; the game shows its original art until then. Saves work with either version.
 
@@ -39,7 +39,7 @@ The screenshots show the game in Vietnamese. The mod also has English text, see 
 ### True to who they are
 
 - Outfits follow sect, trade and realm. Older people look older.
-- Monks and nuns have no hair. People of the beast tribes carry the marks of their tribe.
+- Monks and nuns have no hair, including warrior monks you fight. People of the beast tribes carry the marks of their tribe: wolf ears, jiao horns, snake scales, a spider mark and so on.
 - Children under 16 keep the original art.
 
 ### Fixed for life
@@ -225,11 +225,13 @@ All art goes back to the game's original, and your saves still work.
 - The game's Mods screen cannot translate mod names and descriptions, so they are written in both Vietnamese and English.
 - On screens smaller than 1100×620, the Character screen keeps the original layout, with the Appearance button next to the close button.
 - The phone version has only been tested in emulation (a simulated Android app and WebKit, the engine behind Safari), not on real phones.
+- A beast-tribe man whose face looks close to 60 may change head shape once when he goes from stranger to acquaintance.
 - Full art is stored on the device. If you copy a save to another device, that device needs this mod too.
 - Beauty scores for full art are placeholders, because *Tale of Immortal* has none.
 
 ## Changelog
 
+- **Guigu Visuals 1.1.2:** people of the Hawk, Tortoise, Rat and Spider Tribes and Merfolk now show their own tribe's look while they are still strangers, and no longer change faces when you get to know them; new looks for Wolf, Bear, Ape, Rat and Spider women, Tortoise and Toad men, and the Serpent and Scorpion Tribes, so each tribe looks the part; three warrior monk opponents no longer have hair; canceling the confirmation and then pressing the plain Accept button no longer starts directions. People you already know from the tribes with new looks will change faces once. The art files are unchanged, so nothing is downloaded again.
 - **Guigu Visuals 1.1.1:** the menu, hint cards, the Enter town box, tabs and secondary buttons now use the ink and gold look; on phones, the accept buttons are larger and have their own row, the Character screen gets the ink and gold frame, and the art download notice no longer covers names. The art is unchanged, so nothing is downloaded again.
 - **Guigu Visuals 1.1.0:** the game's panels get an ink and gold look; an Accept and guide me button on the Bounty Board; right-click to go back; job counts on the Bounty Board and sect duties; people's names are shown in full; locked places are tidier. The art is unchanged, so nothing is downloaded again.
 - **Guigu Visuals 1.0.1:** fixed the painted place view covering the map while exploring a secret realm.

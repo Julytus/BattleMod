@@ -17,8 +17,8 @@ Mod chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chiến đ�
 
 | Tệp | Dùng cho | Bản |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.1.1 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.1.1 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.1.2 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.1.2 |
 
 Tệp cài chỉ khoảng 3 MB. Lần đầu bật, mod tải thêm hình (137 MB trên máy tính, 92 MB trên điện thoại) rồi cất trong máy, các lần sau không cần mạng. Trong lúc tải vẫn chơi được, game tạm dùng ảnh gốc. Save dùng chung được giữa hai bản.
 
@@ -37,7 +37,7 @@ Tệp cài chỉ khoảng 3 MB. Lần đầu bật, mod tải thêm hình (137 M
 ### Đúng với thân phận
 
 - Trang phục theo môn phái, nghề và cảnh giới. Người lớn tuổi có nét già.
-- Tăng ni không có tóc. Người yêu tộc mang dấu của tộc mình.
+- Tăng ni không có tóc, kể cả võ tăng gặp trong trận. Người yêu tộc mang dấu của tộc mình: tai sói, sừng giao, vảy rắn, dấu nhện...
 - Trẻ dưới 16 tuổi giữ tranh gốc.
 
 ### Bẩm sinh, cố định cả đời
@@ -223,11 +223,13 @@ Gỡ mod thì mọi hình trở về tranh gốc của game, save vẫn chơi đ
 - Màn Mod của game không dịch được tên và mô tả mod, nên hai chỗ đó ghi sẵn cả tiếng Việt lẫn tiếng Anh.
 - Màn hình nhỏ hơn 1100×620 thì màn Nhân vật giữ bố cục gốc, nút Tạo hình nằm cạnh nút đóng.
 - Bản điện thoại mới thử bằng máy giả lập (app Android giả lập và nhân WebKit của Safari), chưa thử trên máy thật.
+- Yêu tộc nam có tuổi trên mặt sát 60 có thể đổi kiểu đầu một lần khi từ khách lạ thành người quen.
 - Hình vẽ trọn được cất trên máy. Chép save sang máy khác thì máy đó cũng cần cài mod này.
 - Điểm nhan sắc của hình vẽ trọn là số tạm đặt, vì Quỷ Cốc Bát Hoang không có.
 
 ## Lịch sử
 
+- **Quỷ Cốc Dị Dung 1.1.2:** Ưng, Quy, Thử, Chu tộc và Ngư nhân mang đúng hình tộc mình ngay từ lúc còn là khách lạ, không còn đổi mặt khi thành người quen; chọn lại hình cho hợp dáng từng tộc: nữ của Lang, Hùng, Viên, Thử, Chu tộc, nam của Quy, Thiềm tộc, cả nam lẫn nữ của Xà, Hạt tộc; ba đối thủ võ tăng không còn tóc; hủy hộp hỏi rồi bấm Nhận thường thì không chỉ đường nữa. Người thuộc các tộc được chọn lại hình mà bạn đã quen sẽ đổi mặt một lần. Kho hình không đổi nên không phải tải lại.
 - **Quỷ Cốc Dị Dung 1.1.1:** menu, thẻ gợi ý, ô Vào trấn, tab và nút phụ cũng theo kiểu mực vàng; trên điện thoại, nút nhận việc nằm riêng một hàng và to hơn, bảng Nhân vật có viền mực vàng, dòng báo tải hình không còn che tên. Hình không đổi nên không phải tải lại.
 - **Quỷ Cốc Dị Dung 1.1.0:** các bảng của game khoác áo mực vàng; nút Nhận và chỉ đường trên bảng treo thưởng; bấm chuột phải để lùi lại; bảng treo thưởng và nhiệm vụ tông môn ghi sẵn số việc; tên người hiện đủ; nơi bị khóa gọn hơn. Hình không đổi nên không phải tải lại.
 - **Quỷ Cốc Dị Dung 1.0.1:** sửa lỗi tranh địa điểm che mất bản đồ khi đi trong bí cảnh.
