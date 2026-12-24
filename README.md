@@ -17,8 +17,8 @@ Mod chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chiến đ�
 
 | Tệp | Dùng cho | Bản |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.0.0 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.0.0 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.0.1 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.0.1 |
 
 Tệp cài chỉ khoảng 3 MB. Lần đầu bật, mod tải thêm hình (137 MB trên máy tính, 92 MB trên điện thoại) rồi cất trong máy, các lần sau không cần mạng. Trong lúc tải vẫn chơi được, game tạm dùng ảnh gốc. Save dùng chung được giữa hai bản.
 
@@ -172,7 +172,7 @@ https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/ch
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip
 ```
 
-Khi có bản mới, vào **Mods**, bấm vào mod rồi bấm **Kiểm bản mới**. Chỉ phần hình nào đổi mới phải tải lại.
+Khi có bản mới, vào **Mods**, bấm vào mod rồi bấm **Kiểm bản mới**, xong thì tải lại game. Chỉ phần hình nào đổi mới phải tải lại.
 
 ### Cài bằng tệp
 
@@ -183,7 +183,7 @@ Cài bằng tệp thì lần đầu vẫn cần mạng để tải hình.
 
 ### Chuyển từ bốn mod cũ
 
-1. Vào **Mods → Chân dung ghép → Kiểm bản mới** để lên bản 1.0.0 (hoặc cài bằng link ở trên). Khuôn mặt của mọi người và hình bạn đã lưu giữ nguyên.
+1. Vào **Mods → Chân dung ghép → Kiểm bản mới** để lên bản mới (hoặc cài bằng link ở trên). Khuôn mặt của mọi người và hình bạn đã lưu giữ nguyên.
 2. Gỡ ba mod lẻ Tạo hình, Hình trọn và Địa điểm, vì mod này đã có đủ. Còn quên mod nào thì game sẽ nhắc.
 3. Trên máy tính, nếu trong thư mục `mods` của game còn `chan_dung`, `tao_hinh`, `hinh_tron` hoặc `dia_diem` bản cũ thì xóa đi, không thì game dùng bản trong thư mục.
 
@@ -211,6 +211,7 @@ Gỡ mod thì mọi hình trở về tranh gốc của game, save vẫn chơi đ
 
 ## Lịch sử
 
+- **Quỷ Cốc Dị Dung 1.0.1:** sửa lỗi tranh địa điểm che mất bản đồ khi đi trong bí cảnh.
 - **Quỷ Cốc Dị Dung 1.0.0:** gộp Chân dung ghép, Tạo hình, Hình trọn và Địa điểm thành một mod. Tệp cài còn khoảng 3 MB, hình tải riêng một lần nên cập nhật nhanh hơn nhiều. Chân dung, màn Nhân vật và hình trong trận chuyển sang hàm chính thức của game, ít bị hỏng hơn khi game cập nhật; khuôn mặt giữ nguyên.
 - **Địa điểm 0.3.2** (có sẵn trong bản gộp): bấm Chỉ đường khi đang ở trong một nơi thì ra thẳng bản đồ; bấm chuột phải vào chỗ trống trên tranh để rời đi.
 - **Hình trọn 0.1.2:** thêm một hình nam: Vương Lâm.

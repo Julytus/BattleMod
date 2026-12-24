@@ -17,8 +17,8 @@ The mod changes only the art and the interface. Stats, combat strength, cultivat
 
 | File | For | Version |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.0.0 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.0.0 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.0.1 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.0.1 |
 
 The install file is only about 3 MB. On first use the mod downloads its art (137 MB on desktop, 92 MB on phones) and keeps it on your device, so later starts work offline. You can play while it downloads; the game shows its original art until then. Saves work with either version.
 
@@ -174,7 +174,7 @@ https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/ch
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip
 ```
 
-To update later, open **Mods**, click the mod and choose **Check for update**. Only art that changed is downloaded again.
+To update later, open **Mods**, click the mod and choose **Check for update**, then reload the game. Only art that changed is downloaded again.
 
 ### Install from a file
 
@@ -185,7 +185,7 @@ You still need to be online the first time so the art can download.
 
 ### Moving from the four older mods
 
-1. Open **Mods → Layered Portraits → Check for update** to get version 1.0.0 (or install from the link above). Everyone's faces and your saved look stay the same.
+1. Open **Mods → Layered Portraits → Check for update** to get the latest version (or install from the link above). Everyone's faces and your saved look stay the same.
 2. Remove the separate Character Appearance, Full Art and Places mods, since this one includes them. The game reminds you if you miss one.
 3. On desktop, if the game's `mods` folder still has older copies of `chan_dung`, `tao_hinh`, `hinh_tron` or `dia_diem`, delete them, or the game will use those instead.
 
@@ -213,6 +213,7 @@ All art goes back to the game's original, and your saves still work.
 
 ## Changelog
 
+- **Guigu Visuals 1.0.1:** fixed the painted place view covering the map while exploring a secret realm.
 - **Guigu Visuals 1.0.0:** Layered Portraits, Character Appearance, Full Art and Places are now one mod. The install file is about 3 MB and the art downloads separately once, so updates are much faster. Portraits, the Character screen and combat figures now use the game's official mod functions, so game updates are less likely to break them. Faces are unchanged.
 - **Places 0.3.2** (included in the merged mod): pressing Directions while inside a place takes you straight to the map, and right-clicking an empty spot of the painting leaves the place.
 - **Full Art 0.1.2:** one new male character, Wang Lin.
