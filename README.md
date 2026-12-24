@@ -17,8 +17,8 @@ Mod chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chiến đ�
 
 | Tệp | Dùng cho | Bản |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.1.2 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.1.2 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.1.3 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.1.3 |
 
 Tệp cài chỉ khoảng 3 MB. Lần đầu bật, mod tải thêm hình (137 MB trên máy tính, 92 MB trên điện thoại) rồi cất trong máy, các lần sau không cần mạng. Trong lúc tải vẫn chơi được, game tạm dùng ảnh gốc. Save dùng chung được giữa hai bản.
 
@@ -50,6 +50,15 @@ Tệp cài chỉ khoảng 3 MB. Lần đầu bật, mod tải thêm hình (137 M
 - Mỗi người có một bậc: Quỷ kinh, Xấu xí, Khó coi, Bình thường, Ưa nhìn, Xuất chúng, Tiên tư.
 - Điểm tính theo cách của Quỷ Cốc Bát Hoang, cộng từ các mảnh đang mang. Hiện ở màn Nhân vật, thẻ người và Nhân mạch.
 - Chỉ để xem, không ảnh hưởng luật chơi.
+
+### Viền phẩm chất
+
+![Viền phẩm chất](anh/vien_pham.jpg)
+
+- Thiên kiêu có viền vàng kèm hào quang, thiên tài có viền tím. Các bậc khác không có viền.
+- Chỉ hiện sau khi bạn đã **Dò căn cốt** người đó, nên mod không làm lộ điều game còn giấu.
+- Viền nằm ở vòng ngoài, tách với viền quan hệ (bằng hữu, tử thù...) có sẵn. Thấy ở hàng người trong mỗi nơi và ở Nhân mạch; trong thẻ người là quầng sáng sau lưng.
+- Không thích thì tắt **Viền phẩm chất** trong tùy chọn của mod.
 
 ### Giao diện mới
 
@@ -191,6 +200,8 @@ https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/ch
 
 Khi có bản mới, vào **Mods**, bấm vào mod rồi bấm **Kiểm bản mới**, xong thì tải lại game. Chỉ phần hình nào đổi mới phải tải lại.
 
+Từ bản 1.1.3, mỗi lần mở game mod xem trên kho này có bản mới không, có thì hiện một thẻ nhỏ với nút **Mở Mods**. Bấm **Để sau** thì một ngày sau mới nhắc lại. Mod chỉ đọc số bản, không gửi gì đi và không tự cài. Tắt được ở mục **Nhắc khi có bản mới** trong tùy chọn.
+
 ### Cài bằng tệp
 
 - **Máy tính:** thoát game, chép `chan_dung.zip` vào thư mục `mods` của game, để nguyên không giải nén. Mở game rồi bật mod trong mục Mod.
@@ -212,7 +223,7 @@ Trên iPhone cần iOS 16.4 trở lên và đừng mở game trong cửa sổ �
 
 Nếu mạng rớt giữa chừng, bấm **Thử lại** trên thanh báo, mod tải tiếp phần còn thiếu.
 
-Muốn tắt riêng Hình trọn, Địa điểm, chuột phải để lùi hoặc bảng kiểu mực vàng thì vào tùy chọn của mod trong màn Mods.
+Muốn tắt riêng Hình trọn, Địa điểm, chuột phải để lùi, bảng kiểu mực vàng, viền phẩm chất hoặc nhắc cập nhật thì vào tùy chọn của mod trong màn Mods.
 
 ## Gỡ mod
 
@@ -229,6 +240,7 @@ Gỡ mod thì mọi hình trở về tranh gốc của game, save vẫn chơi đ
 
 ## Lịch sử
 
+- **Quỷ Cốc Dị Dung 1.1.3:** viền vàng cho thiên kiêu, viền tím cho thiên tài đã dò căn cốt; mod tự nhắc khi có bản mới. Cả hai tắt được trong tùy chọn. Khuôn mặt và kho hình không đổi nên không phải tải lại.
 - **Quỷ Cốc Dị Dung 1.1.2:** Ưng, Quy, Thử, Chu tộc và Ngư nhân mang đúng hình tộc mình ngay từ lúc còn là khách lạ, không còn đổi mặt khi thành người quen; chọn lại hình cho hợp dáng từng tộc: nữ của Lang, Hùng, Viên, Thử, Chu tộc, nam của Quy, Thiềm tộc, cả nam lẫn nữ của Xà, Hạt tộc; ba đối thủ võ tăng không còn tóc; hủy hộp hỏi rồi bấm Nhận thường thì không chỉ đường nữa. Người thuộc các tộc được chọn lại hình mà bạn đã quen sẽ đổi mặt một lần. Kho hình không đổi nên không phải tải lại.
 - **Quỷ Cốc Dị Dung 1.1.1:** menu, thẻ gợi ý, ô Vào trấn, tab và nút phụ cũng theo kiểu mực vàng; trên điện thoại, nút nhận việc nằm riêng một hàng và to hơn, bảng Nhân vật có viền mực vàng, dòng báo tải hình không còn che tên. Hình không đổi nên không phải tải lại.
 - **Quỷ Cốc Dị Dung 1.1.0:** các bảng của game khoác áo mực vàng; nút Nhận và chỉ đường trên bảng treo thưởng; bấm chuột phải để lùi lại; bảng treo thưởng và nhiệm vụ tông môn ghi sẵn số việc; tên người hiện đủ; nơi bị khóa gọn hơn. Hình không đổi nên không phải tải lại.

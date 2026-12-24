@@ -17,8 +17,8 @@ The mod changes only the art and the interface. Stats, combat strength, cultivat
 
 | File | For | Version |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.1.2 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.1.2 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.1.3 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.1.3 |
 
 The install file is only about 3 MB. On first use the mod downloads its art (137 MB on desktop, 92 MB on phones) and keeps it on your device, so later starts work offline. You can play while it downloads; the game shows its original art until then. Saves work with either version.
 
@@ -52,6 +52,15 @@ The screenshots show the game in Vietnamese. The mod also has English text, see 
 - Everyone has a rank: Ghastly, Ugly, Homely, Plain, Comely, Stunning or Celestial.
 - The score is worked out the way *Tale of Immortal* does it, by adding up the parts a person wears. It appears on the Character screen, person cards and the relations screen.
 - It is for show only and does not affect gameplay.
+
+### Talent rings
+
+![Talent rings](anh/vien_pham.jpg)
+
+- Prodigies get a glowing gold ring and geniuses get a purple one. Other ranks have no ring.
+- A ring appears only after you have used **Probe roots** on that person, so the mod never reveals what the game still hides.
+- It is a separate outer ring around the existing relationship border (Close Friend, Mortal Enemy and so on). You will see it on the row of people in each place and on the relations screen; on person cards it is a glow behind the figure.
+- To hide the rings, turn off **Talent rings** in the mod's options.
 
 ### New interface
 
@@ -193,6 +202,8 @@ https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/ch
 
 To update later, open **Mods**, click the mod and choose **Check for update**, then reload the game. Only art that changed is downloaded again.
 
+From version 1.1.3, the mod checks this repository for a new version each time the game starts. If there is one, a small card appears with an **Open Mods** button. **Later** hides it for a day. The mod only reads the version number: it sends nothing and never installs anything by itself. You can turn this off with **Update reminder** in the options.
+
 ### Install from a file
 
 - **Desktop:** close the game and copy `chan_dung.zip` into the game's `mods` folder without unzipping it. Start the game and turn on the mod in the Mods screen.
@@ -214,7 +225,7 @@ iPhones need iOS 16.4 or later. Do not use a private browsing window, because Sa
 
 If the connection drops, press **Try again** on the download bar and the mod fetches only what is missing.
 
-To turn off Full Art, Places, right-click to go back or the ink and gold panels, open the mod's options in the Mods screen.
+To turn off Full Art, Places, right-click to go back, the ink and gold panels, the talent rings or the update reminder, open the mod's options in the Mods screen.
 
 ## Removing the mod
 
@@ -231,6 +242,7 @@ All art goes back to the game's original, and your saves still work.
 
 ## Changelog
 
+- **Guigu Visuals 1.1.3:** gold rings for prodigies and purple rings for geniuses whose roots you have probed; the mod now tells you when a new version is out. Both can be turned off in the options. Faces and art files are unchanged, so nothing is downloaded again.
 - **Guigu Visuals 1.1.2:** people of the Hawk, Tortoise, Rat and Spider Tribes and Merfolk now show their own tribe's look while they are still strangers, and no longer change faces when you get to know them; new looks for Wolf, Bear, Ape, Rat and Spider women, Tortoise and Toad men, and the Serpent and Scorpion Tribes, so each tribe looks the part; three warrior monk opponents no longer have hair; canceling the confirmation and then pressing the plain Accept button no longer starts directions. People you already know from the tribes with new looks will change faces once. The art files are unchanged, so nothing is downloaded again.
 - **Guigu Visuals 1.1.1:** the menu, hint cards, the Enter town box, tabs and secondary buttons now use the ink and gold look; on phones, the accept buttons are larger and have their own row, the Character screen gets the ink and gold frame, and the art download notice no longer covers names. The art is unchanged, so nothing is downloaded again.
 - **Guigu Visuals 1.1.0:** the game's panels get an ink and gold look; an Accept and guide me button on the Bounty Board; right-click to go back; job counts on the Bounty Board and sect duties; people's names are shown in full; locked places are tidier. The art is unchanged, so nothing is downloaded again.
