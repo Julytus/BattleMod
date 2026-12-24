@@ -17,8 +17,8 @@ Mod chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chiến đ�
 
 | Tệp | Dùng cho | Bản |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.0.1 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.0.1 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.1.0 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.1.0 |
 
 Tệp cài chỉ khoảng 3 MB. Lần đầu bật, mod tải thêm hình (137 MB trên máy tính, 92 MB trên điện thoại) rồi cất trong máy, các lần sau không cần mạng. Trong lúc tải vẫn chơi được, game tạm dùng ảnh gốc. Save dùng chung được giữa hai bản.
 
@@ -115,8 +115,10 @@ Vào thành trấn, tông môn, núi rừng, di tích, bí cảnh hay sào huy�
 
 - **Chia khu:** Phủ đệ, Sự vụ, Mua bán, Nghỉ chân, Đi lại... Màn hình không đủ chỗ thì có nút lọc theo khu.
 - **Chú giải:** rê chuột vào một nơi để biết ở đó làm được gì.
+- **Số việc trên bảng:** Bảng treo thưởng và nhiệm vụ tông môn ghi sẵn đang có mấy việc; rê chuột để xem tên từng việc, không cần vào.
+- **Nơi bị khóa** có hình ổ khóa, thiếu linh thạch thì ghi số cần. Rê chuột để đọc đủ lý do.
 - **Chuyện trước mắt** ở góc phải, kèm phím số.
-- **Người ở đó** là một hàng chân dung, chấm vàng là người có việc. Đông quá thì bấm nút "+N" để mở bảng có lọc và tìm tên.
+- **Người ở đó** là một hàng chân dung ghi đủ tên, chấm vàng là người có việc. Đông quá thì bấm nút "+N" để mở bảng có lọc và tìm tên.
 - **Ra bản đồ nhanh:** bấm chuột phải vào chỗ trống trên tranh là rời đi; bấm nút Chỉ đường của game khi đang ở trong một nơi thì ra thẳng bản đồ.
 - Chỉ xếp lại bảng của game: mọi việc, điều kiện khóa và phím số giữ nguyên.
 
@@ -129,6 +131,17 @@ Vào thành trấn, tông môn, núi rừng, di tích, bí cảnh hay sào huy�
 Trên điện thoại và cửa sổ nhỏ hơn 1280×700, bảng gốc được giữ lại, các việc thành ô có hình:
 
 ![Địa điểm trên điện thoại](anh/dia_diem_dien_thoai.jpg)
+
+## Bảng mực vàng
+
+Các bảng của game (sự kiện, cửa tiệm, đấu giá, bảng treo thưởng, nhân mạch, trận, hộp hỏi lại...) có viền mực chỉ vàng, tựa đề trên nét mực và nút mực chữ vàng, có trên cả điện thoại. Nền giấy và chữ bên trong giữ như game gốc. Không thích thì tắt **Bảng kiểu mực vàng** trong tùy chọn của mod.
+
+![Cửa tiệm](anh/bang_cua_tiem.jpg)
+
+- **Nhận và chỉ đường:** trên bảng treo thưởng, bấm một nút là nhận việc, đóng bảng và ra bản đồ với chỉ đường tới nơi làm việc. Việc hộ tống vẫn hỏi lại trước khi nhận. Nút Nhận cũ vẫn còn.
+- **Chuột phải để lùi lại:** bấm chuột phải để đóng bảng đang mở, như phím Esc. Trong trận, phiên đấu giá và sự kiện chỉ gặp một lần thì chuột phải không làm gì, để khỏi lỡ tay. Tắt được trong tùy chọn.
+
+![Bảng treo thưởng](anh/bang_treo_thuong.jpg)
 
 ## Trên điện thoại
 
@@ -157,7 +170,7 @@ Chữ trong mod tự theo tiếng của game (Cấu hình → Chung → Ngôn ng
 Dùng được trên cả máy tính và điện thoại, không phải tải tệp về.
 
 1. Mở game, vào **Cấu hình → Mods → Cài mod**.
-2. Dán link vào ô **Dán link tới .zip / .js**, bấm **Cài**, chờ tải xong rồi bấm **Cài** lần nữa để xác nhận.
+2. Chép một trong hai link có đuôi `.zip` bên dưới (đừng chép địa chỉ của trang này, game sẽ báo không tải được). Dán link vào ô **Dán link tới .zip / .js**, bấm **Cài**, chờ tải xong rồi bấm **Cài** lần nữa để xác nhận.
 3. Bấm **Tải lại**, giữ mạng tới khi thanh "Đang tải hình của mod" chạy xong.
 
 **Máy tính**
@@ -195,7 +208,7 @@ Trên iPhone cần iOS 16.4 trở lên và đừng mở game trong cửa sổ �
 
 Nếu mạng rớt giữa chừng, bấm **Thử lại** trên thanh báo, mod tải tiếp phần còn thiếu.
 
-Muốn tắt riêng Hình trọn hoặc Địa điểm thì vào tùy chọn của mod trong màn Mods.
+Muốn tắt riêng Hình trọn, Địa điểm, chuột phải để lùi hoặc bảng kiểu mực vàng thì vào tùy chọn của mod trong màn Mods.
 
 ## Gỡ mod
 
@@ -211,6 +224,7 @@ Gỡ mod thì mọi hình trở về tranh gốc của game, save vẫn chơi đ
 
 ## Lịch sử
 
+- **Quỷ Cốc Dị Dung 1.1.0:** các bảng của game khoác áo mực vàng; nút Nhận và chỉ đường trên bảng treo thưởng; bấm chuột phải để lùi lại; bảng treo thưởng và nhiệm vụ tông môn ghi sẵn số việc; tên người hiện đủ; nơi bị khóa gọn hơn. Hình không đổi nên không phải tải lại.
 - **Quỷ Cốc Dị Dung 1.0.1:** sửa lỗi tranh địa điểm che mất bản đồ khi đi trong bí cảnh.
 - **Quỷ Cốc Dị Dung 1.0.0:** gộp Chân dung ghép, Tạo hình, Hình trọn và Địa điểm thành một mod. Tệp cài còn khoảng 3 MB, hình tải riêng một lần nên cập nhật nhanh hơn nhiều. Chân dung, màn Nhân vật và hình trong trận chuyển sang hàm chính thức của game, ít bị hỏng hơn khi game cập nhật; khuôn mặt giữ nguyên.
 - **Địa điểm 0.3.2** (có sẵn trong bản gộp): bấm Chỉ đường khi đang ở trong một nơi thì ra thẳng bản đồ; bấm chuột phải vào chỗ trống trên tranh để rời đi.

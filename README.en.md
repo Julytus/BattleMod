@@ -17,8 +17,8 @@ The mod changes only the art and the interface. Stats, combat strength, cultivat
 
 | File | For | Version |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.0.1 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.0.1 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.1.0 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.1.0 |
 
 The install file is only about 3 MB. On first use the mod downloads its art (137 MB on desktop, 92 MB on phones) and keeps it on your device, so later starts work offline. You can play while it downloads; the game shows its original art until then. Saves work with either version.
 
@@ -117,8 +117,10 @@ Entering a town, sect, wild place, ruin, secret realm or lair opens a painted vi
 
 - **Districts:** Manors, Affairs, Trade, Rest Stop, Travel and so on. When the screen is too small to fit them all, filter buttons appear.
 - **Hints:** hover over a place to see what you can do there.
+- **Job counts:** the Bounty Board and sect duties show how many jobs are posted. Hover to read the job names without going in.
+- **Locked places** show a padlock, plus the amount needed when you are short of spirit stones. Hover for the full reason.
 - **Current events** at the top right, with their number keys.
-- **People** are a row of portraits, and a yellow dot marks someone with a request. In a crowd, the "+N" button opens a list with filters and search.
+- **People** are a row of portraits with full names, and a yellow dot marks someone with a request. In a crowd, the "+N" button opens a list with filters and search.
 - **Quick exit to the map:** right-click an empty spot of the painting to leave. Pressing the game's Directions button while inside a place takes you straight to the map.
 - It only rearranges the game's own panel: every action, lock and number key is unchanged.
 
@@ -131,6 +133,17 @@ Entering a town, sect, wild place, ruin, secret realm or lair opens a painted vi
 Phones and windows smaller than 1280×700 keep the original panel, with picture tiles for the activities:
 
 ![Places on a phone](anh/dia_diem_dien_thoai.jpg)
+
+## Ink and gold panels
+
+The game's panels (events, shops, auctions, the Bounty Board, relations, combat, confirmations and so on) get an ink frame with gold trim, titles on a brush stroke, and dark buttons with gold text, on phones too. The paper background and the text inside stay as in the base game. To go back, turn off **Ink and gold panels** in the mod's options.
+
+![Shop](anh/bang_cua_tiem.jpg)
+
+- **Accept and guide me:** on the Bounty Board, one button accepts the job, closes the board and opens the map with directions to the job. Escort jobs still ask you to confirm first. The original Accept button is still there.
+- **Right-click to go back:** right-click closes the open panel, like the Esc key. It does nothing in combat, auctions and one-time events, so you cannot leave those by accident. You can turn it off in the options.
+
+![Bounty Board](anh/bang_treo_thuong.jpg)
 
 ## On phones
 
@@ -159,7 +172,7 @@ The mod follows the game's language setting. Vietnamese shows Vietnamese text, a
 This works on desktop and phones, with no files to download yourself.
 
 1. In the game, open **Settings → Mods → Install mod**.
-2. Paste the link into **Paste a link to a .zip / .js** and click **Install**. When the download finishes, click **Install** again to confirm.
+2. Copy one of the two links ending in `.zip` below (not the address of this page, which the game cannot install). Paste the link into **Paste a link to a .zip / .js** and click **Install**. When the download finishes, click **Install** again to confirm.
 3. Click **Reload** and stay online until the art download bar finishes.
 
 **Desktop**
@@ -197,7 +210,7 @@ iPhones need iOS 16.4 or later. Do not use a private browsing window, because Sa
 
 If the connection drops, press **Try again** on the download bar and the mod fetches only what is missing.
 
-To turn off just Full Art or Places, open the mod's options in the Mods screen.
+To turn off Full Art, Places, right-click to go back or the ink and gold panels, open the mod's options in the Mods screen.
 
 ## Removing the mod
 
@@ -213,6 +226,7 @@ All art goes back to the game's original, and your saves still work.
 
 ## Changelog
 
+- **Guigu Visuals 1.1.0:** the game's panels get an ink and gold look; an Accept and guide me button on the Bounty Board; right-click to go back; job counts on the Bounty Board and sect duties; people's names are shown in full; locked places are tidier. The art is unchanged, so nothing is downloaded again.
 - **Guigu Visuals 1.0.1:** fixed the painted place view covering the map while exploring a secret realm.
 - **Guigu Visuals 1.0.0:** Layered Portraits, Character Appearance, Full Art and Places are now one mod. The install file is about 3 MB and the art downloads separately once, so updates are much faster. Portraits, the Character screen and combat figures now use the game's official mod functions, so game updates are less likely to break them. Faces are unchanged.
 - **Places 0.3.2** (included in the merged mod): pressing Directions while inside a place takes you straight to the map, and right-clicking an empty spot of the painting leaves the place.
