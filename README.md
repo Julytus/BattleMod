@@ -17,8 +17,8 @@ Mod chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chiến đ�
 
 | Tệp | Dùng cho | Bản |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.1.3 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.1.3 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.1.4 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.1.4 |
 
 Tệp cài chỉ khoảng 3 MB. Lần đầu bật, mod tải thêm hình (137 MB trên máy tính, 92 MB trên điện thoại) rồi cất trong máy, các lần sau không cần mạng. Trong lúc tải vẫn chơi được, game tạm dùng ảnh gốc. Save dùng chung được giữa hai bản.
 
@@ -51,14 +51,14 @@ Tệp cài chỉ khoảng 3 MB. Lần đầu bật, mod tải thêm hình (137 M
 - Điểm tính theo cách của Quỷ Cốc Bát Hoang, cộng từ các mảnh đang mang. Hiện ở màn Nhân vật, thẻ người và Nhân mạch.
 - Chỉ để xem, không ảnh hưởng luật chơi.
 
-### Viền phẩm chất
+### Khung phẩm chất
 
-![Viền phẩm chất](anh/vien_pham.jpg)
+![Khung phẩm chất](anh/vien_pham.jpg)
 
-- Thiên kiêu có viền vàng kèm hào quang, thiên tài có viền tím. Các bậc khác không có viền.
+- Thiên kiêu có khung mây vàng, thiên tài có khung ngọc. Các bậc khác không có khung.
 - Chỉ hiện sau khi bạn đã **Dò căn cốt** người đó, nên mod không làm lộ điều game còn giấu.
-- Viền nằm ở vòng ngoài, tách với viền quan hệ (bằng hữu, tử thù...) có sẵn. Thấy ở hàng người trong mỗi nơi và ở Nhân mạch; trong thẻ người là quầng sáng sau lưng.
-- Không thích thì tắt **Viền phẩm chất** trong tùy chọn của mod.
+- Người có khung thì không còn viền màu quan hệ, nhãn chữ Bằng hữu, Tử thù vẫn giữ. Thấy ở hàng người trong mỗi nơi và ở Nhân mạch; trong thẻ người là quầng sáng sau lưng.
+- Không thích thì tắt **Khung phẩm chất** trong tùy chọn của mod.
 
 ### Giao diện mới
 
@@ -223,7 +223,9 @@ Trên iPhone cần iOS 16.4 trở lên và đừng mở game trong cửa sổ �
 
 Nếu mạng rớt giữa chừng, bấm **Thử lại** trên thanh báo, mod tải tiếp phần còn thiếu.
 
-Muốn tắt riêng Hình trọn, Địa điểm, chuột phải để lùi, bảng kiểu mực vàng, viền phẩm chất hoặc nhắc cập nhật thì vào tùy chọn của mod trong màn Mods.
+Muốn tắt riêng Hình trọn, Địa điểm, chuột phải để lùi, bảng kiểu mực vàng, khung phẩm chất hoặc nhắc cập nhật thì vào tùy chọn của mod trong màn Mods.
+
+Dùng chung được với mod đổi màu giao diện như Thiên Hạ Họa Cảnh: các màn riêng của mod này giữ kiểu của mình, bảng gốc của game thì theo mod kia.
 
 ## Gỡ mod
 
@@ -240,6 +242,7 @@ Gỡ mod thì mọi hình trở về tranh gốc của game, save vẫn chơi đ
 
 ## Lịch sử
 
+- **Quỷ Cốc Dị Dung 1.1.4:** sửa lỗi màn Nhân vật đen kín, chỉ còn nút Tạo hình, khi chơi ở cửa sổ nhỏ hoặc điện thoại cùng mod đổi giao diện khác như Thiên Hạ Họa Cảnh; cuộn giấy, góc nhân vật và tranh địa điểm giữ đúng kiểu khi có mod đó; viền phẩm chất đổi thành khung mây vàng cho thiên kiêu, khung ngọc cho thiên tài. Kho hình không đổi nên không phải tải lại.
 - **Quỷ Cốc Dị Dung 1.1.3:** viền vàng cho thiên kiêu, viền tím cho thiên tài đã dò căn cốt; mod tự nhắc khi có bản mới. Cả hai tắt được trong tùy chọn. Khuôn mặt và kho hình không đổi nên không phải tải lại.
 - **Quỷ Cốc Dị Dung 1.1.2:** Ưng, Quy, Thử, Chu tộc và Ngư nhân mang đúng hình tộc mình ngay từ lúc còn là khách lạ, không còn đổi mặt khi thành người quen; chọn lại hình cho hợp dáng từng tộc: nữ của Lang, Hùng, Viên, Thử, Chu tộc, nam của Quy, Thiềm tộc, cả nam lẫn nữ của Xà, Hạt tộc; ba đối thủ võ tăng không còn tóc; hủy hộp hỏi rồi bấm Nhận thường thì không chỉ đường nữa. Người thuộc các tộc được chọn lại hình mà bạn đã quen sẽ đổi mặt một lần. Kho hình không đổi nên không phải tải lại.
 - **Quỷ Cốc Dị Dung 1.1.1:** menu, thẻ gợi ý, ô Vào trấn, tab và nút phụ cũng theo kiểu mực vàng; trên điện thoại, nút nhận việc nằm riêng một hàng và to hơn, bảng Nhân vật có viền mực vàng, dòng báo tải hình không còn che tên. Hình không đổi nên không phải tải lại.
