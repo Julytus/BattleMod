@@ -23,6 +23,8 @@
 | TD3 Găng tay | Bỏ | **Bỏ hẳn** (Julytus chốt 25/12/2026). Các cảnh sau còn nhắc đôi găng (TD5, TD6, kết) phải sửa khi viết tới |
 | TD4 Trước ngày giỗ | Dùng thẳng `shuangshengbingdi13` của QCBH, `tranh/td4.png` | Đã duyệt, đã nối vào `truyen.js`, sau MO1 một tháng. Thử: `KB=td4 bash cong_cu_song_nguyet/thu54.sh td4` |
 | MO1 Hai bài vị | Người dùng làm bằng Gemini từ tranh `jianzhiqian` của QCBH (bản đầu trông giống con gái), đã xóa logo, `tranh/mo1.png` | Đã nối vào `truyen.js`, sau TD2 và **trước TD4** (TD4 kết bằng "Ngày mai là giỗ" nên phải là cảnh cuối chương 1). Chờ người dùng chơi thử. Chơi thử thẳng cảnh này: `choi_thu_mo1.bat`. Thử: `KB=mo1 bash cong_cu_song_nguyet/thu54.sh mo1`. Mộ trưởng lão là NPC thật bậc trưởng lão, hình `npc/6110`; giọng nhân từ `giong_mau/mo_goc.wav`, tạo từ lời mô tả bằng `tao_goc.py` |
+| 2.1 Lên đường | Không có tranh | Đã nối vào `truyen.js`, ngay sau TD4, ở chỗ Mộ trưởng lão, ông và Tuyết Dao thay nhau nói |
+| 2.2 Sương trắng | `2_2a`, `2_2b` lấy thẳng `chengzhen`, `xuezhihua6`; `2_2c` (Tuyết Dao nằm), `2_3` (Khuynh Thành) người dùng làm bằng Gemini; dựng bằng `cong_cu_song_nguyet/tranh_c2.py` | Đã nối, gồm cả 2.3 cũ. Mở ở tòa thành gần tông nhất. `xong['2.2']` 0 là cảm ơn, 1 là im lặng, KT1 cần đọc. Khuynh Thành (`kt`) được tạo khi xong 2.1, ở tông bên, hình đóng trong `mods/song_nguyet/hinh/` bằng `dong_hinh.py`; giọng từ `kt_goc.wav`. Chơi thử: `choi_thu_chuong2.bat`. Thử: `KB=c2 bash cong_cu_song_nguyet/thu54.sh c2` |
 
 ### TD2
 Thẻ tranh: "Bữa cơm đã tan từ lâu. Bát canh bên cạnh cô đã đóng băng." [Lại gần]
@@ -37,7 +39,7 @@ AVOID: hatching, stitches, scars, many folds, rubber gloves, extra fingers, extr
 ## Việc sau đó
 - Thêm hành động `giu` vào mod: sau mỗi lần thời gian trôi, dựng lại nhân vật truyện nếu chết hoặc đi lạc (mẫu ở `thu_ky_thuat/mod_thu.js`). `menhDo = []` làm cảnh giới đứng yên nên mod phải tự nâng theo chương.
 - Lược lời kể trong `nguon/kich_ban.txt` theo cách thẻ tranh, xuất lại docx bằng `nguon/xuat_kich_ban.js`.
-- 11 cảnh tranh trong kịch bản: 2.2, 2.3, 4.1, 5.1, 5.4, 6.1, 6.2, 7.1, 7.2, KE5, KE6.
+- 9 cảnh tranh còn lại trong kịch bản: 4.1, 5.1, 5.4, 6.1, 6.2, 7.1, 7.2, KE5, KE6.
 
 ## Dựng lại chỗ làm việc
 Nhánh này chỉ có phần Song Nguyệt. Cần thêm: bản cài game, Node, Python (venv có Pillow), và cả thư mục `xuong_chan_dung/` của máy cũ nếu muốn làm Quỷ Cốc Dị Dung.
@@ -47,3 +49,4 @@ Nhánh này chỉ có phần Song Nguyệt. Cần thêm: bản cài game, Node, 
 4. Thử: `CU=1 bash cong_cu_song_nguyet/thu54.sh 1`. Quay video: `quay54.sh`, cần `imageio-ffmpeg` cài vào `$SN_TAM/ff`.
 5. Giọng: `giong_mau/nhan_giong.py` nhân giọng từ `tuyet_dao_goc.wav`; mô hình Qwen3-TTS-12Hz-1.7B-Base phải tải lại.
 6. Xóa dấu Gemini: `cong_cu_song_nguyet/xoa_dau.py`, dùng cho ảnh gốc 2560x1600 và góc dưới bên phải trống.
+- 2.x: hình Khuynh Thành người dùng chọn ở `asset/3691209881` (24-25/12/2026): `nu_226454077` áo trắng điểm vàng cho chương 2, `nu_226454076` áo trắng viền lam cho cảnh xử án. Tranh tham chiếu ở `moc_game/tham_chieu/chuong2/`.

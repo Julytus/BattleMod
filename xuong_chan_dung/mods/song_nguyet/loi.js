@@ -4,6 +4,7 @@
 export const NGUOI = {
   td: { ten: 'Mộ Tuyết Dao', hinh: 'woman/body/10010103', bac: 'core_disciple', chuc: 'Đại đệ tử', tuoi: 25, tuChat: 'thien_kieu', mau: '#8fb8d8' }, // cốt truyện, lời ở truyen.js
   mo: { ten: 'Mộ trưởng lão', hinh: 'npc/6110', bac: 'elder', chuc: 'Trưởng lão', gioi: 'nam', tuoi: 60, mau: '#b9a27a' }, // sư phụ của Tuyết Dao; tuoi là tuổi nhỏ nhất, tu vi cao thì già hơn
+  kt: { ten: 'Cơ Khuynh Thành', hinh: 'woman/body/226454077', rieng: 'kt', bac: 'guardian', chuc: 'Đại trưởng lão', tuoi: 40, mau: '#d8c48f' }, // rieng: hình nằm trong hinh/ của mod này (cong_cu_song_nguyet/dong_hinh.py), Quỷ Cốc Dị Dung chưa có
   suong: { ten: 'Hàn Nguyệt Sương', hinh: 'woman/body/10010103', bac: 'core_disciple', mau: '#8fb8d8' },
   dao: { ten: 'Thư Nguyệt Dao', hinh: 'npc/jinhua_shuxian', bac: 'inner_disciple', mau: '#c9a86a' },
 };

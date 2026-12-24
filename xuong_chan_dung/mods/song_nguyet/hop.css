@@ -33,6 +33,7 @@ body:has(>.sn-hop) .ppl-card-pop{visibility:hidden} /* thẻ người đang mở
 .sn-ten span{font-size:.82em;opacity:.8;overflow:hidden;text-overflow:ellipsis}
 .sn-ten span+span::before{content:"· "}
 .sn-ten span+span{margin-left:-4px}
+.sn-ten span:nth-of-type(1){flex-shrink:0} /* chức danh hiện đủ, tên tông dài thì mới cắt */
 
 .sn-loi{font-size:1.06em;line-height:1.6;overflow-wrap:anywhere}
 .sn-loi i{font-style:normal;opacity:0}

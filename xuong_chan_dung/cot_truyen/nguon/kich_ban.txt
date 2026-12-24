@@ -89,52 +89,39 @@ TD: (Hôm nay, {han} đứng gần hơn ba bước.)
 TD: Ừm. Nổi gió rồi, ngươi về trước đi.
 # Chương 2. Ngày giỗ
 ## 2.1 Lên đường | Đối thoại
-@ Tông môn của bạn
-@ Tự mở lần tới vào tông môn, sau TD4
-~ Đoàn người tập trung trước sơn môn. Mộ trưởng lão đi đầu, không nói câu nào. Tuyết Dao đứng ở cuối hàng, cách người gần nhất đúng ba bước.
-MO: Tới nơi thì dâng hương ở quảng trường, xong là về. Dao nhi, con đứng ở rìa thành như mọi năm. Đừng tới cuối phố.
+@ Tông môn của bạn, chỗ Mộ trưởng lão
+@ Nối ngay sau TD4
+MO: Hôm nay xuống {thanh} dâng hương. Xong là về.
+MO: Dao nhi, con đứng ở rìa thành như mọi năm. Đừng tới cuối phố.
 TD: Vâng, sư phụ.
-~ Cô nhìn sang bạn.
 TD: Ngươi… đi cùng đoàn, hay đi cùng ta?
-? Ta đi cùng tỷ.
+? Ta đi cùng tỷ. | +1 thân
 TD: Rìa thành không có gì để xem đâu.
-~ Miệng nói vậy, nhưng cô đi chậm lại chờ bạn.
+TD: (…Nhưng năm nay, có người đi cùng.)
 ? Ta đi cùng đoàn, lát nữa sang tìm tỷ.
 TD: Tùy ngươi.
-~ Suốt dọc đường, cô ngoảnh lại hai lần.
-! Bản nhắc việc ghi: Hãy tới [tên thành].
-## 2.2 Sương trắng | Khung tranh
-@ [Tên thành], thành thật trên bản đồ, gần tông môn bạn nhất
-@ Tự mở khi bạn vào trong thành, sau 2.1
-^ Sương trắng nuốt một góc phố
-~ Phố xá đông vui, trẻ con chạy đuổi nhau qua quảng trường. Hương vừa cháy được một nửa thì gió ngừng thổi.
-~ Rồi sương trắng tràn tới từ rìa thành. Nước trong chum nứt ra. Mấy đệ tử đứng gần đó còn chưa kịp quay đầu đã hóa thành tượng băng.
-GIA: Nó lại tới rồi! Chuyện năm xưa lại tới rồi!
-~ Ai cũng chạy ra. Bạn chạy vào. Phía đó là chỗ Tuyết Dao đứng.
-? (Đi vào trong sương) | Chỉ có một nút
-~ Cô nằm ngay giữa tâm băng, mắt nhắm nghiền. Trên cổ tay cô, những vân băng trắng lan theo mạch máu.
-~ Bạn cõng cô lên. Lạnh tới buốt xương. Đây là lần đầu tiên giữa hai người không còn khoảng cách nào.
+! Bản đồ hiện dấu Tuyết Dao ở {thanh}.
+## 2.2 Sương trắng | Bốn thẻ tranh, rồi đối thoại (gồm cả 2.3 cũ)
+@ {thanh}, thành thật trên bản đồ, gần tông môn bạn nhất
+@ Mở khi bạn tới nơi, sau 2.1
+^ Phố trong thành
+~ Quảng trường {thanh}. Hương mới cháy được một nửa thì gió ngừng thổi.
+^ Người bị đóng băng giữa sương
+~ Sương trắng tràn tới, ai cũng bỏ chạy. Chỗ sư tỷ đứng ở ngay phía trong.
+^ Tuyết Dao nằm giữa tâm băng
+~ Cô nằm giữa tâm băng, mắt nhắm nghiền. Trên cổ tay, vân băng trắng lan theo mạch máu.
 ! Chỉ mình bạn biết cô đã nằm ở đâu.
-## 2.3 Người giữa trời băng | Khung tranh, rồi đối thoại
-@ [Tên thành]
-@ Nối ngay sau 2.2
-^ Bóng một nữ tử đứng giữa trời băng
-~ Có người bước ngược vào trong sương. Bà giơ tay lên, hàn khí cả con phố chảy ngược về phía bà. Hơn mười người bị đóng băng ho lên, thở lại được.
-~ Sương tan. Mọi người chỉ thấy một nữ tử áo trắng viền vàng đứng giữa trời băng, hàn khí quấn quanh người.
-GIA: Là bà ta! Cơ Khuynh Thành của [tên tông bên]! Hàn khí là từ người bà ta!
-~ Bà định đi. Rồi bà dừng lại, như vừa nhận ra điều gì trong luồng gió lạnh còn sót lại.
+^ Khuynh Thành đứng giữa trời băng
+~ Có người bước ngược vào trong sương. Bà giơ tay, hàn khí cả con phố chảy về phía bà.
 KT: …Hóa ra ngươi còn sống.
-~ Không ai biết bà nói với ai. Bà quay sang nhìn bạn, và người bạn đang cõng trên lưng.
 ? Đa tạ tiền bối đã cứu người. | KT1 đổi lời
 KT: Cả thành này, chỉ có ngươi nói câu ấy.
-~ Bà nhìn bạn thêm một lần nữa.
 ? (Im lặng cúi đầu) | KT1 đổi lời
 KT: Lạnh thì đi nhanh lên. Cô bé kia không chờ được đâu.
-! Bản nhắc việc ghi: Hãy về tông môn. Khuynh Thành theo về, ở tạm trong tông môn của bạn.
 # Chương 3. Kẻ trộm xử người bị trộm
 ## 3.1 Buổi xét hỏi | Đối thoại
 @ Tông môn của bạn (lời kể: điện chính)
-@ Tự mở lần tới vào tông môn, sau 2.3
+@ Tự mở lần tới vào tông môn, sau 2.2
 ~ Điện chính chật kín người. Mộ trưởng lão ngồi ghế trên. Khuynh Thành đứng giữa điện, ung dung như đi dạo.
 KT: Nếu ta muốn đi, ở đây không ai cản được. Vậy nên các vị cứ yên tâm mà hỏi.
 MO: Hàn khí hôm đó có phải của đại trưởng lão không?
@@ -159,9 +146,9 @@ QS: Ngươi tu vi thấp, bà ta không để vào mắt đâu. Từ mai ngươi
 ## KT1 Chén trà đầu tiên | Đối thoại
 @ Tông môn của bạn, chỗ Khuynh Thành (lời kể: biệt viện phía tây)
 @ Trò chuyện với bà, sau 3.2
-~ Nếu ở 2.3 bạn đã cảm ơn bà:
+~ Nếu ở 2.2 bạn đã cảm ơn bà:
 KT: Là người biết nói cảm ơn hôm trước. Vào đi.
-~ Nếu ở 2.3 bạn im lặng:
+~ Nếu ở 2.2 bạn im lặng:
 KT: Là người không biết nói cảm ơn hôm trước. Thôi, vào đi.
 ~ Bà nhấp một ngụm, nhíu mày.
 KT: Nguội. Mà thôi, trà nào tới tay ta cũng vậy.
