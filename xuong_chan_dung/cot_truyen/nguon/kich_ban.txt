@@ -1,0 +1,688 @@
+# Chương 1. Ba bước
+## 1.1 Ba bước | Đối thoại
+@ Tông môn của bạn (trong lời kể: bậc đá trước sơn môn)
+@ Tự mở lần đầu bạn vào tông môn sau khi nhập môn
+~ Sáng sớm, bậc đá còn ướt sương. Một nữ tử áo trắng ôm kiếm đứng chờ. Thấy bạn tới gần, cô lùi lại, vừa đúng một bước.
+TD: Mộ Tuyết Dao, đại đệ tử. Từ hôm nay ta dẫn dắt ngươi.
+TD: Đứng yên đó. Ba bước. Đừng để ta phải nhắc lần nữa.
+~ Bạn gật đầu, vừa xoay người thì trượt chân trên bậc đá. Cô đưa tay ra. Bàn tay dừng giữa chừng, rồi rụt lại vào trong tay áo. Bạn tự gượng đứng lên.
+TD: …Bậc đá trơn. Nhìn đường mà đi.
+? Vì sao phải ba bước?
+TD: Không phải chuyện ngươi cần biết.
+~ Đi được một đoạn, cô ngoảnh lại nhìn bạn. Lâu lắm rồi không ai hỏi cô câu ấy.
+? (Lùi lại đúng ba bước)
+~ Cô nhìn khoảng cách giữa hai người, khẽ gật đầu.
+TD: Được. Ngươi nghe lời hơn ta tưởng.
+? (Bước tới một bước)
+~ Cô lập tức lùi một bước. Không phải vì giận. Trong mắt cô thoáng qua vẻ sợ.
+TD: Ta nói rồi. Ba bước.
+! Từ đây Tuyết Dao có mặt trong tông môn, bạn tới Trò chuyện được. Ba câu trả lời đều dẫn tới TD1.
+## TD1 Vỏ kiếm | Đối thoại
+@ Tông môn, chỗ Tuyết Dao (lời kể: con đường núi)
+@ Trò chuyện với cô, sau 1.1
+~ Cô sửa thế kiếm cho bạn bằng đầu vỏ kiếm, chưa lần nào chạm tay.
+TD: Khuỷu tay thấp xuống. Vai thả lỏng. Lại.
+~ Đầu vỏ kiếm đặt lên cổ tay bạn, lạnh như nước suối.
+? (Nắm lấy đầu vỏ kiếm) | +1 thân
+TD: Buông ra.
+~ Cô nói vậy, nhưng không rút về. Trời sắp tối, đường núi khó đi. Hai người cứ thế đi xuống, mỗi người cầm một đầu vỏ kiếm.
+TD: …Tới chân núi thì buông.
+~ Tới chân núi, không ai buông trước.
+? Để ta tự sửa.
+~ Bạn hạ khuỷu tay xuống. Cô thu vỏ kiếm về.
+TD: Ừm. Vậy thì tự tập đi.
+## TD2 Bát canh nóng | Đối thoại
+@ Tông môn, chỗ Tuyết Dao (lời kể: hiên nhà ăn)
+@ Trò chuyện với cô, sau TD1
+~ Bữa cơm đã tan từ lâu. Cô ngồi một mình ở cuối hiên, trước mặt là bát canh đã đóng một lớp băng mỏng.
+TD: Đồ ăn vào tay ta thì nguội. Ta quen rồi, không cần để ý.
+~ Bạn xuống bếp múc một bát khác, khói còn nghi ngút.
+? (Múc một thìa, đưa tới miệng cô) | +1 thân
+ME: Tỷ đừng cầm. Há miệng ra.
+TD: Ngươi… còn ra thể thống gì nữa.
+~ Nhưng cô vẫn uống. Cô ngồi im một lúc lâu.
+TD: Hóa ra canh này có vị gừng.
+~ Cô quay mặt đi, vành tai đỏ lên. Hôm sau cô đứng chờ ở đúng chỗ đó, nói là tình cờ.
+? (Đặt bát xuống rồi đi)
+~ Khi bạn ngoảnh lại, bát canh đã thôi bốc khói. Cô vẫn uống hết.
+## TD3 Đôi găng tay | Đối thoại
+@ Tông môn, chỗ Tuyết Dao (lời kể: sân luyện kiếm)
+@ Trò chuyện với cô, sau TD2
+~ Bạn đưa cho cô một đôi găng tay dày, đường kim hơi vụng.
+TD: Cho ta?
+ME: Tỷ hay giấu tay trong tay áo. Đeo cái này thì khỏi phải giấu.
+~ Cô đeo vào, nắm tay lại rồi mở ra, làm mấy lần. Cô ngần ngừ rất lâu, rồi bước tới, sửa lại cổ áo cho bạn.
+TD: Có cách một lớp vải, chắc không sao.
+? (Đứng yên) | +1 thân
+TD: Đứng yên… thêm một lúc nữa.
+~ Cổ áo đã ngay ngắn từ lâu. Tay cô vẫn chưa rời đi.
+? Cổ áo ta lệch từ hôm nhập môn, giờ tỷ mới thấy à?
+TD: Hôm nào cũng thấy.
+~ Nói xong cô mới biết mình lỡ lời, vội rút tay về. Cô không tháo đôi găng.
+## TD4 Đêm trước ngày giỗ | Đối thoại
+@ Tông môn, chỗ Tuyết Dao (lời kể: bậc đá sau núi, ban đêm)
+@ Trò chuyện với cô, sau TD3
+~ Cô ngồi trên bậc đá, bên cạnh là một bó hương chưa đốt.
+TD: Ngày mai cả tông xuống [tên thành] dự giỗ. Hai mươi năm trước, cả thành ấy chết trong một đêm. Chỉ mình ta còn sống. Khi đó ta chừng năm tuổi.
+TD: Ta không nhớ tên cha mẹ. Năm nào cũng cầm hương mà không biết thắp cho ai.
+TD: Cả thành có biết bao nhiêu người. Ta chỉ muốn biết hai người nào là của ta.
+? Vậy thắp cho cả thành. Trong đó có họ. | +1 thân
+~ Cô nhìn bó hương trong tay, rất lâu.
+TD: …Ừm. Trong đó có họ.
+TD: Họ Mộ là họ của sư phụ. Tuyết Dao là viên ngọc trong tuyết, người tìm thấy ta giữa trời băng. Tên cha mẹ đặt cho ta thì ta quên rồi.
+TD: Chuyện này ta chưa kể với ai. Ngươi là người đầu tiên.
+? Chuyện cũ rồi, tỷ đừng nghĩ nữa.
+TD: Ừm. Muộn rồi, ngươi về ngủ đi.
+~ Đi được một quãng, bạn ngoảnh lại. Cô vẫn ngồi đó.
+## MO1 Nén hương | Đối thoại
+@ Tông môn của bạn (lời kể: gian nhà nhỏ sau điện chính)
+@ Trò chuyện với Mộ trưởng lão, sau 1.1 và trước 5.4
+~ Cửa khép hờ. Mộ trưởng lão ngồi quay lưng ra ngoài, trước mặt là hai bài vị, một lớn một nhỏ. Lư hương đã tắt.
+~ Ông biết có người ở cửa, nhưng không quay lại.
+MO: Vợ ta. Còn đây là con gái ta. Nếu còn sống, năm nay nó đã hơn hai mươi.
+? (Bước vào, thắp một nén hương cùng ông) | Nhân duyên thứ nhất. Game không báo gì
+~ Bạn cắm nén hương xuống, không hỏi gì. Hai người ngồi tới khi hương tàn.
+MO: Hai mươi năm nay, ngươi là người đầu tiên thắp hương cho con bé mà không nói câu chia buồn nào.
+MO: …Đa tạ.
+? (Lặng lẽ khép cửa, đi ra)
+~ Phía sau cánh cửa, có tiếng đá lửa quẹt mãi mà không cháy.
+# Chương 2. Ngày giỗ
+## 2.1 Lên đường | Đối thoại
+@ Tông môn của bạn
+@ Tự mở lần tới vào tông môn, sau TD4
+~ Đoàn người tập trung trước sơn môn. Mộ trưởng lão đi đầu, không nói câu nào. Tuyết Dao đứng ở cuối hàng, cách người gần nhất đúng ba bước.
+MO: Tới nơi thì dâng hương ở quảng trường, xong là về. Dao nhi, con đứng ở rìa thành như mọi năm. Đừng tới cuối phố.
+TD: Vâng, sư phụ.
+~ Cô nhìn sang bạn.
+TD: Ngươi… đi cùng đoàn, hay đi cùng ta?
+? Ta đi cùng tỷ.
+TD: Rìa thành không có gì để xem đâu.
+~ Miệng nói vậy, nhưng cô đi chậm lại chờ bạn.
+? Ta đi cùng đoàn, lát nữa sang tìm tỷ.
+TD: Tùy ngươi.
+~ Suốt dọc đường, cô ngoảnh lại hai lần.
+! Bản nhắc việc ghi: Hãy tới [tên thành].
+## 2.2 Sương trắng | Khung tranh
+@ [Tên thành], thành thật trên bản đồ, gần tông môn bạn nhất
+@ Tự mở khi bạn vào trong thành, sau 2.1
+^ Sương trắng nuốt một góc phố
+~ Phố xá đông vui, trẻ con chạy đuổi nhau qua quảng trường. Hương vừa cháy được một nửa thì gió ngừng thổi.
+~ Rồi sương trắng tràn tới từ rìa thành. Nước trong chum nứt ra. Mấy đệ tử đứng gần đó còn chưa kịp quay đầu đã hóa thành tượng băng.
+GIA: Nó lại tới rồi! Chuyện năm xưa lại tới rồi!
+~ Ai cũng chạy ra. Bạn chạy vào. Phía đó là chỗ Tuyết Dao đứng.
+? (Đi vào trong sương) | Chỉ có một nút
+~ Cô nằm ngay giữa tâm băng, mắt nhắm nghiền. Trên cổ tay cô, những vân băng trắng lan theo mạch máu.
+~ Bạn cõng cô lên. Lạnh tới buốt xương. Đây là lần đầu tiên giữa hai người không còn khoảng cách nào.
+! Chỉ mình bạn biết cô đã nằm ở đâu.
+## 2.3 Người giữa trời băng | Khung tranh, rồi đối thoại
+@ [Tên thành]
+@ Nối ngay sau 2.2
+^ Bóng một nữ tử đứng giữa trời băng
+~ Có người bước ngược vào trong sương. Bà giơ tay lên, hàn khí cả con phố chảy ngược về phía bà. Hơn mười người bị đóng băng ho lên, thở lại được.
+~ Sương tan. Mọi người chỉ thấy một nữ tử áo trắng viền vàng đứng giữa trời băng, hàn khí quấn quanh người.
+GIA: Là bà ta! Cơ Khuynh Thành của [tên tông bên]! Hàn khí là từ người bà ta!
+~ Bà định đi. Rồi bà dừng lại, như vừa nhận ra điều gì trong luồng gió lạnh còn sót lại.
+KT: …Hóa ra ngươi còn sống.
+~ Không ai biết bà nói với ai. Bà quay sang nhìn bạn, và người bạn đang cõng trên lưng.
+? Đa tạ tiền bối đã cứu người. | KT1 đổi lời
+KT: Cả thành này, chỉ có ngươi nói câu ấy.
+~ Bà nhìn bạn thêm một lần nữa.
+? (Im lặng cúi đầu) | KT1 đổi lời
+KT: Lạnh thì đi nhanh lên. Cô bé kia không chờ được đâu.
+! Bản nhắc việc ghi: Hãy về tông môn. Khuynh Thành theo về, ở tạm trong tông môn của bạn.
+# Chương 3. Kẻ trộm xử người bị trộm
+## 3.1 Buổi xét hỏi | Đối thoại
+@ Tông môn của bạn (lời kể: điện chính)
+@ Tự mở lần tới vào tông môn, sau 2.3
+~ Điện chính chật kín người. Mộ trưởng lão ngồi ghế trên. Khuynh Thành đứng giữa điện, ung dung như đi dạo.
+KT: Nếu ta muốn đi, ở đây không ai cản được. Vậy nên các vị cứ yên tâm mà hỏi.
+MO: Hàn khí hôm đó có phải của đại trưởng lão không?
+KT: Ta nói không phải thì các vị có tin không?
+~ Trong điện không ai đáp. Bà cười.
+KT: Hơn mười đệ tử kia, hàn khí còn trong người. Bốn mươi chín ngày không hút ra hết thì không cứu được nữa. Việc đó chỉ ta làm được. Ta ở lại. Hỏi tội thì để sau.
+~ Bạn nhìn lên ghế trên. Bàn tay Mộ trưởng lão đang nắm chặt tay vịn.
+? Lúc đó ta cõng đại sư tỷ ra từ…
+MO: Ngươi vừa từ chỗ lạnh ra, đầu óc còn chưa tỉnh. Lui xuống.
+~ Ông ngắt lời rất nhanh. Khuynh Thành khẽ nghiêng đầu, nhìn bạn.
+? (Không nói gì)
+~ Ánh mắt Mộ trưởng lão dừng trên người bạn một lúc, rồi rời đi.
+MO: Đại trưởng lão ở biệt viện phía tây. Dao nhi cần tĩnh dưỡng, từ nay không ai được tới gần.
+## 3.2 Việc mang trà | Đối thoại
+@ Tông môn của bạn
+@ Nối ngay sau 3.1
+~ Không ai muốn tới biệt viện phía tây. Quản sự nhìn quanh một vòng, rồi dừng lại ở bạn.
+QS: Ngươi tu vi thấp, bà ta không để vào mắt đâu. Từ mai ngươi mang trà.
+~ Qua cánh cổng biệt viện, bạn thấy bà đã thay áo trắng viền lam, đang tự tay quét tuyết trên bậc cửa. Trời chưa vào đông. Chỗ khác không có tuyết.
+? Vâng. | Chỉ có một nút
+! Từ đây Trò chuyện với Khuynh Thành ngay trong tông môn được. Tuyết Dao hôn mê, chỗ cô chỉ còn đoạn TD5.
+## KT1 Chén trà đầu tiên | Đối thoại
+@ Tông môn của bạn, chỗ Khuynh Thành (lời kể: biệt viện phía tây)
+@ Trò chuyện với bà, sau 3.2
+~ Nếu ở 2.3 bạn đã cảm ơn bà:
+KT: Là người biết nói cảm ơn hôm trước. Vào đi.
+~ Nếu ở 2.3 bạn im lặng:
+KT: Là người không biết nói cảm ơn hôm trước. Thôi, vào đi.
+~ Bà nhấp một ngụm, nhíu mày.
+KT: Nguội. Mà thôi, trà nào tới tay ta cũng vậy.
+KT: Ở đây buồn quá, chơi một trò đi. Mỗi lần mang trà tới, mỗi người được hỏi một câu. Phải trả lời thật.
+KT: Ta trước. Trong lòng ngươi có ai chưa?
+? …Có rồi. | +1 thân
+KT: Đỏ mặt rồi. Vậy là có từ lâu, hay là vừa mới có?
+ME: Đó là câu thứ hai.
+~ Bà ngẩn ra, rồi bật cười thành tiếng.
+KT: Học nhanh đấy. Mai lại tới.
+? Chưa có ai. | +1 thân
+KT: Thật không? Tiếc cho mấy cô nương trong tông quá.
+~ Bà nói đùa, nhưng nhìn bạn lâu hơn một chút.
+? Đại sư tỷ dặn ta không được nói chuyện này. | Nói dối: bật Đã lừa Khuynh Thành
+KT: Sư tỷ ngươi đang hôn mê, dặn lúc nào thế?
+~ Bà vẫn cười, nhưng đặt chén trà xuống.
+KT: Ta ghét nhất là bị lừa. Lần sau thà ngươi đừng nói.
+## TD5 Bên giường bệnh | Đối thoại, chỉ có lời của bạn
+@ Tông môn của bạn (lời kể: ngoài cửa sổ phòng Tuyết Dao, ban đêm)
+@ Bấm vào Tuyết Dao trong tông môn, sau 3.2 và trước 5.2
+~ Cửa bị khóa. Bạn đứng ngoài cửa sổ, đêm nào cũng kể cho cô nghe chuyện trong ngày.
+ME: Hôm nay nhà ăn nấu canh gừng. Không ai chừa phần cho tỷ, nên ta chừa.
+ME: Ta tự tập thế kiếm rồi. Khuỷu tay vẫn cao. Không có ai lấy vỏ kiếm gõ.
+~ Đêm thứ chín. Trong phòng vẫn im lặng.
+? Ta nhớ tỷ. | +1 thân
+~ Gió lùa qua khe cửa. Bạn không thấy đầu ngón tay cô vừa khẽ động.
+? (Giữ câu ấy trong lòng)
+~ Bạn đứng thêm một lúc, rồi về.
+# Chương 4. Lò than
+## 4.1 Đêm phát bệnh | Khung tranh, rồi đối thoại
+@ Tông môn của bạn, chỗ Khuynh Thành (lời kể: biệt viện, ban đêm)
+@ Trò chuyện với bà, sau KT1
+^ Lò than đỏ trong căn phòng phủ sương
+~ Người hầu chạy ngược ra cổng, va cả vào bạn. Trong phòng, sương đã phủ trắng cột nhà. Bà ngồi dựa vào tường, môi không còn màu máu.
+KT: Ra ngoài. Ai cũng chạy rồi, ngươi còn đứng đó làm gì?
+? (Kéo lò than tới, nhóm lửa, ngồi xuống) | Mở đoạn KT2
+KT: Lửa ấy không ấm được ta đâu.
+ME: Vậy thì ấm ta. Ta ngồi đây.
+~ Bà không đuổi nữa. Than cháy hết ba lần, bạn thêm ba lần. Trời sáng lúc nào không hay.
+? (Chạy đi gọi người) | KT2 không mở
+~ Không ai chịu tới. Khi bạn quay lại, bà đã tự qua cơn, đang ngồi vuốt lại tóc.
+KT: Quay lại à? Ta tưởng ngươi cũng chạy rồi.
+## 4.2 Vân băng | Đối thoại
+@ Tông môn của bạn, chỗ Khuynh Thành
+@ Nối ngay sau 4.1
+~ Tay áo bà trượt xuống. Trên cổ tay, vân băng trắng lan theo mạch máu, giống hệt thứ bạn đã thấy trên tay Tuyết Dao.
+KT: Sao? Ngươi nhìn đủ chưa!
+? Đây là bệnh gì?
+~ Bà im lặng một lúc, rồi kéo tay áo xuống.
+KT: Hàn thể bẩm sinh. Trong họ ta có vài người mắc, phần lớn chết yểu.
+KT: Trước kia ta có một thứ trấn được nó. Hai mươi năm trước bị người ta trộm mất.
+KT: Từ đó mỗi lần phát bệnh lại nặng hơn. Ngươi biết rồi đấy. Có sợ không?
+ME: Có. Nhưng mai ta vẫn mang trà tới.
+? (Im lặng)
+KT: Ngươi nhìn thứ này không giống người mới thấy lần đầu.
+~ Bạn không đáp. Bà cũng không ép.
+KT: Thôi. Khi nào muốn nói thì nói.
+## KT2 Lò than còn đỏ | Đối thoại
+@ Tông môn, chỗ Khuynh Thành
+@ Trò chuyện với bà, sau 4.2, nếu đêm ấy bạn đã ở lại
+~ Góc phòng vẫn đặt cái lò than hôm ấy, than còn đỏ.
+ME: Sao người còn giữ nó?
+KT: Để hâm trà.
+~ Bạn nhìn quanh. Trong phòng không có ấm nào.
+? (Hôm sau mang tới một cái ấm) | +1 thân
+~ Bà nhìn cái ấm, rồi nhìn bạn.
+KT: Vạch trần người ta mà còn mang theo tang vật. Đặt đó đi.
+~ Bà quay mặt vào trong, vai khẽ rung. Hình như đang cười.
+? (Không nói gì)
+KT: Nhìn cái gì. Uống trà đi.
+## KT3 Sương trên tóc | Đối thoại
+@ Tông môn, chỗ Khuynh Thành
+@ Trò chuyện với bà, sau 4.2
+KT: Hôm nay tới muộn. Hay là giữa đường gặp cô nương nào giữ lại…
+~ Trên tóc bà đọng một lớp sương mỏng, chắc đêm qua lại lạnh.
+? (Đưa tay phủi đi) | +1 thân
+~ Câu trêu dừng lại nửa chừng. Bà ngồi yên, không chớp mắt.
+KT: …
+KT: Ta vừa nói tới đâu rồi?
+~ Đã hai mươi năm, không ai dám chạm vào bà.
+? Trên tóc người có sương.
+KT: Vậy à.
+~ Bà tự đưa tay phủi. Sương dưới tay bà lại dày thêm.
+## KT4 Chén trà rơi | Đối thoại
+@ Tông môn, chỗ Khuynh Thành
+@ Trò chuyện với bà, sau KT3
+~ Bà vừa hút hàn khí cho các đệ tử xong. Chén trà tuột khỏi tay, vỡ trên nền gạch. Bà nhìn bàn tay mình, mấy ngón tay không gập lại được.
+~ Lần này bà không đùa được câu nào.
+? (Cầm lấy tay bà, ủ trong tay mình) | +1 thân
+KT: Buông ra. Ngươi cũng bị lạnh đấy.
+ME: Ta biết.
+~ Rất lâu sau, ngón tay bà khẽ động.
+KT: Đừng kể với ai. Người ta sợ ta thì ta quen rồi. Còn như thế này… ta chưa quen.
+? (Cúi xuống nhặt mảnh chén)
+KT: Để đó. Lát nữa có người dọn.
+~ Bà giấu bàn tay vào trong tay áo.
+# Chương 5. Người xóa dấu vết
+## 5.1 Lời ghi giả | Khung tranh, rồi đối thoại
+@ Tông môn của bạn (lời kể: thư phòng, rồi bãi băng còn sót lại ở rìa thành)
+@ Tự mở khi vào tông môn, sau khi đã xem ít nhất 3 đoạn với Khuynh Thành
+^ Bóng người phá lớp băng trong đêm
+~ Bạn mang trà ngang qua thư phòng, thấy bản ghi vụ án để mở. Dòng mực còn mới: “Mộ Tuyết Dao, tìm thấy ở quảng trường, cùng những người bị nạn.”
+~ Không phải quảng trường. Chính bạn đã cõng cô ra từ tâm băng.
+~ Đêm ấy bạn xuống rìa thành xem lại. Có người tới trước, đang đập từng mảng băng ở đúng chỗ cô đã ngã.
+? (Đi theo bóng người) | Biết sớm
+~ Bóng người dừng dưới trăng, phủi vụn băng trên tay áo. Là Mộ trưởng lão.
+? (Quay về, coi như không thấy) | Tới 5.4 mới biết là ai
+~ Tiếng băng vỡ theo bạn suốt đường về.
+## KT5 Áo hồng | Đối thoại
+@ Tông môn, chỗ Khuynh Thành
+@ Trò chuyện với bà, sau 5.1
+~ Hôm nay bà mặc áo màu hồng.
+KT: Tiện tay lấy đại thôi.
+HAU: Đại trưởng lão đứng trước gương cả buổi sáng rồi ạ.
+~ Trong phòng im phăng phắc. Người hầu tự biết lỗi, lui ra ngoài. Hôm ấy bà không hỏi câu nào, chỉ ngồi chờ.
+? Đẹp lắm. Ta nhìn từ ngoài cổng đã quên mất mình tới làm gì. | +1 thân
+KT: …Dẻo miệng.
+~ Bà rót trà cho bạn. Rót tới tràn chén vẫn chưa dừng tay.
+? Sao hôm nay người mặc khác?
+KT: Áo kia đem giặt.
+~ Từ đó tới hết buổi, bà không nói thêm câu nào.
+## KT6 Ván cờ bỏ dở | Đối thoại
+@ Tông môn, chỗ Khuynh Thành
+@ Trò chuyện với bà, sau KT5
+~ Quân trắng của bà đã vây kín, chỉ còn một nước là thắng. Bà cầm quân cờ lên, rồi lại đặt vào hộp.
+KT: Muộn rồi. Hôm khác đánh tiếp.
+? Vậy mồng ba tháng sau. Ta mang trà tới. | +1 thân
+KT: Mồng ba…
+~ Bà nhắc lại, như đang tập nói một chữ lạ. Hai mươi năm nay bà không hẹn trước với ai, vì không biết mình có sống tới hôm đó không.
+KT: Được. Không được tới muộn.
+? Còn một nước nữa thôi, người đánh nốt đi.
+~ Bà nhìn bạn, rồi đặt quân cờ xuống. Bạn thua.
+KT: Ngươi đúng là không hiểu gì cả.
+## 5.2 Tuyết Dao tỉnh | Đối thoại
+@ Tông môn của bạn (lời kể: phòng Tuyết Dao)
+@ Tự mở lần tới vào tông môn, sau 5.1
+~ Cửa phòng cô mở. Cô ngồi trên giường, mặt trắng bệch, tay đang với lấy kiếm.
+TD: Người bị đóng băng là do ta. Ta phải ra nói.
+MO: Không được!
+~ Tiếng quát làm rung cả song cửa. Cô sững người. Hai mươi năm, ông chưa từng lớn tiếng với cô.
+TD: Sư phụ dạy ta kiếm trước hết phải ngay. Sao lần này người lại bảo ta im lặng?
+MO: …Con cứ nghe ta. Một lần này thôi.
+~ Ông bước nhanh ra khỏi phòng, không dám nhìn cô. Cô quay sang bạn.
+TD: Là ngươi cõng ta ra. Ngươi biết ta nằm ở đâu, đúng không?
+~ Ngoài cổng, Khuynh Thành vừa đi ngang qua. Bà nhìn vân băng trên cổ tay cô, rồi đi tiếp, không nói gì.
+? (Gật đầu) | Chỉ có một nút
+! Các đoạn với Tuyết Dao mở lại.
+## TD6 Hai bước | Đối thoại
+@ Tông môn, chỗ Tuyết Dao
+@ Trò chuyện với cô, sau 5.2
+~ Cô đứng cách bạn hai bước. Cô không nhắc gì tới việc thiếu mất một bước.
+~ Nếu ở TD5 bạn đã nói “Ta nhớ tỷ”:
+TD: Lúc hôn mê, ta nghe được hết. Canh gừng, khuỷu tay… và cả câu ngươi nói đêm thứ chín.
+TD: Nói lại đi. Lần này ta thức.
+~ Nếu ở TD5 bạn giữ trong lòng, hoặc chưa xem TD5:
+TD: Lúc hôn mê, ta biết có người đứng ngoài cửa sổ. Hình như người ấy có câu muốn nói mà không nói.
+TD: Giờ ta thức rồi. Nói đi.
+? Ta nhớ tỷ. | +1 thân
+~ Cô cúi mặt xuống. Tay trong găng nắm lại rất chặt.
+TD: …Ừm. Ta nghe rồi.
+TD: Lần sau, không cần đợi ta ngủ mới nói.
+? Chắc tỷ nghe nhầm.
+TD: Vậy à.
+~ Cô vẫn đứng cách hai bước. Nhưng cô không nhìn bạn nữa.
+## 5.3 Nhân chứng | Đối thoại
+@ Tông môn của bạn (lời kể: điện chính)
+@ Tự mở lần tới vào tông môn, sau 5.2
+~ Điện chính lại chật người. Khuynh Thành đứng chỗ cũ, áo trắng viền lam. Tuyết Dao đứng bên cạnh sư phụ, môi mím chặt.
+MO: Ngươi là người đưa đại sư tỷ ra. Nói lại lần cuối: ngươi tìm thấy nó ở đâu?
+~ Bốn phía im lặng. Khuynh Thành nhìn bạn, không thúc giục, cũng không cầu xin.
+? Ở giữa tâm băng. | Khuynh Thành được minh oan. Tuyết Dao bị cấm túc
+~ Cả điện xôn xao. Tuyết Dao nhắm mắt lại, rồi thở ra, như vừa đặt được một tảng đá xuống.
+TD: Đệ tử nhận tội.
+KT: Hàn khí là bệnh, không phải tội. Vài người trong các vị nợ ta một lời xin lỗi, ta không vội.
+? (Bước tới cạnh Tuyết Dao) Đại sư tỷ, chúng ta cùng nói. | Tuyết Dao chịu phạt nhẹ hơn. Khuynh Thành được minh oan
+TD: …Người ở giữa tâm băng là ta. Hàn khí là từ người ta.
+ME: Ta là người cõng tỷ ấy ra. Ta làm chứng.
+~ Mộ trưởng lão nửa đứng dậy, rồi lại ngồi xuống. Tuyết Dao nhìn sang bạn. Lần đầu tiên, cô quên đếm khoảng cách.
+? Ở quảng trường. | Bật Đã lừa Khuynh Thành
+~ Mộ trưởng lão thở ra rất khẽ. Tuyết Dao quay phắt sang nhìn bạn.
+KT: Ra vậy. Thế thì là ta rồi.
+~ Bà vẫn cười. Nhưng từ lúc đó tới hết buổi, bà không nhìn bạn thêm lần nào.
+! Cả ba ngả đều đi tiếp. Khuynh Thành vẫn ở lại cho hết bốn mươi chín ngày để cứu người.
+## TL1 Hai bát thuốc | Đối thoại, tu la tràng
+@ Tông môn, chỗ Tuyết Dao
+@ Mở ngay trước TD7, nếu lúc đó nhân vật của bạn đang bị thương
+~ Bạn vừa về tới phòng thì có hai người cùng tới cửa, mỗi người bưng một bát thuốc.
+TD: Thuốc của tông môn. Uống lúc nguội cũng được.
+KT: Thuốc Bắc Minh. Ta canh lửa suốt hai canh giờ đấy.
+~ Hai người nhìn nhau, rồi cùng nhìn bạn.
+? (Uống bát của Tuyết Dao)
+KT: Được thôi. Lần sau bị thương thì đừng rên trước cửa biệt viện của ta.
+? (Uống bát của Khuynh Thành)
+TD: Ừm. Lành là được.
+~ Cô đặt bát thuốc của mình xuống bàn. Mặt thuốc đã đóng băng.
+? (Uống cả hai)
+KT: Tham lam.
+TD: …Đắng thì đáng đời.
+! Lần gặp sau, người có bát thuốc bị từ chối sẽ nhắc lại một câu. Không đổi điểm thân.
+## TD7 Mùi trà | Đối thoại, có TL2 và TL3
+@ Tông môn, chỗ Tuyết Dao (lời kể: sân luyện kiếm, rồi phòng cô)
+@ Trò chuyện với cô, sau 5.3 và đã xem ít nhất 3 đoạn với Khuynh Thành
+~ TL2 Trời sáng. Cô đang luyện kiếm, mạnh tay hơn mọi ngày. Nhát nào cũng chém vào cùng một chỗ.
+TD: Sáng nay ta thấy ngươi từ biệt viện đi ra. Trời còn chưa sáng hẳn.
+~ Khuynh Thành đi ngang qua, nghe thấy, dừng lại cười.
+KT: Người trẻ thật chăm chỉ. Mang trà mà mang tới tận sáng.
+~ Bà cố ý không giải thích giúp bạn câu nào.
+~ Tối đó, Tuyết Dao tự pha một ấm. Trà đóng băng ngay trong ấm. Cô vẫn đẩy tới trước mặt bạn.
+TD: Trà của bà ấy ngon lắm sao? Của ta thì phải đợi tan. Ngươi có đợi không?
+? Ta đợi. | +1 thân
+~ Hai người ngồi nhìn ấm trà. Tới canh hai, nó mới tan. Trà nhạt, hơi đắng.
+ME: Ngon.
+TD: Nói dối.
+~ Nhưng khóe môi cô cong lên.
+? Muộn rồi, mai ta về uống.
+~ Cô cất ấm trà đi. Hôm sau không ai nhắc lại.
+~ TL3 Đang giấu ta điều gì. Lúc bạn đứng dậy, cô hỏi, mắt vẫn nhìn ấm trà.
+TD: Bà ấy đang giấu ta điều gì. Ngươi biết, đúng không?
+? Có. Nhưng ta chưa biết phải nói với tỷ thế nào.
+~ Cô im lặng rất lâu.
+TD: Được. Ta đợi. Đừng để ta phải nghe từ người khác.
+? Không có gì đâu. | Nói dối: bật Đã lừa Tuyết Dao
+TD: …Ừm.
+~ Cô lùi lại một bước. Bạn chỉ nhận ra khi đã ra tới cửa.
+## 5.4 Lời khẩn cầu | Khung tranh, rồi đối thoại
+@ Tông môn của bạn (lời kể: gian nhà nhỏ sau điện chính, ban đêm)
+@ Tự mở lần tới vào tông môn, sau 5.3
+^ Người cha trước căn phòng trống
+~ Mộ trưởng lão gọi riêng bạn tới. Trên bàn vẫn là hai bài vị.
+MO: Ngươi biết bản ghi kia là giả. Vậy mà ngươi chưa nói với ai là ai đã sửa nó.
+MO: Hai mươi năm trước, có kẻ bịt mặt trộm Noãn Nguyệt Bội của Cơ Khuynh Thành. Là ta.
+MO: Con gái ta mang hàn thể. Không có thứ đó thì nó chết. Ta trộm được. Ta mang về tới nơi. Trong phòng không có ai.
+~ Ông dừng lại rất lâu.
+MO: Miếng ngọc ấy giờ ở trên người Dao nhi. Trả lại thì Dao nhi chết. Ngươi nói xem, ta phải làm sao?
+## MO2 Câu trả lời | Đối thoại, nằm giữa 5.4
+@ Như 5.4
+@ Nối ngay trong 5.4
+MO: Nếu là ngươi, ngươi có cướp không?
+? Ta không biết. | Nhân duyên thứ hai. Game không báo gì
+~ Ông nhìn bạn, như đã chờ câu ấy từ rất lâu.
+MO: …Phải. Ta cũng từng không biết. Đứng ngoài cổng nhà người ta ba đêm liền.
+? Có. Ta cũng sẽ làm vậy.
+MO: Ngươi nói cho ta vừa lòng thôi. Ngươi chưa có con.
+? Không. Người đã hại chết cả một tòa thành.
+MO: Ngươi nói đúng.
+~ Ông không cãi lại câu nào.
+~ Rồi ông làm một việc bạn không ngờ tới. Vị đại trưởng lão quỳ xuống trước một đệ tử.
+MO: Xin ngươi giữ kín cho ta. Không phải vì ta. Dao nhi mà biết, nó sẽ tháo miếng ngọc ra.
+? Ta không hứa được. Tỷ ấy có quyền biết. | Đi tiếp chương 6
+~ Ông quỳ thêm một lúc, rồi tự đứng dậy.
+MO: …Vậy cho ta ít ngày. Ta muốn nhìn nó thêm ít ngày.
+? Ta hứa. Ta sẽ không nói với ai. | Đi thẳng tới kết Tro lạnh. Game hỏi lại một lần trước khi nhận
+~ Ông nắm lấy tay bạn, nói cảm ơn mãi không thôi. Bạn thấy lạnh.
+## KT7 Cuốn sổ tên | Đối thoại
+@ Tông môn, chỗ Khuynh Thành
+@ Trò chuyện với bà, sau KT6 hoặc sau 5.4. Bắt buộc để vào chương 6
+~ Bà lấy từ dưới gối ra một cuốn sổ đã sờn gáy, đặt trước mặt bạn.
+KT: Hôm nay không cần hỏi. Ta tự nói.
+KT: Hai mươi năm trước, ta đuổi theo một tên trộm tới [tên thành]. Ta với hắn đánh nhau tới khi không ai giữ nổi hàn khí. Sáng ra, cả thành không còn ai.
+KT: Đây là tên của họ. Mỗi năm ta hỏi thêm được vài người.
+~ Bà chờ bạn sợ mà bỏ đi.
+? (Ngồi xuống, đọc từng tên cùng bà) | +1 thân
+~ Hai người đọc tới khi đèn cạn dầu. Có nhà bảy người, có nhà chỉ một. Trang nào cũng có vết mực nhòe.
+? (Đọc lướt rồi gấp sổ lại)
+~ Bà đặt tay lên sổ, giữ lại ở trang cuối.
+= Cả hai câu trả lời đều tới đoạn này:
+~ Trang cuối có một dòng để trống: “Bé gái, chừng năm tuổi, nhà cuối phố. Không tìm thấy xác.”
+~ Bạn hiểu ra đó là ai.
+KT: Ngươi đọc hết rồi đấy. Giờ ngươi còn muốn uống trà với ta nữa không?
+ME: Trà nguội rồi. Để ta pha ấm khác.
+~ Bà cúi đầu xuống cuốn sổ, rất lâu không ngẩng lên.
+! Khi đã xong cả 5.4 và KT7, bản nhắc việc ghi: Hãy cùng hai người tới [tên thành].
+# Chương 6. Tòa thành cũ
+## 6.1 Nhà cuối phố | Đối thoại, rồi khung tranh
+@ Phần đầu ở tông môn của bạn. Phần sau ở [tên thành]
+@ Phần đầu tự mở khi vào tông môn, sau 5.4 và KT7. Phần sau tự mở khi bạn vào thành
+^ Căn nhà cũ bỏ không ở cuối phố
+~ Ở tông môn, trước lúc lên đường. Khuynh Thành muốn tới thành thắp hương lần cuối trước khi về. Tuyết Dao muốn xin lỗi những nhà bị nạn. Cô buộc lại dây găng tay, nhìn bạn.
+TD: Sao từ sáng tới giờ ngươi không nói gì?
+? Bà ấy có một cuốn sổ ghi tên người trong thành. Có một dòng để trống. Ta nghĩ đó là tỷ. | Đã nói trước
+~ Tay cô dừng lại trên dây găng.
+TD: …Cuốn sổ ấy, sao bà ấy lại có?
+ME: Câu này để bà ấy tự trả lời tỷ.
+TD: Được. Vậy ta đi hỏi.
+? Không có gì. Đi thôi. | Bật Đã lừa Tuyết Dao
+TD: Ừm.
+= Tới [tên thành]:
+~ Phố đã xây mới gần hết. Cuối phố còn một căn nhà cũ bỏ không, giữa mùa hè mà bước vào vẫn lạnh. Trước nay sư phụ luôn dặn cô đừng tới đây.
+~ Cô bước qua bậc cửa mà không cần nhìn xuống.
+TD: Bậc cửa này cao hơn nhà khác. Giếng ở sau nhà, bên trái. Sao ta lại biết?
+~ Sau nhà, bên trái, có một cái giếng.
+TD: …Đây là nhà ta.
+~ Miếng ngọc trên ngực cô khẽ sáng lên. Khuynh Thành đứng ngoài sân, nhìn nó, không bước vào được nữa.
+KT: Noãn Nguyệt Bội. Ai đưa nó cho ngươi?
+TD: Sư phụ ta.
+## 6.2 Hai luồng hàn khí | Đối thoại và khung tranh
+@ [Tên thành] (lời kể: căn nhà cuối phố)
+@ Nối ngay sau 6.1
+^ Hai mẹ con đi dạo dưới phố
+~ Khuynh Thành, hôm nay mặc áo đỏ, chậm rãi quay người lại. Ở đầu ngõ, Mộ trưởng lão đã đứng đó từ lúc nào.
+KT: Hai mươi năm, ta tìm ngươi khắp nơi. Hóa ra ngươi ngồi ghế trên xử ta.
+~ Tuyết Dao nhìn sư phụ, rồi nhìn miếng ngọc. Ông mở miệng, rồi lại thôi. Ông nhìn sang bạn.
+? (Im lặng, để ông tự nói) | Nhân duyên thứ ba
+~ Ông bước tới giữa sân, quỳ xuống, trước mặt cả hai người.
+MO: Kẻ bịt mặt là ta. Miếng ngọc này là ta trộm.
+? Kẻ bịt mặt năm đó là ông ta! | Thầy trò đoạn tuyệt
+~ Tuyết Dao quay phắt sang bạn, rồi quay sang sư phụ. Ông không chối.
+TD: Người để ta nghe chuyện này từ miệng người khác.
+= Cả hai ngả đều tới đoạn này:
+MO: Đại trưởng lão, đêm đó có hai luồng hàn khí. Một luồng là của ta. Hai mươi năm nay bà chỉ gánh một nửa.
+~ Khuynh Thành đứng lặng. Cuốn sổ trong tay bà rơi xuống đất.
+MO: Ta trộm nó để cứu con gái ta. Rồi chính tay ta giết con bé, giết cả mẹ nó. Hôm ấy hai mẹ con chỉ xuống thành đi dạo.
+MO: Con bé tên là Mộ Dao.
+~ Tuyết Dao lùi một bước. Chữ “Dao” ấy, cô đã mang hai mươi năm.
+TD: Vậy hai mươi năm nay, người thương ta… hay thương con gái người?
+~ Ông không trả lời được.
+~ Khuynh Thành có quyền đòi lại miếng ngọc. Bà nhìn cô, nhìn căn nhà không còn ai, rồi rút tay về.
+KT: Giữ lấy đi. Ta nợ nhà này.
+! Nếu để ông tự nói, sau này Tuyết Dao còn chịu gặp ông. Nếu vạch trần, cô không gọi ông là sư phụ nữa.
+## 6.3 Từ khi nào | Đối thoại
+@ [Tên thành]
+@ Nối ngay sau 6.2
+~ Mọi người đã ra khỏi sân. Cô đứng quay lưng về phía bạn.
+TD: Ngươi biết từ khi nào?
+~ Nếu bạn chưa lừa cô:
+ME: Ông ấy nói với ta mấy hôm trước. Ta không hứa giữ kín, nhưng cũng chưa kịp nói với tỷ. Ta xin lỗi.
+~ Cô im lặng rất lâu.
+TD: Ít ra ngươi không nói dối ta.
+TD: Đi về đi. Ta muốn ngồi trong nhà mình một lúc.
+~ Nếu bạn đã lừa cô:
+ME: …
+TD: Ta đã hỏi ngươi. Ngươi bảo không có gì.
+~ Cô bước ngang qua bạn. Ba bước, không hơn không kém.
+? (Đi về) | Chỉ có một nút
+! Các đoạn tiếp theo mở ở tông môn. Nếu đã lừa cô thì TD8 và TD9 không mở.
+## TD8 Gọi tên ta | Đối thoại
+@ Tông môn, chỗ Tuyết Dao
+@ Trò chuyện với cô, sau 6.3, chưa lừa cô
+TD: Ta không biết cái tên này là của ta, hay của con gái người.
+TD: Mỗi lần sư phụ gọi Dao nhi, là gọi ai?
+? Tuyết Dao. | +1 thân
+~ Cô ngẩng lên. Bạn chưa từng gọi cô như vậy.
+TD: …Gọi lại đi.
+ME: Tuyết Dao.
+TD: Lại lần nữa.
+ME: Tuyết Dao.
+~ Cô quay mặt đi, giọng hơi khàn.
+TD: Vậy thì ta giữ nó. Từ nay có người gọi cái tên này là để gọi ta.
+? Đại sư tỷ, tỷ đừng nghĩ nhiều.
+TD: Ừm. Đại sư tỷ.
+~ Ít ra danh xưng ấy chắc chắn là của cô.
+## KT8 Giấc ngủ | Đối thoại
+@ Tông môn, chỗ Khuynh Thành
+@ Trò chuyện với bà, sau 6.3
+KT: Một nửa. Hai mươi năm nay ta gánh cả một tòa thành. Giờ có người bảo ta chỉ phải gánh một nửa.
+KT: Vậy mà ta chẳng thấy nhẹ đi chút nào. Lạ thật…
+~ Giọng bà nhỏ dần. Vai bạn chợt nặng xuống. Bà đã ngủ.
+? (Ngồi yên tới sáng) | +1 thân
+~ Vai bạn tê cứng, không dám động. Trời sáng, bà mở mắt, ngơ ngác như không biết mình ở đâu.
+KT: Ta… ngủ à?
+~ Hai mươi năm, đây là đêm đầu tiên bà ngủ trọn.
+? (Đắp áo cho bà rồi về)
+~ Hôm sau, chiếc áo được gấp gọn trả lại, mùi trà còn vương trên vải.
+## CH1 Một dòng trong sổ | Đối thoại, có cả hai người
+@ Tông môn của bạn
+@ Trò chuyện với một trong hai người, sau 6.3
+~ Khuynh Thành đặt cuốn sổ xuống bàn, mở sẵn trang nhà cuối phố.
+KT: Hai cái tên trên cùng. Hàng xóm cũ của họ kể cho ta mấy năm trước.
+~ Tuyết Dao nhìn hai cái tên ấy. Cô đọc thầm, môi khẽ động, đọc đi đọc lại.
+TD: Ta chưa tha thứ cho bà.
+KT: Ta biết.
+TD: …Nhưng ta nhận cuốn sổ này.
+~ Khuynh Thành cầm bút, định viết vào dòng để trống. Tuyết Dao giữ tay bà lại.
+TD: Đừng viết. Người đó còn sống.
+? (Lặng lẽ pha trà cho cả hai) | Chỉ có một nút. Không tính điểm
+# Chương 7. Song nguyệt
+## 7.1 Ngọc bội nguội | Khung tranh, rồi đối thoại
+@ Tông môn của bạn (lời kể: biệt viện phía tây)
+@ Tự mở khi vào tông môn, sau 6.3 ít nhất 1 năm trong game
+^ Miếng ngọc bội nguội trong lòng bàn tay
+~ Đêm qua cả hai cùng phát bệnh. Tuyết Dao tỉnh lại, tháo miếng ngọc trên cổ, đặt vào tay Khuynh Thành.
+TD: Của bà. Trả lại cho bà.
+~ Khuynh Thành nắm lấy nó. Bà đợi. Rồi bà mở tay ra.
+KT: Nó nguội rồi.
+KT: Hai mươi năm giữ mạng cho một đứa bé. Nó làm xong việc của nó rồi.
+~ Hai người nhìn nhau. Không ai nói ra điều cả hai đều hiểu.
+~ Từ hôm đó bạn lục hết sách cổ trong tông. Trong một cuốn không có bìa, bạn tìm thấy một bí phương: hấp thụ dị hỏa vào thân, song tu, đưa lửa qua kinh mạch người bệnh, đốt sạch hàn khí tận gốc.
+~ Dòng cuối viết: “Không có hỏa thể mà luyện, lửa sẽ thiêu cạn thọ nguyên của chính mình.”
+? (Gấp sách lại, đi tìm dị hỏa) | Chỉ có một nút
+! Bản nhắc việc ghi: Hãy tìm một dị hỏa bất kỳ rồi mang về tông môn. Dị hỏa không bị mất khi dùng.
+## TD9 Một bước | Đối thoại
+@ Tông môn, chỗ Tuyết Dao
+@ Trò chuyện với cô, sau 7.1, chưa lừa cô
+~ Cô bước tới. Hai bước. Rồi một bước. Cô dừng lại ở đó.
+TD: Trước kia ta không sợ phát bệnh. Giờ ta sợ, vì có ngươi đứng gần.
+TD: Nếu có ngày khỏi bệnh, việc đầu tiên ta muốn làm là nắm tay ngươi.
+? Ta đợi. | +1 thân
+TD: Có thể rất lâu.
+ME: Ba bước ta còn đợi được. Một bước có là gì.
+~ Cô bật cười. Bạn chưa từng thấy cô cười như vậy.
+? (Im lặng)
+TD: Không cần trả lời. Ta chỉ muốn nói ra thôi.
+## KT9 Câu hỏi cuối cùng | Đối thoại
+@ Tông môn, chỗ Khuynh Thành
+@ Trò chuyện với bà, sau 7.1, chưa lừa bà
+~ Chén trà trên bàn còn nguyên. Hôm nay bà không trêu bạn.
+KT: Câu hỏi hôm nay. Nếu ta chỉ còn sống được vài tháng, ngươi vẫn mang trà tới chứ?
+? Ngày nào cũng mang. | +1 thân
+~ Bà nhìn bạn, mắt đỏ lên, rồi lại cười.
+KT: …Vậy thì ta lại muốn sống. Đều tại ngươi cả.
+? (Im lặng)
+KT: Câu này khó quá à? Thôi, tính cho ngươi nợ.
+## CH2 Ba người một lò than | Đối thoại, có cả hai người
+@ Tông môn của bạn (lời kể: biệt viện, ban đêm)
+@ Trò chuyện với một trong hai người, sau 7.1, khi đã thân với cả hai
+~ Trời trở lạnh. Cả ba phải ngồi chung một lò than.
+KT: Nước phải sôi già mới dậy mùi.
+TD: Sôi già thì nát lá.
+KT: Ta pha trà từ khi ngươi chưa ra đời.
+TD: Vậy mà vẫn sai.
+~ Hai chén trà cùng đẩy tới trước mặt bạn.
+? Trà của Tuyết Dao ngon hơn.
+KT: Thiên vị. Ngươi uống trà của ta bao nhiêu lâu rồi hả?
+~ Tuyết Dao cúi đầu uống trà, không giấu được nụ cười.
+? Trà của đại trưởng lão ngon hơn.
+TD: …Vậy lần sau ngươi tự đi mà pha.
+~ Khuynh Thành cười tới mức làm sánh cả chén trà.
+? (Uống cạn cả hai chén)
+KT: Khôn đấy.
+TD: Nhát gan.
+~ Lần đầu tiên hai người đồng ý với nhau.
+= Cả ba câu trả lời đều tới đoạn này:
+~ Cãi mệt, hai người ngủ quên, mỗi người tựa một bên vai bạn. Than nổ lách tách. Đó là buổi tối vui nhất của cả ba.
+! Không tính điểm.
+## 7.2 Quyết định | Khung tranh và đối thoại
+@ Tông môn của bạn (lời kể: biệt viện, ban đêm)
+@ Vào tông môn khi đã có dị hỏa trong túi, sau 7.1. Game hỏi trước: Bắt đầu, hay Để sau
+^ Dị hỏa lưu chuyển qua ba bóng người
+~ Bạn đặt dị hỏa lên bàn. Cả căn phòng ấm lên. Hai người nhìn nó, rồi nhìn cuốn sách không bìa.
+KT: Dòng cuối, ngươi đọc rồi chứ?
+ME: Đọc rồi.
+KT: Vậy thì cất đi. Ta sống đủ lâu rồi.
+~ Nếu bạn chưa lừa Tuyết Dao, cô tháo găng, bước nốt bước cuối cùng, nắm chặt tay bạn. Nếu đã xem TD9, lời kể thêm: cô từng hẹn khỏi bệnh mới làm việc này, bây giờ cô không chờ nữa.
+TD: Ta đã mất hết một lần rồi. Đừng bắt ta khỏi bệnh theo cách này.
+~ Màn hình hiện rõ một dòng. Có Liệt Dương thể: “Thân thể ngươi chịu được lửa này, nhưng cứu hai người trong một đêm vẫn là quá sức.” Không có: “Ngươi không có hỏa thể. Cứu cả hai, ngươi sẽ chết.”
+? Cứu Tuyết Dao. | Tới kết Tuyết tan
+? Cứu Khuynh Thành. | Tới kết Khuynh thành
+? Cứu cả hai. | Cần thân với cả hai. Tới Tịch dương hoặc Song nguyệt
+! Ai đã bị bạn lừa thì từ chối, lựa chọn ấy mờ đi. Lừa cả hai thì không còn lựa chọn nào, đi thẳng tới kết Cô nguyệt.
+# Sáu kết
+## KE1 Tro lạnh | Đối thoại
+@ Tông môn của bạn
+@ Nối ngay sau 5.4, nếu bạn hứa giấu giúp Mộ trưởng lão
+~ Bốn mươi chín ngày trôi qua. Các đệ tử đều được cứu. Khuynh Thành ở lại, nói là chưa muốn về.
+~ Tuyết Dao vẫn gọi ông là sư phụ. Cô phát bệnh thường hơn trước, mỗi lần ngủ lại lâu hơn. Không ai hiểu vì sao.
+TD: Dạo này ta hay mơ thấy một cái giếng. Ngươi nói xem, sao lại là giếng?
+~ Bạn biết câu trả lời.
+? Chắc tỷ mệt thôi. | Chỉ có một nút
+TD: Ừm. Chắc vậy.
+~ Trong lò, than đã tắt. Bạn bới lên, chỉ còn tro lạnh.
+! Hai người vẫn ở trong tông môn. Lời thường ngày buồn hơn.
+## KE2 Cô nguyệt | Đối thoại
+@ Tông môn của bạn
+@ Nối từ 7.2, nếu đã lừa cả hai
+KT: Bí phương này cần người bệnh tin ngươi hoàn toàn. Ta thì không.
+~ Bà khoác áo, đi ra cổng. Tới cửa bà dừng lại, như muốn nói một câu đùa, rồi thôi.
+TD: Đứng đó. Ba bước.
+~ Giọng cô giống hệt ngày đầu tiên. Chỉ khác là lần này, bạn biết cô không sợ làm bạn bị lạnh nữa.
+~ Trên núi chỉ còn một vầng trăng. Dị hỏa trong túi vẫn cháy, không sưởi ấm cho ai.
+! Khuynh Thành về lại tông của bà. Tuyết Dao ở lại, chỉ gọi bạn là [sư đệ / sư muội].
+## KE3 Tuyết tan | Đối thoại
+@ Tông môn của bạn
+@ Nối từ 7.2, nếu cứu một mình Tuyết Dao
+~ Lửa đi qua kinh mạch cô suốt một đêm. Tới sáng, vân băng trên cổ tay tan hết. Bạn ho ra một ngụm máu, nhưng còn sống.
+~ Cô bưng bát canh lên. Khói vẫn bốc.
+TD: Không nguội.
+~ Cô nhìn bát canh, rồi nhìn bạn, rồi nắm lấy tay bạn, không đeo găng.
+~ Nếu đã xem TD9:
+TD: Việc đầu tiên. Ta hẹn rồi.
+~ Nếu chưa xem TD9:
+TD: Ấm thật. Hóa ra tay người là như thế này.
+~ Trên bàn biệt viện, Khuynh Thành để lại một mảnh giấy.
+KT: “Ta tới căn nhà cuối phố ở. Nơi ấy giờ đông vui lắm. Rảnh thì mang trà tới, còn kịp.”
+! Khuynh Thành dọn tới [tên thành], bạn có thể tới thăm. Tuyết Dao ở lại tông môn.
+## KE4 Khuynh thành | Đối thoại
+@ Tông môn của bạn
+@ Nối từ 7.2, nếu cứu một mình Khuynh Thành
+~ Trời sáng rõ. Bà vẫn ngủ. Đây là lần đầu tiên bà ngủ mà không có sương đọng trên tóc.
+KT: …Trưa rồi à? Sao không gọi ta dậy?
+ME: Người ngủ ngon quá.
+~ Bà cầm chén trà lên. Trà vẫn nóng. Bà ôm nó bằng cả hai tay, rất lâu không uống.
+KT: Ngày mai. Tháng sau. Năm sau nữa. Ta hẹn trước với ngươi hết đấy.
+~ Khi bạn tới tìm Tuyết Dao, phòng cô đã trống. Trên bàn chỉ còn đôi găng tay, gấp rất ngay ngắn.
+! Khuynh Thành ở lại gần bạn. Tuyết Dao rời tông môn, không nói lời từ biệt.
+## KE5 Tịch dương | Khung tranh
+@ Tông môn của bạn (lời kể: biệt viện, rồi ngôi mộ trên núi)
+@ Nối từ 7.2, nếu cứu cả hai mà thiếu Liệt Dương thể hoặc thiếu một nhân duyên
+^ Ấm trà và ván cờ trước mộ
+~ Lửa đi qua ba người suốt một đêm. Vân băng trên tay hai người tan dần, rồi mất hẳn. Tới chiều, ngọn lửa quay về, và không còn gì để đốt ngoài bạn.
+TD: Tay ta ấm rồi. Ngươi sờ thử đi. Ngươi mở mắt ra đã.
+~ Nếu đã hẹn bà ở KT6:
+KT: Mồng ba. Ngươi hẹn ta mồng ba. Ngươi chưa từng tới muộn mà…
+~ Nếu chưa hẹn:
+KT: Trà nguội rồi. Ngươi không dậy thì ai mang ấm khác cho ta…
+~ Mặt trời lặn. Bạn nghe thấy cả hai người gọi tên mình.
+~ Nhiều năm sau, tới ngày giỗ, có hai người phụ nữ cùng lên núi, cãi nhau suốt đường đi. Tới trước mộ thì cả hai đứng sát bên nhau, không còn ai phải cách ai ba bước.
+TD: Trà còn nóng. Ta pha đấy.
+KT: Tới lượt ngươi đi quân. Bọn ta chờ được.
+! Chỉ là cái chết trong truyện. Kiếp chơi của bạn vẫn tiếp tục, hai người vẫn ở tông môn.
+## KE6 Song nguyệt | Khung tranh và đối thoại
+@ Tông môn của bạn (lời kể: biệt viện)
+@ Nối từ 7.2, nếu cứu cả hai, có Liệt Dương thể và đủ ba nhân duyên
+^ Bàn tay áp ngọc bội lên ngực tới sáng
+~ Vân băng trên tay hai người mất hẳn. Bạn chỉ còn lại một hơi thở. Một hơi thở là đủ.
+~ Cửa mở. Mộ trưởng lão bước vào. Ông nhặt miếng ngọc bội đã nguội, thứ không còn ai cần tới.
+MO: Nó chỉ còn là cái vỏ. Nhưng nếu có người lấy mạng lấp vào thì vẫn giữ được một người còn sống.
+TD: Sư phụ, người định làm gì…
+MO: Người này từng thắp hương cho con bé.
+~ Ông áp miếng ngọc vào ngực bạn, ngồi như thế cho tới sáng, đúng như đêm ông đã ngồi với con gái mình. Lần này, lồng ngực dưới tay ông ấm trở lại.
+MO: Ấm rồi… Dao nhi, con xem, lần này ấm rồi.
+~ Bạn mở mắt. Tay ông vẫn đặt trên miếng ngọc, đã lạnh. Tuyết Dao quỳ xuống bên cạnh ông.
+TD: …Cha.
+~ Về sau, trong biệt viện có một lò than, hai người pha trà theo hai kiểu, và bạn phải uống cả hai. Tuyết Dao nắm tay bạn cả ngày không buông. Ván cờ của Khuynh Thành cuối cùng cũng đánh xong.
+KT: Ván này không tính. Đánh lại.
+! Bạn không mất năm thọ nguyên nào. Mộ trưởng lão mất. Hai người ở lại tông môn, có lời riêng khi gặp cùng lúc.

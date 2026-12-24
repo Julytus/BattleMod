@@ -1,0 +1,40 @@
+// Quay demo: khung hình thật của game (CDP screencast) + mốc giờ từng câu tiếng mà mod phát.
+import fs from 'node:fs'; import path from 'node:path';
+export default async ({ chay, sleep, gui }) => {
+  const buoc = []; const DOAN = process.env.DOAN, RA = process.env.RA, dt = DOAN === 'dien_thoai' || DOAN === 'chuyen_dt' || DOAN === 't54_dt', chuyen = DOAN === 'tro_chuyen' || DOAN.startsWith('chuyen_'), W = dt ? 412 : 1280, H = dt ? 892 : 720, dsf = dt ? 2 : 1;
+  await gui('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: dsf, mobile: dt });
+  let nghi = false, dangChup = Promise.resolve();
+  const bam = async (x, y) => { await chay(() => { if (!window.__c) { window.__c = []; for (const t of ['pointerdown', 'click']) addEventListener(t, (e) => window.__c.push(t + ':' + (e.target.textContent ?? '').slice(0, 14)), true); } window.__c.length = 0; }); await chay((x, y) => window.__tro?.(x, y), x, y); await sleep(450); nghi = true; await dangChup; for (const type of ['mousePressed', 'mouseReleased']) await gui('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 }); nghi = false; await sleep(300); console.log('bấm', Math.round(x), Math.round(y), JSON.stringify(await chay(() => window.__c))); };
+  const cho = (q, chu, i = 0) => chay((q, chu, i) => { const b = [...document.querySelectorAll(q)].filter((e) => e.getClientRects().length && (!chu || e.textContent.includes(chu)))[i]; if (!b) return; b.scrollIntoView({ block: 'nearest' }); const r = b.getBoundingClientRect(); return [r.left + Math.min(r.width / 2, 120), r.top + r.height / 2]; }, q, chu, i);
+  const bamO = async (q, chu, i) => { for (let k = 0; k < 60; k++) { const p = await cho(q, chu, i); if (p) { await bam(...p); buoc.push([q + '|' + (chu ?? ''), Date.now()]); return; } await sleep(150); } throw new Error(`không thấy ${q} ${chu ?? ''}`); };
+  const doi = async (f, ms = 15000, ...a) => { for (const h = Date.now() + ms; Date.now() < h; await sleep(100)) if (await chay(f, ...a)) return; throw new Error('hết giờ ' + f); };
+  const nut = (n) => doi((n) => document.querySelectorAll('.sn-nut button').length === n, 15000, n);
+  await chay(() => { const c = document.createElement('div'); c.style.cssText = 'position:fixed;z-index:99999;width:22px;height:22px;margin:-11px;border-radius:50%;background:#c0392b66;border:2px solid #fff;box-shadow:0 0 4px #000;pointer-events:none;transition:left .35s,top .35s;left:60%;top:55%'; document.body.append(c); window.__tro = (x, y) => { c.style.left = x + 'px'; c.style.top = y + 'px'; };
+    window.__tieng = []; let a; setInterval(() => { const d = window.songNguyet.dangPhat; if (d && d !== a) { a = d; window.__tieng.push([d.tep, Date.now() - (d.ra.context.currentTime - d.luc) * 1000, d.to]); } }, 30); });
+  const nhap = () => chay(() => { const t = window.tuTien, w = t.game.env.world, s = w.slots.find((s) => !s.an && w.info(s.id).diaDanh?.loai === 'tong_mon'); t.game.act((c) => { t.src['core/progress/tong_mon'].vaoTongMon(c, s.id); c.run.viTri = c.run.oNoi = s.id; return 'khong_tick'; }); });
+  const nghe = async () => { const con = await chay(() => { const d = window.songNguyet.dangPhat; return d ? d.nguon.buffer.duration - (d.ra.context.currentTime - d.luc) : 0; }); await sleep(Math.max(900, con * 1000 + 500)); };
+  const canh = async (chon) => { await doi(() => !!document.querySelector('.sn-hop:not(.khuat)')); await nut(1).catch(() => {}); if (await chay(() => document.querySelector('.sn-nut button')?.textContent === 'Tiếp')) { await nghe(); await bamO('.sn-nut button'); } await nut(2); await nghe(); await bamO('.sn-nut button', undefined, chon); await doi(() => !!document.querySelector('.sn-hop[data-noi=ai] .sn-nut .tiep')); await nghe(); await bamO('.sn-nut .tiep'); await doi(() => !document.querySelector('.sn-hop')); };
+  const noi = async (chon) => { await doi(() => !!document.querySelector('.sn-hop:not(.khuat)')); await nut(2); await nghe(); await bamO('.sn-nut button', undefined, chon); await doi(() => !!document.querySelector('.sn-hop[data-noi=ai] .sn-nut .tiep')); await nghe(); await bamO('.sn-nut .tiep'); await doi(() => !document.querySelector('.sn-hop')); };
+  await bamO('button', 'Tắt gợi ý').catch(() => {}); await sleep(500);
+  if (chuyen) { // hai người đã gặp từ trước: bỏ qua phần chào, không quay
+    await nhap(); for (let k = 0; k < 2; k++) { await doi(() => !!document.querySelector('.sn-hop:not(.khuat)')); await sleep(400); await chay(() => document.querySelector('.sn-dong').click()); await doi(() => !document.querySelector('.sn-hop')); } await sleep(600);
+  }
+  if (process.env.GHET) await chay(() => { window.tuTien.game.act((c) => { c.run.npc[c.run.modData.song_nguyet.suong].haoCam = -20; return 'khong_tick'; }); });
+  // mở sẵn kho hình động để lúc quay không phải chờ
+  await chay(async () => { await window.hinhTron?.sanSang; await window.chanDung?.menu?.layKho?.(); }); await chay(() => { window.__tieng.length = 0; });
+  // khung hình qua WebSocket riêng của trang: dùng chụp liên tục
+  const KH = path.join(RA, DOAN); fs.rmSync(KH, { recursive: true, force: true }); fs.mkdirSync(KH, { recursive: true }); const moc = []; let quay = true;
+  const vong = (async () => { while (quay) { if (nghi) { await sleep(5); continue; } const t = Date.now(), d = (await (dangChup = gui('Page.captureScreenshot', { format: 'jpeg', quality: 88, optimizeForSpeed: true }))).data; const n = `${String(moc.length).padStart(5, '0')}.jpg`; fs.writeFileSync(path.join(KH, n), Buffer.from(d, 'base64')); moc.push([n, (t + Date.now()) / 2]); await sleep(Math.max(0, 50 - (Date.now() - t))); } })();
+  try {
+    await sleep(900);
+    if (DOAN.startsWith('t54')) { await nhap(); await doi(() => !!document.querySelector('.sn-hop:not(.khuat)')); for (let k = 0; k < 20; k++) { await doi(() => !!document.querySelector('.sn-nut button,.sn-tranh:not(.khuat) button') || !document.querySelector('.sn-hop')); if (await chay(() => !!document.querySelector('.sn-tranh:not(.khuat)'))) { await sleep(2600); await bamO('.sn-tranh button'); await doi(() => !document.querySelector('.sn-tranh')); continue; } const n = await chay(() => document.querySelectorAll('.sn-nut button').length); if (!n) break; const ke = await chay(() => document.querySelector('.sn-hop').dataset.noi === 'ke'); if (ke) await sleep(1100); else await nghe(); await bamO('.sn-nut button', undefined, n > 1 ? (dt ? 0 : 2) : 0); await sleep(150); } }
+    else if (chuyen) {
+      const thay = (chu) => chay((chu) => [...document.querySelectorAll('button')].some((b) => b.getClientRects().length && b.textContent.includes(chu)), chu); if (!(await thay('Hàn Nguyệt Sương'))) { await bamO('button', (await thay('Người ở đây')) ? 'Người ở đây' : ' người'); await sleep(900); } await bamO('button', 'Hàn Nguyệt Sương'); await sleep(1500);
+      await bamO('.ppl-card button', 'Trò chuyện'); await noi(0); if (process.env.GHET) { await sleep(700); await bamO('.ppl-card button', 'Trò chuyện'); await nut(2); await nghe(); await bamO('.sn-nut button', undefined, 1); await doi(() => !document.querySelector('.sn-hop')); throw new Error('DU'); } await sleep(700); await bamO('.ppl-card button', 'Trò chuyện'); await noi(0); await sleep(500);
+      await bamO('.ppl-card-pop button', 'Đóng'); await sleep(500); if (!dt) await gui('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 }); await sleep(700);
+      await chay(() => { const t = window.tuTien; t.game.act((c) => { t.src['core/progress/tong_mon'].thangCap(c); return 'khong_tick'; }); }); await noi(1);
+    } else { await nhap(); await canh(DOAN === 'nhap_tong' ? 1 : 0); await canh(DOAN === 'dien_thoai' ? 0 : 1); }
+    await sleep(900);
+  } catch (e) { if (e.message !== 'DU') throw e; await sleep(900); } finally { quay = false; await vong; }
+  fs.writeFileSync(path.join(KH, 'moc.json'), JSON.stringify({ buoc, moc, tieng: await chay(() => window.__tieng) })); const s = (moc.at(-1)[1] - moc[0][1]) / 1000; console.log(DOAN, moc.length, 'khung', s.toFixed(1), 'giây', (moc.length / s).toFixed(1), 'fps');
+};

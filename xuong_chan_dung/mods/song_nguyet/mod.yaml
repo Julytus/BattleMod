@@ -1,0 +1,32 @@
+id: song_nguyet
+name: Song Nguyệt Nhập Môn · Twin Moons
+version: 0.2.0
+api_version: 1
+author: Julytus
+description: |
+  Khi bạn gia nhập tông môn, hai nữ tu sẽ tìm đến: Hàn Nguyệt Sương, đại đệ tử lạnh lùng của chính tông bạn, và Thư Nguyệt Dao, đệ tử dịu dàng của một tông môn khác.
+  Hai người sống trong thế giới như mọi NPC khác. Câu nào họ nói cũng có lồng tiếng nhẹ, lời Việt viết theo nghĩa câu tiếng Trung. Muốn trò chuyện thì tới tận nơi họ ở, bấm vào họ rồi chọn Trò chuyện như với mọi người khác.
+  Chạy độc lập được. Nếu có mod Quỷ Cốc Dị Dung thì hiện thêm hình cả người, có cử động.
+  Không sửa luật, chỉ số hay cân bằng của game; câu trả lời chỉ đổi lời thoại. Bản beta. Giọng và hình là của Quỷ Cốc Bát Hoang, thuộc về nhà phát triển game đó; riêng một câu là giọng AI.
+
+  EN: When you join a sect, two women cultivators appear: your sect's cold senior disciple and a gentle disciple of another sect, each with short, soft voice lines (Chinese). Works alone; with Guigu Visuals it also shows animated full-body art. No rule changes. Beta. Voices and art belong to the developer of Tale of Immortal; one line is AI-generated.
+options:
+  - key: tieng
+    label: Lồng tiếng · Voice
+    hint: Mỗi câu của hai người đều có tiếng.
+    type: bool
+    default: true
+  - key: am_luong
+    label: Âm lượng giọng (%) · Voice volume
+    hint: Nhân với âm lượng hiệu ứng của game.
+    type: number
+    default: 45
+    min: 5
+    max: 100
+    step: 5
+  - key: ghe_tham
+    label: Lên tiếng khi bạn thăng bậc, đột phá · Comment on your progress
+    hint: Họ nói khi bạn tới chỗ họ. Tắt thì hai người chỉ hiện lúc nhập môn và khi bạn tìm họ.
+    type: bool
+    default: true
+script: main.js

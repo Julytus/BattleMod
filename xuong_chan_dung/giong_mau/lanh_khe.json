@@ -1,0 +1,6 @@
+{
+ "ghi_chu": "Giọng AI người dùng chọn ngày 24/12/2026 cho kiểu Hàn Nguyệt Sương. Tạo từ mô tả bằng chữ, không dùng mẫu giọng của ai.",
+ "mo_hinh": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign (Apache-2.0), gói qwen-tts 0.1.1, CPU float32",
+ "cau": "你给我滚。", "nghia": "Ngươi cút đi.", "seed": 7,
+ "mo_ta": "年轻女性，声音清冷、干净，音色偏低，古风仙侠大师姐，语速缓慢，气息轻，冷漠疏离，压低声音轻轻说出，不喊叫，语气冰冷决绝。"
+}
