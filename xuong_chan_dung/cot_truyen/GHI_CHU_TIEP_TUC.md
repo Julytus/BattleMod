@@ -57,7 +57,7 @@ AVOID: hatching, stitches, scars, many folds, rubber gloves, extra fingers, extr
 ## Dựng lại chỗ làm việc
 Nhánh này chỉ có phần Song Nguyệt. Cần thêm: bản cài game, Node, Python (venv có Pillow), và cả thư mục `xuong_chan_dung/` của máy cũ nếu muốn làm Quỷ Cốc Dị Dung.
 1. Chép `xuong_chan_dung/` của nhánh này đè vào chỗ cũ.
-2. Bản game để thử: chạy `cap_nhat_game.py` (có trong `xuong_chan_dung/` đầy đủ), ra `moc_game/ban_game/`.
+2. Bản game để thử: đặt thư mục này trong thư mục cài game (cần `../resources/app.asar`), chạy `python cap_nhat_game.py --chi-tai`, ra `moc_game/ban_game/`. Không có cờ đó thì nó kiểm cả Quỷ Cốc Dị Dung, mà mã phần ấy không có trên nhánh này.
 3. Thư mục tạm (đặt biến `SN_TAM`, mặc định `moc_game/sn_tam`): giải nén `chan_dung.zip` của nhánh `chan-dung-tao-hinh` vào `gop/mods/chan_dung/`, chép `du_lieu/` của nhánh ấy vào `gop/du_lieu/`.
 4. Thử: `CU=1 bash cong_cu_song_nguyet/thu54.sh 1`. Quay video: `quay54.sh`, cần `imageio-ffmpeg` cài vào `$SN_TAM/ff`.
 5. Giọng: `giong_mau/nhan_giong.py` nhân giọng từ `tuyet_dao_goc.wav`; mô hình Qwen3-TTS-12Hz-1.7B-Base phải tải lại.
