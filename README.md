@@ -187,7 +187,7 @@ Cài bằng tệp thì lần đầu vẫn cần mạng để tải hình.
 2. Gỡ ba mod lẻ Tạo hình, Hình trọn và Địa điểm, vì mod này đã có đủ. Còn quên mod nào thì game sẽ nhắc.
 3. Trên máy tính, nếu trong thư mục `mods` của game còn `chan_dung`, `tao_hinh`, `hinh_tron` hoặc `dia_diem` bản cũ thì xóa đi, không thì game dùng bản trong thư mục.
 
-Các tệp lẻ vẫn còn trên kho cho ai chỉ muốn dùng riêng Địa điểm: [`dia_diem.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/dia_diem.zip) (0.3.2, máy tính và điện thoại). [`tao_hinh.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh.zip) và [`hinh_tron.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron.zip) giữ lại cho người đang dùng, không cần cài mới.
+Bốn mod lẻ không còn phát hành riêng, "Kiểm bản mới" của ba mod Tạo hình, Hình trọn và Địa điểm cũ sẽ báo lỗi. Chỉ muốn dùng một phần thì cài mod này rồi tắt Hình trọn hoặc Địa điểm trong tùy chọn.
 
 ### Lưu ý
 

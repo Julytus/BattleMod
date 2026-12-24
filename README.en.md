@@ -189,7 +189,7 @@ You still need to be online the first time so the art can download.
 2. Remove the separate Character Appearance, Full Art and Places mods, since this one includes them. The game reminds you if you miss one.
 3. On desktop, if the game's `mods` folder still has older copies of `chan_dung`, `tao_hinh`, `hinh_tron` or `dia_diem`, delete them, or the game will use those instead.
 
-The separate files stay here for anyone who only wants Places: [`dia_diem.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/dia_diem.zip) (0.3.2, desktop and phone). [`tao_hinh.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/tao_hinh.zip) and [`hinh_tron.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/hinh_tron.zip) are kept for people already using them; there is no need to install them now.
+The four separate mods are no longer published, so "Check for update" on the old Character Appearance, Full Art and Places mods will fail. If you only want some of the parts, install this mod and turn off Full Art or Places in its options.
 
 ### Notes
 
