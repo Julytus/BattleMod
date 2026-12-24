@@ -9,7 +9,7 @@
 - Lời kể 1–2 câu chỉ nằm trong thẻ tranh; khung đối thoại chỉ có lời nói. Hai nhân vật đứng yên. Không có vòng trang trí sau lưng.
 - Câu suy nghĩ: đặt trong ngoặc, chữ nghiêng (`tham: 1`), **không có giọng**.
 - Không đổi luật, không khóa Tỉ thí, không gắn cờ vào kiếp. Giọng tiếng Trung.
-- Khoảng nghỉ (`nghi`): 3 tháng trong game giữa hai cảnh, 1 năm giữa hai chương, cảnh nối ngay thì không nghỉ. Cửa sổ `choi_thu_moi.bat` bỏ chờ; `CHO=1` thì chờ như thật.
+- Khoảng nghỉ (`nghi`): 3 tháng trong game giữa hai cảnh (riêng MO1 là 6 tháng, người dùng chốt 25/12/2026), 1 năm giữa hai chương, cảnh nối ngay thì không nghỉ. Cửa sổ `choi_thu_moi.bat` bỏ chờ; `CHO=1` thì chờ như thật.
 - Chỉ nhân vật chính có giọng. Giọng cần nhấn nhá: ghi lời dặn cách đọc vào `cach` cạnh `thieu`.
 - Tranh QCBH có sẵn mà hợp thì dùng thẳng.
 - **Bỏ TD1 Vỏ kiếm.** TD5 và 5.2 còn nhắc buổi tập kiếm, phải sửa; tính lại điểm thân.
@@ -22,7 +22,7 @@
 | TD2 Bát canh | Xong, `tranh/td2.png` (tranh cũ: `td2_cu.png`) | Đã duyệt, đã nối vào `truyen.js`, mở bằng dòng "có chuyện" ở cột Trước mắt hoặc Trò chuyện, sau LL2. Giọng: đã có 2 câu, câu vị gừng là suy nghĩ nên không cần, `td_2b` tạo bằng trang VoxCPM. Chơi thử: `choi_thu_moi.bat`. Thử: `KB=td2 bash cong_cu_song_nguyet/thu54.sh td2` |
 | TD3 Găng tay | Bỏ | **Bỏ hẳn** (Julytus chốt 25/12/2026). Các cảnh sau còn nhắc đôi găng (TD5, TD6, kết) phải sửa khi viết tới |
 | TD4 Trước ngày giỗ | Dùng thẳng `shuangshengbingdi13` của QCBH, `tranh/td4.png` | Đã duyệt, đã nối vào `truyen.js`, sau MO1 ba tháng. Thử: `KB=td4 bash cong_cu_song_nguyet/thu54.sh td4` |
-| MO1 Hai bài vị | Tranh `jianzhiqian` của QCBH, thay chồng sách bằng hai bài vị (`tranh/ve_mo1.py`), `tranh/mo1.png` | Đã nối vào `truyen.js`, sau TD2 và **trước TD4** (TD4 kết bằng "Ngày mai là giỗ" nên phải là cảnh cuối chương 1). Chờ người dùng chơi thử. Chơi thử thẳng cảnh này: `choi_thu_mo1.bat`. Thử: `KB=mo1 bash cong_cu_song_nguyet/thu54.sh mo1`. Mộ trưởng lão là NPC thật bậc trưởng lão, hình `npc/6110`; giọng nhân từ `giong_mau/mo_goc.wav`, tạo từ lời mô tả bằng `tao_goc.py` |
+| MO1 Hai bài vị | Người dùng làm bằng Gemini từ tranh `jianzhiqian` của QCBH (bản đầu trông giống con gái), đã xóa logo, `tranh/mo1.png` | Đã nối vào `truyen.js`, sau TD2 và **trước TD4** (TD4 kết bằng "Ngày mai là giỗ" nên phải là cảnh cuối chương 1). Chờ người dùng chơi thử. Chơi thử thẳng cảnh này: `choi_thu_mo1.bat`. Thử: `KB=mo1 bash cong_cu_song_nguyet/thu54.sh mo1`. Mộ trưởng lão là NPC thật bậc trưởng lão, hình `npc/6110`; giọng nhân từ `giong_mau/mo_goc.wav`, tạo từ lời mô tả bằng `tao_goc.py` |
 
 ### TD2
 Thẻ tranh: "Bữa cơm đã tan từ lâu. Bát canh bên cạnh cô đã đóng băng." [Lại gần]

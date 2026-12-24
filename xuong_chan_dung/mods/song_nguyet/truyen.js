@@ -75,7 +75,7 @@ export const TRUYEN = {
     ],
   },
   MO1: {
-    ten: 'Hai bài vị', ai: 'mo', sau: 'TD2', nghi: 0.25,
+    ten: 'Hai bài vị', ai: 'mo', sau: 'TD2', nghi: 0.5,
     buoc: [
       { tranh: 'mo1', ke: 'Gian nhà nhỏ sau điện, cửa khép hờ. Mộ trưởng lão ngồi quay lưng ra ngoài, trước mặt là hai bài vị.', nut: 'Dừng lại bên cửa' },
       { noi: ['mo', 'Vợ ta. Còn đây… là con gái ta.', 'mo_1a'], zh: '那是我妻子。这个……是我女儿。', cach: '年长男性，低沉苍老，极慢，压抑着哀伤，说到女儿时停顿，声音发涩' },
