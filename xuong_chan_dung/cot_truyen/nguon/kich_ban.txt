@@ -75,7 +75,7 @@ MO: …Đa tạ.
 MO: …Khép chặt vào. Gió lùa thì hương tắt.
 ## TD4 Trước ngày giỗ | Đối thoại
 @ Tông môn, chỗ Tuyết Dao (lời kể: sau núi)
-@ Trò chuyện với cô, ba tháng sau MO1
+@ Trò chuyện với cô, một tháng sau MO1
 ~ Sau núi, sư tỷ đứng thẫn thờ một mình, nhìn mãi về phía xa.
 ME: Sư tỷ, sao tỷ đứng đây một mình?
 TD: Hai mươi năm trước, cả một tòa thành chết trong một đêm. Chỉ mình ta còn sống.

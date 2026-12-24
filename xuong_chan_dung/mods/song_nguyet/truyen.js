@@ -2,7 +2,7 @@
 //   noi: [người, câu, tệp tiếng] · ta: câu người chơi nói
 //   tranh: thẻ tranh, tên tệp trong tranh/ (webp 1120x700) · ke: lời kể 1-2 câu ngắn · nut: chữ trên nút
 //   sau: sự kiện phải xong trước; có sau thì mở khi người chơi tới tận nơi bấm Trò chuyện, không có thì tự mở khi vào tông
-//   nghi: số năm trong game phải trôi qua kể từ khi xong sự kiện đứng trước (0.25 là ba tháng; giữa hai chương để 1); không ghi là nối ngay
+//   nghi: số năm trong game phải trôi qua kể từ khi xong sự kiện đứng trước (1 / 12 là một tháng); không ghi là nối ngay. Từ 1.1 tới TD4 cộng lại 10 tháng, chưa kể đường đi: phải dưới một năm, vì giỗ mỗi năm một lần, dài hơn thì đã có một lần giỗ trôi qua mà không ai nhắc
 //   {han} trong câu: hắn hoặc muội ấy, theo giới tính người chơi · cach: lời dặn cách đọc cho giong_web.py
 //   noi thiếu tệp tiếng: câu chưa có giọng, chỉ hiện chữ; thieu là tên tệp sẽ làm (giong_mau/giong_web.py), có tệp rồi thì chuyển tên vào noi · than: điểm thân của nút, tính lại được từ nút đã ghi trong xong
 //   tham: 1 là lời nghĩ thầm: câu đặt trong ngoặc, chữ nghiêng, KHÔNG có giọng (người dùng chốt 24/12/2026)
@@ -30,7 +30,7 @@ export const TRUYEN = {
     ],
   },
   LL1: {
-    ten: 'Hẹn lịch luyện', ai: 'td', sau: '1.1', nghi: 0.25,
+    ten: 'Hẹn lịch luyện', ai: 'td', sau: '1.1', nghi: 1 / 12,
     buoc: [
       { noi: ['td', 'Ngày mai có đội xuống núi lịch luyện, tới {noi}. Ngươi đi cùng.', 'td_ll1a'], zh: '明天有队伍下山历练，你也一起去。' },
       { noi: ['td', 'Đi sau ta. Ba bước.', 'td_ll1b'], zh: '跟在我后面。三步。' },
@@ -60,7 +60,7 @@ export const TRUYEN = {
     ],
   },
   TD2: {
-    ten: 'Bát canh', ai: 'td', sau: 'LL2', nghi: 0.25,
+    ten: 'Bát canh', ai: 'td', sau: 'LL2', nghi: 2 / 12,
     buoc: [
       { tranh: 'td2', ke: 'Bữa cơm đã tan từ lâu. Bát canh bên cạnh cô đã đóng băng.', nut: 'Lại gần' },
       { noi: ['td', 'Đồ ăn vào tay ta thì nguội. Ta quen rồi, không cần để ý.', 'td_2a'], zh: '饭菜到了我手里就会凉。我习惯了，不必在意。' },
@@ -90,7 +90,7 @@ export const TRUYEN = {
     ],
   },
   TD4: {
-    ten: 'Trước ngày giỗ', ai: 'td', sau: 'MO1', nghi: 0.25,
+    ten: 'Trước ngày giỗ', ai: 'td', sau: 'MO1', nghi: 1 / 12,
     buoc: [
       { tranh: 'td4', ke: 'Sau núi, sư tỷ đứng thẫn thờ một mình, nhìn mãi về phía xa.', nut: 'Chạy tới hỏi' },
       { ta: 'Sư tỷ, sao tỷ đứng đây một mình?' },
