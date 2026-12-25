@@ -17,8 +17,8 @@ Mod chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chiến đ�
 
 | Tệp | Dùng cho | Bản |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.1.13 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.1.13 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.1.14 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.1.14 |
 
 Link GitHub báo lỗi (HTTP 503...) thì dùng link dự phòng: [máy tính](https://julytus.github.io/Myriad-Fates-Mod/chan_dung.zip), [điện thoại](https://julytus.github.io/Myriad-Fates-Mod/chan_dung-dien_thoai.zip). Từ bản 1.1.9 mod tự chuyển sang link này khi cập nhật và khi tải hình.
 
@@ -260,6 +260,7 @@ Gỡ mod thì mọi hình trở về tranh gốc của game, save vẫn chơi đ
 
 ## Lịch sử
 
+- **Quỷ Cốc Dị Dung 1.1.14:** mục Công pháp bỏ hình nhân vật để mạch to hết chỗ và hiện trọn ở mọi cỡ màn máy tính; trang bị xem ở mục Vật phẩm; khuôn mặt ghép ở luồng nền nên mở Nhân mạch đỡ khựng. Kho hình không đổi.
 - **Quỷ Cốc Dị Dung 1.1.13:** kiểu viền áp dụng cho cả màn Mods và ruột cuộn giấy Nhân vật; sửa lỗi thẻ người bị mất viền phải. Kho hình không đổi.
 - **Quỷ Cốc Dị Dung 1.1.12:** thêm sáu kiểu viền cho bảng và nút, chọn ở mục Kiểu viền trong tùy chọn; mặc định vẫn là mực vàng. Kho hình không đổi.
 - **Quỷ Cốc Dị Dung 1.1.11:** mod tự tải và cài bản mới khi mở game, tắt được trong tùy chọn. Kho hình không đổi.

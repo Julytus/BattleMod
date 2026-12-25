@@ -17,8 +17,8 @@ The mod changes only the art and the interface. Stats, combat strength, cultivat
 
 | File | For | Version |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.1.13 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.1.13 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.1.14 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.1.14 |
 
 If the GitHub links fail (HTTP 503 and the like), use the backup links: [desktop](https://julytus.github.io/Myriad-Fates-Mod/chan_dung.zip), [phone](https://julytus.github.io/Myriad-Fates-Mod/chan_dung-dien_thoai.zip). From version 1.1.9 the mod switches to them by itself for updates and for its art files.
 
@@ -262,6 +262,7 @@ All art goes back to the game's original, and your saves still work.
 
 ## Changelog
 
+- **Guigu Visuals 1.1.14:** Techniques no longer shows the character, so the meridian grid fills the space and fits whole on every desktop screen size; equipment stays under Items; faces are composed in a background thread, so Connections opens with less stutter. Art files are unchanged.
 - **Guigu Visuals 1.1.13:** the chosen frame also covers the Mods screen and the inside of the Character scroll; fixed people cards missing their right border. Art files are unchanged.
 - **Guigu Visuals 1.1.12:** six new frames for panels and buttons, chosen under Panel and button frame in the options; ink and gold is still the default. Art files are unchanged.
 - **Guigu Visuals 1.1.11:** the mod now downloads and installs new versions by itself when the game starts; this can be turned off in the options. Art files are unchanged.
