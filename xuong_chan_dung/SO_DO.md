@@ -41,7 +41,7 @@ Các tệp chỉ được nhập một chiều: `main` → `luc_hien` → `chay_
 - **Mã nút `ma` đã phát hành thì không đổi, không dùng lại, không bỏ.** `kiem_ma.mjs` so với `kich_ban/nut_da_phat.json`. Đổi chữ, đổi thứ tự thì được.
 - Chèn cảnh vào giữa mạch: người đã qua cảnh đứng sau thì tự bỏ qua (`daQua`).
 - **Tông của truyện là `tongTruyen()`, không phải `run.flags.mon_phai`.** Người chơi rời tông, bị đuổi, sang tông khác thì truyện vẫn ở tông Tuyết Dao. Chưa qua 1.1 mà vào tông khác thì `hanhGap` dời cô và Mộ trưởng lão sang tông ấy.
-- Người của truyện mất vì tai nạn thì `hanhCuu` trả về (bí cảnh của tông giết đệ tử thật, 10% mỗi lượt); `extraLifespan` để không chết già; Khuynh Thành bị game đưa về sớm thì trả lại biệt viện. Người chơi giết (`biGiet`) hoặc tông bị diệt thì truyện dừng. Bài thử: `tong.mjs`.
+- Người của truyện mất vì tai nạn thì `hanhCuu` trả về (bí cảnh của tông giết đệ tử thật, 10% mỗi lượt); tu vi lên theo `mucTuVi` (bảng tuổi của game và tu vi người chơi); sắp cạn thọ thì `chinh` thêm vừa đủ, đừng cộng sẵn một số lớn vì thẻ người hiện ra; Khuynh Thành bị game đưa về sớm thì trả lại biệt viện. Người chơi giết (`biGiet`) hoặc tông bị diệt thì truyện dừng. Bài thử: `tong.mjs`.
 
 ## Phát hành
 

@@ -2,7 +2,7 @@
 
 **Tiếng Việt** | [English](README.en.md)
 
-Mod cốt truyện có lồng tiếng cho *Vạn Kiếp Tu Tiên* (Myriad Fates). Tác giả: **Julytus**. Bản **0.3.1**: 23 sự kiện, mạch truyện sẽ còn viết tiếp.
+Mod cốt truyện có lồng tiếng cho *Vạn Kiếp Tu Tiên* (Myriad Fates). Tác giả: **Julytus**. Bản **0.3.2**: 23 sự kiện, mạch truyện sẽ còn viết tiếp.
 
 Hai người phụ nữ cùng mang hàn thể. Hai mươi năm trước, cả một tòa thành chết trong một đêm, và chuyện ấy dính tới cả hai.
 
@@ -57,6 +57,7 @@ Lồng tiếng, âm lượng giọng (mặc định 45%, nhân với âm lượn
 ## Mod tác động gì lên game
 
 - Thêm ba NPC thật vào kiếp: Mộ Tuyết Dao, Cơ Khuynh Thành và Mộ trưởng lão. Gỡ mod thì họ vẫn còn trong kiếp đó.
+- Ba người này tự lên cảnh giới theo năm tháng, và luôn cao hơn bạn cho tới khi chạm mức cao nhất của game.
 - Phần thưởng duy nhất là công pháp kể trên, mỗi kiếp một lần. Không đổi chỉ số, tỉ lệ hay cân bằng.
 - **Không khóa Tỉ thí.** Đã thử mở phòng Tỉ thí sau khi nhận công pháp.
 - Khi mở game, mod đọc số bản mới từ GitHub, không được thì từ jsDelivr. Mod không gửi dữ liệu nào của bạn.
@@ -71,6 +72,7 @@ Hình nhân vật và phần lớn tranh là của game *Quỷ Cốc Bát Hoang*
 
 ## Lịch sử
 
+- **0.3.2:** Mộ Tuyết Dao xuất hiện ở Trúc Cơ Hậu kỳ; ba nhân vật tự lên cảnh giới theo năm tháng và theo bạn; tuổi thọ của họ hiện đúng như người cùng cảnh giới.
 - **0.3.1:** hộp thoại, thẻ tranh và nút theo Kiểu viền bạn chọn trong Quỷ Cốc Dị Dung; tên mod trong game là Song Nguyệt.
 - **0.3.0:** cốt truyện mới với Mộ Tuyết Dao, Cơ Khuynh Thành và Mộ trưởng lão, 23 sự kiện; thẻ tranh; dấu "!" chỉ đường; Khuynh Thành tặng công pháp; lưu mọi lựa chọn trong kiếp; tự cập nhật.
 - **0.2.0 beta:** khung đối thoại mới có cả nhân vật của bạn; bố cục riêng cho điện thoại; phải tới tận nơi mới trò chuyện được.

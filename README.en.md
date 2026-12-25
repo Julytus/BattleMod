@@ -2,7 +2,7 @@
 
 [Tiếng Việt](README.md) | **English**
 
-A voiced story mod for *Myriad Fates* (Vạn Kiếp Tu Tiên) by **Julytus**. Version **0.3.1**: 23 scenes, with more to come. The dialogue is in Vietnamese and the voices are in Chinese.
+A voiced story mod for *Myriad Fates* (Vạn Kiếp Tu Tiên) by **Julytus**. Version **0.3.2**: 23 scenes, with more to come. The dialogue is in Vietnamese and the voices are in Chinese.
 
 Two women were born with a freezing body. Twenty years ago a whole city died in one night, and both of them are tied to it.
 
@@ -57,6 +57,7 @@ Voice, voice volume (45% by default, multiplied by the game's effects volume), a
 ## Effect on the game
 
 - It adds three real NPCs to the life: Mộ Tuyết Dao, Cơ Khuynh Thành and Elder Mộ. They stay there if you remove the mod.
+- These three advance in realm as the years pass, and stay ahead of you until the highest realm in the game.
 - The only reward is the manual above, once per life. It changes no stats, odds or balance.
 - **Sparring stays open.** A Sparring room was opened after receiving the manual.
 - When the game opens, the mod reads the latest version number from GitHub, or from jsDelivr if that fails. It sends none of your data.
@@ -71,6 +72,7 @@ Character art and most pictures come from *Tale of Immortal* (鬼谷八荒) and 
 
 ## History
 
+- **0.3.2:** Mộ Tuyết Dao now starts at late Foundation Establishment; the three characters advance with time and with you; their lifespans now match others of the same realm.
 - **0.3.1:** the dialogue box, picture cards and buttons follow the panel frame you chose in Guigu Visuals; the mod is now called Song Nguyệt in the game.
 - **0.3.0:** a new story with Mộ Tuyết Dao, Cơ Khuynh Thành and Elder Mộ, 23 scenes; picture cards; "!" markers; a manual from Khuynh Thành; every choice saved in your life; automatic updates.
 - **0.2.0 beta:** new dialogue with your own character; phone layout; you must visit in person to talk.

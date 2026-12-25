@@ -1,11 +1,11 @@
 {
- "ban": "0.3.1",
- "vi": "Hộp thoại, thẻ tranh và nút theo Kiểu viền bạn chọn trong Quỷ Cốc Dị Dung. Tên mod gọn lại thành Song Nguyệt.",
- "en": "The dialogue box, picture cards and buttons follow the panel frame you chose in Guigu Visuals. The mod is now called Song Nguyệt.",
+ "ban": "0.3.2",
+ "vi": "Mộ Tuyết Dao ở Trúc Cơ Hậu kỳ; ba nhân vật tự lên cảnh giới theo năm tháng và theo bạn; sửa lỗi hiện tuổi thọ quá cao.",
+ "en": "Mộ Tuyết Dao is now at late Foundation Establishment. The three characters advance with time and with you. Fixed their inflated lifespans.",
  "goi": {
   "song_nguyet.zip": [
-   5152084,
-   "5e8c997c9c62c9043a7cf56d9b39e27a09d282d73bd8d6f708a5009494041ae7"
+   5153122,
+   "eb6fd9730cdbafa400fd160718f9dafc339514db2379453347bd0713931f0ed7"
   ]
  }
 }
