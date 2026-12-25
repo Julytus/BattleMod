@@ -19,8 +19,15 @@ export default {
   '2.2': { // gồm cả 2.3 của kịch bản, vì hai cảnh nối liền. Nút đã chọn (cảm ơn hay im lặng) quyết định câu mở đầu của KT1
     ten: 'Sương trắng', ai: 'td', sau: '2.1', noi_o: 'thanh',
     buoc: [
-      { tranh: '2_2a', ke: 'Quảng trường {thanh}. Hương mới cháy được một nửa thì gió ngừng thổi.', nut: 'Ngoảnh lại' },
-      { tranh: '2_2b', ke: 'Sương trắng tràn tới, ai cũng bỏ chạy. Chỗ sư tỷ đứng ở ngay phía trong.', nut: 'Chạy vào trong sương' },
+      // đi cùng cô (2.1 nút 0): cô nhờ vào quảng trường thắp hương, nên lúc cô phát bệnh bạn không ở bên (Julytus chốt 25/12/2026)
+      { neu: ['2.1', 0], noi: ['td', 'Sư phụ không cho ta vào trong. Ngươi thắp giùm ta một nén.', 'td_22a'], zh: '师父不让我进去。你替我，点一炷香吧。' },
+      { neu: ['2.1', 0], ta: 'Thắp cho ai?' },
+      { neu: ['2.1', 0], noi: ['td', '…Cho cả thành.', 'td_22b'], zh: '……给整座城的人。' },
+      { neu: ['2.1', 0], ta: 'Tỷ đứng đây đợi, ta quay lại ngay.' },
+      { neu: ['2.1', 0], tranh: '2_2a', ke: 'Quảng trường {thanh}. Nén hương của cô mới cháy được một nửa thì gió ngừng thổi.', nut: 'Ngoảnh lại' },
+      { neu: ['2.1', 0], tranh: '2_2b', ke: 'Sương trắng tràn tới từ rìa thành, đúng chỗ cô đang đợi bạn. Ai cũng bỏ chạy.', nut: 'Chạy vào trong sương' },
+      { neu: ['2.1', 1], tranh: '2_2a', ke: 'Quảng trường {thanh}. Hương mới cháy được một nửa thì gió ngừng thổi.', nut: 'Ngoảnh lại' },
+      { neu: ['2.1', 1], tranh: '2_2b', ke: 'Bạn còn chưa kịp sang tìm cô. Sương trắng tràn tới từ rìa thành, ai cũng bỏ chạy.', nut: 'Chạy vào trong sương' },
       { tranh: '2_2c', ke: 'Cô nằm giữa tâm băng, mắt nhắm nghiền. Trên cổ tay, vân băng trắng lan theo mạch máu.', nut: 'Cõng cô lên' },
       { tranh: '2_3', ke: 'Có người bước ngược vào trong sương. Bà giơ tay, hàn khí cả con phố chảy về phía bà.', nut: 'Dừng lại' },
       { noi: ['kt', '…Hóa ra ngươi còn sống.', 'kt_22a'], zh: '……原来，你还活着。' },
