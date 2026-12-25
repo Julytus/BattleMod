@@ -26,7 +26,7 @@ export default async ({ chay, chup, sleep, gui }) => {
   await the(); const a = await di(0, 'mot');
   const gon = (r) => r.every((x) => x.gon) && new Set(r.map((x) => x.cao)).size === 1;
   kiem('ngả 1: đủ lời, bạn nói rồi cô đáp', a.map((x) => x.noi + ':' + x.chu).join('|') === 'ai:Đồ ăn vào tay ta thì nguội. Ta quen rồi, không cần để ý.|ta:Tỷ đừng cầm. Há miệng ra.|ai:Ngươi… còn ra thể thống gì nữa.|ai:(…Hóa ra canh này có vị gừng.)', a);
-  kiem('chỉ câu vị gừng là nghĩ thầm: chữ nghiêng, không khai giọng', a.map((x) => +x.tham).join('') === '0001' && await chay(() => { const gom = (ds) => ds.flatMap((b) => [b, ...(b.hoi ?? []).flatMap((n) => gom(n.roi))]); return Object.values(window.songNguyet.truyen).flatMap((T) => gom(T.buoc)).every((b) => !b.tham || !b.noi[2]); }), a.map((x) => x.tham));
+  kiem('chỉ câu vị gừng là nghĩ thầm: chữ nghiêng, không khai giọng', a.map((x) => +x.tham).join('') === '0001' && await chay(() => { const gom = (ds) => ds.flatMap((b) => [b, ...(b.hoi ?? []).flatMap((n) => gom(n.roi))]); return Object.values(window.songNguyet.truyen).flatMap((T) => gom(T.buoc)).every((b) => !b.tham || !b.noi?.[2]); }), a.map((x) => x.tham));
   kiem('ngả 1: hộp gọn, không đổi cỡ, ghi đúng nút', gon(a) && (await xong()).TD2 === 0, [a, await xong()]); await sleep(500);
   const nua = await troChuyen(); kiem('xong rồi: trò chuyện trả về lời của game', nua && !(await canh()), [nua, await canh()]); dg = await dong(); kiem('xong rồi: dòng ấy biến mất', !dg.length, dg); await chup('sau'); await dongThe();
   await chay(() => { window.songNguyet.moTruyen('TD2'); }); await the(); const b = await di(1, 'hai');

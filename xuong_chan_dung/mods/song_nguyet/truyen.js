@@ -2,7 +2,7 @@
 //   noi: [người, câu, tệp tiếng] · ta: câu người chơi nói
 //   tranh: thẻ tranh, tên tệp trong tranh/ (webp 1120x700) · ke: lời kể 1-2 câu ngắn · nut: chữ trên nút
 //   sau: sự kiện phải xong trước; có sau thì mở khi người chơi tới tận nơi bấm Trò chuyện, không có thì tự mở khi vào tông
-//   nghi: số năm trong game phải trôi qua kể từ khi xong sự kiện đứng trước (1 / 12 là một tháng); không ghi là nối ngay. Từ 1.1 tới TD4 cộng lại 10 tháng, chưa kể đường đi: phải dưới một năm, vì giỗ mỗi năm một lần, dài hơn thì đã có một lần giỗ trôi qua mà không ai nhắc
+//   nghi: số năm trong game phải trôi qua kể từ khi xong sự kiện đứng trước (1 / 12 là một tháng); không ghi là nối ngay, chỉ dành cho cảnh mà người chơi phải tự đi tới nơi khác (LL2, 2.2): các cảnh còn lại phải có giãn cách (Julytus chốt 25/12/2026). Từ 2.2 tới KT6 khoảng bảy tháng, vẫn chưa tới ngày giỗ kế tiếp. Từ 1.1 tới TD4 cộng lại 10 tháng, chưa kể đường đi: phải dưới một năm, vì giỗ mỗi năm một lần, dài hơn thì đã có một lần giỗ trôi qua mà không ai nhắc
 //   {han} trong câu: hắn hoặc muội ấy, theo giới tính người chơi · cach: lời dặn cách đọc cho giong_web.py
 //   noi thiếu tệp tiếng: câu chưa có giọng, chỉ hiện chữ; thieu là tên tệp sẽ làm (giong_mau/giong_web.py), có tệp rồi thì chuyển tên vào noi · than: điểm thân của nút, tính lại được từ nút đã ghi trong xong
 //   tham: 1 là lời nghĩ thầm: câu đặt trong ngoặc, chữ nghiêng, KHÔNG có giọng (người dùng chốt 24/12/2026)
@@ -11,7 +11,7 @@
 //   hoi: [{ chu, roi }] nút chọn; chữ đặt trong ngoặc tròn là hành động, không phải lời nói
 //   tranh kèm hoi: thẻ có nhiều nút thay cho nut, không ghi vào xong. lai: 1 là nói xong thì về lại thẻ, nút ấy biến mất. ghi: 1 ở thẻ: đây là lượt chọn chính, có ghi vào xong
 //   người nói 'dm': đồng môn, người trẻ nhất đang ở tông của người chơi (main.js tự chọn), KHÔNG có giọng: chỉ nhân vật chính có giọng (người dùng chốt 25/12/2026)
-//   người nói 'qs': quản sự, người lớn tuổi nhất tông ngoài cốt truyện, cũng không có giọng
+//   người nói 'qs': quản sự, người lớn tuổi nhất tông ngoài cốt truyện; 'hau': người hầu, chỉ nghe tiếng, không hiện hình; cũng không có giọng
 //   phu: 1 ở bước có hoi: lượt chọn phụ, không ghi vào xong (xong chỉ giữ nút của lượt chọn chính)
 //   neu: [sự kiện, nút]: bước chỉ hiện khi ở sự kiện ấy đã chọn đúng nút đó; đặt ở cả sự kiện thì không thỏa là bỏ qua, sự kiện sau nối thẳng vào cái đứng trước nó
 //   lua: 'kt' hoặc 'td' ở nút: chọn nút này là đã lừa người ấy; các chương sau tính lại từ xong, không ghi cờ riêng
@@ -114,7 +114,7 @@ export const TRUYEN = {
     ],
   },
   '2.1': {
-    ten: 'Lên đường', ai: 'mo', sau: 'TD4',
+    ten: 'Lên đường', ai: 'mo', sau: 'TD4', nghi: 1 / 365,
     buoc: [
       { noi: ['mo', 'Hôm nay xuống {thanh} dâng hương. Xong là về.', 'mo_21a'], zh: '今天下山，去城里上香。上完香，就回来。' },
       { noi: ['mo', 'Dao nhi, con đứng ở rìa thành như mọi năm. Đừng tới cuối phố.', 'mo_21b'], zh: '瑶儿，你和往年一样，留在城边。……别去街尾。' },
@@ -143,16 +143,16 @@ export const TRUYEN = {
       ] },
     ],
   },
-  // Chương 3 nối ngay sau chương 2, không chờ một năm: chỉ có 49 ngày để cứu người (Julytus chốt 25/12/2026). Xong 2.2 thì Khuynh Thành dọn sang ở tông của người chơi (main.js, hanhXong) và mặc áo trắng viền lam (loi.js, ao).
+  // Chương 3 mở sau chương 2 năm ngày, không chờ một năm: phải cứu người (Julytus chốt 25/12/2026). Xong 2.2 thì Khuynh Thành dọn sang ở tông của người chơi (main.js, hanhXong) và mặc áo trắng viền lam (loi.js, ao).
   '3.1': {
-    ten: 'Buổi xét hỏi', ai: 'mo', sau: '2.2',
+    ten: 'Buổi xét hỏi', ai: 'mo', sau: '2.2', nghi: 5 / 365,
     buoc: [
       { tranh: '3_1', ke: 'Hàn khí theo chân bà tràn vào điện. Không ai dám đứng gần.', nut: 'Bước vào điện' },
       { noi: ['kt', 'Nếu ta muốn đi, ở đây không ai cản được. Vậy nên các vị cứ yên tâm mà hỏi.', 'kt_31a'], zh: '我若想走，这里没人拦得住。所以诸位，尽管放心问。' },
       { noi: ['mo', 'Hàn khí hôm đó có phải của đại trưởng lão không?', 'mo_31a'], zh: '那日的寒气，可是大长老所为？' },
       { noi: ['kt', 'Ta nói không phải thì các vị có tin không?', 'kt_31b'], zh: '我说不是，诸位……信么？' },
-      { noi: ['kt', 'Hơn mười đệ tử kia, hàn khí còn trong người. Bốn mươi chín ngày không hút ra hết thì không cứu được nữa.', 'kt_31c'], zh: '那十几个弟子，寒气还在体内。四十九天之内吸不干净，就救不回来了。' },
-      { noi: ['kt', 'Việc đó chỉ ta làm được. Ta ở lại. Hỏi tội thì để sau.', 'kt_31d'], zh: '这件事，只有我能做。我留下。问罪的事，以后再说。' },
+      { noi: ['kt', 'Hơn mười đệ tử kia, hàn khí còn trong người. Phải hút ra từng chút một, không vội được.'], zh: '那十几个弟子，寒气还在体内。得一点一点往外吸，急不得。', thieu: 'kt_31e' },
+      { noi: ['kt', 'Việc đó chỉ ta làm được. Ta ở lại một thời gian. Hỏi tội thì để sau.'], zh: '这件事，只有我能做。我会留下一段时日。问罪的事，以后再说。', thieu: 'kt_31f' },
       { hoi: [
         { chu: 'Lúc đó ta cõng đại sư tỷ ra từ…', roi: [{ noi: ['mo', 'Ngươi vừa từ chỗ lạnh ra, đầu óc còn chưa tỉnh. Lui xuống.', 'mo_31b'], zh: '你刚从寒气里出来，神志未清。退下！' }] },
         { chu: '(Không nói gì)', roi: [] },
@@ -161,7 +161,7 @@ export const TRUYEN = {
     ],
   },
   '3.2': {
-    ten: 'Việc mang trà', ai: 'mo', sau: '3.1', dong: 'Quản sự có chuyện',
+    ten: 'Việc mang trà', ai: 'mo', sau: '3.1', nghi: 5 / 365, dong: 'Quản sự có chuyện',
     buoc: [
       { tranh: '3_2', ke: 'Đại trưởng lão Cơ Khuynh Thành ở lại biệt viện phía tây. Trời chưa vào đông mà quanh bà đã có tuyết. Không ai dám tới gần.', nut: 'Có người gọi bạn' },
       { noi: ['qs', 'Biệt viện phía tây đang thiếu người mang trà cho Cơ đại trưởng lão. Ai cũng sợ, không chịu đi.'] },
@@ -173,7 +173,7 @@ export const TRUYEN = {
     ],
   },
   KT1: {
-    ten: 'Chén trà đầu tiên', ai: 'kt', sau: '3.2',
+    ten: 'Chén trà đầu tiên', ai: 'kt', sau: '3.2', nghi: 1 / 365,
     buoc: [
       { neu: ['2.2', 0], noi: ['kt', 'Là người biết nói cảm ơn hôm trước. Vào đi.', 'kt_1a'], zh: '是那天会道谢的人啊。进来吧。' },
       { neu: ['2.2', 1], noi: ['kt', 'Là người không biết nói cảm ơn hôm trước. Thôi, vào đi.', 'kt_1b'], zh: '是那天不会道谢的人啊。罢了，进来吧。' },
@@ -201,7 +201,7 @@ export const TRUYEN = {
   },
   // Tuyết Dao không hôn mê: từ hôm trở về cô tự nhốt mình vì bệnh hàn khí. Xong cảnh này thì chuyện của cô đóng băng tới khi người chơi lên Trúc Cơ: lúc nào cũng tới thăm được, lần nào cũng bị đuổi (DUOI). Cảnh kế tiếp của cô phải đòi nhanVat.canhGioi >= 2. (Julytus chốt 25/12/2026)
   TD5: { // xong.TD5: 0 là đã nói "Ta không sợ"
-    ten: 'Trước cửa phòng', ai: 'td', sau: 'KT1', nghi: 9 / 365, an: 1, dong: 'Tới phòng Mộ Tuyết Dao',
+    ten: 'Trước cửa phòng', ai: 'td', sau: 'KT1', nghi: 15 / 365, an: 1, dong: 'Tới phòng Mộ Tuyết Dao',
     buoc: [
       { tranh: 'td5b', ke: 'Từ hôm trở về, sư tỷ tự nhốt mình trong phòng. Đêm nào bạn cũng mang tới một bát canh gừng.', nut: 'Tới trước cửa' },
       { tranh: 'td5a', ke: 'Cửa khóa chặt. Bên trong có tiếng thở rất khẽ.', nut: 'Gõ cửa' },
@@ -215,9 +215,9 @@ export const TRUYEN = {
       { tranh: 'td5c', ke: 'Sáng hôm sau, bát canh trước cửa đã vơi một nửa.', nut: 'Về thôi' },
     ],
   },
-  // Chương 4, Lò than (Julytus chốt 25/12/2026): cả chương gói trong 49 ngày cứu người, không chờ một năm.
+  // Chương 4, Lò than (Julytus chốt 25/12/2026): Khuynh Thành ở lại một thời gian để cứu người.
   '4.1': { // xong['4.1']: 0 là đã ở lại, mở KT2
-    ten: 'Đêm phát bệnh', ai: 'kt', sau: 'KT1', nghi: 15 / 365,
+    ten: 'Đêm phát bệnh', ai: 'kt', sau: 'KT1', nghi: 30 / 365,
     buoc: [
       { tranh: '4_1', ke: 'Nửa đêm, người hầu bỏ chạy hết. Trong phòng bà, tuyết đang rơi.', nut: 'Bước vào' },
       { noi: ['kt', 'Ra ngoài. Ai cũng chạy rồi, ngươi còn đứng đó làm gì?', 'kt_41a'], zh: '出去。人都跑了，你还站在这儿做什么？' },
@@ -228,7 +228,7 @@ export const TRUYEN = {
     ],
   },
   '4.2': {
-    ten: 'Vân băng', ai: 'kt', sau: '4.1',
+    ten: 'Vân băng', ai: 'kt', sau: '4.1', nghi: 10 / 365,
     buoc: [
       { tranh: '4_2', ke: 'Tay áo bà trượt xuống. Vân băng trên cổ tay giống hệt của sư tỷ.', nut: 'Nhìn kỹ' },
       { noi: ['kt', 'Sao? Ngươi nhìn đủ chưa?', 'kt_42a'], zh: '怎么？看够了没有？' },
@@ -247,7 +247,7 @@ export const TRUYEN = {
     ],
   },
   KT2: {
-    ten: 'Lò than còn đỏ', ai: 'kt', sau: '4.2', nghi: 5 / 365, neu: ['4.1', 0],
+    ten: 'Lò than còn đỏ', ai: 'kt', sau: '4.2', nghi: 15 / 365, neu: ['4.1', 0],
     buoc: [
       { ta: 'Sao người còn giữ cái lò than này?' },
       { noi: ['kt', 'Để hâm trà.', 'kt_2a'], zh: '温茶用的。' },
@@ -259,7 +259,7 @@ export const TRUYEN = {
     ],
   },
   KT3: {
-    ten: 'Sương trên tóc', ai: 'kt', sau: 'KT2', nghi: 7 / 365,
+    ten: 'Sương trên tóc', ai: 'kt', sau: 'KT2', nghi: 30 / 365,
     buoc: [
       { noi: ['kt', 'Hôm nay tới muộn. Hay là giữa đường gặp cô nương nào giữ lại…', 'kt_3a'], zh: '今天来晚了。莫不是半路上，被哪位姑娘留住了……' },
       { tranh: 'kt3', ke: 'Bà quay đi. Trên tóc đọng một lớp sương mỏng.', ghi: 1, hoi: [
@@ -269,7 +269,7 @@ export const TRUYEN = {
     ],
   },
   KT4: {
-    ten: 'Chén trà rơi', ai: 'kt', sau: 'KT3', nghi: 10 / 365,
+    ten: 'Chén trà rơi', ai: 'kt', sau: 'KT3', nghi: 30 / 365,
     buoc: [
       { ta: 'Chén vỡ rồi. Tay người sao vậy?' },
       { noi: ['kt', 'Trượt tay thôi.', 'kt_4a'], zh: '手滑了而已。' },
@@ -281,6 +281,49 @@ export const TRUYEN = {
           { noi: ['kt', 'Đừng kể với ai. Người ta sợ ta thì ta quen rồi. Còn như thế này… ta chưa quen.', 'kt_4c'], zh: '别跟人说。别人怕我，我习惯了。可这样……我还没习惯。' },
         ] },
         { chu: '(Cúi xuống nhặt mảnh chén)', roi: [{ noi: ['kt', 'Để đó. Lát nữa có người dọn.', 'kt_4d'], zh: '放着吧。一会儿有人收拾。' }] },
+      ] },
+    ],
+  },
+  // Chương 5, nửa đầu (Julytus chốt 25/12/2026): ba cảnh cuối trước khi cứu xong người. Nửa sau có Tuyết Dao nên chờ người chơi lên Trúc Cơ, chưa viết.
+  '5.1': { // xong['5.1']: 0 là đã thấy Mộ trưởng lão đốt giấy, 5.4 mở đầu khác đi
+    ten: 'Lời ghi giả', ai: 'mo', sau: 'KT4', nghi: 30 / 365, vang: 1, dong: 'Thư phòng còn sáng đèn',
+    buoc: [
+      { tranh: '5_1a', ke: 'Bản ghi vụ án để mở trên bàn, mực còn ướt: "Mộ Tuyết Dao, tìm thấy ở quảng trường."', nut: 'Đọc lại' },
+      { ta: '(Không đúng. Ta cõng tỷ ấy ra từ giữa tâm băng.)', tham: 1 },
+      { tranh: '5_1b', ke: 'Gian trong có ánh lửa. Ai đó đang đốt một trang giấy.', ghi: 1, hoi: [
+        { chu: '(Nép lại nhìn)', roi: [{ tranh: '5_1c', ke: 'Một ông lão đứng quay lưng ra cửa, tay cầm trang giấy đang cháy.', nut: 'Nhìn kỹ' }, { ta: '(Là Mộ trưởng lão…)', tham: 1 }] },
+        { chu: '(Lặng lẽ quay về)', roi: [{ ta: '(Ai lại muốn giấu chuyện này?)', tham: 1 }] },
+      ] },
+    ],
+  },
+  KT5: {
+    ten: 'Áo hồng', ai: 'kt', sau: '5.1', nghi: 15 / 365,
+    buoc: [
+      { noi: ['kt', 'Nhìn gì? Tiện tay lấy đại thôi.', 'kt_5a'], zh: '看什么？随手拿的罢了。' },
+      { noi: ['hau', 'Đại trưởng lão đứng trước gương cả buổi sáng rồi ạ.'] },
+      { noi: ['kt', '…Lui ra.', 'kt_5b'], zh: '……你，退下。' },
+      { hoi: [
+        { chu: 'Đẹp lắm. Ta quên mất mình tới làm gì rồi.', than: 1, roi: [
+          { noi: ['kt', '…Dẻo miệng.', 'kt_5c'], zh: '……油嘴滑舌。' },
+          { ta: 'Trà tràn rồi kìa.' },
+          { noi: ['kt', 'Ta biết.', 'kt_5d'], zh: '我知道。' },
+        ] },
+        { chu: 'Sao hôm nay người mặc khác?', roi: [{ noi: ['kt', 'Áo kia đem giặt.', 'kt_5e'], zh: '那件，拿去洗了。' }] },
+      ] },
+    ],
+  },
+  KT6: {
+    ten: 'Ván cờ bỏ dở', ai: 'kt', sau: 'KT5', nghi: 30 / 365,
+    buoc: [
+      { noi: ['kt', 'Người cuối cùng cũng cứu xong rồi. Giờ ta chỉ còn ngồi đợi họ hỏi tội. Ngươi không phải mang trà nữa đâu.', 'kt_6a'], zh: '最后一个人，也救回来了。如今，我就坐着等他们来问罪。你不必再送茶了。' },
+      { tranh: 'kt6', ke: 'Bà chỉ còn một nước là thắng. Bà cầm quân cờ lên, rồi lại đặt vào hộp.', nut: 'Nhìn bà' },
+      { noi: ['kt', 'Muộn rồi. Hôm khác đánh tiếp.', 'kt_6b'], zh: '不早了。改天，再接着下吧。' },
+      { hoi: [
+        { chu: 'Vậy mồng ba tháng sau. Ta mang trà tới.', than: 1, roi: [
+          { noi: ['kt', 'Mồng ba…', 'kt_6c'], zh: '初三……' },
+          { noi: ['kt', 'Được. Không được tới muộn.', 'kt_6d'], zh: '好。不许来晚。' },
+        ] },
+        { chu: 'Còn một nước nữa thôi, người đánh nốt đi.', roi: [{ noi: ['kt', 'Ngươi đúng là không hiểu gì cả.', 'kt_6e'], zh: '你啊，真是什么都不懂。' }] },
       ] },
     ],
   },

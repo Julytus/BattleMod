@@ -6,6 +6,7 @@ if (await new Promise((k) => { const s = net.connect(47150, '127.0.0.1', () => {
 // Bản mod và máy chủ hình riêng (cổng 47151), không chung với thu54.sh: chạy bài thử cùng lúc cũng không làm cửa sổ này mất hình.
 const CONG_HINH = '47151', MODS = path.join(O, 'moc_game/choi_thu_hinh/mods'), NGUON = path.join(MODS, 'chan_dung/du_lieu.js');
 fs.rmSync(MODS, { recursive: true, force: true }); fs.cpSync(path.join(TAM, 'mods/chan_dung'), path.join(MODS, 'chan_dung'), { recursive: true }); fs.cpSync(path.join(O, 'mods/song_nguyet'), path.join(MODS, 'song_nguyet'), { recursive: true });
+fs.appendFileSync(path.join(MODS, 'song_nguyet/main.js'), '\n' + fs.readFileSync(path.join(O, 'thanh_thu.js'), 'utf8')); // nút lùi, tiếp sự kiện: chỉ có trong bản chép này
 const nguon = fs.readFileSync(NGUON, 'utf8'); if (!nguon.includes(':47123/')) throw new Error('du_lieu.js không còn trỏ về cổng 47123'); fs.writeFileSync(NGUON, nguon.replace(':47123/', `:${CONG_HINH}/`));
 Object.assign(process.env, { APPDATA: path.join(O, 'moc_game/ban_game'), MODS, CONG_HINH, CONG: '47150' }); // cổng cố định để lần sau còn thấy save tạm
 if (process.env.MOI) fs.rmSync(HO_SO, { recursive: true, force: true });
@@ -36,5 +37,9 @@ try {
   const lop = await Promise.race([chay(async () => { for (let i = 0; i < 150 && !window.hinhTron; i++) await new Promise((k) => setTimeout(k, 200)); return `${await window.chanDung?.sanSang} lớp, ${await window.taoHinh?.sanSang.then(() => window.hinhTron?.sanSang).then(() => window.hinhTron?.ds.length)} hình trọn`; }), sleep(40000).then(() => 'KHÔNG TẢI ĐƯỢC HÌNH')]); console.log('Quỷ Cốc Dị Dung:', lop);
   ws.close(); console.log(moi ? `SẴN SÀNG: kiếp mới, cảnh ${process.env.DOAN ?? '1.1'} đang mở` : 'SẴN SÀNG: chơi tiếp kiếp thử cũ');
 } catch (e) { console.log('LỖI', e.message); }
-if (process.env.AN) p.kill();
+if (process.env.AN) { // tự kiểm nút lùi, tiếp sự kiện
+  const t = (await (await fetch(`http://127.0.0.1:${CDP}/json`)).json()).find((x) => x.type === 'page' && x.url.startsWith(MC.trang)), ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise((k) => (ws.onopen = k)); const goi = (id, method, params) => new Promise((k) => { ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id === id) k(d); }; ws.send(JSON.stringify({ id, method, params })); });
+  const r = await goi(1, 'Runtime.evaluate', { awaitPromise: true, returnByValue: true, expression: `(async () => { const cho = (ms) => new Promise((k) => setTimeout(k, ms)), canh = () => document.querySelector('.sn-hop:not(.khuat)')?.dataset.canh, nut = [...document.querySelectorAll('#sn-thanh-thu button')], ds = window.snThu.ds(), loi = document.body.innerText.includes('Thiên đạo rối loạn') ? ['game báo lỗi'] : [], bam = async (n) => { nut[n].click(); for (let i = 0; i < 30; i++) { await cho(100); if (!window.snThu.ban() && canh() === window.snThu.nay()) return; } }; let v = ds.indexOf(canh()); while (v > 0) { await bam(0); v--; if (canh() !== ds[v]) loi.push('lùi ' + ds[v] + ' ra ' + canh()); } if (Object.keys(window.snThu.xong()).length) loi.push('về đầu mà còn ghi đã xem'); while (v < ds.length - 1) { await bam(1); v++; if (canh() !== ds[v]) loi.push('tiếp ' + ds[v] + ' ra ' + canh()); } await bam(0); return { so: ds.length, loi, canh: canh(), chu: document.querySelector('#sn-thanh-thu').textContent }; })()` });
+  console.log('KIỂM NÚT:', JSON.stringify(r.result?.result?.value ?? r)); const a = await goi(2, 'Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(path.join(O, 'moc_game/tham_chieu/chuong5/nut_thu.png'), Buffer.from(a.result.data, 'base64')); p.kill();
+}
 await het;

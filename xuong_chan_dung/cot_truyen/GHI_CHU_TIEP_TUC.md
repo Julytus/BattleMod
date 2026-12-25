@@ -63,8 +63,17 @@ Nhánh này chỉ có phần Song Nguyệt. Cần thêm: bản cài game, Node, 
 
 ## Chương 4 Lò than (Julytus chốt 25/12/2026)
 
-- 4.1 (15 ngày sau KT1), 4.2 (nối ngay), KT2 (5 ngày, chỉ khi `xong['4.1'] === 0`), KT3 (7 ngày), KT4 (10 ngày). Gói trong 49 ngày cứu người. Tranh `xuezhihua34`, `47`, `21`, `40`, dựng bằng `cong_cu_song_nguyet/tranh_c4.py`.
+- 4.1 (30 ngày sau KT1), 4.2 (10 ngày), KT2 (15 ngày, chỉ khi `xong['4.1'] === 0`), KT3 (30 ngày), KT4 (30 ngày). **Mọi sự kiện phải có giãn cách, không nối liền nhau** (Julytus chốt 25/12/2026); hạn 49 ngày đã bỏ, đổi thành "một thời gian". Tranh `xuezhihua34`, `47`, `21`, `40`, dựng bằng `cong_cu_song_nguyet/tranh_c4.py`.
 - `neu` đặt ở cả sự kiện: không thỏa thì bỏ qua, sự kiện sau nối vào cái đứng trước nó.
 - `ghi: 1` ở thẻ tranh có nhiều nút: là lượt chọn chính, ghi vào `xong` (KT3).
 - Chơi thử: `choi_thu_chuong4.bat`; thêm `set BO_CHAY=1` thì coi như ở 4.1 đã chạy đi. Thử: `kich_ban_c4.mjs`, `PHAN=1` ở lại, `PHAN=2` chạy đi.
 - Tranh `4_1`, `kt3`, `kt1` người dùng làm lại bằng Gemini (25/12/2026) vì tranh QCBH vẽ người khác (tóc trắng, trâm lá); bản gốc ở `nguon/gemini/`, dựng bằng `cong_cu_song_nguyet/tranh_kt.py`. Khuynh Thành luôn: tóc đen, trâm hoa bạc, dải lụa, áo trắng cổ cao, đai đen. `kt4` (nắm tay) giữ tranh QCBH theo ý Julytus.
+
+## Chương 5, nửa đầu (Julytus chốt 25/12/2026)
+
+- 5.1 (30 ngày sau KT4, ở thư phòng trong tông, không xuống rìa thành), KT5 (15 ngày), KT6 (30 ngày). `xong['5.1'] === 0` là đã thấy Mộ trưởng lão đốt giấy.
+- Nửa sau (Tuyết Dao ra khỏi phòng, 5.3, TD7, 5.4) **chờ người chơi lên Trúc Cơ**, chưa viết, bàn với Julytus trước. Khuynh Thành ở lại sau khi cứu xong người vì còn cuộc hẹn mồng ba và buổi hỏi tội.
+- Áo hồng `kt3` (`226454075`) chỉ mặc trong KT5: `ao` trong `loi.js` là danh sách, có `sau` hoặc `canh`. Người hầu (`hau`) chỉ có tiếng, không hiện hình.
+- Tranh `5_1c` (Mộ trưởng lão đốt giấy) và `kt6` người dùng làm bằng Gemini, dựng bằng `tranh_kt.py`.
+- Mọi cửa sổ chơi thử bỏ hết giãn cách và có nút "◀ sự kiện ▶" để lùi hoặc sang sự kiện tiếp theo (`thanh_thu.js`, chỉ ghép vào bản chép để thử, không vào mod).
+- Chơi thử: `choi_thu_chuong5.bat`. Thử: `kich_ban_c5.mjs`, `PHAN=1`, `PHAN=2`.

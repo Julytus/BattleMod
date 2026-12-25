@@ -44,3 +44,9 @@ Thứ tự: SCENE (một ý, có nhân vật) / FRAMING (góc máy, cỡ ngườ
 - Tuyết Dao: slender young woman, very long straight black hair falling down her back, small crown-shaped ancient Chinese hairpiece, layered white hanfu with wide flowing sleeves
 - STYLE và AVOID: chép nguyên từ prompt TD3 đã gửi.
 - Bỏ TD1 Vỏ kiếm (người dùng thấy không thật). TD5 và 5.2 còn nhắc buổi tập kiếm, phải sửa khi viết tới; tính lại điểm thân.
+
+## Khuôn STYLE nét mềm (25/12/2026, thay các STYLE cũ)
+Viết "thick black outlines" thì Gemini tô đen dày; viết "remove all shading" thì tranh sáng bừng. Dùng:
+- STYLE: loose dry-brush ink sketch like the reference image. Outlines are thin to medium, soft charcoal grey, NOT pure black, pressure changes along each stroke, some parts fade out or break. Only the hair and the belt are near-black. Flat mid-grey tones, dark muted overall exposure, the same average brightness as the reference image. Subtle paper grain, greyscale, landscape 16:10.
+- AVOID: heavy black outlines, uniform line thickness, bold comic inking, clean vector lines, pure white areas, bright background, high contrast, anime style, realistic rendering, color, text, border, watermark.
+- Tranh lỡ đậm nét: hàm `gay` trong `cong_cu_song_nguyet/tranh_kt.py` làm nét đứt quãng, nhạt bớt mà không làm sáng nền; mọi tranh Gemini đều qua hàm này.

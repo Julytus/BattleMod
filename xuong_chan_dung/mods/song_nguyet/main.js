@@ -105,19 +105,20 @@ function im(nhanh) {
 
 // --- hình ---
 /** Công thức hình cả người nếu có mod Quỷ Cốc Dị Dung: hình trọn riêng, không có thì hình ghép của chính người ấy. */
-const hinhRieng = {}, aoCua = (ai) => { const { ao } = NGUOI[ai]; return ao && duLieu()?.xong?.[ao.sau] !== undefined ? ao : NGUOI[ai]; }, hinhTron = (ai) => hinhRieng[aoCua(ai).rieng] ?? window.hinhTron?.ds?.find((x) => x.k === aoCua(ai).hinh)?.ct;
+const hinhRieng = {}, aoCua = (ai, canh) => NGUOI[ai].ao?.find((a) => (a.canh ? a.canh === canh : duLieu()?.xong?.[a.sau] !== undefined)) ?? NGUOI[ai], hinhTron = (ai, canh) => { const a = aoCua(ai, canh); return hinhRieng[a.rieng] ?? window.hinhTron?.ds?.find((x) => x.k === a.hinh)?.ct; };
+let canhNay; // cảnh đang mở, để người ấy mặc đúng áo của cảnh
 /** Giao hình riêng của mod (hinh/) cho Quỷ Cốc Dị Dung vẽ, như mods/hinh_tron vẫn làm. */
 async function napHinhRieng() {
   for (let i = 0; !window.chanDung?.sanSang; i++) { if (i > 200) return; await doi(50); } // không có Quỷ Cốc Dị Dung thì thôi, dùng mặt của game
   const CD = window.chanDung; await CD.sanSang; if (!CD.menu?.themKho || !CD.themLop) return;
-  for (const { hinh, rieng } of Object.values(NGUOI).flatMap((n) => [n, n.ao ?? {}])) if (rieng) {
+  for (const { hinh, rieng } of Object.values(NGUOI).flatMap((n) => [n, ...(n.ao ?? [])])) if (rieng) {
     const lay = async (f) => { const x = await fetch(mod.assetUrl(`hinh/${f}`)); if (!x.ok) throw new Error(`${f}: HTTP ${x.status}`); return x; }, [bang, kho] = await Promise.all([lay(`${rieng}.json`).then((x) => x.json()), lay(`${rieng}.bin`).then((x) => x.blob())]), [a, b, tu, dai] = bang.lop[hinh], p = hinh.split('/');
     CD.themLop(hinh, [a, b, tu, dai, 0, kho]); CD.menu.themKho(bang, kho); hinhRieng[rieng] = `${p[0]}~body.${p[2]}`;
   }
 }
-function congThuc(ai, id = duLieu()[ai]) {
+function congThuc(ai, id = duLieu()[ai], canh) {
   const C = window.chanDung, r = kiep(); if (!C?.menu?.chay) return;
-  try { const rieng = NGUOI[ai] && hinhTron(ai); if (rieng || !r.npc[id]) return rieng; return C.matNpc(id, r.npc[id]); } catch (e) { console.warn('[song_nguyet]', e); return undefined; }
+  try { const rieng = NGUOI[ai] && hinhTron(ai, canh); if (rieng || !r.npc[id]) return rieng; return C.matNpc(id, r.npc[id]); } catch (e) { console.warn('[song_nguyet]', e); return undefined; }
 }
 function anhGoc(ai, id = duLieu()[ai]) {
   const r = kiep(), n = r.npc[id]; if (!n) return undefined; const c = tt.src['core/character/appearance'], tuoi = r.nam - n.namSinh;
@@ -134,7 +135,7 @@ function dien(cau) {
   return cau.replace(/\{(\w+)\}/g, (_, k) => bien[k] ?? '');
 }
 /** Đồng môn góp chuyện: người trẻ nhất đang ở tông của người chơi, không phải người của cốt truyện hay đối thủ. */
-const KHACH = { dm: { chuc: 'Đồng môn', tim: () => dongMon() }, qs: { chuc: 'Quản sự', tim: () => dongMon(true) } }; // người phụ, không có giọng
+const KHACH = { dm: { chuc: 'Đồng môn', tim: () => dongMon() }, qs: { chuc: 'Quản sự', tim: () => dongMon(true) }, hau: { chuc: 'Người hầu', tim: () => undefined /* chỉ nghe tiếng: đệ tử nào đứng ra cũng ăn mặc quá sang */ } }; // người phụ, không có giọng
 /** gia: người lớn tuổi nhất, làm quản sự. */
 function dongMon(gia) {
   const r = kiep(), tong = r.flags.mon_phai, L = tt.src['core/character/npc_place'].npcLocation, c = tt.game.readCtx();
@@ -171,7 +172,7 @@ function dungHop(ai, tenAi, ...chucAi) {
   for (const s of ['mousedown', 'pointerdown', 'wheel', 'contextmenu']) goc.addEventListener(s, (e) => e.stopPropagation()); // không lọt xuống bản đồ
   goc.addEventListener('click', (e) => { e.stopPropagation(); if (!e.target.closest('button')) cham?.(); }); // chạm đâu cũng đi tiếp; riêng thẻ tranh thì phải bấm đúng nút (Julytus chốt 25/12/2026)
   document.body.append(goc);
-  const khungHinh = matchMedia('(min-width:701px) and (min-height:481px)').matches ? CA : NUA, cts = [ctTa(), congThuc(ai)], ghep = cts.every(Boolean); if (!ghep) goc.classList.add('mat'); // hai bên cùng một kiểu hình
+  const khungHinh = matchMedia('(min-width:701px) and (min-height:481px)').matches ? CA : NUA, cts = [ctTa(), congThuc(ai, undefined, canhNay)], ghep = cts.every(Boolean); if (!ghep) goc.classList.add('mat'); // hai bên cùng một kiểu hình
   const ve = (i, u) => {
     const o = i ? oAi : oTa; dungHinh[i]?.(); dungHinh[i] = undefined; o.replaceChildren(); if (ghep && !cts[i]) return;
     if (ghep) { const c = el('canvas'), a = el('img', { alt: '' }); a.style.display = 'none'; o.append(c, a); dungHinh[i] = window.chanDung.menu.chay(c, a, cts[i], khungHinh); }
@@ -184,7 +185,7 @@ function dungHop(ai, tenAi, ...chucAi) {
     goc, het, thoi, xong: () => xong,
     /** Đổi người đứng bên phải: người phụ trong KHACH, còn lại là người của cốt truyện. */
     doiVai(k) {
-      if (k === vai) return; vai = k; const kh = KHACH[k], id = kh ? kh.tim() : duLieu()[k], ten = kh ? kiep().npc[id]?.ten ?? kh.chuc : NGUOI[k].ten; cts[1] = congThuc(k, id); goc.dataset.hinhAi = cts[1] ?? ""; ve(1, ghep ? undefined : anhGoc(k, id));
+      if (k === vai) return; vai = k; const kh = KHACH[k], id = kh ? kh.tim() : duLieu()[k], ten = kh ? kiep().npc[id]?.ten ?? kh.chuc : NGUOI[k].ten; cts[1] = congThuc(k, id, canhNay); goc.dataset.hinhAi = cts[1] ?? ""; ve(1, ghep ? undefined : anhGoc(k, id));
       goc.querySelector('.sn-ten.ai').replaceWith(the('ai', ten, kh ? (ten === kh.chuc ? [] : [kh.chuc]) : k === ai ? chucAi : [NGUOI[k].chuc, tenTong(kiep(), k === 'kt' ? kiep().npc[id]?.que : kiep().flags.mon_phai)])); goc.style.setProperty('--sn-mau', (NGUOI[k] ?? { mau: '#b8b09a' }).mau); goc.dataset.vai = k;
     },
     /** Giữ sẵn chỗ cho câu dài nhất và đủ các nút, để hộp không đổi cỡ giữa chừng làm hai người nhảy lên xuống. */
@@ -273,7 +274,7 @@ const dangCho = () => dangViec().filter(([, sk]) => dungCho(sk));
 async function moTruyen(sk) {
   const T = TRUYEN[sk], ai = T?.ai; if (hop || !nguoi(ai)) return;
   const phang = (ds) => ds.flatMap((b) => [b, ...(b.hoi ?? []).flatMap((n) => phang(n.roi))]), het = phang(T.buoc), TIEP = [['Tiếp', 'tiep']], hanhDong = (c) => c.startsWith('('), vaiCua = (ds) => ds.find((b) => b.noi)?.noi[0], hop1 = (b) => !b.neu || duLieu().xong?.[b.neu[0]] === b.neu[1];
-  const h = dungHop(ai, NGUOI[ai].ten, NGUOI[ai].chuc, tenTong(kiep(), ai === 'kt' ? nguoi(ai).que : kiep().flags.mon_phai)); h.goc.dataset.ai = ai; h.goc.dataset.canh = sk; for (const k of ['vang', 'an']) if (T[k]) h.goc.classList.add(k); if (T.buoc[0].noi) h.doiVai(T.buoc[0].noi[0]);
+  canhNay = sk; const h = dungHop(ai, NGUOI[ai].ten, NGUOI[ai].chuc, tenTong(kiep(), ai === 'kt' ? nguoi(ai).que : kiep().flags.mon_phai)); h.goc.dataset.ai = ai; h.goc.dataset.canh = sk; for (const k of ['vang', 'an']) if (T[k]) h.goc.classList.add(k); if (T.buoc[0].noi) h.doiVai(T.buoc[0].noi[0]);
   h.giuCho(het.flatMap((b) => [b.ta, b.noi?.[1], ...(b.tranh ? [] : b.hoi ?? []).map((n) => n.chu)]).filter(Boolean).map(dien), [TIEP, ...het.filter((b) => b.hoi && !b.tranh).map((b) => b.hoi.map((n) => [dien(n.chu)]))]);
   if (mod.options.tieng !== false) { moKhoa(); if (ac) for (const b of het) if (b.noi?.[2]) napTieng(b.noi[2]).catch(() => {}); }
   const chay = async (tatCa) => {
