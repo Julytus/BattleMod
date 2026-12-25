@@ -258,9 +258,11 @@ function viecXa() {
   return ra;
 }
 /** Sự kiện kế tiếp của người này, mở bằng Trò chuyện: chưa qua, và sự kiện đứng trước đã xong. */
-const keTiep = (ai) => { const x = duLieu()?.xong ?? {}; return Object.keys(TRUYEN).find((k) => TRUYEN[k].ai === ai && TRUYEN[k].sau && x[k] === undefined && x[TRUYEN[k].sau] !== undefined && duNghi(k)); };
+const keTiep = (ai) => { const x = duLieu()?.xong ?? {}; return Object.keys(TRUYEN).find((k) => TRUYEN[k].ai === ai && TRUYEN[k].sau && x[k] === undefined && !boQuaSk(k) && x[sauCua(k)] !== undefined && duNghi(k)); };
+/** Sự kiện có điều kiện neu mà kiếp này không thỏa: không bao giờ mở; sự kiện đứng sau nối vào cái đứng trước nó. */
+const boQuaSk = (k) => { const { neu } = TRUYEN[k], x = duLieu()?.xong ?? {}; return !!neu && x[neu[0]] !== undefined && x[neu[0]] !== neu[1]; }, sauCua = (k) => { let s = TRUYEN[k].sau; while (s && boQuaSk(s)) s = TRUYEN[s].sau; return s; };
 /** Đã đủ khoảng nghỉ kể từ sự kiện đứng trước. Xong từ trước khi có khoảng nghỉ thì coi như đủ. localStorage['song_nguyet:bo_cho']: bỏ chờ, chỉ dùng khi thử. */
-function duNghi(k) { const { sau, nghi = 0 } = TRUYEN[k], luc = duLieu()?.luc?.[sau]; return !nghi || luc === undefined || kiep().nam >= luc + nghi - 1e-6 || !!localStorage.getItem('song_nguyet:bo_cho'); }
+function duNghi(k) { const { nghi = 0 } = TRUYEN[k], sau = sauCua(k), luc = duLieu()?.luc?.[sau]; return !nghi || luc === undefined || kiep().nam >= luc + nghi - 1e-6 || !!localStorage.getItem('song_nguyet:bo_cho'); }
 /** [người, sự kiện] đang chờ người chơi ở bất cứ đâu, kể cả 1.1 đã đóng giữa chừng. */
 const dangViec = () => { const d = duLieu(); if (!d?.truyen) return []; return [...new Set(Object.values(TRUYEN).map((T) => T.ai))].map((ai) => [ai, d.xong?.['1.1'] === undefined ? '1.1' : keTiep(ai)]).filter(([ai, sk]) => sk && TRUYEN[sk].ai === ai && nguoi(ai)); };
 /** Tới thăm Tuyết Dao lúc chưa có sự kiện: trước TD5 thì cửa khóa, sau đó thì bị đuổi, mỗi lần một câu. */
@@ -282,7 +284,7 @@ async function moTruyen(sk) {
         let ds = b.hoi ?? [{ chu: b.nut, roi: [] }];
         for (;;) { // nút lai: nghe xong thì quay về thẻ, nút ấy không còn
           const i = await h.tranh(b.tranh, dien(b.ke), ds.map((n) => dien(n.chu)), (i) => h.doiVai(vaiCua(ds[i].roi) ?? vaiCua(buoc.slice(k + 1)) ?? h.goc.dataset.vai ?? ai), !b.hoi && !!buoc[k + 1]?.tranh); if (h.xong()) return;
-          const n = ds[i]; await chay(n.roi); if (!n.lai || h.xong()) break; ds = ds.filter((x) => x !== n);
+          const n = ds[i]; if (b.ghi) { goi('xong', { sk, chon: b.hoi.indexOf(n) }); if (!hanhDong(n.chu)) { im(); await h.noi('ta', dien(n.chu)); await h.nghi(900); } } await chay(n.roi); if (!n.lai || h.xong()) break; ds = ds.filter((x) => x !== n);
         }
         continue;
       }
@@ -293,10 +295,10 @@ async function moTruyen(sk) {
       }
       if (b.di) { await h.di(); continue; }
       h.goc.classList.toggle('tham', !!b.tham); if (b.noi) { h.doiVai(b.noi[0]); if (b.noi[2]) keu(b.noi[2]); else im(); await h.noi('ai', dien(b.noi[1])); } else { im(); await h.noi('ta', dien(b.ta)); }
-      if (!h.xong() && !buoc[k + 1]?.hoi) await h.hoi(TIEP, true); // câu cuối trước khi hỏi: các câu trả lời hiện luôn
+      if (!h.xong() && (!buoc[k + 1]?.hoi || buoc[k + 1].tranh)) await h.hoi(TIEP, true); // câu cuối trước khi hỏi: các câu trả lời hiện luôn
     }
   };
-  try { await chay(T.buoc); if (!h.xong() && !T.lap && !het.some((b) => b.hoi && !b.tranh)) goi('xong', { sk, chon: 0, noi: sk === 'LL1' ? noiLich() : undefined }); } finally { h.thoi(); }
+  try { await chay(T.buoc); if (!h.xong() && !T.lap && !het.some((b) => b.hoi && (!b.tranh || b.ghi))) goi('xong', { sk, chon: 0, noi: sk === 'LL1' ? noiLich() : undefined }); } finally { h.thoi(); }
   return h.het;
 }
 

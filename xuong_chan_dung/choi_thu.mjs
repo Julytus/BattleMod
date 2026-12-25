@@ -28,8 +28,8 @@ try {
     await chay(() => { const t = window.tuTien, g = t.game, w = g.env.world, s = w.slots.find((s) => !s.an && w.info(s.id).diaDanh?.loai === 'tong_mon'); g.act((c) => { t.src['core/progress/tong_mon'].vaoTongMon(c, s.id); c.run.viTri = c.run.oNoi = s.id; t.src['core/world/suong'].moSuongQuanh(c); return 'khong_tick'; }); });
     await doi('cảnh 1.1', () => chay(() => document.querySelector('.sn-hop')?.dataset.canh === '1.1'));
     if (process.env.LINH_THACH) console.log('Linh thạch:', await chay(`() => { const g = window.tuTien.game; g.act((c) => { c.run.nhanVat.linhThach = ${Number(process.env.LINH_THACH)}; return 'khong_tick'; }); let co; g.act((c) => { co = c.run.nhanVat.linhThach; return 'khong_tick'; }); return co; }`));
-    if (process.env.DOAN) { // coi như đã chọn nút đầu ở mọi cảnh đứng trước; IM_LANG=1: ở 2.2 thì đã im lặng cúi đầu
-      await chay(`() => { const S = window.songNguyet, g = window.tuTien.game; document.querySelector('.sn-dong')?.click(); const truoc = []; for (let k = S.truyen['${process.env.DOAN}'].sau; k; k = S.truyen[k].sau) truoc.unshift(k); for (const sk of truoc) g.modAction('song_nguyet', 'xong', { sk, chon: sk === '2.2' ? ${process.env.IM_LANG ? 1 : 0} : 0 }); }`);
+    if (process.env.DOAN) { // coi như đã chọn nút đầu ở mọi cảnh đứng trước; IM_LANG=1: ở 2.2 đã im lặng cúi đầu; BO_CHAY=1: ở 4.1 đã chạy đi gọi người
+      await chay(`() => { const S = window.songNguyet, g = window.tuTien.game; document.querySelector('.sn-dong')?.click(); const truoc = []; for (let k = S.truyen['${process.env.DOAN}'].sau; k; k = S.truyen[k].sau) truoc.unshift(k); for (const sk of truoc) g.modAction('song_nguyet', 'xong', { sk, chon: sk === '2.2' ? ${process.env.IM_LANG ? 1 : 0} : sk === '4.1' ? ${process.env.BO_CHAY ? 1 : 0} : 0 }); }`);
       await chay(async () => { await window.chanDung.sanSang; await window.taoHinh?.sanSang; await window.hinhTron?.sanSang; }); await sleep(800); await chay(`() => { window.songNguyet.moTruyen('${process.env.DOAN}'); }`); await doi('cảnh ' + process.env.DOAN, () => chay(`() => document.querySelector('.sn-hop:not(.khuat)')?.dataset.canh === '${process.env.DOAN}'`));
     }
   }

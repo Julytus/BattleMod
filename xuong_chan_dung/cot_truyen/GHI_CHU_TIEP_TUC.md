@@ -60,3 +60,11 @@ Nhánh này chỉ có phần Song Nguyệt. Cần thêm: bản cài game, Node, 
 - KT1, nếu ở 2.2 đã im lặng: thêm lượt chọn phụ (`phu: 1`, không ghi vào `xong`) để cảm ơn muộn hoặc vẫn im. Thử bằng `choi_thu_im_lang.bat`.
 - Dòng "Thăm Mộ Tuyết Dao" không có dấu "!"; cô có chuyện mới thì dòng chuyện mới có "!" hiện thay.
 - `kich_ban_c3.mjs` có `PHAN=1`, `PHAN=2` để chạy song song.
+
+## Chương 4 Lò than (Julytus chốt 25/12/2026)
+
+- 4.1 (15 ngày sau KT1), 4.2 (nối ngay), KT2 (5 ngày, chỉ khi `xong['4.1'] === 0`), KT3 (7 ngày), KT4 (10 ngày). Gói trong 49 ngày cứu người. Tranh `xuezhihua34`, `47`, `21`, `40`, dựng bằng `cong_cu_song_nguyet/tranh_c4.py`.
+- `neu` đặt ở cả sự kiện: không thỏa thì bỏ qua, sự kiện sau nối vào cái đứng trước nó.
+- `ghi: 1` ở thẻ tranh có nhiều nút: là lượt chọn chính, ghi vào `xong` (KT3).
+- Chơi thử: `choi_thu_chuong4.bat`; thêm `set BO_CHAY=1` thì coi như ở 4.1 đã chạy đi. Thử: `kich_ban_c4.mjs`, `PHAN=1` ở lại, `PHAN=2` chạy đi.
+- Tranh `4_1`, `kt3`, `kt1` người dùng làm lại bằng Gemini (25/12/2026) vì tranh QCBH vẽ người khác (tóc trắng, trâm lá); bản gốc ở `nguon/gemini/`, dựng bằng `cong_cu_song_nguyet/tranh_kt.py`. Khuynh Thành luôn: tóc đen, trâm hoa bạc, dải lụa, áo trắng cổ cao, đai đen. `kt4` (nắm tay) giữ tranh QCBH theo ý Julytus.
