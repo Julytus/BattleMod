@@ -99,4 +99,14 @@ Tóc đen dài xõa, búi nhỏ có mũ bạc, áo trắng cổ kín, tay dài. 
 - 3.1 (đổi tên thành Không cho gặp, bỏ hẳn phần xét hỏi): năm ngày liền bà xin gặp Tuyết Dao, lần nào Mộ trưởng lão cũng lấy cớ cô không muốn gặp ai. 3.2: bà chỉ đích danh người chơi mang trà. 4.2: bà hỏi Tuyết Dao có đeo vật gì không; người chơi bắt đầu lo nếu bà lấy lại thì sư tỷ ra sao.
 - **Bỏ cảnh 5.1 Lời ghi giả** (Julytus chốt 25/12/2026); tranh cất ở `ban_cu/tranh_bo/`. 5.3 và 5.4 trong kịch bản gốc dựa vào nó nên phải viết lại.
 - Khuynh Thành cố ý kéo dài thời gian ở lại tông và ngày một thân với người chơi. Câu "ngồi đợi họ hỏi tội" ở KT6 phải sửa theo, chờ Julytus duyệt lời.
-- Thứ tự: KT3, KT5 Áo hồng, KT6 Ván cờ, rồi KT4 Chén trà rơi. KT4 chỉ mở khi đủ thân (`du_than: 3`).
+- Thứ tự cũ ở mục này đã đổi, xem mục cuối.
+
+## Những ngày Khuynh Thành ở ngoài, tới lúc bà về (Julytus chốt 25/12/2026)
+
+- Thứ tự: KT3, KT5 Áo hồng, `HD` Hội đèn, KT6 Ván cờ, `DG` Đấu giá, KT4 Chén trà rơi, `CT` Chén trà còn ấm. Mỗi cảnh cách nhau một tháng. Sau `CT` bà về tông bên (xóa `trip` trong `ma/hanh_dong.js`).
+- KT4 cần 3 điểm thân, chỉ tính các cảnh trước nó. Chưa đủ thì bỏ qua hẳn, `CT` mở hai tháng sau `DG`.
+- `HD` mở ở tòa thành của chương 2, nơi cả thành chết hai mươi năm trước: tên bà viết trên đèn là tên những người ấy, chưa nói ra, để dành cho cảnh Cuốn sổ tên.
+- `DG`: bà mua viên Ôn Dương Đan cho người chơi mang về cho sư tỷ, trong khi bà cũng cần nó. Viên đan **người chơi còn giữ**, để dành cho một sự kiện sau (Tuyết Dao phát bệnh nguy cấp); chỉ có trong truyện, không thành vật phẩm. Đã xong `DG` là đang có đan.
+- `CT`: "Câu hỏi hôm nay, ta để dành. Lần sau gặp, ngươi phải trả lời thật." Lần gặp lại phải dùng câu này. Bà đã thôi ý định gặp Tuyết Dao.
+- Tranh lấy từ QCBH, dựng bằng `cong_cu_song_nguyet/tranh_c5.py`. Chơi thử: `choi_thu/hoi_den.bat`, `dau_gia.bat`, `chia_tay.bat`.
+- Còn lại của chương 5 (Tuyết Dao ra khỏi phòng, 5.3, TD7, 5.4) chưa bàn.

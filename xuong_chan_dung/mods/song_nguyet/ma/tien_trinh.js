@@ -17,17 +17,17 @@ export function viecXa() {
   return ra;
 }
 /** Sự kiện kế tiếp của người này, mở bằng Trò chuyện: chưa qua, và sự kiện đứng trước đã xong. */
-export const keTiep = (ai) => { const x = duLieu()?.xong ?? {}; return Object.keys(TRUYEN).find((k) => TRUYEN[k].ai === ai && TRUYEN[k].sau && x[k] === undefined && !boQuaSk(k) && x[sauCua(k)] !== undefined && duNghi(k) && duCanhGioi(k) && duThan(k)); };
-/** Điểm thân với một người: cộng than của các nút đã chọn, tính lại từ xong. */
-export const diemThan = (ai) => { const x = duLieu()?.xong ?? {}; return Object.keys(TRUYEN).filter((k) => TRUYEN[k].ai === ai && x[k] !== undefined).reduce((t, k) => t + (TRUYEN[k].buoc.find((b) => b.hoi && !b.phu && (!b.tranh || b.ghi))?.hoi[x[k]]?.than ?? 0), 0); };
-/** Đủ thân để mở sự kiện. Cửa sổ chơi thử bỏ chờ thì bỏ luôn điều kiện này. */
-const duThan = (k) => diemThan(TRUYEN[k].ai) >= (TRUYEN[k].du_than ?? 0) || !!localStorage.getItem('song_nguyet:bo_cho');
+export const keTiep = (ai) => { const x = duLieu()?.xong ?? {}; return Object.keys(TRUYEN).find((k) => TRUYEN[k].ai === ai && TRUYEN[k].sau && x[k] === undefined && !boQuaSk(k) && x[sauCua(k)] !== undefined && duNghi(k) && duCanhGioi(k)); };
+/** Điểm thân với một người: cộng than của các nút đã chọn, tính lại từ xong. truoc: chỉ cộng các cảnh đứng trước cảnh này. */
+export const diemThan = (ai, truoc) => { const x = duLieu()?.xong ?? {}, het = Object.keys(TRUYEN); return het.slice(0, truoc ? het.indexOf(truoc) : undefined).filter((k) => TRUYEN[k].ai === ai && x[k] !== undefined).reduce((t, k) => t + (TRUYEN[k].buoc.find((b) => b.hoi && !b.phu && (!b.tranh || b.ghi))?.hoi[x[k]]?.than ?? 0), 0); };
+/** Đủ thân để có sự kiện này, chỉ tính các cảnh trước nó: thân thêm ở cảnh sau thì cũng không quay lại nữa. Cửa sổ chơi thử bỏ chờ thì bỏ luôn điều kiện này. */
+const duThan = (k) => diemThan(TRUYEN[k].ai, k) >= (TRUYEN[k].du_than ?? 0) || !!localStorage.getItem('song_nguyet:bo_cho');
 /** Đã tới cảnh giới mà sự kiện đòi. Cửa sổ chơi thử bỏ chờ thì bỏ luôn điều kiện này. */
 const duCanhGioi = (k) => (kiep().nhanVat.canhGioi >= (TRUYEN[k].canh_gioi ?? 0)) || !!localStorage.getItem('song_nguyet:bo_cho');
-/** Sự kiện có điều kiện neu mà kiếp này không thỏa: không bao giờ mở; sự kiện đứng sau nối vào cái đứng trước nó. */
-const boQuaSk = (k) => { const { neu } = TRUYEN[k], x = duLieu()?.xong ?? {}; return !!neu && x[neu[0]] !== undefined && x[neu[0]] !== neu[1]; }, sauCua = (k) => { let s = TRUYEN[k].sau; while (s && boQuaSk(s)) s = TRUYEN[s].sau; return s; };
+/** Sự kiện có điều kiện neu hoặc du_than mà kiếp này không thỏa: không bao giờ mở; sự kiện đứng sau nối vào cái đứng trước nó. */
+const boQuaSk = (k) => { const { neu } = TRUYEN[k], x = duLieu()?.xong ?? {}; if (x[k] === undefined && !duThan(k)) return true; return !!neu && x[neu[0]] !== undefined && x[neu[0]] !== neu[1]; }, sauCua = (k) => { let s = TRUYEN[k].sau; while (s && boQuaSk(s)) s = TRUYEN[s].sau; return s; };
 /** Đã đủ khoảng nghỉ kể từ sự kiện đứng trước. Xong từ trước khi có khoảng nghỉ thì coi như đủ. localStorage['song_nguyet:bo_cho']: bỏ chờ, chỉ dùng khi thử. */
-function duNghi(k) { const { nghi = 0 } = TRUYEN[k], sau = sauCua(k), luc = duLieu()?.luc?.[sau]; return !nghi || luc === undefined || kiep().nam >= luc + nghi - 1e-6 || !!localStorage.getItem('song_nguyet:bo_cho'); }
+function duNghi(k) { const sau = sauCua(k); let { nghi = 0, sau: s } = TRUYEN[k]; for (; s !== sau; s = TRUYEN[s].sau) if (TRUYEN[s].du_than) nghi += TRUYEN[s].nghi; /* bỏ qua cảnh vì chưa đủ thân thì vẫn chờ cả phần của nó */ const luc = duLieu()?.luc?.[sau]; return !nghi || luc === undefined || kiep().nam >= luc + nghi - 1e-6 || !!localStorage.getItem('song_nguyet:bo_cho'); }
 /** [người, sự kiện] đang chờ người chơi ở bất cứ đâu, kể cả 1.1 đã đóng giữa chừng. */
 const dangViec = () => { const d = duLieu(); if (!d?.truyen) return []; return [...new Set(Object.values(TRUYEN).map((T) => T.ai))].map((ai) => [ai, d.xong?.['1.1'] === undefined ? '1.1' : keTiep(ai)]).filter(([ai, sk]) => sk && TRUYEN[sk].ai === ai && nguoi(ai)); };
 /** Tới thăm Tuyết Dao lúc chưa có sự kiện: trước TD5 thì cửa khóa, sau đó thì bị đuổi, mỗi lần một câu. */

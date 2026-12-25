@@ -20,7 +20,7 @@ import { biDuoi, dangCho, dungCho, keTiep, tham, viecXa } from './ma/tien_trinh.
 const DAU_HIEU = '#cd=', DONG = 'song_nguyet:', THAM = 'Thăm Mộ Tuyết Dao'; // DONG: đầu mã của dòng mod thêm vào cột Trước mắt
 
 function boot(a, b) {
-  ganGame(a, b); window.songNguyet = { mo, moTruyen, truyen: TRUYEN, coMat, hinhRieng, tieng: [], loi: LOI, url: (f) => mod.assetUrl(f) };
+  ganGame(a, b); window.songNguyet = { mo, moTruyen, truyen: TRUYEN, coMat, viecXa, hinhRieng, tieng: [], loi: LOI, url: (f) => mod.assetUrl(f) };
   mod.addAction('gap', hanhGap); mod.addAction('noi', hanhNoi); mod.addAction('xong', hanhXong);
   // Có hình trọn riêng thì mọi chỗ hiện mặt hai người (thẻ, Nhân mạch) dùng cùng hình với hộp thoại. Ảnh đã mang dấu của Quỷ Cốc Dị Dung thì mod ấy giữ nguyên.
   try {

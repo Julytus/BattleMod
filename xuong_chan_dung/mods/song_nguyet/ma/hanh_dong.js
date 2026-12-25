@@ -47,6 +47,7 @@ export function hanhXong(ctx, a, h) {
   if (d.truyen && TRUYEN[a.sk]) { (d.xong ??= {})[a.sk] = a.chon; (d.luc ??= {})[a.sk] ??= ctx.run.nam; if (a.sk === '1.1' && ctx.run.nhanVat.canhGioi < 2) d.hen = 1; /* cô đã hẹn chờ Trúc Cơ, LL1 nhắc lại */ if (a.noi) d[a.sk === 'LL1' ? 'noi' : 'thanh'] = a.noi;
     if (a.sk === '2.1' && !d.kt) { const F = tt.src['core/world/faction'], que = tongKhac(ctx, F, ctx.run.flags.mon_phai, h); if (que) d.kt = taoNguoi(ctx, h, F, 'kt', que); } // người của tông bên, gặp ở 2.2
     const kt = a.sk === '2.2' && ctx.run.npc[d.kt]; if (kt) kt.trip = { to: ctx.run.flags.mon_phai, until: ctx.run.nam + 1000, kind: 'viec' }; // sang ở biệt viện của tông người chơi, vẫn là người của tông bên
+    if (a.sk === 'CT') delete ctx.run.npc[d.kt]?.trip; // chia tay: bà về lại tông của mình
     h.setData(d); }
   return giuThongBao(ctx, a);
 }

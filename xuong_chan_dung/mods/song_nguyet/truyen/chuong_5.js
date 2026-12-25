@@ -19,8 +19,32 @@ export default {
       { noi: ['kt', 'Hắn thì biết gì. Còn phải chữa lâu.'] },
     ],
   },
+  HD: {
+    ten: 'Hội đèn', ai: 'kt', sau: 'KT5', nghi: 30 / 365, noi_o: 'thanh', // chính là thành hai mươi năm trước: tên trên đèn là tên người chết năm ấy, để dành cho cảnh Cuốn sổ tên
+    buoc: [
+      { tranh: 'hd_a', ke: 'Đêm hội đèn, cả {thanh} đổ ra đường. Bà trùm mũ kín, chỉ để lộ đôi mắt.', nut: 'Đi cùng bà' },
+      { noi: ['kt', 'Đi sát vào. Lạc thì ta không đi tìm đâu.', 'kt_hd'], zh: '跟紧些。走丢了，我可不去找你。' },
+      { ta: 'Người chưa đi hội đèn bao giờ sao?' },
+      { noi: ['kt', 'Hai mươi năm rồi không đi. Ta tới đâu, người ta dẹp hàng tới đó.'] },
+      { hoi: [
+        { chu: '(Mua cho bà một xiên hồ lô)', than: 1, roi: [
+          { noi: ['kt', 'Ta có phải trẻ con đâu.'] },
+          { ta: 'Đóng băng mất rồi. Để ta mua xiên khác.' },
+          { noi: ['kt', 'Không cần. Cứng một chút thôi, vẫn ngọt.'] },
+        ] },
+        { chu: 'Vậy hôm nay đi bù cho đủ.', roi: [{ noi: ['kt', 'Khẩu khí lớn nhỉ. Vậy ngươi trả tiền.'] }] },
+      ] },
+      { ta: 'Sao người mua nhiều đèn thế?' },
+      { noi: ['kt', 'Cầm giùm ta. Còn phải viết tên nữa.'] },
+      { tranh: 'hd_b', ke: 'Bên bờ sông, bà viết lên mỗi chiếc đèn một cái tên. Không chiếc nào có tên bà.', nut: 'Ngồi xuống cạnh bà' },
+      { ta: 'Họ là ai vậy?' },
+      { noi: ['kt', 'Người quen cũ.'] },
+      { tranh: 'hd_c', ke: 'Đèn trôi xa dần, nhỏ như sao. Bà nhìn theo tới khi chiếc cuối cùng khuất hẳn.', nut: 'Đứng cùng bà' },
+      { noi: ['kt', 'Năm sau, nếu ngươi rảnh… Thôi, không có gì. Về đi.'] },
+    ],
+  },
   KT6: {
-    ten: 'Ván cờ bỏ dở', ai: 'kt', sau: 'KT5', nghi: 30 / 365,
+    ten: 'Ván cờ bỏ dở', ai: 'kt', sau: 'HD', nghi: 30 / 365,
     buoc: [
       { noi: ['kt', 'Lại đây, đánh với ta một ván.', 'kt_6f'], zh: '过来，陪我下一盘。' },
       { ta: 'Đệ tử cuối cùng khỏi từ nửa tháng trước rồi. Sao người còn chưa về?' },
@@ -36,8 +60,32 @@ export default {
       ] },
     ],
   },
+  DG: {
+    ten: 'Đấu giá', ai: 'kt', sau: 'KT6', nghi: 30 / 365, // từ đây người chơi giữ một viên Ôn Dương Đan (chỉ trong truyện, không thành vật phẩm), để dành cho một lần sư tỷ phát bệnh (Julytus chốt 25/12/2026)
+    buoc: [
+      { noi: ['kt', 'Ngày nào cũng trà với cờ. Chán.', 'kt_dg'], zh: '天天不是喝茶，就是下棋。没意思。' },
+      { ta: 'Vậy người đi dạo với ta một lát nhé?' },
+      { noi: ['kt', 'Đi đâu?'] },
+      { ta: 'Xuống thành. Đi tới khi nào người hết chán thì về.' },
+      { noi: ['kt', '…Đợi ta lấy mũ.'] },
+      { tranh: 'dg_a', ke: 'Vừa vào thành đã nghe tiếng rao. Hôm nay có buổi đấu giá.', nut: 'Vào xem' },
+      { tranh: 'dg_b', ke: 'Món cuối cùng là một viên đan đỏ sẫm. Đứng tận cuối phòng vẫn thấy hơi ấm.', nut: 'Hỏi bà' },
+      { noi: ['kt', 'Ôn Dương Đan. Lúc hàn khí bộc phát, uống một viên là cầm cự được một lúc.'] },
+      { ta: 'Vậy sư tỷ dùng được rồi! Ta phải lấy nó về cho tỷ ấy.' },
+      { noi: ['kt', '…Ta còn tưởng ngươi muốn tặng cho ta.'] },
+      { hoi: [
+        { chu: 'Nếu có hai viên, viên kia là của người.', than: 1, roi: [{ noi: ['kt', 'Có một viên thôi. Khéo nói cũng vô ích.'] }] },
+        { chu: 'Người cũng cần nó sao?', roi: [{ noi: ['kt', 'Ai thèm. Lo mà ra giá đi.'] }] },
+      ] },
+      { tranh: 'dg_c', ke: 'Bạn hô giá ba lần. Tới lần thứ tư, số linh thạch mang theo không còn đủ nữa.', nut: 'Hạ tay xuống' },
+      { noi: ['kt', 'Xì. Có bấy nhiêu mà cũng đòi đấu giá.'] },
+      { noi: ['kt', 'Giá vừa rồi, ta trả gấp đôi.'] },
+      { tranh: 'dg_d', ke: 'Bà dúi hộp thuốc vào tay bạn, mặt quay đi chỗ khác. Bạn ngại ngùng cầm lấy.', nut: 'Cất vào túi' },
+      { noi: ['kt', 'Đấy, ngươi làm gì thì làm.'] },
+    ],
+  },
   KT4: {
-    ten: 'Chén trà rơi', ai: 'kt', sau: 'KT6', nghi: 30 / 365, du_than: 3, // chỉ mở khi đã đủ thân (Julytus chốt 25/12/2026)
+    ten: 'Chén trà rơi', ai: 'kt', sau: 'DG', nghi: 30 / 365, du_than: 3, // chưa đủ thân thì bỏ qua luôn (Julytus chốt 25/12/2026)
     buoc: [
       { ta: 'Chén vỡ rồi. Tay người sao vậy?' },
       { noi: ['kt', 'Trượt tay thôi.', 'kt_4a'], zh: '手滑了而已。' },
@@ -50,6 +98,28 @@ export default {
         ] },
         { chu: '(Cúi xuống nhặt mảnh chén)', roi: [{ noi: ['kt', 'Để đó. Lát nữa có người dọn.', 'kt_4d'], zh: '放着吧。一会儿有人收拾。' }] },
       ] },
+    ],
+  },
+  CT: {
+    ten: 'Chén trà còn ấm', ai: 'kt', sau: 'KT4', nghi: 30 / 365, // chưa đủ thân thì bỏ qua KT4, cảnh này mở hai tháng sau DG. Xong cảnh thì bà về tông bên (ma/hanh_dong.js)
+    buoc: [
+      { tranh: 'ct_a', ke: 'Sáng sớm, biệt viện đã dọn trống. Trên bàn chỉ còn lò than và hai chén trà.', nut: 'Bước vào' },
+      { noi: ['kt', 'Tới rồi à. Hôm nay để ta pha trà.', 'kt_ct'], zh: '来了？今天的茶，我来泡。' },
+      { ta: 'Người định đi sao?' },
+      { noi: ['kt', 'Tông môn có chuyện, gửi thư gọi ta ba lần rồi. Không về không được.'] },
+      { ta: 'Còn chuyện gặp sư tỷ ta…' },
+      { noi: ['kt', 'Cô bé chưa muốn gặp ai thì thôi, ta không ép nữa. Ngươi chăm nó cho tốt.'] },
+      { noi: ['kt', 'Đã rất lâu rồi mới có người bầu bạn cùng ta. Những ngày ở đây, ta rất vui.'] },
+      { hoi: [
+        { chu: 'Khi nào người quay lại?', than: 1, roi: [
+          { noi: ['kt', 'Khi nào ngươi thèm trà ta pha.'] },
+          { ta: 'Vậy mai người phải quay lại rồi.' },
+          { noi: ['kt', '…Khéo nói.'] },
+        ] },
+        { chu: 'Đường xa, người bảo trọng.', roi: [{ noi: ['kt', 'Chỉ vậy thôi à? …Ừ. Ngươi cũng vậy.'] }] },
+      ] },
+      { noi: ['kt', 'Câu hỏi hôm nay, ta để dành. Lần sau gặp, ngươi phải trả lời thật.'] },
+      { tranh: 'ct_b', ke: 'Bà đi rồi. Chén trà bà để lại cho bạn, lần đầu tiên vẫn còn ấm.', nut: 'Uống hết' },
     ],
   },
 };

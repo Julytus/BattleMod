@@ -1,8 +1,11 @@
-"""Dựng tranh nửa đầu chương 5, lấy từ QCBH: bỏ viền sờn, cắt 16:10. 5_1c và kt6 ở tranh_kt.py. python cong_cu_song_nguyet/tranh_c5.py [thư mục texture/fortuitous]"""
-import os, re, sys
-from PIL import Image
-D = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/Pictures/QCBH_TatCa/1_AnhGoc/texture/fortuitous")
-for ten, goc, tren in [("5_1a", "shuangshengbingdi18", 14), ("5_1b", "shuangshengbingdi6", 14)]:
-    a = Image.open(f"{D}/{next(f for f in os.listdir(D) if re.fullmatch(re.escape(goc) + r'_[0-9]+[.]png', f))}").convert("RGB")
-    h = min(a.height - 14 - tren, round((a.width - 28) / 1.6)); w = round(h * 1.6); x = (a.width - w) // 2; a = a.crop((x, tren, x + w, tren + h)).resize((1120, 700), Image.LANCZOS)
-    a.save(f"cot_truyen/tranh/{ten}.png"); a.save(f"mods/song_nguyet/tranh/{ten}.webp", quality=82, method=6)
+"""Dựng tranh các cảnh của Khuynh Thành ở chương 5 từ QCBH: Hội đèn (hd), Đấu giá (dg), Chén trà còn ấm (ct). Chuyển xám cùng tông tranh_ll.py. kt6 ở tranh_kt.py. python cong_cu_song_nguyet/tranh_c5.py"""
+import glob, os
+from PIL import Image, ImageOps
+G = os.path.expanduser("~/Pictures/QCBH_TatCa/1_AnhGoc/texture/fortuitous/")
+BO = {"hd_a": "tianshangyanhua", "hd_b": "huahaoyueyuan", "hd_c": "jinhua-muou-muzhihua26", "dg_a": "chengzhen", "dg_b": "fuxiadanwan", "dg_c": "jiufengzi2", "dg_d": "jinhua-xuenv-xuezhihua49", "ct_a": "jinhua-muou-muzhihua48", "ct_b": "jinhua-xuenv-xuezhihua44"}
+CAT = {"ct_a": (.33, .24, .98, .93)}  # bỏ con thỏ bông ở góc trái
+for ten, goc in BO.items():
+    a = Image.open(glob.glob(f"{G}{goc}_*.png")[0]).convert("RGBA"); n = Image.new("RGBA", a.size, "black"); n.alpha_composite(a); g = n.convert("L"); w, h = g.size
+    x = CAT.get(ten); g = g.crop((int(w * x[0]), int(h * x[1]), int(w * x[2]), int(h * x[3])) if x else (14, 14, w - 14, h - 14))
+    g = ImageOps.fit(g, (1120, 700), Image.LANCZOS); a = Image.merge("RGB", [g, g.point(lambda v: round(v * .975)), g.point(lambda v: round(v * .95))])
+    a.save(f"cot_truyen/tranh/{ten}.png"); a.save(f"mods/song_nguyet/tranh/{ten}.webp", quality=82, method=6); print(ten, os.path.getsize(f"mods/song_nguyet/tranh/{ten}.webp"))
