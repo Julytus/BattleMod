@@ -151,8 +151,8 @@ export const TRUYEN = {
       { noi: ['kt', 'Nếu ta muốn đi, ở đây không ai cản được. Vậy nên các vị cứ yên tâm mà hỏi.', 'kt_31a'], zh: '我若想走，这里没人拦得住。所以诸位，尽管放心问。' },
       { noi: ['mo', 'Hàn khí hôm đó có phải của đại trưởng lão không?', 'mo_31a'], zh: '那日的寒气，可是大长老所为？' },
       { noi: ['kt', 'Ta nói không phải thì các vị có tin không?', 'kt_31b'], zh: '我说不是，诸位……信么？' },
-      { noi: ['kt', 'Hơn mười đệ tử kia, hàn khí còn trong người. Phải hút ra từng chút một, không vội được.'], zh: '那十几个弟子，寒气还在体内。得一点一点往外吸，急不得。', thieu: 'kt_31e' },
-      { noi: ['kt', 'Việc đó chỉ ta làm được. Ta ở lại một thời gian. Hỏi tội thì để sau.'], zh: '这件事，只有我能做。我会留下一段时日。问罪的事，以后再说。', thieu: 'kt_31f' },
+      { noi: ['kt', 'Hơn mười đệ tử kia, hàn khí còn trong người. Phải hút ra từng chút một, không vội được.', 'kt_31e'], zh: '那十几个弟子，寒气还在体内。得一点一点往外吸，急不得。' },
+      { noi: ['kt', 'Việc đó chỉ ta làm được. Ta ở lại một thời gian. Hỏi tội thì để sau.', 'kt_31f'], zh: '这件事，只有我能做。我会留下一段时日。问罪的事，以后再说。' },
       { hoi: [
         { chu: 'Lúc đó ta cõng đại sư tỷ ra từ…', roi: [{ noi: ['mo', 'Ngươi vừa từ chỗ lạnh ra, đầu óc còn chưa tỉnh. Lui xuống.', 'mo_31b'], zh: '你刚从寒气里出来，神志未清。退下！' }] },
         { chu: '(Không nói gì)', roi: [] },
