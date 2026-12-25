@@ -17,10 +17,10 @@ The mod changes only the art and the interface. Stats, combat strength, cultivat
 
 | File | For | Version |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.1.9 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.1.9 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.1.10 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.1.10 |
 
-If the GitHub links fail (HTTP 503 and the like), use the backup links: [desktop](https://cdn.jsdelivr.net/gh/Julytus/Myriad-Fates-Mod@chan-dung-tao-hinh/chan_dung.zip), [phone](https://cdn.jsdelivr.net/gh/Julytus/Myriad-Fates-Mod@chan-dung-tao-hinh/chan_dung-dien_thoai.zip). From version 1.1.9 the mod switches to them by itself for updates and for its art files.
+If the GitHub links fail (HTTP 503 and the like), use the backup links: [desktop](https://julytus.github.io/Myriad-Fates-Mod/chan_dung.zip), [phone](https://julytus.github.io/Myriad-Fates-Mod/chan_dung-dien_thoai.zip). From version 1.1.9 the mod switches to them by itself for updates and for its art files.
 
 The install file is only about 3 MB. On first use the mod downloads its art (137 MB on desktop, 92 MB on phones) and keeps it on your device, so later starts work offline. You can play while it downloads; the game shows its original art until then. Saves work with either version.
 
@@ -256,6 +256,7 @@ All art goes back to the game's original, and your saves still work.
 
 ## Changelog
 
+- **Guigu Visuals 1.1.10:** GitHub Pages is now the first backup link (new versions show up there in about 10 minutes), then jsDelivr. A package from a backup link is accepted only if its checksum matches, so an old version can never be installed by mistake. Art files are unchanged.
 - **Guigu Visuals 1.1.9:** when GitHub is failing, the mod uses a backup link by itself: for the first art download, the new version notice, and the game's Check for update button. Art files are unchanged.
 - **Guigu Visuals 1.1.8:** the Prodigy Ranking, Family Tree and Web show your character's face instead of the word "Me". Art files are unchanged.
 - **Guigu Visuals 1.1.7:** the Connections button and the N key open the same scroll page instead of a different panel; the Relations tab is now called Connections. Art files are unchanged.

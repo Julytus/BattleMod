@@ -1,5 +1,15 @@
 {
- "ban": "1.1.9",
- "vi": "GitHub lỗi thì mod tự tải ở link dự phòng: kho hình, và cả nút Kiểm bản mới.",
- "en": "When GitHub is failing, the mod now uses a backup link by itself, for its art files and for the Check for update button."
+ "ban": "1.1.10",
+ "vi": "Link dự phòng nhanh hơn (GitHub Pages, rồi jsDelivr) và kiểm mã từng gói, không cài nhầm bản cũ.",
+ "en": "Faster backup links (GitHub Pages, then jsDelivr), and every package is checksum-verified so an old version is never installed by mistake.",
+ "goi": {
+  "chan_dung.zip": [
+   3222281,
+   "e3c1cd9aac281ea3800ae166edbf37480c122932278d7b42dcc65a9ccd93959d"
+  ],
+  "chan_dung-dien_thoai.zip": [
+   3220769,
+   "4b335f058f12249ce2bbd2264351ce08a54c4d3e6c33169f200cdf621817bfca"
+  ]
+ }
 }
