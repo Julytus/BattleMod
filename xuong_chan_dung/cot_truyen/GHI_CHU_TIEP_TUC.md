@@ -12,7 +12,7 @@ Chỗ nào để gì, cách thêm cảnh, cách thử: `../SO_DO.md`.
 - Câu suy nghĩ: đặt trong ngoặc, chữ nghiêng (`tham: 1`), **không có giọng**.
 - Không đổi luật, không khóa Tỉ thí, không gắn cờ vào kiếp. Giọng tiếng Trung.
 - Khoảng nghỉ (`nghi`): LL1 sau 1.1 một tháng, TD2 sau LL3 hai tháng, MO1 sau TD2 sáu tháng (người dùng chốt 25/12/2026), TD4 sau MO1 một tháng. Cộng lại 10 tháng: ngày giỗ phải rơi vào năm đầu, dài hơn thì một lần giỗ đã trôi qua mà không ai nhắc. Chương 2 nối ngay sau TD4 ("Ngày mai là giỗ"); chương 3 cũng nối ngay; các chương sau nữa cách nhau 1 năm; cảnh nối ngay thì không nghỉ. Cửa sổ `choi_thu/chuong1.bat` bỏ chờ; `CHO=1` thì chờ như thật.
-- **Đang thử (Julytus, 25/12/2026):** mỗi cảnh chỉ câu có giọng đầu tiên lên tiếng, các câu sau chỉ hiện chữ. Công tắc `CHI_MO_DAU` trong `ma/chay_truyen.js`; tệp giọng giữ nguyên. Cảnh mới chỉ cần tạo giọng cho câu đầu, trừ khi đổi lại.
+- **Quy tắc giọng (Julytus chốt 25/12/2026):** trong mỗi cảnh, mỗi nhân vật chỉ lên tiếng ở câu đầu tiên của mình, các câu sau chỉ hiện chữ. Công tắc `CHI_MO_DAU` trong `ma/chay_truyen.js`; giữ lại mọi tệp giọng cũ. Cảnh mới chỉ tạo giọng cho câu đầu của mỗi nhân vật; câu đầu nằm trong nhánh chọn thì mỗi nhánh một câu.
 - Chỉ nhân vật chính có giọng. Giọng cần nhấn nhá: ghi lời dặn cách đọc vào `cach` cạnh `thieu`. Giọng Khuynh Thành: Julytus chốt 25/12/2026 kiểu trầm khàn, lười biếng (`kt_goc.wav`); ba câu 2.2 cắt thẳng từ tệp gốc này. Các câu sau tên `kt_...` tự nhân theo nó.
 - Tranh QCBH có sẵn mà hợp thì dùng thẳng.
 - **Bỏ TD1 Vỏ kiếm.** TD5 và 5.2 còn nhắc buổi tập kiếm, phải sửa; tính lại điểm thân.
