@@ -58,7 +58,7 @@ export default {
     buoc: [
       { tranh: 'll3a', ke: 'Nửa đêm, yêu thú xông vào trại. Một mình cô chặn nó lại, hàn khí trắng xóa cả một góc rừng.', nut: 'Chạy tới' },
       { noi: ['dm', 'Lùi lại! Đừng để dính hàn khí của tỷ ấy!'] },
-      { tranh: 'll3b', ke: 'Yêu thú đã chết. Cô quỳ xuống, hai tay chống đất, sương trắng bám dần lên tay áo. Không ai dám tới gần.', ghi: 1, hoi: [
+      { tranh: 'll3b', ke: 'Yêu thú chết. Cô mệt mỏi ngã khuỵu xuống, sương trắng bám dần lên tay áo. Không ai dám tới gần.', ghi: 1, hoi: [
         { chu: '(Ôm củi tới, nhóm lửa bên cạnh cô)', than: 1, roi: [
           { noi: ['td', 'Lùi ra. Ba bước.', 'td_ll3a'], zh: '退开。三步。' },
           { ta: 'Đống lửa cách tỷ ba bước. Ta chỉ ngồi cạnh đống lửa thôi.' },
