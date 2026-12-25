@@ -1,0 +1,99 @@
+{
+ "1.1": {
+  "0": "Vì sao phải ba bước?",
+  "1": "(Lùi lại đúng ba bước)",
+  "2": "(Bước tới một bước)"
+ },
+ "LL1": {},
+ "LL2.lua_trai": {
+  "0": "Hỏi đồng môn",
+  "1": "Lại gần sư tỷ"
+ },
+ "LL2": {
+  "0": "(Ngồi xuống, cách cô đúng ba bước)",
+  "1": "(Quay về chỗ cả đội)"
+ },
+ "LL3": {
+  "0": "(Ôm củi tới, nhóm lửa bên cạnh cô)",
+  "1": "(Đứng quay lưng về phía cô, canh cho tới sáng)",
+  "2": "(Lùi lại cùng mọi người)"
+ },
+ "TD2": {
+  "0": "(Múc bát khác, đưa thìa tới miệng cô)",
+  "1": "(Đặt bát canh nóng xuống rồi đi)"
+ },
+ "MO1": {
+  "0": "(Bước vào, thắp một nén hương cùng ông)",
+  "1": "(Lặng lẽ khép cửa, đi ra)"
+ },
+ "TD4": {
+  "0": "Vậy thắp cho cả thành. Trong đó có họ.",
+  "1": "Chuyện cũ rồi, tỷ đừng nghĩ nữa."
+ },
+ "2.1": {
+  "0": "Ta đi cùng tỷ.",
+  "1": "Ta đi cùng đoàn, lát nữa sang tìm tỷ."
+ },
+ "2.2": {
+  "0": "Đa tạ tiền bối đã cứu người.",
+  "1": "(Im lặng cúi đầu)"
+ },
+ "3.1": {},
+ "3.2": {
+  "0": "Vâng.",
+  "1": "Sao lại là ta?"
+ },
+ "KT1.cam_on_muon": {
+  "0": "Hôm đó ta vội quá. Đa tạ tiền bối.",
+  "1": "(Đặt chén trà xuống)"
+ },
+ "KT1": {
+  "0": "…Có rồi.",
+  "1": "Chưa có ai.",
+  "2": "Đại sư tỷ dặn ta không được nói chuyện này."
+ },
+ "TD5": {
+  "0": "Ta không sợ.",
+  "1": "(Lặng lẽ quay về)"
+ },
+ "4.1": {
+  "0": "(Nhóm lò than, ngồi xuống)",
+  "1": "(Chạy đi gọi người)"
+ },
+ "4.2": {
+  "0": "Đây là bệnh gì?",
+  "1": "(Im lặng)"
+ },
+ "KT2": {
+  "0": "(Hôm sau mang tới một cái ấm)",
+  "1": "(Không nói gì)"
+ },
+ "KT3": {
+  "0": "(Đưa tay phủi đi)",
+  "1": "Trên tóc người có sương."
+ },
+ "KT5": {
+  "0": "Đẹp lắm. Ta quên mất mình tới làm gì rồi.",
+  "1": "Sao hôm nay người mặc khác?"
+ },
+ "HD": {
+  "0": "(Mua cho bà một xiên hồ lô)",
+  "1": "Vậy hôm nay đi bù cho đủ."
+ },
+ "KT6": {
+  "0": "Vậy mồng ba tháng sau. Ta mang trà tới.",
+  "1": "Còn một nước nữa thôi, người đánh nốt đi."
+ },
+ "DG": {
+  "0": "Nếu có hai viên, viên kia là của người.",
+  "1": "Người cũng cần nó sao?"
+ },
+ "KT4": {
+  "0": "(Cầm lấy tay bà)",
+  "1": "(Cúi xuống nhặt mảnh chén)"
+ },
+ "CT": {
+  "0": "Khi nào người quay lại?",
+  "1": "Đường xa, người bảo trọng."
+ }
+}
