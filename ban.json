@@ -1,15 +1,15 @@
 {
- "ban": "1.1.12",
- "vi": "Thêm 6 kiểu viền Quỷ Cốc Bát Hoang cho bảng và nút: gấm mây vàng, khung đồng, gấm rêu, ngân tuyến, khung gỗ, mực loang. Chọn ở mục Kiểu viền trong tùy chọn của mod.",
- "en": "Six new Tale of Immortal frames for panels and buttons: golden clouds, bronze, moss brocade, silver lines, wood, brushed ink. Pick one under Panel and button frame in the mod options.",
+ "ban": "1.1.13",
+ "vi": "Kiểu viền áp dụng cho cả màn Mods và ruột cuộn giấy Nhân vật: Nhân mạch, Kinh lịch, túi đồ. Sửa lỗi thẻ người bị mất viền phải.",
+ "en": "The chosen frame now also covers the Mods screen and the inside of the Character scroll: Connections, Journal and the bag. Fixed people cards missing their right border.",
  "goi": {
   "chan_dung.zip": [
-   3464461,
-   "dc434ff5beb2e783b552003b5ca24c5e123abb98022a2ec25b9237e169497aa5"
+   3465451,
+   "3f9c199a52ced1f8878ba58bb993d03682af332c6e728a88383ef32b83717b4b"
   ],
   "chan_dung-dien_thoai.zip": [
-   3462950,
-   "439cc520eece33e3846466dc93ad745e1a3cb4a3237b1753da53123e89cc87a2"
+   3463940,
+   "2f2a1fc9a37bd61027afcb0fb4ed41f5c2e2c31b68f56039fb96ddf216f8e6b8"
   ]
  }
 }

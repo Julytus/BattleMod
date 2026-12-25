@@ -17,8 +17,8 @@ Mod chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chiến đ�
 
 | Tệp | Dùng cho | Bản |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.1.12 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.1.12 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.1.13 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.1.13 |
 
 Link GitHub báo lỗi (HTTP 503...) thì dùng link dự phòng: [máy tính](https://julytus.github.io/Myriad-Fates-Mod/chan_dung.zip), [điện thoại](https://julytus.github.io/Myriad-Fates-Mod/chan_dung-dien_thoai.zip). Từ bản 1.1.9 mod tự chuyển sang link này khi cập nhật và khi tải hình.
 
@@ -157,7 +157,7 @@ Trên điện thoại và cửa sổ nhỏ hơn 1280×700, bảng gốc được
 
 Các bảng của game (sự kiện, cửa tiệm, đấu giá, bảng treo thưởng, nhân mạch, trận, hộp hỏi lại...) có viền mực chỉ vàng, tựa đề trên nét mực và nút mực chữ vàng, có trên cả điện thoại. Thanh menu, thẻ gợi ý, ô Vào trấn, các tab và nút phụ cũng cùng một kiểu. Nền giấy và chữ bên trong giữ như game gốc. Không thích thì tắt **Bảng kiểu mực vàng** trong tùy chọn của mod.
 
-**Đổi kiểu viền (từ bản 1.1.12):** ở mục **Kiểu viền** trong tùy chọn của mod, chọn mực vàng hoặc một trong sáu khung lấy từ Quỷ Cốc Bát Hoang: gấm mây vàng, khung đồng, gấm rêu, ngân tuyến, khung gỗ, mực loang. Viền bảng, nút chính và thanh menu đổi cùng nhau; đổi xong thì tải lại game.
+**Đổi kiểu viền (từ bản 1.1.12):** ở mục **Kiểu viền** trong tùy chọn của mod, chọn mực vàng hoặc một trong sáu khung lấy từ Quỷ Cốc Bát Hoang: gấm mây vàng, khung đồng, gấm rêu, ngân tuyến, khung gỗ, mực loang. Viền bảng, nút chính, thanh menu, màn Mods và ruột cuộn giấy Nhân vật (Nhân mạch, Kinh lịch, túi đồ) đổi cùng nhau; đổi xong thì tải lại game.
 
 ![Sáu kiểu viền](anh/kieu_vien.jpg)
 
@@ -260,6 +260,7 @@ Gỡ mod thì mọi hình trở về tranh gốc của game, save vẫn chơi đ
 
 ## Lịch sử
 
+- **Quỷ Cốc Dị Dung 1.1.13:** kiểu viền áp dụng cho cả màn Mods và ruột cuộn giấy Nhân vật; sửa lỗi thẻ người bị mất viền phải. Kho hình không đổi.
 - **Quỷ Cốc Dị Dung 1.1.12:** thêm sáu kiểu viền cho bảng và nút, chọn ở mục Kiểu viền trong tùy chọn; mặc định vẫn là mực vàng. Kho hình không đổi.
 - **Quỷ Cốc Dị Dung 1.1.11:** mod tự tải và cài bản mới khi mở game, tắt được trong tùy chọn. Kho hình không đổi.
 - **Quỷ Cốc Dị Dung 1.1.10:** link dự phòng chính là GitHub Pages (có bản mới sau chừng 10 phút), rồi mới tới jsDelivr; gói tải ở link dự phòng phải đúng mã kiểm mới được nhận, nên không bao giờ cài nhầm bản cũ. Kho hình không đổi.
