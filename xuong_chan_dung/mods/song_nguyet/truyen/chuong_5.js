@@ -15,12 +15,16 @@ export default {
         ] },
         { chu: 'Sao hôm nay người mặc khác?', roi: [{ noi: ['kt', 'Áo kia đem giặt.', 'kt_5e'], zh: '那件，拿去洗了。' }] },
       ] },
+      { ta: 'Nghe quản sự nói, các đệ tử sắp khỏi cả rồi.' },
+      { noi: ['kt', 'Hắn thì biết gì. Còn phải chữa lâu.'] },
     ],
   },
   KT6: {
     ten: 'Ván cờ bỏ dở', ai: 'kt', sau: 'KT5', nghi: 30 / 365,
     buoc: [
-      { noi: ['kt', 'Người cuối cùng cũng cứu xong rồi. Giờ ta chỉ còn ngồi đợi họ hỏi tội. Ngươi không phải mang trà nữa đâu.', 'kt_6a'], zh: '最后一个人，也救回来了。如今，我就坐着等他们来问罪。你不必再送茶了。' },
+      { noi: ['kt', 'Lại đây, đánh với ta một ván.', 'kt_6f'], zh: '过来，陪我下一盘。' },
+      { ta: 'Đệ tử cuối cùng khỏi từ nửa tháng trước rồi. Sao người còn chưa về?' },
+      { noi: ['kt', 'Vậy sao? Chắc ta nhớ nhầm.'] },
       { tranh: 'kt6', ke: 'Bà chỉ còn một nước là thắng. Bà cầm quân cờ lên, rồi lại đặt vào hộp.', nut: 'Nhìn bà' },
       { noi: ['kt', 'Muộn rồi. Hôm khác đánh tiếp.', 'kt_6b'], zh: '不早了。改天，再接着下吧。' },
       { hoi: [

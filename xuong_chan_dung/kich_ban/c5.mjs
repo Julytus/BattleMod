@@ -24,11 +24,11 @@ export default async ({ chay, chup, sleep, gui }) => {
   const i = process.env.PHAN === '2' ? 1 : 0, a = i ? undefined : (t) => t;
   const hinhKt = () => chay(() => document.querySelector('.sn-hop')?.dataset.hinh); let ao; setTimeout(async () => { ao = await hinhKt(); }, 0);
   const canh = setInterval(async () => { ao = (await hinhKt().catch(() => 0)) || ao; }, 300), hong5 = await toi('Áo hồng', 30, i, a?.('hong')); clearInterval(canh);
-  la('KT5', hong5, 'kt:Nhìn gì? Tiện tay lấy đại thôi.|hau:Đại trưởng lão đứng trước gương cả buổi sáng rồi ạ.|kt:…Lui ra.|' + (i ? 'ta:Sao hôm nay người mặc khác?|kt:Áo kia đem giặt.' : 'ta:Đẹp lắm. Ta quên mất mình tới làm gì rồi.|kt:…Dẻo miệng.|ta:Trà tràn rồi kìa.|kt:Ta biết.').replace(/^ta:[^|]*\|/, ''));
+  la('KT5', hong5, 'kt:Nhìn gì? Tiện tay lấy đại thôi.|hau:Đại trưởng lão đứng trước gương cả buổi sáng rồi ạ.|kt:…Lui ra.|' + (i ? 'ta:Sao hôm nay người mặc khác?|kt:Áo kia đem giặt.' : 'ta:Đẹp lắm. Ta quên mất mình tới làm gì rồi.|kt:…Dẻo miệng.|ta:Trà tràn rồi kìa.|kt:Ta biết.').replace(/^ta:[^|]*\|/, '') + '|ta:Nghe quản sự nói, các đệ tử sắp khỏi cả rồi.|kt:Hắn thì biết gì. Còn phải chữa lâu.');
   if (!process.env.LE) kiem('KT5 mặc áo hồng, sau người hầu vẫn áo hồng', ao?.includes('226454075') && hong5[2]?.hinh?.includes('226454075'), [ao, hong5[2]?.hinh]);
   kiem('người hầu: chỉ có tiếng, không hiện hình', hong5[1]?.ten === 'Người hầu' && !hong5[1].hinh, hong5[1]);
   ao = undefined; const canh2 = setInterval(async () => { ao = (await hinhKt().catch(() => 0)) || ao; }, 300), co = await toi('Ván cờ bỏ dở', 30, i, a?.('co')); clearInterval(canh2);
-  la('KT6', co, 'kt:' + (await chay(() => window.songNguyet.truyen.KT6.buoc[0].noi[1])) + '|tranh:Bà chỉ còn một nước là thắng. Bà cầm quân cờ lên, rồi lại đặt vào hộp.|kt:Muộn rồi. Hôm khác đánh tiếp.|' + (i ? 'kt:Ngươi đúng là không hiểu gì cả.' : 'kt:Mồng ba…|kt:Được. Không được tới muộn.'));
+  la('KT6', co, 'kt:Lại đây, đánh với ta một ván.|ta:Đệ tử cuối cùng khỏi từ nửa tháng trước rồi. Sao người còn chưa về?|kt:Vậy sao? Chắc ta nhớ nhầm.|tranh:Bà chỉ còn một nước là thắng. Bà cầm quân cờ lên, rồi lại đặt vào hộp.|kt:Muộn rồi. Hôm khác đánh tiếp.|' + (i ? 'kt:Ngươi đúng là không hiểu gì cả.' : 'kt:Mồng ba…|kt:Được. Không được tới muộn.'));
   if (!process.env.LE) kiem('KT6 mặc lại áo viền lam', ao?.includes('226454076'), ao);
   const datKt1 = (n) => chay((n) => { window.tuTien.game.act((c) => { c.run.modData.song_nguyet.xong.KT1 = n; return 'khong_tick'; }); }, n);
   if (i) { await datKt1(2); await qua(31); const d = await dong(); kiem('chưa đủ thân: Chén trà rơi không mở dù đủ ngày', !d.some((x) => DONG.test(x)), d); await datKt1(0); }
