@@ -64,7 +64,7 @@ export default {
     buoc: [
       { tranh: 'td5b', ke: 'Từ hôm trở về, sư tỷ tự nhốt mình trong phòng. Đêm nào bạn cũng mang tới một bát canh gừng.', nut: 'Tới trước cửa' },
       { tranh: 'td5a', ke: 'Cửa khóa chặt. Bên trong có tiếng thở rất khẽ.', nut: 'Gõ cửa' },
-      { ta: 'Sư tỷ, tỷ bị bệnh gì vậy? Cho ta vào thăm được không?' },
+      { ta: 'Sư tỷ, bệnh lại nặng lên phải không? Cho ta vào thăm được không?' },
       { noi: ['td', 'Tu vi ngươi quá yếu. Lại gần ta chỉ có chết. Về đi.', 'td_5a'], zh: '你修为太弱。靠近我，只有死路一条。……回去吧。' },
       { hoi: [
         { chu: 'Ta không sợ.', than: 1, roi: [{ noi: ['td', 'Ngươi cút đi.', 'ai_cut_di'], zh: '你给我滚。' }] },

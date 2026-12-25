@@ -6,6 +6,16 @@ const CAN_DAN = [
   { noi: ['td', 'Đã Trúc Cơ rồi à. Tư chất không tệ.', 'td_1_1i'], tu: 2, zh: '已经筑基了？资质不错。' },
   { noi: ['td', 'Chuẩn bị đi. Ít hôm nữa, ngươi xuống núi lịch luyện cùng đồng môn.', 'td_1_1j'], tu: 2, zh: '准备一下。过些日子，你跟同门一起下山历练。' },
 ];
+/** Tâm sự đêm yêu thú, chỉ khi người chơi ở lại với cô (Julytus chốt 25/12/2026). Chưa nhắc tới tòa thành (để dành TD4), chưa gọi tên bệnh (Khuynh Thành nói ở 2.2). */
+const TAM_SU = [
+  { ta: 'Tay tỷ… có đau không?' },
+  { noi: ['td', 'Quen rồi. Từ nhỏ đã vậy. Càng dùng linh lực thì càng lạnh.', 'td_ll3g'], zh: '习惯了。从小就这样，越动用灵力，就越冷。' },
+  { ta: 'Nên tỷ mới bắt ai cũng phải đứng cách ba bước?' },
+  { noi: ['td', 'Hồi nhỏ, có một sư muội hay nắm tay ta. Sau đó con bé ốm rất lâu.', 'td_ll3h'], zh: '小时候，有个师妹总爱牵我的手。后来，她病了很久。' },
+  { noi: ['td', 'Con bé khỏi rồi, cũng không trách ta. Nhưng từ đó, ta không dám để ai tới gần nữa.', 'td_ll3i'], zh: '她好了，也没有怪我。可从那以后，我再也不敢让人靠近。' },
+  { ta: 'Vậy ta ngồi đúng ba bước. Tỷ không cần phải đuổi.' },
+  { noi: ['td', '…Lắm lời. Ngủ đi.', 'td_ll3j'], zh: '……话真多。快睡吧。' },
+];
 export default {
   '1.1': {
     ten: 'Ba bước', ai: 'td',
@@ -56,19 +66,21 @@ export default {
   LL3: {
     ten: 'Nửa đêm', ai: 'td', sau: 'LL2', noi_o: 'll', // cùng một đêm với LL2 nên không có nghi (Julytus chốt 25/12/2026)
     buoc: [
-      { tranh: 'll3a', ke: 'Nửa đêm, yêu thú xông vào trại. Một mình cô chặn nó lại, hàn khí trắng xóa cả một góc rừng.', nut: 'Chạy tới' },
+      { tranh: 'll3a', ke: 'Nửa đêm, yêu thú xông vào trại. Cô ra hiệu cho cả đội lùi lại rồi lao lên trước, hàn khí trắng xóa cả một góc rừng.', nut: 'Chạy tới' },
       { noi: ['dm', 'Lùi lại! Đừng để dính hàn khí của tỷ ấy!'] },
       { tranh: 'll3b', ke: 'Yêu thú chết. Cô mệt mỏi ngã khuỵu xuống, sương trắng bám dần lên tay áo. Không ai dám tới gần.', ghi: 1, hoi: [
         { chu: '(Ôm củi tới, nhóm lửa bên cạnh cô)', than: 1, roi: [
           { noi: ['td', 'Lùi ra. Ba bước.', 'td_ll3a'], zh: '退开。三步。' },
           { ta: 'Đống lửa cách tỷ ba bước. Ta chỉ ngồi cạnh đống lửa thôi.' },
           { noi: ['td', '…Củi ướt mà cũng nhóm. Khói quá.', 'td_ll3b'], zh: '……柴都是湿的，也拿来烧。烟太大了。' },
+          ...TAM_SU,
           { noi: ['td', '(Lửa bên này… lần đầu có người nhóm.)'], tham: 1 },
         ] },
         { chu: '(Đứng quay lưng về phía cô, canh cho tới sáng)', than: 1, roi: [
           { noi: ['td', 'Ngươi đứng đó làm gì?', 'td_ll3c'], zh: '你站在那里做什么？' },
           { ta: 'Tỷ canh cho cả đội rồi. Giờ tới lượt ta canh cho tỷ.' },
           { noi: ['td', '…Tùy ngươi.', 'td_ll3d'], zh: '……随便你吧。' },
+          ...TAM_SU,
         ] },
         { chu: '(Lùi lại cùng mọi người)', roi: [{ noi: ['td', '…Ừ. Đứng đó là phải.', 'td_ll3e'], zh: '嗯，你站在那边，是对的。' }] },
       ] },
