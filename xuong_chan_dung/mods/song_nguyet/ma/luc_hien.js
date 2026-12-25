@@ -30,6 +30,6 @@ function canGap(r) {
   const slot = r.flags?.mon_phai, d = r.modData?.[ID]; if (d?.truyen) return !boQua && d.xong?.['1.1'] === undefined && !r.npc[d.td]?.biGiet && !r.admin?.[slot]; if (d?.suong) return ['suong', 'dao'].some((ai) => d[ai] && !d.da?.[ai] && r.npc[d[ai]]?.song);
   return typeof slot === 'string' && !r.admin?.[slot];
 }
-export const them = (ai, canh) => { if (mod.options.ghe_tham !== false && duLieu()?.da?.[ai] && !hang.some((x) => x[0] === ai)) { hang.push([ai, canh]); xet(1200); } };
+export const them = (ai, canh) => { if (duLieu()?.da?.[ai] && !hang.some((x) => x[0] === ai)) { hang.push([ai, canh]); xet(1200); } };
 /** Người chơi vào nơi khác, hoặc tự bấm vào người ấy: lại được gặp cảnh đã đóng giữa chừng. */
 export const choGapLai = () => { boQua = false; };

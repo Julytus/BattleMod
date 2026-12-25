@@ -35,9 +35,4 @@ options:
     hint: Mở game thì xem trên kho có bản mới của mod không, không tự cài được thì hiện một thẻ nhỏ.
     type: bool
     default: true
-  - key: ghe_tham
-    label: Kiếp cũ (bản 0.2), lên tiếng khi bạn thăng bậc, đột phá · Old lives only
-    hint: Chỉ dùng cho kiếp bắt đầu từ bản 0.2, với Hàn Nguyệt Sương và Thư Nguyệt Dao.
-    type: bool
-    default: true
 script: main.js
