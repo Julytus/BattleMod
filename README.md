@@ -2,7 +2,7 @@
 
 **Tiếng Việt** | [English](README.en.md)
 
-Mod hình ảnh cho *Vạn Kiếp Tu Tiên* (Myriad Fates), thử trên bản 0.3.5 cập nhật tối 24/12/2026. Tác giả: **Julytus**. Một mod gồm đủ bốn phần, trước đây là bốn mod riêng:
+Mod hình ảnh cho *Vạn Kiếp Tu Tiên* (Myriad Fates), thử trên bản 0.3.5 cập nhật sáng 25/12/2026. Tác giả: **Julytus**. Một mod gồm đủ bốn phần, trước đây là bốn mod riêng:
 
 - **Chân dung ghép** đổi hình của mọi người trong thế giới sang phong cách *Quỷ Cốc Bát Hoang*: mỗi người một khuôn mặt riêng, biết cử động.
 - **Tạo hình nhân vật** cho bạn tự chọn mặt, tóc, áo của nhân vật mình.
@@ -17,8 +17,8 @@ Mod chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chiến đ�
 
 | Tệp | Dùng cho | Bản |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.1.5 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.1.5 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.1.6 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.1.6 |
 
 Tệp cài chỉ khoảng 3 MB. Lần đầu bật, mod tải thêm hình (137 MB trên máy tính, 92 MB trên điện thoại) rồi cất trong máy, các lần sau không cần mạng. Trong lúc tải vẫn chơi được, game tạm dùng ảnh gốc. Save dùng chung được giữa hai bản.
 
@@ -70,11 +70,15 @@ Tệp cài chỉ khoảng 3 MB. Lần đầu bật, mod tải thêm hình (137 M
 
 ![Khuôn mặt trên bản đồ](anh/mat_ban_do.jpg)
 
-**Màn Nhân vật** dạng cuộn giấy, hình lớn chớp mắt và cử động nhẹ. Bấm kính lúp để xem trọn hình.
+**Màn Nhân vật** dạng cuộn giấy, hình lớn chớp mắt và cử động nhẹ. Bấm kính lúp để xem trọn hình. Màn hình từ 1400×800 trở lên có thêm đa giác chỉ số.
 
 ![Màn Nhân vật](anh/nhan_vat.jpg)
 
 Mục **Kinh lịch** nằm ngay trong cuộn giấy, ghi lại những việc đã qua theo từng năm, mới nhất ở trên, mỗi việc có hình riêng theo loại. Game chỉ giữ 200 việc gần nhất.
+
+Mục **Quan hệ** cũng nằm trong cuộn giấy, xếp thành cây như Quỷ Cốc: sư môn, đạo lữ, gia đình, bằng hữu, kẻ thù... Bấm vào một người để xem chi tiết kèm hình lớn cử động (cửa sổ rộng từ 1500). Gia phả, Thiên Kiêu Bảng và Nhân vật chí là các thẻ bên cạnh. Mọi nút và điều kiện là của game.
+
+![Quan hệ](anh/quan_he.jpg)
 
 ![Kinh lịch](anh/kinh_lich.jpg)
 
@@ -246,6 +250,7 @@ Gỡ mod thì mọi hình trở về tranh gốc của game, save vẫn chơi đ
 
 ## Lịch sử
 
+- **Quỷ Cốc Dị Dung 1.1.6:** Quan hệ mở ngay trong cuộn giấy, dạng cây theo Quỷ Cốc, không còn nhảy ra bảng khác; màn Nhân vật có đa giác chỉ số; sửa cho bản game sáng 25/12/2026: nút Nhận và chỉ đường hiện lại, nút Tạo hình không còn đè nút Gọn. Kho hình không đổi nên không phải tải lại.
 - **Quỷ Cốc Dị Dung 1.1.5:** dấu chỗ bạn đứng trên bản đồ là khuôn mặt nhân vật, tắt được trong tùy chọn; mặt trong khung tròn của 8 hình trọn (Bạch y tiên tử, Long nữ, Tinh Vệ…) không còn bị nhỏ. Kho hình không đổi nên không phải tải lại.
 - **Quỷ Cốc Dị Dung 1.1.4:** sửa lỗi màn Nhân vật đen kín, chỉ còn nút Tạo hình, khi chơi ở cửa sổ nhỏ hoặc điện thoại cùng mod đổi giao diện khác như Thiên Hạ Họa Cảnh; cuộn giấy, góc nhân vật và tranh địa điểm giữ đúng kiểu khi có mod đó; viền phẩm chất đổi thành khung mây vàng cho thiên kiêu, khung ngọc cho thiên tài. Kho hình không đổi nên không phải tải lại.
 - **Quỷ Cốc Dị Dung 1.1.3:** viền vàng cho thiên kiêu, viền tím cho thiên tài đã dò căn cốt; mod tự nhắc khi có bản mới. Cả hai tắt được trong tùy chọn. Khuôn mặt và kho hình không đổi nên không phải tải lại.

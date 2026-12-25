@@ -2,7 +2,7 @@
 
 [Tiếng Việt](README.md) | **English**
 
-A visual mod for *Myriad Fates* (Vạn Kiếp Tu Tiên), tested on version 0.3.5 with the game update of the evening of 24 December 2026. Author: **Julytus**. One mod with four parts that used to be four separate mods:
+A visual mod for *Myriad Fates* (Vạn Kiếp Tu Tiên), tested on version 0.3.5 with the game update of the morning of 25 December 2026. Author: **Julytus**. One mod with four parts that used to be four separate mods:
 
 - **Layered Portraits** redraws everyone in the world in the style of *Tale of Immortal*: each person gets their own animated face.
 - **Character Appearance** lets you choose your own character's face, hair and outfit.
@@ -17,8 +17,8 @@ The mod changes only the art and the interface. Stats, combat strength, cultivat
 
 | File | For | Version |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.1.5 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.1.5 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.1.6 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.1.6 |
 
 The install file is only about 3 MB. On first use the mod downloads its art (137 MB on desktop, 92 MB on phones) and keeps it on your device, so later starts work offline. You can play while it downloads; the game shows its original art until then. Saves work with either version.
 
@@ -72,13 +72,17 @@ The **character corner on the map** sits at the bottom left and has a portrait r
 
 ![Portrait on the map](anh/mat_ban_do.jpg)
 
-The **Character screen** is a paper scroll with a large figure that blinks and moves gently. Click the magnifying glass to see the full figure.
+The **Character screen** is a paper scroll with a large figure that blinks and moves gently. Click the magnifying glass to see the full figure. On displays of 1400×800 and up there is also a stat chart.
 
 ![Character screen](anh/nhan_vat.jpg)
 
 The **Journal** tab opens inside the scroll. It lists past events by year, newest first, with an icon for each kind of event. The game only keeps the latest 200 events.
 
 ![Journal](anh/kinh_lich.jpg)
+
+The **Relations** tab also opens inside the scroll, laid out as a tree like in *Tale of Immortal*: sect, partners, family, friends, enemies and so on. Click a person to see their details with a large animated figure (windows 1500 or wider). Family Tree, Prodigy Ranking and Who's Who are tabs beside it. All buttons and requirements are the game's own.
+
+![Relations](anh/quan_he.jpg)
 
 In **combat**, both sides are animated and stand level with each other, with new frames and health bars.
 
@@ -248,6 +252,7 @@ All art goes back to the game's original, and your saves still work.
 
 ## Changelog
 
+- **Guigu Visuals 1.1.6:** Relations now opens inside the scroll as a tree in the *Tale of Immortal* style instead of jumping to another panel; the Character screen has a stat chart; fixed for the game update of the morning of 25 December 2026: the Accept and guide me button is back, and the Appearance button no longer covers the Compact button. Art files are unchanged, so nothing is downloaded again.
 - **Guigu Visuals 1.1.5:** the marker showing where you stand on the map is now your character's face, and can be turned off in the options; round portraits of 8 full-art characters (White-Robed Fairy, Dragon Maiden, Jingwei…) are no longer too small. Art files are unchanged, so nothing is downloaded again.
 - **Guigu Visuals 1.1.4:** fixed the Character screen turning solid black, with only the Appearance button left, in small windows or on phones when another interface mod such as Thiên Hạ Họa Cảnh is installed; the scroll, the character corner and the painted places now keep their look alongside such mods; talent rings are now a gold cloud frame for prodigies and a jade frame for geniuses. The art files are unchanged, so nothing is downloaded again.
 - **Guigu Visuals 1.1.3:** gold rings for prodigies and purple rings for geniuses whose roots you have probed; the mod now tells you when a new version is out. Both can be turned off in the options. Faces and art files are unchanged, so nothing is downloaded again.

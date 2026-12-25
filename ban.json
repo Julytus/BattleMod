@@ -1,5 +1,5 @@
 {
- "ban": "1.1.5",
- "vi": "Dấu chỗ bạn đứng trên bản đồ nay là khuôn mặt nhân vật (tắt được trong tùy chọn); mặt trong khung tròn của 8 hình trọn không còn bị nhỏ.",
- "en": "Your marker on the map now shows your character's face (can be turned off); round portraits of 8 full-art characters are no longer too small."
+ "ban": "1.1.6",
+ "vi": "Quan hệ xem ngay trong cuộn giấy, dạng cây như Quỷ Cốc; thêm đa giác chỉ số; nút Nhận và chỉ đường chạy lại trên bản game 25/12.",
+ "en": "Relations now open inside the scroll as a Guigu-style tree; new stat chart; the Accept and guide me button works again on the Dec 25 game build."
 }
