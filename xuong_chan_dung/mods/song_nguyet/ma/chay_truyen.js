@@ -9,7 +9,7 @@ import { noiHen, noiLich } from './noi_hen.js';
 /** Chạy một sự kiện của cốt truyện. Ghi lại khi đã chọn; đóng giữa chừng thì lần tới vào tông sẽ gặp lại từ đầu. */
 export async function moTruyen(sk) {
   const T = TRUYEN[sk], ai = T?.ai; if (hop || !nguoi(ai)) return;
-  const phang = (ds) => ds.flatMap((b) => [b, ...(b.hoi ?? []).flatMap((n) => phang(n.roi))]), het = phang(T.buoc), TIEP = [['Tiếp', 'tiep']], hanhDong = (c) => c.startsWith('('), vaiCua = (ds) => ds.find((b) => b.noi)?.noi[0], hop1 = (b) => !b.neu || duLieu().xong?.[b.neu[0]] === b.neu[1];
+  const phang = (ds) => ds.flatMap((b) => [b, ...(b.hoi ?? []).flatMap((n) => phang(n.roi))]), het = phang(T.buoc), TIEP = [['Tiếp', 'tiep']], hanhDong = (c) => c.startsWith('('), vaiCua = (ds) => ds.find((b) => b.noi)?.noi[0], hop1 = (b) => (!b.neu || duLieu().xong?.[b.neu[0]] === b.neu[1]) && (!b.duoi || kiep().nhanVat.canhGioi < b.duoi) && (!b.tu || kiep().nhanVat.canhGioi >= b.tu) && (!b.da_hen || !!duLieu().hen);
   datCanh(sk); const h = dungHop(ai, NGUOI[ai].ten, NGUOI[ai].chuc, tenTong(kiep(), ai === 'kt' ? nguoi(ai).que : kiep().flags.mon_phai)); h.goc.dataset.ai = ai; h.goc.dataset.canh = sk; for (const k of ['vang', 'an']) if (T[k]) h.goc.classList.add(k); if (T.buoc[0].noi) h.doiVai(T.buoc[0].noi[0]);
   h.giuCho(het.flatMap((b) => [b.ta, b.noi?.[1], ...(b.tranh ? [] : b.hoi ?? []).map((n) => n.chu)]).filter(Boolean).map(dien), [TIEP, ...het.filter((b) => b.hoi && !b.tranh).map((b) => b.hoi.map((n) => [dien(n.chu)]))]);
   if (mod.options.tieng !== false) { moKhoa(); if (ac) for (const b of het) if (b.noi?.[2]) napTieng(b.noi[2]).catch(() => {}); }

@@ -47,7 +47,7 @@ def sua(x): # như nhan_giong.py
     x = x * min(.075 / np.sqrt((noi ** 2).mean()), .9 / np.abs(x).max()); q = int(.02 * SR); x[:q] *= np.linspace(0, 1, q); q = int(.12 * SR); x[-q:] *= np.linspace(1, 0, q); return x
 def tep_truyen(): return sorted(glob.glob(O + "/../mods/song_nguyet/truyen/*.js")) # cốt truyện, mỗi chương một tệp
 if __name__ == "__main__":
-    ra = sys.argv[1]; os.makedirs(ra, exist_ok=True); js = "\n".join(open(f, encoding="utf8").read() for f in tep_truyen()); cau = {t: z for t, z in re.findall(r"'(\w+)'\], zh: '([^']*)'", js)} | {t: z for z, t in re.findall(r"zh: '([^']*)', thieu: '(\w+)'", js)}
+    ra = sys.argv[1]; os.makedirs(ra, exist_ok=True); js = "\n".join(open(f, encoding="utf8").read() for f in tep_truyen()); cau = {t: z for t, z in re.findall(r"'(\w+)'\](?:, \w+: \d+)*, zh: '([^']*)'", js)} | {t: z for z, t in re.findall(r"zh: '([^']*)', thieu: '(\w+)'", js)}
     cach = dict(re.findall(r"thieu: '(\w+)', cach: '([^']*)'", js)) # lời dặn cách đọc; bản số lẻ đọc theo mẫu, không dặn, để so
     ten = sys.argv[2:] or re.findall(r"thieu: '(\w+)'", js); print("làm các câu:", ", ".join(ten), flush=True)
     if os.environ.get("HOI"):

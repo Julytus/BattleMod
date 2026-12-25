@@ -4,6 +4,7 @@
 //   tranh: thẻ tranh, tên tệp trong tranh/ (webp 1120x700) · ke: lời kể 1-2 câu ngắn · nut: chữ trên nút
 //   sau: sự kiện phải xong trước; có sau thì mở khi người chơi tới tận nơi bấm Trò chuyện, không có thì tự mở khi vào tông
 //   nghi: số năm trong game phải trôi qua kể từ khi xong sự kiện đứng trước (1 / 12 là một tháng); không ghi là nối ngay, chỉ dành cho cảnh mà người chơi phải tự đi tới nơi khác (LL2, 2.2): các cảnh còn lại phải có giãn cách (Julytus chốt 25/12/2026). Từ 2.2 tới KT6 khoảng bảy tháng, vẫn chưa tới ngày giỗ kế tiếp. Từ 1.1 tới TD4 cộng lại 10 tháng, chưa kể đường đi: phải dưới một năm, vì giỗ mỗi năm một lần, dài hơn thì đã có một lần giỗ trôi qua mà không ai nhắc
+//   canh_gioi: đặt ở sự kiện, người chơi phải tới cảnh giới này mới mở (2 là Trúc Cơ) · duoi, tu: bước chỉ hiện khi người chơi còn dưới, hoặc đã từ cảnh giới này trở lên · da_hen: bước chỉ hiện khi ở 1.1 cô đã hẹn chờ Trúc Cơ
 //   {han} trong câu: hắn hoặc muội ấy, theo giới tính người chơi · cach: lời dặn cách đọc cho giong_web.py
 //   noi thiếu tệp tiếng: câu chưa có giọng, chỉ hiện chữ; thieu là tên tệp sẽ làm (giong_mau/giong_web.py), có tệp rồi thì chuyển tên vào noi · than: điểm thân của nút, tính lại được từ nút đã ghi trong xong
 //   tham: 1 là lời nghĩ thầm: câu đặt trong ngoặc, chữ nghiêng, KHÔNG có giọng (người dùng chốt 24/12/2026)

@@ -51,7 +51,7 @@ Các tệp chỉ được nhập một chiều: `main` → `luc_hien` → `chay_
 3. Tranh: để bản gốc ở `cot_truyen/nguon/`, dựng bằng `cong_cu_song_nguyet/tranh_*.py`, ra thẳng `mods/song_nguyet/tranh/`.
 4. Giọng: ghi `zh` rồi `thieu: '<người>_<tên>'` cho câu chưa có tiếng, sau đó
    ```
-   python giong_mau/giong_web.py moc_game/giong_<tên> <câu...>
+   python giong_mau/giong_nhanh.py moc_game/giong_<tên> <câu...>     # nhiều trang cùng lúc, chừng 45 giây một câu; giong_web.py là trang cũ, chậm
    python giong_mau/chep_loi.py moc_game/giong_<tên>/<câu>_0.mp3
    python giong_mau/gan_giong.py moc_game/giong_<tên> <câu>:0
    ```

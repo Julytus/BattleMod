@@ -1,4 +1,11 @@
 // Chương 1: nhập môn, từ 1.1 tới trước ngày giỗ. Cách viết một bước: đầu index.js.
+/** Lời cuối cảnh 1.1, theo cảnh giới người chơi (Julytus chốt 25/12/2026). */
+const CAN_DAN = [
+  { noi: ['td', 'Ngươi còn chưa Trúc Cơ. Về chuyên tâm tu luyện đi.', 'td_1_1g'], duoi: 2, zh: '你还没筑基。回去，专心修炼吧。' },
+  { noi: ['td', 'Lên Trúc Cơ rồi hãy xuống núi lịch luyện. Trong đội, ta giữ cho ngươi một chỗ.', 'td_1_1h'], duoi: 2, zh: '等筑基了，再下山历练。队里，我会给你留个位置。' },
+  { noi: ['td', 'Đã Trúc Cơ rồi à. Tư chất không tệ.', 'td_1_1i'], tu: 2, zh: '已经筑基了？资质不错。' },
+  { noi: ['td', 'Chuẩn bị đi. Ít hôm nữa, ngươi xuống núi lịch luyện cùng đồng môn.', 'td_1_1j'], tu: 2, zh: '准备一下。过些日子，你跟同门一起下山历练。' },
+];
 export default {
   '1.1': {
     ten: 'Ba bước', ai: 'td',
@@ -9,15 +16,16 @@ export default {
       { tranh: '1_1b', ke: 'Bạn trượt chân. Cô đưa tay ra, rồi rụt lại.', nut: 'Tự đứng dậy' },
       { noi: ['td', '…Bậc đá trơn. Nhìn đường mà đi.', 'td_1_1c'], zh: '……台阶滑，走路看着点。' },
       { hoi: [
-        { chu: 'Vì sao phải ba bước?', roi: [{ noi: ['td', 'Không phải chuyện ngươi cần biết.', 'td_1_1d'], zh: '这不是你该知道的事。' }] },
-        { chu: '(Lùi lại đúng ba bước)', roi: [{ di: 1 }] },
-        { chu: '(Bước tới một bước)', roi: [{ noi: ['td', 'Ta nói rồi. Ba bước.', 'td_1_1f'], zh: '我说过了。三步。' }] },
+        { chu: 'Vì sao phải ba bước?', roi: [{ noi: ['td', 'Không phải chuyện ngươi cần biết.', 'td_1_1d'], zh: '这不是你该知道的事。' }, ...CAN_DAN] },
+        { chu: '(Lùi lại đúng ba bước)', roi: [...CAN_DAN, { di: 1 }] },
+        { chu: '(Bước tới một bước)', roi: [{ noi: ['td', 'Ta nói rồi. Ba bước.', 'td_1_1f'], zh: '我说过了。三步。' }, ...CAN_DAN] },
       ] },
     ],
   },
   LL1: {
-    ten: 'Hẹn lịch luyện', ai: 'td', sau: '1.1', nghi: 1 / 12,
+    ten: 'Hẹn lịch luyện', ai: 'td', sau: '1.1', nghi: 1 / 12, canh_gioi: 2, // chờ Trúc Cơ đúng như lời cô hẹn ở 1.1 (Julytus chốt 25/12/2026)
     buoc: [
+      { noi: ['td', 'Trúc Cơ rồi à. Nhanh hơn ta tưởng.', 'td_ll1c'], da_hen: 1, zh: '筑基了？比我想的快。' },
       { noi: ['td', 'Ngày mai có đội xuống núi lịch luyện, tới {noi}. Ngươi đi cùng.', 'td_ll1a'], zh: '明天有队伍下山历练，你也一起去。' },
       { noi: ['td', 'Đi sau ta. Ba bước.', 'td_ll1b'], zh: '跟在我后面。三步。' },
     ],

@@ -79,3 +79,10 @@ Nhánh này chỉ có phần Song Nguyệt. Cần thêm: bản cài game, Node, 
 - Tranh `5_1c` (Mộ trưởng lão đốt giấy) và `kt6` người dùng làm bằng Gemini, dựng bằng `tranh_kt.py`.
 - Mọi cửa sổ chơi thử bỏ hết giãn cách và có nút "◀ sự kiện ▶" để lùi hoặc sang sự kiện tiếp theo (`choi_thu/thanh_thu.js`, chỉ ghép vào bản chép để thử, không vào mod).
 - Chơi thử: `choi_thu/chuong5.bat`. Thử: `kich_ban/c5.mjs`, `PHAN=1`, `PHAN=2`.
+
+## Hẹn Trúc Cơ ở 1.1 (Julytus chốt 25/12/2026)
+
+- Cuối 1.1, sau câu đáp của cả ba ngả, Tuyết Dao dặn theo cảnh giới (`CAN_DAN`): chưa Trúc Cơ (kể cả Phàm Nhân, nên đừng nói "Luyện Khí") thì dặn tu luyện, lên Trúc Cơ mới được đi lịch luyện; đã Trúc Cơ thì khen tư chất và bảo chuẩn bị đi. LL1 chỉ mở khi người chơi đã Trúc Cơ (`canh_gioi: 2`) và đủ một tháng sau 1.1, nên cả cốt truyện từ LL1 trở đi nằm sau Trúc Cơ.
+- `duoi: 2`, `tu: 2`: bước theo cảnh giới. Câu "Ngươi mới tới nên chưa biết" ở LL2 giữ nguyên theo ý Julytus. Kiếp ghi `hen: 1` khi cô đã hẹn, chỉ khi đó LL1 mới có câu "Nhanh hơn ta tưởng" (`da_hen: 1`).
+- **Chưa chốt:** nửa sau chương 5 không còn dùng được mốc "chờ Trúc Cơ" (ai tới đó cũng đã Trúc Cơ). Đề xuất: một năm sau KT6, hoặc chờ cảnh giới kế tiếp. Hỏi Julytus khi viết tới.
+- Khoảng nghỉ cộng 10 tháng "cho kịp ngày giỗ năm đầu" không còn đúng, vì người chơi có thể mất nhiều năm mới Trúc Cơ. Khi viết tiếp đừng nhắc đây là lần giỗ đầu tiên từ ngày nhập môn.

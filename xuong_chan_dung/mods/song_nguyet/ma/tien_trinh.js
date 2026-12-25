@@ -17,7 +17,9 @@ export function viecXa() {
   return ra;
 }
 /** Sự kiện kế tiếp của người này, mở bằng Trò chuyện: chưa qua, và sự kiện đứng trước đã xong. */
-export const keTiep = (ai) => { const x = duLieu()?.xong ?? {}; return Object.keys(TRUYEN).find((k) => TRUYEN[k].ai === ai && TRUYEN[k].sau && x[k] === undefined && !boQuaSk(k) && x[sauCua(k)] !== undefined && duNghi(k)); };
+export const keTiep = (ai) => { const x = duLieu()?.xong ?? {}; return Object.keys(TRUYEN).find((k) => TRUYEN[k].ai === ai && TRUYEN[k].sau && x[k] === undefined && !boQuaSk(k) && x[sauCua(k)] !== undefined && duNghi(k) && duCanhGioi(k)); };
+/** Đã tới cảnh giới mà sự kiện đòi. Cửa sổ chơi thử bỏ chờ thì bỏ luôn điều kiện này. */
+const duCanhGioi = (k) => (kiep().nhanVat.canhGioi >= (TRUYEN[k].canh_gioi ?? 0)) || !!localStorage.getItem('song_nguyet:bo_cho');
 /** Sự kiện có điều kiện neu mà kiếp này không thỏa: không bao giờ mở; sự kiện đứng sau nối vào cái đứng trước nó. */
 const boQuaSk = (k) => { const { neu } = TRUYEN[k], x = duLieu()?.xong ?? {}; return !!neu && x[neu[0]] !== undefined && x[neu[0]] !== neu[1]; }, sauCua = (k) => { let s = TRUYEN[k].sau; while (s && boQuaSk(s)) s = TRUYEN[s].sau; return s; };
 /** Đã đủ khoảng nghỉ kể từ sự kiện đứng trước. Xong từ trước khi có khoảng nghỉ thì coi như đủ. localStorage['song_nguyet:bo_cho']: bỏ chờ, chỉ dùng khi thử. */

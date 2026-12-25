@@ -1,7 +1,7 @@
 // Tác giả: Julytus
 // Hai nữ tu tìm đến khi người chơi gia nhập tông môn. Tệp này chỉ nối mod vào game; mã theo việc ở ma/, cốt truyện và lời ở truyen/, tiếng ở tieng/.
 // Không đổi luật: chỉ dùng addAction, sự kiện và patch trong hud/. Đừng thêm setBalance, addContent, modifier luật: Tỉ thí sẽ bị khóa.
-// Kiếp mới có cốt truyện (truyen/): run.modData.song_nguyet = { truyen: 1, td: id, mo: id, xong: { '1.1': nút đã chọn } }
+// Kiếp mới có cốt truyện (truyen/): run.modData.song_nguyet = { truyen: 1, td: id, mo: id, xong: { '1.1': nút đã chọn }, hen: 1 nếu ở 1.1 đã hẹn chờ Trúc Cơ }
 // Kiếp bắt đầu từ bản beta 0.2 giữ hai người cũ: { suong: id, dao: id, da: { suong: 1, dao: 1 }, luot: { suong: n, dao: n } }
 import { NGUOI } from './truyen/nhan_vat.js';
 import { LOI } from './truyen/loi_beta.js';

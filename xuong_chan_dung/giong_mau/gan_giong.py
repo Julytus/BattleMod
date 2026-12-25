@@ -16,6 +16,6 @@ for v in sys.argv[2:]:
     t, k = v.split(":"); x = g.sua(g.doc(f"{sys.argv[1]}/{t}_{k}_goc.wav")); y = rut(x)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(g.SR), "-ac", "1", "-i", "-", "-b:a", "48k", MOD + f"tieng/{t}.mp3"], input=y.astype("float32").tobytes(), check=True)
     n = 0
-    for p in S: S[p], k = re.subn(r"'\], zh: '([^']*)', thieu: '%s'" % t, lambda m: "', '%s'], zh: '%s'" % (t, m[1]), S[p]); n += k
+    for p in S: S[p], k = re.subn(r"'\]((?:, \w+: \d+)*), zh: '([^']*)', thieu: '%s'" % t, lambda m: "', '%s']%s, zh: '%s'" % (t, m[1], m[2]), S[p]); n += k
     print(t, f"{len(x) / g.SR:.1f} -> {len(y) / g.SR:.1f}s", "gắn" if n else "đổi tệp")
 for p in S: open(p, "w", encoding="utf8", newline="").write(S[p])
