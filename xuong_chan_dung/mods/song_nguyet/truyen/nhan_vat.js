@@ -2,7 +2,7 @@
 export const NGUOI = {
   td: { ten: 'Mộ Tuyết Dao', hinh: 'woman/body/10010103', bac: 'core_disciple', chuc: 'Đại đệ tử', tuoi: 25, tuChat: 'thien_kieu', mau: '#8fb8d8' }, // cốt truyện, lời ở các chương
   mo: { ten: 'Mộ trưởng lão', hinh: 'npc/6110', bac: 'elder', chuc: 'Trưởng lão', gioi: 'nam', tuoi: 60, mau: '#b9a27a' }, // sư phụ của Tuyết Dao; tuoi là tuổi nhỏ nhất, tu vi cao thì già hơn
-  kt: { ten: 'Cơ Khuynh Thành', hinh: 'woman/body/226454077', rieng: 'kt', ao: [{ canh: 'KT5', hinh: 'woman/body/226454075', rieng: 'kt3' }, { sau: '2.2', hinh: 'woman/body/226454076', rieng: 'kt2' }], bac: 'guardian', chuc: 'Đại trưởng lão', tuoi: 40, mau: '#d8c48f' }, // ao: áo khác, lấy cái đầu tiên hợp. sau: mặc từ khi xong sự kiện ấy, không đổi ngay giữa cảnh ấy (trắng viền lam, từ cảnh xét hỏi); canh: chỉ mặc trong cảnh ấy (áo hồng). rieng: hình nằm trong hinh/ của mod này (cong_cu_song_nguyet/dong_hinh.py), Quỷ Cốc Dị Dung chưa có
+  kt: { ten: 'Cơ Khuynh Thành', hinh: 'woman/body/226454077', rieng: 'kt', ao: [{ canh: ['KT5', 'HD'], hinh: 'woman/body/226454075', rieng: 'kt3' }, { sau: '2.2', hinh: 'woman/body/226454076', rieng: 'kt2' }], bac: 'guardian', chuc: 'Đại trưởng lão', tuoi: 40, mau: '#d8c48f' }, // ao: áo khác, lấy cái đầu tiên hợp. sau: mặc từ khi xong sự kiện ấy, không đổi ngay giữa cảnh ấy (trắng viền lam, từ cảnh xét hỏi); canh: chỉ mặc trong các cảnh ấy (áo hồng: Áo hồng, Hội đèn). rieng: hình nằm trong hinh/ của mod này (cong_cu_song_nguyet/dong_hinh.py), Quỷ Cốc Dị Dung chưa có
   suong: { ten: 'Hàn Nguyệt Sương', hinh: 'woman/body/10010103', bac: 'core_disciple', mau: '#8fb8d8' },
   dao: { ten: 'Thư Nguyệt Dao', hinh: 'npc/jinhua_shuxian', bac: 'inner_disciple', mau: '#c9a86a' },
 };

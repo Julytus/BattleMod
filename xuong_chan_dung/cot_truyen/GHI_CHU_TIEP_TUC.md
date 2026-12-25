@@ -77,7 +77,7 @@ Nhánh này chỉ có phần Song Nguyệt. Cần thêm: bản cài game, Node, 
 
 - 5.1 (30 ngày sau KT4, ở thư phòng trong tông, không xuống rìa thành), KT5 (15 ngày), KT6 (30 ngày). `xong['5.1'] === 0` là đã thấy Mộ trưởng lão đốt giấy.
 - Nửa sau (Tuyết Dao ra khỏi phòng, 5.3, TD7, 5.4) **chờ người chơi lên Trúc Cơ**, chưa viết, bàn với Julytus trước. Khuynh Thành ở lại sau khi cứu xong người vì còn cuộc hẹn mồng ba và buổi hỏi tội.
-- Áo hồng `kt3` (`226454075`) chỉ mặc trong KT5: `ao` trong `truyen/nhan_vat.js` là danh sách, có `sau` hoặc `canh`. Người hầu (`hau`) chỉ có tiếng, không hiện hình.
+- Áo hồng `kt3` (`226454075`) chỉ mặc trong KT5 và HD: `ao` trong `truyen/nhan_vat.js` là danh sách, có `sau` hoặc `canh`. Người hầu (`hau`) chỉ có tiếng, không hiện hình.
 - Tranh `5_1c` (Mộ trưởng lão đốt giấy) và `kt6` người dùng làm bằng Gemini, dựng bằng `tranh_kt.py`.
 - Mọi cửa sổ chơi thử bỏ hết giãn cách và có nút "◀ sự kiện ▶" để lùi hoặc sang sự kiện tiếp theo (`choi_thu/thanh_thu.js`, chỉ ghép vào bản chép để thử, không vào mod).
 - Chơi thử: `choi_thu/chuong5.bat`. Thử: `kich_ban/c5.mjs`, `PHAN=1`, `PHAN=2`.
