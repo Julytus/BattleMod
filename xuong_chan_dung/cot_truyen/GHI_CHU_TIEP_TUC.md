@@ -3,8 +3,8 @@
 Chỗ nào để gì, cách thêm cảnh, cách thử: `../SO_DO.md`.
 
 ## Đang ở đâu
-- Bản người chơi đang cài: 0.2.0 beta (`song_nguyet.zip`). Mã trong `mods/song_nguyet/` mới hơn, **chưa phát hành**, `mod.yaml` chưa nâng số bản.
-- Xong sự kiện **1.1 Ba bước**: hai thẻ tranh, ba câu trả lời, giọng tiếng Trung.
+- Bản đã phát hành: **0.3.0** (25/12/2026), từ 1.1 tới CT, 23 sự kiện. Cách phát hành: `../SO_DO.md`.
+- Tiếp theo (chưa bàn): cảnh ngắn của sư tỷ giữa 1.1 và Trúc Cơ; nửa sau chương 5.
 - Kiếp mới có cốt truyện; kiếp bắt đầu từ bản 0.2.0 giữ hai nhân vật cũ.
 
 ## Đã chốt
@@ -105,6 +105,7 @@ Tóc đen dài xõa, búi nhỏ có mũ bạc, áo trắng cổ kín, tay dài. 
 
 - Thứ tự: KT3, KT5 Áo hồng, `HD` Hội đèn, KT6 Ván cờ, `DG` Đấu giá, KT4 Chén trà rơi, `CT` Chén trà còn ấm. Mỗi cảnh cách nhau một tháng. Sau `CT` bà về tông bên (xóa `trip` trong `ma/hanh_dong.js`).
 - KT4 cần 3 điểm thân, chỉ tính các cảnh trước nó. Chưa đủ thì bỏ qua hẳn, `CT` mở hai tháng sau `DG`.
+- Ở `CT` bà tặng một công pháp có sẵn của game, hợp linh căn và cảnh giới người chơi (`ma/tang.js`). Không được khóa Tỉ thí.
 - `HD` mở ở tòa thành của chương 2, nơi cả thành chết hai mươi năm trước: tên bà viết trên đèn là tên những người ấy, chưa nói ra, để dành cho cảnh Cuốn sổ tên.
 - `DG`: bà mua viên Ôn Dương Đan cho người chơi mang về cho sư tỷ, trong khi bà cũng cần nó. Viên đan **người chơi còn giữ**, để dành cho một sự kiện sau (Tuyết Dao phát bệnh nguy cấp); chỉ có trong truyện, không thành vật phẩm. Đã xong `DG` là đang có đan.
 - `CT`: "Câu hỏi hôm nay, ta để dành. Lần sau gặp, ngươi phải trả lời thật." Lần gặp lại phải dùng câu này. Bà đã thôi ý định gặp Tuyết Dao.

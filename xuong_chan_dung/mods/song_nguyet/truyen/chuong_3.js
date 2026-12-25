@@ -21,8 +21,8 @@ export default {
       { noi: ['qs', 'Biệt viện phía tây đang thiếu người mang trà cho Cơ đại trưởng lão. Ai cũng sợ, không chịu đi.'] },
       { noi: ['qs', 'Bà ấy chỉ đích danh ngươi, người đã cõng đại sư tỷ ra hôm đó. Từ mai, việc này giao cho ngươi.'] },
       { hoi: [
-        { chu: 'Vâng.', roi: [] },
-        { chu: 'Sao lại là ta?', roi: [{ noi: ['qs', 'Ta cũng muốn biết. Bà ấy không nói.'] }] },
+        { ma: 0, chu: 'Vâng.', roi: [] },
+        { ma: 1, chu: 'Sao lại là ta?', roi: [{ noi: ['qs', 'Ta cũng muốn biết. Bà ấy không nói.'] }] },
       ] },
     ],
   },
@@ -31,22 +31,22 @@ export default {
     buoc: [
       { neu: ['2.2', 0], noi: ['kt', 'Là người biết nói cảm ơn hôm trước. Vào đi.', 'kt_1a'], zh: '是那天会道谢的人啊。进来吧。' },
       { neu: ['2.2', 1], noi: ['kt', 'Là người không biết nói cảm ơn hôm trước. Thôi, vào đi.', 'kt_1b'], zh: '是那天不会道谢的人啊。罢了，进来吧。' },
-      { neu: ['2.2', 1], phu: 1, hoi: [
-        { chu: 'Hôm đó ta vội quá. Đa tạ tiền bối.', roi: [{ noi: ['kt', 'Muộn mấy ngày. Nhưng ta nhận.', 'kt_1k'], zh: '晚了几天。不过，我收下了。' }] },
-        { chu: '(Đặt chén trà xuống)', roi: [{ noi: ['kt', 'Vẫn không nói. Được, ta quen rồi.', 'kt_1l'], zh: '还是不说话。行，我习惯了。' }] },
+      { neu: ['2.2', 1], phu: 1, nho: 'cam_on_muon', hoi: [
+        { ma: 0, chu: 'Hôm đó ta vội quá. Đa tạ tiền bối.', roi: [{ noi: ['kt', 'Muộn mấy ngày. Nhưng ta nhận.', 'kt_1k'], zh: '晚了几天。不过，我收下了。' }] },
+        { ma: 1, chu: '(Đặt chén trà xuống)', roi: [{ noi: ['kt', 'Vẫn không nói. Được, ta quen rồi.', 'kt_1l'], zh: '还是不说话。行，我习惯了。' }] },
       ] },
       { tranh: 'kt1', ke: 'Bà nhấp một ngụm trà, khẽ nhíu mày.', nut: 'Ngồi xuống' },
       { noi: ['kt', 'Nguội. Mà thôi, trà nào tới tay ta cũng vậy.', 'kt_1c'], zh: '凉了。……算了，什么茶到我手里，都一样。' },
       { noi: ['kt', 'Ở đây buồn quá, chơi một trò đi. Mỗi lần mang trà tới, mỗi người được hỏi một câu. Phải trả lời thật.', 'kt_1d'], zh: '这里太闷了，玩个游戏吧。每次送茶来，我们各问一个问题。必须说真话。' },
       { noi: ['kt', 'Ta trước. Trong lòng ngươi có ai chưa?', 'kt_1e'], zh: '我先来。你心里……有人了吗？' },
       { hoi: [
-        { chu: '…Có rồi.', than: 1, roi: [
+        { ma: 0, chu: '…Có rồi.', than: 1, roi: [
           { noi: ['kt', 'Đỏ mặt rồi. Vậy là có từ lâu, hay là vừa mới có?', 'kt_1f'], zh: '脸红了。那是早就有了，还是刚刚才有？' },
           { ta: 'Đó là câu thứ hai.' },
           { noi: ['kt', 'Học nhanh đấy. Mai lại tới.', 'kt_1g'], zh: '学得真快。明天再来。' },
         ] },
-        { chu: 'Chưa có ai.', than: 1, roi: [{ noi: ['kt', 'Thật không? Tiếc cho mấy cô nương trong tông quá.', 'kt_1h'], zh: '真的？那可惜了，宗里那些姑娘。' }] },
-        { chu: 'Đại sư tỷ dặn ta không được nói chuyện này.', lua: 'kt', roi: [
+        { ma: 1, chu: 'Chưa có ai.', than: 1, roi: [{ noi: ['kt', 'Thật không? Tiếc cho mấy cô nương trong tông quá.', 'kt_1h'], zh: '真的？那可惜了，宗里那些姑娘。' }] },
+        { ma: 2, chu: 'Đại sư tỷ dặn ta không được nói chuyện này.', lua: 'kt', roi: [
           { noi: ['kt', 'Sư tỷ ngươi đóng cửa không gặp ai, dặn lúc nào thế?', 'kt_1i'], zh: '你师姐闭门不见人，她什么时候嘱咐的？' },
           { noi: ['kt', 'Ta ghét nhất là bị lừa. Lần sau thà ngươi đừng nói.', 'kt_1j'], zh: '我最讨厌被人骗。下次，你宁可别说。' },
         ] },
@@ -62,8 +62,8 @@ export default {
       { ta: 'Sư tỷ, bệnh lại nặng lên phải không? Cho ta vào thăm được không?' },
       { noi: ['td', 'Tu vi ngươi quá yếu. Lại gần ta chỉ có chết. Về đi.', 'td_5a'], zh: '你修为太弱。靠近我，只有死路一条。……回去吧。' },
       { hoi: [
-        { chu: 'Ta không sợ.', than: 1, roi: [{ noi: ['td', 'Ngươi cút đi.', 'ai_cut_di'], zh: '你给我滚。' }] },
-        { chu: '(Lặng lẽ quay về)', roi: [] },
+        { ma: 0, chu: 'Ta không sợ.', than: 1, roi: [{ noi: ['td', 'Ngươi cút đi.', 'ai_cut_di'], zh: '你给我滚。' }] },
+        { ma: 1, chu: '(Lặng lẽ quay về)', roi: [] },
       ] },
       { tranh: 'td5d', ke: 'Sau cánh cửa, cô ngồi co vào một góc, sương trắng phủ quanh người.', nut: 'Tiếp' },
       { tranh: 'td5c', ke: 'Sáng hôm sau, bát canh trước cửa đã vơi một nửa.', nut: 'Về thôi' },

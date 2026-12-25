@@ -67,7 +67,7 @@ Các mod trong `mods/`:
 | `hinh_tron` | Kho hình vẽ nguyên người | Trong Quỷ Cốc Dị Dung |
 | `dia_diem` | Tranh thành trấn, tông môn, núi rừng | Trong Quỷ Cốc Dị Dung |
 | `chi_duong` | Tính đường nhanh nhất và tự làm | Nhánh `chi-duong` |
-| `song_nguyet` | Cốt truyện Song Nguyệt, có lồng tiếng. Đọc `SO_DO.md` (chỗ nào để gì, cách thêm cảnh, cách thử) và `cot_truyen/GHI_CHU_TIEP_TUC.md` trước | Nhánh `song-nguyet`: zip là bản 0.2.0 beta, `xuong_chan_dung/` là mã đang làm |
+| `song_nguyet` | Cốt truyện Song Nguyệt, có lồng tiếng. Đọc `SO_DO.md` (chỗ nào để gì, cách thêm cảnh, cách thử) và `cot_truyen/GHI_CHU_TIEP_TUC.md` trước | Nhánh `song-nguyet`, từ 0.3.0 tự cập nhật; cách phát hành ở `SO_DO.md` |
 
 ### Công cụ hay dùng
 

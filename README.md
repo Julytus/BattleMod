@@ -2,17 +2,17 @@
 
 **Tiếng Việt** | [English](README.en.md)
 
-Mod cho *Vạn Kiếp Tu Tiên* (Myriad Fates). Tác giả: **Julytus**. Bản **0.2.0 beta**: mới có hai nhân vật và ít cảnh, sẽ còn thêm.
+Mod cốt truyện có lồng tiếng cho *Vạn Kiếp Tu Tiên* (Myriad Fates). Tác giả: **Julytus**. Bản **0.3.0**: 23 sự kiện, mạch truyện sẽ còn viết tiếp.
 
-Khi bạn gia nhập tông môn, hai nữ tu sẽ tìm đến:
+Hai người phụ nữ cùng mang hàn thể. Hai mươi năm trước, cả một tòa thành chết trong một đêm, và chuyện ấy dính tới cả hai.
 
-| | Hàn Nguyệt Sương | Thư Nguyệt Dao |
+| | Mộ Tuyết Dao | Cơ Khuynh Thành |
 |---|---|---|
-| Thân phận | Đại đệ tử của chính tông bạn | Đệ tử một tông khác, cùng phe, ở gần |
-| Tính cách | Lạnh lùng, ít lời, để ý bạn hơn vẻ ngoài | Dịu dàng, thích trêu, xưng "tỷ tỷ" |
+| Thân phận | Đại đệ tử của tông bạn | Đại trưởng lão một tông khác |
+| Tính cách | Ít lời, bắt ai cũng phải đứng cách cô ba bước | Lười biếng, thích trêu người, đi tới đâu người ta tránh tới đó |
 
-![Hàn Nguyệt Sương](anh/han_nguyet_suong.jpg)
-![Thư Nguyệt Dao](anh/thu_nguyet_dao.jpg)
+![Mộ Tuyết Dao](anh/mo_tuyet_dao.jpg)
+![Cơ Khuynh Thành](anh/co_khuynh_thanh.jpg)
 
 ## Cài đặt
 
@@ -22,42 +22,55 @@ Vào **Cấu hình → Mods → Cài mod**, dán link này rồi bấm **Cài**:
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/song-nguyet/song_nguyet.zip
 ```
 
-Chạy độc lập được. Có thêm [Quỷ Cốc Dị Dung](https://github.com/Julytus/Myriad-Fates-Mod/tree/chan-dung-tao-hinh) thì hộp thoại hiện hình cả người, có cử động. Không có thì hiện mặt của game:
+Chạy độc lập được. Có thêm [Quỷ Cốc Dị Dung](https://github.com/Julytus/Myriad-Fates-Mod/tree/chan-dung-tao-hinh) thì khung đối thoại hiện hình cả người. Không có thì hiện mặt của game:
 
 ![Chạy độc lập](anh/chay_doc_lap.jpg)
 
-## Hai người làm gì
+**Đang dùng bản 0.2.0?** Cập nhật tay một lần: vào Mods, bấm vào mod, bấm **Kiểm bản mới**, rồi tải lại game. Từ bản 0.3.0 mod tự cập nhật.
 
-- Lần lượt đến chào khi bạn đứng trong tông của mình.
-- Muốn trò chuyện thì tới tận tông của họ, bấm vào người rồi bấm **Trò chuyện** của game. Các NPC khác giữ nguyên khung của game.
-- Hảo cảm từ 40 trở lên thì lời nói thân hơn. Hảo cảm âm thì Hàn Nguyệt Sương đuổi bạn đi.
-- Hàn Nguyệt Sương nói chuyện bạn thăng bậc, Thư Nguyệt Dao chúc mừng bạn đột phá, khi bạn tới gặp họ.
-- Câu nào của hai người cũng có lồng tiếng nhẹ. Tiếng Trung, lời Việt viết theo nghĩa câu đó.
-- Bạn đứng bên trái, người nói chuyện bên phải, ai không nói thì tối đi. Chạm chỗ nào cũng đi tiếp, phím 1–9 chọn câu, Esc để thoát.
+## Chơi thế nào
+
+- **Gia nhập một tông môn** là Tuyết Dao tới gặp bạn. Đang ở sẵn trong tông rồi mới cài mod cũng được: về tông là gặp. Tông do bạn tự lập thì không có truyện này.
+- **Kiếp đã chơi bản 0.2.0** vẫn giữ hai nhân vật cũ. Muốn chơi truyện mới thì sang kiếp mới.
+- **Lên Trúc Cơ** thì truyện mở tiếp. Các sự kiện cách nhau từ vài ngày tới vài tháng trong game, cứ tu luyện bình thường.
+- **Ai đang có chuyện thì có dấu "!"** trên bản đồ và một dòng trong cột Trước mắt. Tới đó rồi bấm vào dòng ấy.
+- **Có những câu phải chọn.** Có lựa chọn mở thêm cảnh, có lựa chọn khiến Khuynh Thành thân với bạn hơn hoặc không.
+- **Cuối truyện hiện tại**, Khuynh Thành tặng bạn một công pháp có sẵn trong game, hợp linh căn và cảnh giới của bạn.
+- Chạm chỗ nào cũng đi tiếp, phím 1–9 chọn câu, Esc để thoát. Thoát giữa chừng thì lần sau xem lại cảnh đó từ đầu.
+
+**Rời tông thì sao?** Đã gặp Tuyết Dao rồi thì truyện vẫn tiếp tục ở tông của cô, kể cả khi bạn bị đuổi hay theo tông khác: cứ đi theo dấu "!". Chưa gặp mà đã đổi tông thì cô là người của tông mới. Nhân vật trong truyện không mất vì tai nạn hay tuổi già, nhưng nếu chính bạn giết họ, hoặc tông của Tuyết Dao bị diệt, thì truyện dừng ở đó.
+
+![Thẻ tranh](anh/the_tranh.jpg)
 
 ![Trên điện thoại](anh/dien_thoai.jpg)
 
-Mỗi kiếp chỉ gặp một lần. Đổi sang tông khác thì Hàn Nguyệt Sương vẫn ở tông cũ.
+## Tự cập nhật
+
+Mở game mà có bản mới thì mod tự tải, tự cài rồi hiện thẻ mời tải lại game. Kiếp đang chơi và mọi lựa chọn được giữ nguyên. Nếu bản mới thêm một cảnh vào đoạn bạn đã đi qua thì cảnh đó được bỏ qua ở kiếp này, không kéo bạn lại.
+
+Chỉ chạy khi cài bằng link. Cài bằng tệp zip thì mod chỉ nhắc có bản mới. Muốn tắt thì vào tùy chọn của mod.
 
 ## Tùy chọn
 
-Tắt lồng tiếng, chỉnh âm lượng giọng (mặc định 45%, nhân với âm lượng hiệu ứng của game), tắt phần lên tiếng khi thăng bậc và đột phá.
+Lồng tiếng, âm lượng giọng (mặc định 45%, nhân với âm lượng hiệu ứng của game), tự cập nhật, nhắc khi có bản mới.
 
 ## Mod tác động gì lên game
 
-- Thêm hai NPC thật vào kiếp. Họ già đi, tu luyện, có thể mất như mọi người khác. Gỡ mod thì họ vẫn còn trong kiếp đó.
-- Không đổi chỉ số, tỉ lệ hay cân bằng. Câu bạn chọn chỉ đổi lời đáp, không cộng hảo cảm hay phần thưởng. Nút Trò chuyện của game vẫn tính hảo cảm như thường.
-- Không bị tính là "Đổi luật": đã thử mở phòng Tỉ thí khi mod đang bật.
+- Thêm ba NPC thật vào kiếp: Mộ Tuyết Dao, Cơ Khuynh Thành và Mộ trưởng lão. Gỡ mod thì họ vẫn còn trong kiếp đó.
+- Phần thưởng duy nhất là công pháp kể trên, mỗi kiếp một lần. Không đổi chỉ số, tỉ lệ hay cân bằng.
+- **Không khóa Tỉ thí.** Đã thử mở phòng Tỉ thí sau khi nhận công pháp.
+- Khi mở game, mod đọc số bản mới từ GitHub, không được thì từ jsDelivr. Mod không gửi dữ liệu nào của bạn.
 
 ## Đã thử
 
-Thử trên bản game ngày 24/12/2026, chạy độc lập và chạy cùng Quỷ Cốc Dị Dung 1.1.1: máy tính, khổ điện thoại, app Android giả lập và Safari giả lập. Chưa nghe được tiếng trên iPhone thật.
+Thử trên bản game ngày 25/12/2026, chạy độc lập và chạy cùng Quỷ Cốc Dị Dung 1.1.14, ở khổ máy tính và khổ điện thoại. Chưa thử trên iPhone thật.
 
 ## Nguồn hình và tiếng
 
-Giọng nói và hình nhân vật là của game *Quỷ Cốc Bát Hoang* (鬼谷八荒), thuộc về nhà phát triển game đó. Riêng câu "Ngươi cút đi." là giọng AI tạo từ mô tả bằng chữ (Qwen3-TTS). Mod do người chơi làm, không bán, không liên quan tới nhà phát triển của hai game.
+Hình nhân vật và phần lớn tranh là của game *Quỷ Cốc Bát Hoang* (鬼谷八荒), thuộc về nhà phát triển game đó. Vài tranh do AI vẽ hoặc sửa. Giọng tiếng Trung phần lớn do AI tạo (Qwen3-TTS), mỗi nhân vật chính cất tiếng ở câu mở đầu của mình trong mỗi cảnh. Mod do người chơi làm, không bán, không liên quan tới nhà phát triển của hai game.
 
 ## Lịch sử
 
-- **0.2.0 beta:** khung đối thoại mới có cả nhân vật của bạn; nút mực vàng khi dùng cùng Quỷ Cốc Dị Dung; bố cục riêng cho điện thoại; mọi câu đều có tiếng; phải tới tận nơi mới trò chuyện được; Hàn Nguyệt Sương đổi hình; thêm cảnh bị đuổi.
+- **0.3.0:** cốt truyện mới với Mộ Tuyết Dao, Cơ Khuynh Thành và Mộ trưởng lão, 23 sự kiện; thẻ tranh; dấu "!" chỉ đường; Khuynh Thành tặng công pháp; lưu mọi lựa chọn trong kiếp; tự cập nhật.
+- **0.2.0 beta:** khung đối thoại mới có cả nhân vật của bạn; bố cục riêng cho điện thoại; phải tới tận nơi mới trò chuyện được.
 - **0.1.0:** bản đầu.

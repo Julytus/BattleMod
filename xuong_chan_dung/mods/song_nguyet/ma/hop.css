@@ -126,3 +126,7 @@ html.qc-ao .sn-ten{padding:8px 22px 10px}
 @media (prefers-reduced-motion:reduce){.sn-hop,.sn-hop *{animation-duration:.01s!important;transition:none!important}}
 /* dòng thăm Tuyết Dao: chưa có chuyện mới thì không có dấu "!" */
 .truoc-mat[data-sn-tham] .cham{display:none!important}
+/* thẻ báo bản mới */
+.sn-nhac{position:fixed;z-index:97;left:50%;top:calc(env(safe-area-inset-top,0px) + 64px);transform:translateX(-50%);box-sizing:border-box;width:min(440px,calc(100vw - 24px));padding:12px 16px;background:#12191c;color:#f0e2bd;border:1px solid #a88a45;outline:1px solid #a88a4555;outline-offset:-5px;box-shadow:0 8px 28px #000a;font-size:14px;line-height:1.45}
+.sn-nhac b{display:block;color:#ffd978;font-size:15px}.sn-nhac p{margin:4px 0 0}.sn-nhac small{display:block;margin-top:4px;color:#c9bd9c;font-size:12.5px}
+.sn-nhac div{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}.sn-nhac button{font:inherit;min-height:36px;padding:4px 16px;border:1px solid #a88a45;background:none;color:#f0d28a;cursor:pointer}.sn-nhac button.chinh{background:#a88a45;color:#12191c;font-weight:600}.sn-nhac button:hover{filter:brightness(1.15)}

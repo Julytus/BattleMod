@@ -2,7 +2,7 @@
 import glob, os
 from PIL import Image, ImageOps
 G = os.path.expanduser("~/Pictures/QCBH_TatCa/1_AnhGoc/texture/fortuitous/")
-BO = {"hd_a": "tianshangyanhua", "hd_b": "huahaoyueyuan", "hd_c": "jinhua-muou-muzhihua26", "dg_a": "chengzhen", "dg_b": "fuxiadanwan", "dg_c": "jiufengzi2", "dg_d": "jinhua-xuenv-xuezhihua49", "ct_a": "jinhua-muou-muzhihua48", "ct_b": "jinhua-xuenv-xuezhihua44"}
+BO = {"hd_a": "tianshangyanhua", "hd_b": "huahaoyueyuan", "hd_c": "jinhua-muou-muzhihua26", "dg_a": "chengzhen", "dg_b": "fuxiadanwan", "dg_c": "jiufengzi2", "dg_d": "jinhua-xuenv-xuezhihua49", "ct_a": "jinhua-muou-muzhihua48", "ct_b": "jinhua-xuenv-xuezhihua44", "ct_c": "jinhua-shuxian-shuzhihua16"}
 CAT = {"ct_a": (.33, .24, .98, .93)}  # bỏ con thỏ bông ở góc trái
 for ten, goc in BO.items():
     a = Image.open(glob.glob(f"{G}{goc}_*.png")[0]).convert("RGBA"); n = Image.new("RGBA", a.size, "black"); n.alpha_composite(a); g = n.convert("L"); w, h = g.size

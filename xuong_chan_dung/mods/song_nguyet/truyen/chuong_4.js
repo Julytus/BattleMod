@@ -7,8 +7,8 @@ export default {
       { tranh: '4_1', ke: 'Nửa đêm, người hầu bỏ chạy hết. Trong phòng bà, tuyết đang rơi.', nut: 'Bước vào' },
       { noi: ['kt', 'Ra ngoài. Ai cũng chạy rồi, ngươi còn đứng đó làm gì?', 'kt_41a'], zh: '出去。人都跑了，你还站在这儿做什么？' },
       { hoi: [
-        { chu: '(Nhóm lò than, ngồi xuống)', roi: [{ noi: ['kt', 'Lửa ấy không ấm được ta đâu.', 'kt_41b'], zh: '那点火，暖不了我。' }, { ta: 'Vậy thì ấm ta. Ta ngồi đây.' }] },
-        { chu: '(Chạy đi gọi người)', roi: [{ noi: ['kt', 'Quay lại à? Ta tưởng ngươi cũng chạy rồi.', 'kt_41c'], zh: '回来了？我还以为，你也跑了。' }] },
+        { ma: 0, chu: '(Nhóm lò than, ngồi xuống)', roi: [{ noi: ['kt', 'Lửa ấy không ấm được ta đâu.', 'kt_41b'], zh: '那点火，暖不了我。' }, { ta: 'Vậy thì ấm ta. Ta ngồi đây.' }] },
+        { ma: 1, chu: '(Chạy đi gọi người)', roi: [{ noi: ['kt', 'Quay lại à? Ta tưởng ngươi cũng chạy rồi.', 'kt_41c'], zh: '回来了？我还以为，你也跑了。' }] },
       ] },
     ],
   },
@@ -18,12 +18,12 @@ export default {
       { tranh: '4_2', ke: 'Tay áo bà trượt xuống. Vân băng trên cổ tay giống hệt của sư tỷ.', nut: 'Nhìn kỹ' },
       { noi: ['kt', 'Sao? Ngươi nhìn đủ chưa?', 'kt_42a'], zh: '怎么？看够了没有？' },
       { hoi: [
-        { chu: 'Đây là bệnh gì?', roi: [
+        { ma: 0, chu: 'Đây là bệnh gì?', roi: [
           { noi: ['kt', 'Hàn thể bẩm sinh. Trong họ ta có vài người mắc, phần lớn chết yểu.', 'kt_42b'], zh: '先天寒体。我族里有几个人得过，大多早夭。' },
           { noi: ['kt', 'Ngươi có sợ không?', 'kt_42d'], zh: '你……怕不怕？' },
           { ta: 'Có. Nhưng mai ta vẫn mang trà tới.' },
         ] },
-        { chu: '(Im lặng)', roi: [
+        { ma: 1, chu: '(Im lặng)', roi: [
           { noi: ['kt', 'Ngươi nhìn thứ này không giống người mới thấy lần đầu.', 'kt_42e'], zh: '你看它的样子，不像是第一次见。' },
           { noi: ['kt', 'Thôi. Khi nào muốn nói thì nói.', 'kt_42f'], zh: '算了。什么时候想说，再说吧。' },
         ] },
@@ -41,8 +41,8 @@ export default {
       { noi: ['kt', 'Để hâm trà.', 'kt_2a'], zh: '温茶用的。' },
       { ta: 'Trong phòng đâu có ấm.' },
       { hoi: [
-        { chu: '(Hôm sau mang tới một cái ấm)', than: 1, roi: [{ noi: ['kt', 'Vạch trần người ta mà còn mang theo tang vật. Đặt đó đi.', 'kt_2b'], zh: '拆穿我也就罢了，还带着赃物上门。放那儿吧。' }] },
-        { chu: '(Không nói gì)', roi: [{ noi: ['kt', 'Nhìn cái gì. Uống trà đi.', 'kt_2c'], zh: '看什么看。喝你的茶。' }] },
+        { ma: 0, chu: '(Hôm sau mang tới một cái ấm)', than: 1, roi: [{ noi: ['kt', 'Vạch trần người ta mà còn mang theo tang vật. Đặt đó đi.', 'kt_2b'], zh: '拆穿我也就罢了，还带着赃物上门。放那儿吧。' }] },
+        { ma: 1, chu: '(Không nói gì)', roi: [{ noi: ['kt', 'Nhìn cái gì. Uống trà đi.', 'kt_2c'], zh: '看什么看。喝你的茶。' }] },
       ] },
     ],
   },
@@ -51,8 +51,8 @@ export default {
     buoc: [
       { noi: ['kt', 'Hôm nay tới muộn. Hay là giữa đường gặp cô nương nào giữ lại…', 'kt_3a'], zh: '今天来晚了。莫不是半路上，被哪位姑娘留住了……' },
       { tranh: 'kt3', ke: 'Bà quay đi. Trên tóc đọng một lớp sương mỏng.', ghi: 1, hoi: [
-        { chu: '(Đưa tay phủi đi)', than: 1, roi: [{ noi: ['kt', '…Ta vừa nói tới đâu rồi?', 'kt_3b'], zh: '……我刚才，说到哪儿了？' }] },
-        { chu: 'Trên tóc người có sương.', roi: [{ noi: ['kt', 'Vậy à.', 'kt_3c'], zh: '是么。' }] },
+        { ma: 0, chu: '(Đưa tay phủi đi)', than: 1, roi: [{ noi: ['kt', '…Ta vừa nói tới đâu rồi?', 'kt_3b'], zh: '……我刚才，说到哪儿了？' }] },
+        { ma: 1, chu: 'Trên tóc người có sương.', roi: [{ noi: ['kt', 'Vậy à.', 'kt_3c'], zh: '是么。' }] },
       ] },
     ],
   },

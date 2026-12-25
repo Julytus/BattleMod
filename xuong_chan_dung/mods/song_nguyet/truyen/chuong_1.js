@@ -26,9 +26,9 @@ export default {
       { tranh: '1_1b', ke: 'Bạn trượt chân. Cô đưa tay ra, rồi rụt lại.', nut: 'Tự đứng dậy' },
       { noi: ['td', '…Bậc đá trơn. Nhìn đường mà đi.', 'td_1_1c'], zh: '……台阶滑，走路看着点。' },
       { hoi: [
-        { chu: 'Vì sao phải ba bước?', roi: [{ noi: ['td', 'Không phải chuyện ngươi cần biết.', 'td_1_1d'], zh: '这不是你该知道的事。' }, ...CAN_DAN] },
-        { chu: '(Lùi lại đúng ba bước)', roi: [...CAN_DAN, { di: 1 }] },
-        { chu: '(Bước tới một bước)', roi: [{ noi: ['td', 'Ta nói rồi. Ba bước.', 'td_1_1f'], zh: '我说过了。三步。' }, ...CAN_DAN] },
+        { ma: 0, chu: 'Vì sao phải ba bước?', roi: [{ noi: ['td', 'Không phải chuyện ngươi cần biết.', 'td_1_1d'], zh: '这不是你该知道的事。' }, ...CAN_DAN] },
+        { ma: 1, chu: '(Lùi lại đúng ba bước)', roi: [...CAN_DAN, { di: 1 }] },
+        { ma: 2, chu: '(Bước tới một bước)', roi: [{ noi: ['td', 'Ta nói rồi. Ba bước.', 'td_1_1f'], zh: '我说过了。三步。' }, ...CAN_DAN] },
       ] },
     ],
   },
@@ -43,23 +43,23 @@ export default {
   LL2: {
     ten: 'Đêm lịch luyện', ai: 'td', sau: 'LL1', noi_o: 'll',
     buoc: [
-      { tranh: 'll', ke: 'Đêm xuống, cả đội quây quanh một đống lửa. Cô ngồi một mình bên đống lửa khác, cách rất xa.', hoi: [
-        { chu: 'Hỏi đồng môn', lai: 1, roi: [
+      { tranh: 'll', ke: 'Đêm xuống, cả đội quây quanh một đống lửa. Cô ngồi một mình bên đống lửa khác, cách rất xa.', nho: 'lua_trai', hoi: [
+        { ma: 0, chu: 'Hỏi đồng môn', lai: 1, roi: [
           { ta: 'Sao mọi người ngồi xa sư tỷ vậy?' },
           { noi: ['dm', 'Ngươi mới tới nên chưa biết. Ngồi gần tỷ ấy một lúc là tay chân tê cóng.'] },
           { ta: 'Tỷ ấy đã hại ai bao giờ chưa?' },
           { noi: ['dm', '…Chưa. Nhưng có ai dám ngồi thử đâu.'] },
         ] },
-        { chu: 'Lại gần sư tỷ', roi: [] },
+        { ma: 1, chu: 'Lại gần sư tỷ', roi: [] },
       ] },
       { noi: ['td', 'Nhìn gì? Sang bên đó mà ngồi. Bên đó đông vui.', 'td_ll2a'], zh: '看什么？去那边坐。那边热闹。' },
       { hoi: [
-        { chu: '(Ngồi xuống, cách cô đúng ba bước)', than: 1, roi: [
+        { ma: 0, chu: '(Ngồi xuống, cách cô đúng ba bước)', than: 1, roi: [
           { noi: ['td', '…Bên này không có ai.', 'td_ll2b'], zh: '……这边没有人。' },
           { ta: 'Có tỷ.' },
           { noi: ['td', '(Đúng ba bước. Không thiếu bước nào.)'], tham: 1 },
         ] },
-        { chu: '(Quay về chỗ cả đội)', roi: [{ noi: ['td', '…Ừ. Bên đó ấm hơn.', 'td_ll2c'], zh: '……嗯。那边暖和些。' }] },
+        { ma: 1, chu: '(Quay về chỗ cả đội)', roi: [{ noi: ['td', '…Ừ. Bên đó ấm hơn.', 'td_ll2c'], zh: '……嗯。那边暖和些。' }] },
       ] },
     ],
   },
@@ -69,20 +69,20 @@ export default {
       { tranh: 'll3a', ke: 'Nửa đêm, yêu thú xông vào trại. Cô ra hiệu cho cả đội lùi lại rồi lao lên trước, hàn khí trắng xóa cả một góc rừng.', nut: 'Chạy tới' },
       { noi: ['dm', 'Lùi lại! Đừng để dính hàn khí của tỷ ấy!'] },
       { tranh: 'll3b', ke: 'Yêu thú chết. Cô mệt mỏi ngã khuỵu xuống, sương trắng bám dần lên tay áo. Không ai dám tới gần.', ghi: 1, hoi: [
-        { chu: '(Ôm củi tới, nhóm lửa bên cạnh cô)', than: 1, roi: [
+        { ma: 0, chu: '(Ôm củi tới, nhóm lửa bên cạnh cô)', than: 1, roi: [
           { noi: ['td', 'Lùi ra. Ba bước.', 'td_ll3a'], zh: '退开。三步。' },
           { ta: 'Đống lửa cách tỷ ba bước. Ta chỉ ngồi cạnh đống lửa thôi.' },
           { noi: ['td', '…Củi ướt mà cũng nhóm. Khói quá.', 'td_ll3b'], zh: '……柴都是湿的，也拿来烧。烟太大了。' },
           ...TAM_SU,
           { noi: ['td', '(Lửa bên này… lần đầu có người nhóm.)'], tham: 1 },
         ] },
-        { chu: '(Đứng quay lưng về phía cô, canh cho tới sáng)', than: 1, roi: [
+        { ma: 1, chu: '(Đứng quay lưng về phía cô, canh cho tới sáng)', than: 1, roi: [
           { noi: ['td', 'Ngươi đứng đó làm gì?', 'td_ll3c'], zh: '你站在那里做什么？' },
           { ta: 'Tỷ canh cho cả đội rồi. Giờ tới lượt ta canh cho tỷ.' },
           { noi: ['td', '…Tùy ngươi.', 'td_ll3d'], zh: '……随便你吧。' },
           ...TAM_SU,
         ] },
-        { chu: '(Lùi lại cùng mọi người)', roi: [{ noi: ['td', '…Ừ. Đứng đó là phải.', 'td_ll3e'], zh: '嗯，你站在那边，是对的。' }] },
+        { ma: 2, chu: '(Lùi lại cùng mọi người)', roi: [{ noi: ['td', '…Ừ. Đứng đó là phải.', 'td_ll3e'], zh: '嗯，你站在那边，是对的。' }] },
       ] },
       { tranh: 'll3c', ke: 'Đường về, cô luôn đi cuối đoàn, để tuyết dưới chân mình không làm ai trượt. Bạn đi chậm lại, cách cô đúng ba bước.', nut: 'Đi tiếp' },
     ],
@@ -93,12 +93,12 @@ export default {
       { tranh: 'td2', ke: 'Bữa cơm đã tan từ lâu. Bát canh bên cạnh cô đã đóng băng.', nut: 'Lại gần' },
       { noi: ['td', 'Đồ ăn vào tay ta thì nguội. Ta quen rồi, không cần để ý.', 'td_2a'], zh: '饭菜到了我手里就会凉。我习惯了，不必在意。' },
       { hoi: [
-        { chu: '(Múc bát khác, đưa thìa tới miệng cô)', than: 1, roi: [
+        { ma: 0, chu: '(Múc bát khác, đưa thìa tới miệng cô)', than: 1, roi: [
           { ta: 'Tỷ đừng cầm. Há miệng ra.' },
           { noi: ['td', 'Ngươi… còn ra thể thống gì nữa.', 'td_2b'], zh: '你……成何体统。' },
           { noi: ['td', '(…Hóa ra canh này có vị gừng.)'], tham: 1 },
         ] },
-        { chu: '(Đặt bát canh nóng xuống rồi đi)', roi: [{ noi: ['td', '…Ngươi để quên bát canh này.', 'td_2d'], zh: '……你的汤，忘了拿走。' }] },
+        { ma: 1, chu: '(Đặt bát canh nóng xuống rồi đi)', roi: [{ noi: ['td', '…Ngươi để quên bát canh này.', 'td_2d'], zh: '……你的汤，忘了拿走。' }] },
       ] },
     ],
   },
@@ -109,11 +109,11 @@ export default {
       { noi: ['mo', 'Vợ ta. Còn đây… là con gái ta.', 'mo_1a'], zh: '那是我妻子。这个……是我女儿。', cach: '年长男性，低沉苍老，极慢，压抑着哀伤，说到女儿时停顿，声音发涩' },
       { noi: ['mo', 'Nếu còn sống, năm nay nó đã hơn hai mươi.', 'mo_1b'], zh: '若是还活着，今年……也该二十多岁了。', cach: '年长男性，低沉苍老，像在自言自语，缓慢，尾音轻轻叹息' },
       { hoi: [
-        { chu: '(Bước vào, thắp một nén hương cùng ông)', than: 1, roi: [
+        { ma: 0, chu: '(Bước vào, thắp một nén hương cùng ông)', than: 1, roi: [
           { noi: ['mo', 'Hai mươi năm nay, ngươi là người đầu tiên thắp hương cho con bé mà không nói câu chia buồn nào.', 'mo_1c'], zh: '二十年了。来给她上香，却不说一句节哀的人……你是头一个。', cach: '年长男性，低沉苍老，先沉默，克制而动容，语速很慢，句间停顿' },
           { noi: ['mo', '…Đa tạ.', 'mo_1d'], zh: '……多谢你了。', cach: '年长男性，低沉苍老，很轻，微微哽咽，真诚' },
         ] },
-        { chu: '(Lặng lẽ khép cửa, đi ra)', roi: [{ noi: ['mo', '…Khép chặt vào. Gió lùa thì hương tắt.', 'mo_1e'], zh: '……把门关紧。风一吹，香就灭了。', cach: '年长男性，低沉苍老，冷淡疲惫，没有回头，缓慢' }] },
+        { ma: 1, chu: '(Lặng lẽ khép cửa, đi ra)', roi: [{ noi: ['mo', '…Khép chặt vào. Gió lùa thì hương tắt.', 'mo_1e'], zh: '……把门关紧。风一吹，香就灭了。', cach: '年长男性，低沉苍老，冷淡疲惫，没有回头，缓慢' }] },
       ] },
     ],
   },
@@ -126,12 +126,12 @@ export default {
       { noi: ['td', 'Ngày mai là giỗ. Năm nào ta cũng cầm hương, mà không biết thắp cho ai.', 'td_4b'], zh: '明天是忌日。每年我都拿着香，却不知道……该为谁点。', cach: '年轻女子，声音清冷很轻，语速缓慢，迷茫，说到最后声音渐弱' },
       { noi: ['td', 'Tên cha mẹ, ta quên rồi.', 'td_4c'], zh: '爹娘的名字……我已经忘了。', cach: '年轻女子，声音清冷，近乎耳语，微微哽咽，很慢' },
       { hoi: [
-        { chu: 'Vậy thắp cho cả thành. Trong đó có họ.', than: 1, roi: [
+        { ma: 0, chu: 'Vậy thắp cho cả thành. Trong đó có họ.', than: 1, roi: [
           { noi: ['td', '…Ừm. Trong đó có họ.', 'td_4d'], zh: '……嗯。他们，也在其中。', cach: '年轻女子，声音很轻，先沉默再开口，释然，带一点温柔' },
           { noi: ['td', 'Chuyện này, ngươi là người đầu tiên ta kể.', 'td_4e'], zh: '这件事，你是第一个……听我说的人。', cach: '年轻女子，声音清冷里透出温柔，缓慢，略带羞涩' },
           { noi: ['td', '(Hôm nay, {han} đứng gần hơn ba bước.)'], tham: 1 },
         ] },
-        { chu: 'Chuyện cũ rồi, tỷ đừng nghĩ nữa.', roi: [{ noi: ['td', 'Ừm. Nổi gió rồi, ngươi về trước đi.', 'td_4g'], zh: '嗯。起风了，你先回去吧。', cach: '年轻女子，声音清冷平淡，收起情绪，疏离，轻轻叹息' }] },
+        { ma: 1, chu: 'Chuyện cũ rồi, tỷ đừng nghĩ nữa.', roi: [{ noi: ['td', 'Ừm. Nổi gió rồi, ngươi về trước đi.', 'td_4g'], zh: '嗯。起风了，你先回去吧。', cach: '年轻女子，声音清冷平淡，收起情绪，疏离，轻轻叹息' }] },
       ] },
     ],
   },

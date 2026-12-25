@@ -1,19 +1,20 @@
 id: song_nguyet
 name: Song Nguyệt Nhập Môn · Twin Moons
-version: 0.2.0
+version: 0.3.0
 api_version: 1
 author: Julytus
 description: |
-  Khi bạn gia nhập tông môn, hai nữ tu sẽ tìm đến: Hàn Nguyệt Sương, đại đệ tử lạnh lùng của chính tông bạn, và Thư Nguyệt Dao, đệ tử dịu dàng của một tông môn khác.
-  Hai người sống trong thế giới như mọi NPC khác. Câu nào họ nói cũng có lồng tiếng nhẹ, lời Việt viết theo nghĩa câu tiếng Trung. Muốn trò chuyện thì tới tận nơi họ ở, bấm vào họ rồi chọn Trò chuyện như với mọi người khác.
-  Chạy độc lập được. Nếu có mod Quỷ Cốc Dị Dung thì hiện thêm hình cả người, có cử động.
-  Không sửa luật, chỉ số hay cân bằng của game; câu trả lời chỉ đổi lời thoại. Bản beta. Giọng và hình là của Quỷ Cốc Bát Hoang, thuộc về nhà phát triển game đó; riêng một câu là giọng AI.
+  Cốt truyện có lồng tiếng về hai người phụ nữ cùng mang hàn thể. Mộ Tuyết Dao, đại đệ tử của tông bạn, bắt ai cũng phải đứng cách cô ba bước. Cơ Khuynh Thành, đại trưởng lão tông bên, đi tới đâu người ta tránh tới đó. Hai mươi năm trước, cả một tòa thành chết trong một đêm, và chuyện ấy dính tới cả hai.
+  Bản này có 23 sự kiện, từ ngày nhập môn tới lúc Khuynh Thành từ biệt; mạch truyện sẽ còn viết tiếp. Gia nhập tông môn là gặp Tuyết Dao, đang ở sẵn trong tông thì về tông là gặp; rời tông rồi truyện vẫn tiếp tục ở tông của cô. Lên Trúc Cơ thì truyện mở tiếp, mỗi cảnh cách nhau vài ngày tới vài tháng. Ai đang có chuyện thì có dấu "!" trên bản đồ và trong cột Trước mắt.
+  Lựa chọn của bạn được lưu trong kiếp, cập nhật mod không mất. Kiếp đã chơi bản 0.2 vẫn giữ hai nhân vật cũ, muốn chơi truyện này thì sang kiếp mới.
+  Không sửa luật hay cân bằng, không khóa Tỉ thí. Phần thưởng duy nhất là một công pháp có sẵn của game ở cuối truyện. Có Quỷ Cốc Dị Dung thì hiện hình cả người, có cử động.
+  Hình của Quỷ Cốc Bát Hoang, thuộc về nhà phát triển game đó; vài tranh và phần lớn giọng do AI tạo. Mod chia sẻ miễn phí, không bán.
 
-  EN: When you join a sect, two women cultivators appear: your sect's cold senior disciple and a gentle disciple of another sect, each with short, soft voice lines (Chinese). Works alone; with Guigu Visuals it also shows animated full-body art. No rule changes. Beta. Voices and art belong to the developer of Tale of Immortal; one line is AI-generated.
+  EN: A voiced story (Vietnamese text, Chinese voice) about two women born with a freezing body: your sect's senior disciple, who keeps everyone three steps away, and the grand elder of a nearby sect, whom everyone avoids. 23 scenes so far, more to come. It starts when you join a sect and continues from Foundation Establishment. Choices are saved in your life and survive updates. No rule changes; Sparring stays open.
 options:
   - key: tieng
     label: Lồng tiếng · Voice
-    hint: Mỗi câu của hai người đều có tiếng.
+    hint: Mỗi nhân vật chính cất tiếng ở câu mở đầu của mình trong mỗi cảnh.
     type: bool
     default: true
   - key: am_luong
@@ -24,9 +25,19 @@ options:
     min: 5
     max: 100
     step: 5
+  - key: tu_cap_nhat
+    label: Tự cập nhật · Automatic updates
+    hint: Mở game mà có bản mới thì mod tự tải và cài, chạy từ lần mở game sau. Chỉ khi cài mod bằng link.
+    type: bool
+    default: true
+  - key: nhac_ban
+    label: Nhắc khi có bản mới · Update reminder
+    hint: Mở game thì xem trên kho có bản mới của mod không, không tự cài được thì hiện một thẻ nhỏ.
+    type: bool
+    default: true
   - key: ghe_tham
-    label: Lên tiếng khi bạn thăng bậc, đột phá · Comment on your progress
-    hint: Họ nói khi bạn tới chỗ họ. Tắt thì hai người chỉ hiện lúc nhập môn và khi bạn tìm họ.
+    label: Kiếp cũ (bản 0.2), lên tiếng khi bạn thăng bậc, đột phá · Old lives only
+    hint: Chỉ dùng cho kiếp bắt đầu từ bản 0.2, với Hàn Nguyệt Sương và Thư Nguyệt Dao.
     type: bool
     default: true
 script: main.js

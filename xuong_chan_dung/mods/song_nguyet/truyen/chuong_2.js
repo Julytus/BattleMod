@@ -8,11 +8,11 @@ export default {
       { noi: ['td', 'Vâng, sư phụ.', 'td_21a'], zh: '是，师父。' },
       { noi: ['td', 'Ngươi… đi cùng đoàn, hay đi cùng ta?', 'td_21b'], zh: '你……是跟大家一起走，还是……跟我走？' },
       { hoi: [
-        { chu: 'Ta đi cùng tỷ.', than: 1, roi: [
+        { ma: 0, chu: 'Ta đi cùng tỷ.', than: 1, roi: [
           { noi: ['td', 'Rìa thành không có gì để xem đâu.', 'td_21c'], zh: '城边……没什么好看的。' },
           { noi: ['td', '(…Nhưng năm nay, có người đi cùng.)'], tham: 1 },
         ] },
-        { chu: 'Ta đi cùng đoàn, lát nữa sang tìm tỷ.', roi: [{ noi: ['td', 'Tùy ngươi.', 'td_21d'], zh: '……那，就随你吧。' }] },
+        { ma: 1, chu: 'Ta đi cùng đoàn, lát nữa sang tìm tỷ.', roi: [{ noi: ['td', 'Tùy ngươi.', 'td_21d'], zh: '……那，就随你吧。' }] },
       ] },
     ],
   },
@@ -36,8 +36,8 @@ export default {
       { noi: ['kt', 'Cô bé này… cũng là hàn thể.', 'kt_22e'], zh: '这孩子……竟然也是寒体。' },
       { noi: ['kt', '(Làm sao cô bé đó có thể cầm cự đến bây giờ?)'], tham: 1 },
       { hoi: [
-        { chu: 'Đa tạ tiền bối đã cứu người.', roi: [{ noi: ['kt', 'Cả thành này, chỉ có ngươi nói câu ấy.', 'kt_22b'], zh: '满城的人……只有你，说了这句话。' }] },
-        { chu: '(Im lặng cúi đầu)', roi: [{ noi: ['kt', 'Lạnh thì đi nhanh lên. Cô bé kia không chờ được đâu.', 'kt_22c'], zh: '冷，就走快些。那孩子，可等不了太久。' }] },
+        { ma: 0, chu: 'Đa tạ tiền bối đã cứu người.', roi: [{ noi: ['kt', 'Cả thành này, chỉ có ngươi nói câu ấy.', 'kt_22b'], zh: '满城的人……只有你，说了这句话。' }] },
+        { ma: 1, chu: '(Im lặng cúi đầu)', roi: [{ noi: ['kt', 'Lạnh thì đi nhanh lên. Cô bé kia không chờ được đâu.', 'kt_22c'], zh: '冷，就走快些。那孩子，可等不了太久。' }] },
       ] },
       { noi: ['mo', 'Cơ đại trưởng lão… sao bà lại ở đây?', 'mo_22a'], zh: '姬大长老……你怎么会在这里？' },
       { noi: ['kt', 'Đi ngang qua. Đệ tử của ông trúng hàn khí cả rồi, để ta theo về chữa cho họ.', 'kt_22f'], zh: '路过而已。你的弟子都中了寒气，我跟你们回去，替他们医治。' },

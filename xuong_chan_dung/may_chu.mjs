@@ -14,6 +14,7 @@ export function moMayChu({ goc = false, save, dienThoai = false } = {}) {
   const doc = (r) => (phu[r] && fs.existsSync(path.join(PHU, r)) ? fs.readFileSync(path.join(PHU, r)) : trongGoi(r));
   const sv = http.createServer((q, s) => {
     const r = decodeURIComponent(new URL(q.url, 'http://x').pathname).slice(1) || 'index.html', gui = (b, m) => { s.writeHead(b ? 200 : 404, { 'content-type': m ?? MIME[path.extname(r)] ?? 'application/octet-stream', 'cache-control': 'no-store' }); s.end(b); };
+    if (globalThis.GIAU_MOD && r.startsWith('mods/')) return gui(r === 'mods/index.json' ? '[]' : undefined, MIME['.json']); // kịch bản bật cờ này để giả như thư mục mods trống: chỉ còn mod cài trong game
     if (dienThoai && r.startsWith('mods/')) return gui(); // app Android và web: mod nằm trong IndexedDB, không có đường dẫn /mods/
     if (process.env.ZIP && r.startsWith('mods/')) { // ZIP=<thư mục>: để nguyên tệp zip trong mods, không giải nén
       const ds = fs.readdirSync(process.env.ZIP).filter((x) => /^\w+\.zip$/.test(x)), ten = r.slice(5);

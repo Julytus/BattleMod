@@ -1,12 +1,13 @@
 // Hành động ghi vào kiếp: tạo người, ghi cảnh đã qua. Chỉ ba hàm hanh... được sửa dữ liệu của kiếp, và chỉ trong modData.song_nguyet.
 import { NGUOI } from '../truyen/nhan_vat.js';
 import { TRUYEN } from '../truyen/index.js';
-import { giuThongBao, tt } from './chung.js';
+import { duLieu, giuThongBao, tongCon, tongTruyen, tt } from './chung.js';
+import { boVaoTui, chonCongPhap } from './tang.js';
 
-/** Tông khác cùng phe, còn đứng, gần tông của người chơi. */
+/** Tông khác cùng phe, còn đứng, gần tông slot, không phải tông người chơi đang theo. Không còn tông cùng phe thì lấy tông phe khác: thiếu Khuynh Thành là truyện kẹt. */
 function tongKhac(ctx, F, slot, h) {
   const goc = ctx.world.info(slot).slot ?? ctx.world.slots.find((s) => s.id === slot), phe = F.allianceBloc(ctx, slot);
-  const ds = ctx.world.slots.filter((s) => s.id !== slot && !s.an && ctx.world.info(s.id).diaDanh?.loai === 'tong_mon' && F.sectInfo(ctx, s.id)?.home === s.id && F.destroyedYear(ctx, F.canonKey(ctx, s.id)) === undefined && F.allianceBloc(ctx, s.id) === phe);
+  const con = ctx.world.slots.filter((s) => s.id !== slot && s.id !== ctx.run.flags.mon_phai && !s.an && ctx.world.info(s.id).diaDanh?.loai === 'tong_mon' && F.sectInfo(ctx, s.id)?.home === s.id && F.destroyedYear(ctx, F.canonKey(ctx, s.id)) === undefined), cung = con.filter((s) => F.allianceBloc(ctx, s.id) === phe), ds = cung.length ? cung : con;
   if (goc) ds.sort((a, b) => Math.hypot(a.x - goc.x, a.y - goc.y) - Math.hypot(b.x - goc.x, b.y - goc.y));
   return ds[Math.floor(h.random() * Math.min(4, ds.length))]?.id;
 }
@@ -16,16 +17,21 @@ function taoNguoi(ctx, h, F, ai, slot) {
   const som = () => tt.src['core/character/npc'].npcMinAge(realm, n.phamChat, 0) + 1; // tuổi nhỏ nhất kịp tới tu vi này
   if (tuChat) { n.namSinh = ctx.run.nam - tuoi; n.phamChat = tuChat; } // 25 tuổi mà Trúc Cơ thì chỉ thiên kiêu mới kịp (npcMinAge: thiên kiêu 22, tư chất thường 56)
   else n.namSinh = ctx.run.nam - Math.max(tuoi ?? 18, som()); // game cho người của mod tuổi khá cao
+  if (tuoi) n.extraLifespan = 2000; // người của cốt truyện chờ người chơi, dù họ bế quan cả trăm năm
   if (tuoi) n.menhDo = []; // người của cốt truyện: mệnh đồ rỗng thì game coi như nhân vật cố định, không tử nạn dọc đường, không tự đi xa
   if (!F.placeInFaction(ctx, id, slot, bac)) throw new Error(`không xếp được ${ten} vào tông`);
   return id;
 }
 export function hanhGap(ctx, a, h) {
   const slot = ctx.run.flags.mon_phai;
-  if (h.data()?.truyen && !h.data().mo && typeof slot === 'string') { h.setData({ ...JSON.parse(JSON.stringify(h.data())), mo: taoNguoi(ctx, h, tt.src['core/world/faction'], 'mo', slot) }); return giuThongBao(ctx, a); } // kiếp bắt đầu từ trước khi có Mộ trưởng lão
+  if (h.data()?.truyen && typeof slot === 'string') { // chưa gặp Tuyết Dao mà đã sang tông khác: hai người ấy là người của tông mới. Gặp rồi thì họ ở yên tông cũ
+    const F = tt.src['core/world/faction'], d = JSON.parse(JSON.stringify(h.data())), doi = d.xong?.['1.1'] === undefined; if (!doi && ctx.run.npc[d.mo]) return giuThongBao(ctx, a); const toi = doi ? slot : tongTruyen(ctx.run);
+    for (const ai of ['td', 'mo']) { const n = ctx.run.npc[d[ai]]; if (!n || (doi && !n.song)) d[ai] = taoNguoi(ctx, h, F, ai, toi); else if (doi && n.que !== toi) { F.placeInFaction(ctx, d[ai], toi, NGUOI[ai].bac); n.que = n.home = n.noiGap = toi; } }
+    d.tong = toi; h.setData(d); return giuThongBao(ctx, a);
+  }
   if (h.data()?.suong || h.data()?.truyen || typeof slot !== 'string') return giuThongBao(ctx, a);
   const F = tt.src['core/world/faction'], d = { da: {}, luot: {} };
-  if (!a.cu) { h.setData({ truyen: 1, td: taoNguoi(ctx, h, F, 'td', slot), mo: taoNguoi(ctx, h, F, 'mo', slot), xong: {} }); return giuThongBao(ctx, a); } // cu: chỉ bài thử dùng, để dựng lại kiếp của bản beta
+  if (!a.cu) { h.setData({ truyen: 1, tong: slot, td: taoNguoi(ctx, h, F, 'td', slot), mo: taoNguoi(ctx, h, F, 'mo', slot), xong: {} }); return giuThongBao(ctx, a); } // cu: chỉ bài thử dùng, để dựng lại kiếp của bản beta
   d.suong = taoNguoi(ctx, h, F, 'suong', slot);
   const khac = tongKhac(ctx, F, slot, h);
   if (khac) { d.dao = taoNguoi(ctx, h, F, 'dao', khac); d.que = khac; }
@@ -45,9 +51,32 @@ export function hanhNoi(ctx, a, h) {
 export function hanhXong(ctx, a, h) {
   const d = JSON.parse(JSON.stringify(h.data() ?? {}));
   if (d.truyen && TRUYEN[a.sk]) { (d.xong ??= {})[a.sk] = a.chon; (d.luc ??= {})[a.sk] ??= ctx.run.nam; if (a.sk === '1.1' && ctx.run.nhanVat.canhGioi < 2) d.hen = 1; /* cô đã hẹn chờ Trúc Cơ, LL1 nhắc lại */ if (a.noi) d[a.sk === 'LL1' ? 'noi' : 'thanh'] = a.noi;
-    if (a.sk === '2.1' && !d.kt) { const F = tt.src['core/world/faction'], que = tongKhac(ctx, F, ctx.run.flags.mon_phai, h); if (que) d.kt = taoNguoi(ctx, h, F, 'kt', que); } // người của tông bên, gặp ở 2.2
-    const kt = a.sk === '2.2' && ctx.run.npc[d.kt]; if (kt) kt.trip = { to: ctx.run.flags.mon_phai, until: ctx.run.nam + 1000, kind: 'viec' }; // sang ở biệt viện của tông người chơi, vẫn là người của tông bên
-    if (a.sk === 'CT') delete ctx.run.npc[d.kt]?.trip; // chia tay: bà về lại tông của mình
+    const tong = tongTruyen(ctx.run); if ((a.sk === '2.1' || a.sk === '2.2') && !ctx.run.npc[d.kt]) { const F = tt.src['core/world/faction'], que = tongKhac(ctx, F, tong, h); if (que) d.kt = taoNguoi(ctx, h, F, 'kt', que); } // người của tông bên, gặp ở 2.2
+    const kt = a.sk === '2.2' && ctx.run.npc[d.kt]; if (kt) kt.trip = chuyenKhach({ ...ctx.run, modData: { song_nguyet: d } }); // sang ở biệt viện của tông Tuyết Dao, vẫn là người của tông bên
+    if (a.sk === 'CT') { // chia tay: bà về lại tông của mình, để lại một cuốn công pháp. Tặng ngay khi ghi nút, đóng khung giữa chừng cũng không mất
+      delete ctx.run.npc[d.kt]?.trip;
+      if (!d.tang) try { const id = chonCongPhap(ctx, h); if (id) { boVaoTui(ctx, id); d.tang = id; } } catch (e) { console.warn('[song_nguyet] không tặng được công pháp', e); }
+    }
     h.setData(d); }
+  return giuThongBao(ctx, a);
+}
+/** Từ 2.2 tới CT, Khuynh Thành ở biệt viện của tông Tuyết Dao. Game có lúc tự xóa chuyến đi của bà (lâu ngày, thoát nạn): canCuu trả bà về chỗ. */
+const laKhach = (r) => { const x = duLieu(r)?.xong ?? {}; return x['2.2'] !== undefined && x.CT === undefined; }, chuyenKhach = (r) => ({ to: tongTruyen(r), until: r.nam + 1000, kind: 'viec' });
+/** Người của cốt truyện mất vì tai nạn của game (bí cảnh của tông mười phần chết một, tông đánh nhau...) thì coi như thoát nạn: không có họ thì truyện kẹt mãi. Người chơi tự tay giết, hoặc tông đã bị diệt, thì để yên. */
+export const canCuu = (r) => { const d = r?.modData?.song_nguyet; return d?.truyen ? ['td', 'mo', 'kt'].filter((k) => { const n = r.npc[d[k]]; return n && !n.biGiet && (!n.song || (k === 'kt' && laKhach(r) && n.trip?.to !== tongTruyen(r))); }) : []; };
+export function hanhCuu(ctx, a, h) {
+  if (!tongCon(ctx)) return giuThongBao(ctx, a);
+  const F = tt.src['core/world/faction'], d = h.data();
+  for (const ai of canCuu(ctx.run)) {
+    const id = d[ai], n = ctx.run.npc[id], nam = n.namMat; if (n.song) { n.trip = chuyenKhach(ctx.run); continue; } n.song = true; delete n.namMat; delete n.deathCause; delete n.killedBy; if (n.annals) n.annals = n.annals.filter((x) => x.kind !== 'chet');
+    if (Array.isArray(ctx.run.sectNews)) ctx.run.sectNews = ctx.run.sectNews.filter((x) => x.who !== id || x.year !== Math.floor(nam)); // tin báo tử không còn đúng
+    const { noiGap } = n; F.placeInFaction(ctx, id, n.que, NGUOI[ai].bac); n.noiGap = noiGap ?? n.que; if (ai === 'kt' && laKhach(ctx.run)) n.trip = chuyenKhach(ctx.run);
+  }
+  return giuThongBao(ctx, a);
+}
+/** Ghi lượt chọn phụ (phu, thẻ có nút lai): d.phu['<cảnh>.<nho>'] = [mã các nút đã bấm]. Không quyết định tiến trình, để các chương sau nhắc lại được. */
+export function hanhPhu(ctx, a, h) {
+  const d = JSON.parse(JSON.stringify(h.data() ?? {})); if (!d.truyen || !TRUYEN[a.sk] || !a.nho) return giuThongBao(ctx, a);
+  const k = `${a.sk}.${a.nho}`, cu = a.them ? d.phu?.[k] ?? [] : []; (d.phu ??= {})[k] = [...new Set([...cu, a.ma])]; h.setData(d);
   return giuThongBao(ctx, a);
 }

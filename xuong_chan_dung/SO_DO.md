@@ -26,11 +26,31 @@
 | `chay_beta.js` | Trò chuyện của bản beta |
 | `luc_hien.js` | Chọn lúc tự mở khung |
 | `hop.js`, `hop.css` | Khung đối thoại |
+| `tang.js` | Chọn công pháp Khuynh Thành tặng ở `CT` |
+| `cap_nhat.js`, `nhac.js` | Tự cập nhật từ `ban.json` trên nhánh, thẻ nhắc |
 | `hinh.js`, `giong.js`, `dau.js` | Hình người, phát giọng, dấu "!" trên bản đồ |
 
 Các tệp chỉ được nhập một chiều: `main` → `luc_hien` → `chay_*` → `hop`, `tien_trinh` → `hinh`, `noi_hen`, `giong` → `chung` → `truyen/`. Nhập vòng thì game không nạp được; `kiem_ma.mjs` báo ngay.
 
 Đừng đổi mã mod `song_nguyet`, khóa nhân vật (`td`, `mo`, `kt`) và mã cảnh (`5.1`, `KT5`): kiếp đang chơi đã lưu theo các tên này.
+
+## Dữ liệu trong kiếp của người chơi
+
+`run.modData.song_nguyet`: `xong` (cảnh → mã nút đã chọn), `luc` (năm xem xong), `phu` (lượt chọn phụ), `tong` (tông của truyện), `td` `mo` `kt` (id người), `noi` `thanh` (nơi hẹn), `tang`, `hen`.
+
+- **Mã nút `ma` đã phát hành thì không đổi, không dùng lại, không bỏ.** `kiem_ma.mjs` so với `kich_ban/nut_da_phat.json`. Đổi chữ, đổi thứ tự thì được.
+- Chèn cảnh vào giữa mạch: người đã qua cảnh đứng sau thì tự bỏ qua (`daQua`).
+- **Tông của truyện là `tongTruyen()`, không phải `run.flags.mon_phai`.** Người chơi rời tông, bị đuổi, sang tông khác thì truyện vẫn ở tông Tuyết Dao. Chưa qua 1.1 mà vào tông khác thì `hanhGap` dời cô và Mộ trưởng lão sang tông ấy.
+- Người của truyện mất vì tai nạn thì `hanhCuu` trả về (bí cảnh của tông giết đệ tử thật, 10% mỗi lượt); `extraLifespan` để không chết già; Khuynh Thành bị game đưa về sớm thì trả lại biệt viện. Người chơi giết (`biGiet`) hoặc tông bị diệt thì truyện dừng. Bài thử: `tong.mjs`.
+
+## Phát hành
+
+Đẩy lên nhánh `song-nguyet` là phát hành: mod của người chơi tự cập nhật theo `ban.json`. Chỉ đẩy khi Julytus bảo.
+
+1. `python cap_nhat_game.py --chi-tai`, rồi `bash kich_ban/chay.sh`: mọi lượt đạt.
+2. Nâng `version` trong `mods/song_nguyet/mod.yaml`, viết lại `cong_cu_song_nguyet/moi.json`, sửa hai README (khớp nhau, thêm một dòng Lịch sử).
+3. `python cong_cu_song_nguyet/dong_goi.py`: ra `song_nguyet.zip` và `ban.json` ở gốc nhánh. Hai tệp luôn đẩy cùng một commit.
+4. Đẩy xong tải lại hai tệp từ link raw, so mã băm, rồi chạy `python cong_cu_song_nguyet/dong_goi.py --da-phat` và commit `nut_da_phat.json`.
 
 ## Xưởng
 

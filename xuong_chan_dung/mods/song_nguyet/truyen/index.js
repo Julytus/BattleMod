@@ -15,7 +15,10 @@
 //   tranh kèm hoi: thẻ có nhiều nút thay cho nut, không ghi vào xong. lai: 1 là nói xong thì về lại thẻ, nút ấy biến mất. ghi: 1 ở thẻ: đây là lượt chọn chính, có ghi vào xong
 //   người nói 'dm': đồng môn, người trẻ nhất đang ở tông của người chơi (mod tự chọn), KHÔNG có giọng: chỉ nhân vật chính có giọng (người dùng chốt 25/12/2026)
 //   người nói 'qs': quản sự, người lớn tuổi nhất tông ngoài cốt truyện; 'hau': người hầu, chỉ nghe tiếng, không hiện hình; cũng không có giọng
-//   phu: 1 ở bước có hoi: lượt chọn phụ, không ghi vào xong (xong chỉ giữ nút của lượt chọn chính)
+//   ma: mã của nút, là số được ghi vào kiếp của người chơi. ĐÃ PHÁT HÀNH THÌ KHÔNG ĐỔI, KHÔNG DÙNG LẠI, KHÔNG BỎ; đổi chữ hay đổi thứ tự nút thì được, nút mới lấy số chưa dùng (kich_ban/kiem_ma.mjs so với kich_ban/nut_da_phat.json)
+//   phu: 1 ở bước có hoi: lượt chọn phụ, không ghi vào xong (xong chỉ giữ nút của lượt chọn chính). nho: tên của lượt chọn phụ, ghi vào phu của kiếp; thẻ có nhiều nút mà không có ghi cũng phải có nho
+//   Chèn cảnh vào giữa mạch: người đã qua một cảnh đứng sau nó thì tự bỏ qua (ma/tien_trinh.js, daQua)
+//   {cong_phap} trong câu: tên công pháp Khuynh Thành tặng (ma/tang.js)
 //   neu: [sự kiện, nút]: bước chỉ hiện khi ở sự kiện ấy đã chọn đúng nút đó; đặt ở cả sự kiện thì không thỏa là bỏ qua, sự kiện sau nối thẳng vào cái đứng trước nó
 //   lua: 'kt' hoặc 'td' ở nút: chọn nút này là đã lừa người ấy; các chương sau tính lại từ xong, không ghi cờ riêng
 //   an: 1: chỉ nghe tiếng người ấy, không thấy người

@@ -1,8 +1,9 @@
 // Khung đối thoại: hai người, hộp chữ, nút, thẻ tranh. Kiểu ở hop.css. Chỉ dựng và điều khiển khung; nội dung do chay_truyen.js, chay_beta.js đưa vào.
 import { NGUOI } from '../truyen/nhan_vat.js';
-import { aiCua, doi, duLieu, el, kiep, mod, tenTong, tt } from './chung.js';
+import { aiCua, doi, duLieu, el, kiep, mod, tenTong, tongTruyen, tt } from './chung.js';
 import { im } from './giong.js';
 import { anhGoc, anhTa, congThuc, ctTa } from './hinh.js';
+import { tenVat } from './tang.js';
 import { noiHen } from './noi_hen.js';
 
 export let hop; // khung đang mở
@@ -10,14 +11,14 @@ let canhNay; // cảnh đang mở, để người ấy mặc đúng áo của c�
 export const datCanh = (sk) => { canhNay = sk; };
 export function dien(cau) {
   const r = kiep(), d = duLieu(r), ta = r.nhanVat;
-  const bien = { han: ta.gioiTinh === 'nu' ? 'muội ấy' : 'hắn', noi: d.truyen && cau.includes('{noi}') && tenTong(r, noiHen('ll')), thanh: d.truyen && cau.includes('{thanh}') && tenTong(r, noiHen('thanh')), ta: ta.ten, tong: tenTong(r, r.flags.mon_phai) ?? 'bản tông', que: tenTong(r, d.que) ?? 'tông ta' };
+  const bien = { han: ta.gioiTinh === 'nu' ? 'muội ấy' : 'hắn', noi: d.truyen && cau.includes('{noi}') && tenTong(r, noiHen('ll')), thanh: d.truyen && cau.includes('{thanh}') && tenTong(r, noiHen('thanh')), ta: ta.ten, tong: tenTong(r, tongTruyen(r)) ?? 'bản tông', que: tenTong(r, d.que) ?? 'tông ta', cong_phap: (d.tang && tenVat(d.tang)) || 'Vô Danh Tâm Pháp' };
   return cau.replace(/\{(\w+)\}/g, (_, k) => bien[k] ?? '');
 }
 /** Đồng môn góp chuyện: người trẻ nhất đang ở tông của người chơi, không phải người của cốt truyện hay đối thủ. */
 const KHACH = { dm: { chuc: 'Đồng môn', tim: () => dongMon() }, qs: { chuc: 'Quản sự', tim: () => dongMon(true) }, hau: { chuc: 'Người hầu', tim: () => undefined /* chỉ nghe tiếng: đệ tử nào đứng ra cũng ăn mặc quá sang */ } }; // người phụ, không có giọng
 /** gia: người lớn tuổi nhất, làm quản sự. */
 function dongMon(gia) {
-  const r = kiep(), tong = r.flags.mon_phai, L = tt.src['core/character/npc_place'].npcLocation, c = tt.game.readCtx();
+  const r = kiep(), tong = tongTruyen(r), L = tt.src['core/character/npc_place'].npcLocation, c = tt.game.readCtx();
   return Object.entries(r.npc).filter(([id, n]) => n.song && !aiCua(id) && n.danhPhan !== 'doi_thu' && (!gia || !['ancestor', 'guardian', 'leader', 'vice_leader'].includes(n.factionRank)) && r.nam - n.namSinh >= 14 && L(c, n) === tong).sort((a, b) => (gia ? -1 : 1) * (b[1].namSinh - a[1].namSinh))[0]?.[0];
 }
 // Khung hình (đơn vị của dong.js). Máy tính: cả người, phần dưới khuất sau hộp chữ, áo tràn ra ngoài mép hộp. Điện thoại: cắt ngang đùi để mặt đủ to.
@@ -59,7 +60,7 @@ export function dungHop(ai, tenAi, ...chucAi) {
     /** Đổi người đứng bên phải: người phụ trong KHACH, còn lại là người của cốt truyện. */
     doiVai(k) {
       if (k === vai) return; vai = k; const kh = KHACH[k], id = kh ? kh.tim() : duLieu()[k], ten = kh ? kiep().npc[id]?.ten ?? kh.chuc : NGUOI[k].ten; cts[1] = congThuc(k, id, canhNay); goc.dataset.hinhAi = cts[1] ?? ""; ve(1, ghep ? undefined : anhGoc(k, id));
-      goc.querySelector('.sn-ten.ai').replaceWith(the('ai', ten, kh ? (ten === kh.chuc ? [] : [kh.chuc]) : k === ai ? chucAi : [NGUOI[k].chuc, tenTong(kiep(), k === 'kt' ? kiep().npc[id]?.que : kiep().flags.mon_phai)])); goc.style.setProperty('--sn-mau', (NGUOI[k] ?? { mau: '#b8b09a' }).mau); goc.dataset.vai = k;
+      goc.querySelector('.sn-ten.ai').replaceWith(the('ai', ten, kh ? (ten === kh.chuc ? [] : [kh.chuc]) : k === ai ? chucAi : [NGUOI[k].chuc, tenTong(kiep(), k === 'kt' ? kiep().npc[id]?.que : tongTruyen())])); goc.style.setProperty('--sn-mau', (NGUOI[k] ?? { mau: '#b8b09a' }).mau); goc.dataset.vai = k;
     },
     /** Giữ sẵn chỗ cho câu dài nhất và đủ các nút, để hộp không đổi cỡ giữa chừng làm hai người nhảy lên xuống. */
     giuCho(cau, muc) {

@@ -1,5 +1,5 @@
 // Chọn lúc tự mở khung: vào tông thì gặp mặt, và hàng chờ lời của hai người bản beta.
-import { ID, coMat, doi, duLieu, goi, kiep, mod, nguoi } from './chung.js';
+import { ID, coMat, doi, duLieu, goi, kiep, mod, nguoi, tongTruyen } from './chung.js';
 import { mo } from './chay_beta.js';
 import { moTruyen } from './chay_truyen.js';
 import { hop } from './hop.js';
@@ -14,9 +14,9 @@ async function chayHang() {
   const r = kiep(); if (!ranh(r)) { if (r && (canGap(r) || hang.some((x) => coMat(x[0])))) xet(1200); return; }
   dangChay = true;
   try {
-    if (duLieu(r)?.truyen && !duLieu(r).mo && r.oNoi && r.oNoi === r.flags?.mon_phai) goi('gap');
+    if (duLieu(r)?.truyen && duLieu(r).xong?.['1.1'] !== undefined && !r.npc[duLieu(r).mo] && r.oNoi === r.flags?.mon_phai) goi('gap'); // kiếp bắt đầu từ trước khi có Mộ trưởng lão
     if (canGap(r)) {
-      if (!duLieu(r)) goi('gap');
+      if (!duLieu(r) || (duLieu(r).truyen && (tongTruyen(r) !== r.flags.mon_phai || !nguoi('td', r) || !nguoi('mo', r)))) goi('gap');
       if (duLieu()?.truyen) { await moTruyen('1.1'); boQua = duLieu()?.xong?.['1.1'] === undefined; return; }
       for (const ai of ['suong', 'dao']) if (duLieu()?.[ai] && !duLieu().da?.[ai] && nguoi(ai)) { while (!ranh(kiep())) { if (!kiep() || kiep().ketThuc) return; await doi(800); } await mo(ai, 'gap'); await doi(900); }
       hang.length = 0; return;
@@ -27,7 +27,7 @@ async function chayHang() {
 /** Đang đứng trong tông của mình (không phải tông tự lập) mà chưa gặp đủ hai người. */
 function canGap(r) {
   if (!r.oNoi || r.oNoi !== r.flags?.mon_phai) return false;
-  const slot = r.flags?.mon_phai, d = r.modData?.[ID]; if (d?.truyen) return !boQua && d.xong?.['1.1'] === undefined && !!r.npc[d.td]?.song; if (d?.suong) return ['suong', 'dao'].some((ai) => d[ai] && !d.da?.[ai] && r.npc[d[ai]]?.song);
+  const slot = r.flags?.mon_phai, d = r.modData?.[ID]; if (d?.truyen) return !boQua && d.xong?.['1.1'] === undefined && !r.npc[d.td]?.biGiet && !r.admin?.[slot]; if (d?.suong) return ['suong', 'dao'].some((ai) => d[ai] && !d.da?.[ai] && r.npc[d[ai]]?.song);
   return typeof slot === 'string' && !r.admin?.[slot];
 }
 export const them = (ai, canh) => { if (mod.options.ghe_tham !== false && duLieu()?.da?.[ai] && !hang.some((x) => x[0] === ai)) { hang.push([ai, canh]); xet(1200); } };
