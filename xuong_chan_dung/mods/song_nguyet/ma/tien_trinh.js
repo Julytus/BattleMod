@@ -17,7 +17,11 @@ export function viecXa() {
   return ra;
 }
 /** Sự kiện kế tiếp của người này, mở bằng Trò chuyện: chưa qua, và sự kiện đứng trước đã xong. */
-export const keTiep = (ai) => { const x = duLieu()?.xong ?? {}; return Object.keys(TRUYEN).find((k) => TRUYEN[k].ai === ai && TRUYEN[k].sau && x[k] === undefined && !boQuaSk(k) && x[sauCua(k)] !== undefined && duNghi(k) && duCanhGioi(k)); };
+export const keTiep = (ai) => { const x = duLieu()?.xong ?? {}; return Object.keys(TRUYEN).find((k) => TRUYEN[k].ai === ai && TRUYEN[k].sau && x[k] === undefined && !boQuaSk(k) && x[sauCua(k)] !== undefined && duNghi(k) && duCanhGioi(k) && duThan(k)); };
+/** Điểm thân với một người: cộng than của các nút đã chọn, tính lại từ xong. */
+export const diemThan = (ai) => { const x = duLieu()?.xong ?? {}; return Object.keys(TRUYEN).filter((k) => TRUYEN[k].ai === ai && x[k] !== undefined).reduce((t, k) => t + (TRUYEN[k].buoc.find((b) => b.hoi && !b.phu && (!b.tranh || b.ghi))?.hoi[x[k]]?.than ?? 0), 0); };
+/** Đủ thân để mở sự kiện. Cửa sổ chơi thử bỏ chờ thì bỏ luôn điều kiện này. */
+const duThan = (k) => diemThan(TRUYEN[k].ai) >= (TRUYEN[k].du_than ?? 0) || !!localStorage.getItem('song_nguyet:bo_cho');
 /** Đã tới cảnh giới mà sự kiện đòi. Cửa sổ chơi thử bỏ chờ thì bỏ luôn điều kiện này. */
 const duCanhGioi = (k) => (kiep().nhanVat.canhGioi >= (TRUYEN[k].canh_gioi ?? 0)) || !!localStorage.getItem('song_nguyet:bo_cho');
 /** Sự kiện có điều kiện neu mà kiếp này không thỏa: không bao giờ mở; sự kiện đứng sau nối vào cái đứng trước nó. */

@@ -1,22 +1,17 @@
 // Chương 3: hỏi tội Khuynh Thành, cánh cửa khóa. Cách viết một bước: đầu index.js.
 export default {
   // Chương 3 mở sau chương 2 năm ngày, không chờ một năm: phải cứu người (Julytus chốt 25/12/2026). Xong 2.2 thì Khuynh Thành dọn sang ở tông của người chơi (main.js, hanhXong) và mặc áo trắng viền lam (loi.js, ao).
-  '3.1': {
-    ten: 'Buổi xét hỏi', ai: 'mo', sau: '2.2', nghi: 5 / 365,
+  '3.1': { // bà xin gặp Tuyết Dao nhiều lần, Mộ trưởng lão lần nào cũng từ chối (Julytus chốt 25/12/2026)
+    ten: 'Không cho gặp', ai: 'mo', sau: '2.2', nghi: 5 / 365,
     buoc: [
-      { tranh: '3_1', ke: 'Hàn khí theo chân bà tràn vào điện. Không ai dám đứng gần.', nut: 'Bước vào điện' },
-      { noi: ['kt', 'Nếu ta muốn đi, ở đây không ai cản được. Vậy nên các vị cứ yên tâm mà hỏi.', 'kt_31a'], zh: '我若想走，这里没人拦得住。所以诸位，尽管放心问。' },
-      { noi: ['mo', 'Hàn khí hôm đó có phải của đại trưởng lão không?', 'mo_31a'], zh: '那日的寒气，可是大长老所为？' },
-      { noi: ['kt', 'Ta nói không phải thì các vị có tin không?', 'kt_31b'], zh: '我说不是，诸位……信么？' },
-      { noi: ['kt', 'Hơn mười đệ tử kia, hàn khí còn trong người. Phải hút ra từng chút một, không vội được.', 'kt_31e'], zh: '那十几个弟子，寒气还在体内。得一点一点往外吸，急不得。' },
-      { noi: ['kt', 'Việc đó chỉ ta làm được. Ta ở lại một thời gian. Hỏi tội thì để sau.', 'kt_31f'], zh: '这件事，只有我能做。我会留下一段时日。问罪的事，以后再说。' },
-      { noi: ['kt', 'Còn cô bé hôm đó đâu? Cho ta gặp.', 'kt_31g'], zh: '那天那个孩子呢？让我见见她。' },
-      { hoi: [
-        { chu: 'Lúc đó ta cõng đại sư tỷ ra từ…', roi: [{ noi: ['mo', 'Ngươi vừa từ chỗ lạnh ra, đầu óc còn chưa tỉnh. Lui xuống.', 'mo_31b'], zh: '你刚从寒气里出来，神志未清。退下！' }] },
-        { chu: '(Không nói gì)', roi: [] },
-      ] },
-      { noi: ['mo', 'Đại trưởng lão ở biệt viện phía tây. Dao nhi cần tĩnh dưỡng, từ nay không ai được tới gần.', 'mo_31c'], zh: '大长老，住西边别院。瑶儿需要静养，从今日起，谁也不许靠近。' },
-      { noi: ['kt', '(Vội thế. Ông ta đang giấu gì?)'], tham: 1 },
+      { tranh: '3_1', ke: 'Năm ngày liền, ngày nào Khuynh Thành cũng tới điện chính xin gặp sư tỷ. Hàn khí theo chân bà, không ai dám đứng gần.', nut: 'Bước vào điện' },
+      { noi: ['kt', 'Hôm nay ta gặp cô bé ấy được chưa?', 'kt_31h'], zh: '今天，我能见见那孩子了么？' },
+      { noi: ['mo', 'Dao nhi giờ không muốn gặp ai cả.', 'mo_31d'], zh: '瑶儿现在，谁也不想见。' },
+      { noi: ['kt', 'Hôm kia ông nói cô bé đang ngủ. Hôm qua thì đang uống thuốc.'] },
+      { noi: ['mo', 'Nó bệnh, cần yên tĩnh. Đại trưởng lão cứ lo chữa cho các đệ tử là được.'] },
+      { noi: ['kt', 'Bệnh của cô bé, ở đây chỉ có ta hiểu.'] },
+      { noi: ['mo', 'Mời đại trưởng lão về biệt viện. Khi nào Dao nhi chịu gặp, ta sẽ cho người báo.'] },
+      { noi: ['kt', '(Không phải cô bé không muốn gặp. Là ông ta không muốn cho gặp.)'], tham: 1 },
     ],
   },
   '3.2': {

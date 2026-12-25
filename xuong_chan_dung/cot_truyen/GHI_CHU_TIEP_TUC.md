@@ -96,5 +96,7 @@ Tóc đen dài xõa, búi nhỏ có mũ bạc, áo trắng cổ kín, tay dài. 
 ## Khuynh Thành theo về để điều tra (Julytus chốt 25/12/2026)
 
 - Ở 2.2 bà nhận ra Tuyết Dao cũng hàn thể, thắc mắc sao cô sống được tới giờ, lấy cớ chữa đệ tử để theo về. Bà tới tìm chân tướng, không phải để chịu tội.
-- 3.1: bà xin gặp Tuyết Dao, Mộ trưởng lão từ chối. 3.2: bà chỉ đích danh người chơi mang trà. 4.2: bà hỏi Tuyết Dao có đeo vật gì không; người chơi bắt đầu lo nếu bà lấy lại thì sư tỷ ra sao.
-- Mộ trưởng lão làm lời ghi giả (5.1) vì bà sắp lần ra ông. Nửa sau chương 5 viết theo mạch này: bà biết hàn khí là của Tuyết Dao từ đầu.
+- 3.1 (đổi tên thành Không cho gặp, bỏ hẳn phần xét hỏi): năm ngày liền bà xin gặp Tuyết Dao, lần nào Mộ trưởng lão cũng lấy cớ cô không muốn gặp ai. 3.2: bà chỉ đích danh người chơi mang trà. 4.2: bà hỏi Tuyết Dao có đeo vật gì không; người chơi bắt đầu lo nếu bà lấy lại thì sư tỷ ra sao.
+- **Bỏ cảnh 5.1 Lời ghi giả** (Julytus chốt 25/12/2026); tranh cất ở `ban_cu/tranh_bo/`. 5.3 và 5.4 trong kịch bản gốc dựa vào nó nên phải viết lại.
+- Khuynh Thành cố ý kéo dài thời gian ở lại tông và ngày một thân với người chơi. Câu "ngồi đợi họ hỏi tội" ở KT6 phải sửa theo, chờ Julytus duyệt lời.
+- Thứ tự: KT3, KT5 Áo hồng, KT6 Ván cờ, rồi KT4 Chén trà rơi. KT4 chỉ mở khi đủ thân (`du_than: 3`).

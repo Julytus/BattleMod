@@ -1,4 +1,4 @@
-// Kịch bản: chương 4 Lò than. 4.1, 4.2, KT2, KT3, KT4 mở đúng ngày, đúng thứ tự, đúng lời từng ngả; chạy đi gọi người thì KT2 không mở mà KT3 vẫn tới. PHAN=1: ngả ở lại; PHAN=2: ngả chạy đi. DT=1: điện thoại. LE=1: không có Quỷ Cốc Dị Dung.
+// Kịch bản: chương 4 Lò than. 4.1, 4.2, KT2, KT3 mở đúng ngày, đúng thứ tự, đúng lời từng ngả; chạy đi gọi người thì KT2 không mở mà KT3 vẫn tới. PHAN=1: ngả ở lại; PHAN=2: ngả chạy đi. DT=1: điện thoại. LE=1: không có Quỷ Cốc Dị Dung.
 export default async ({ chay, chup, sleep, gui }) => {
   let hong = 0; const kiem = (t, ok, x) => { if (!ok) hong++; console.log(ok ? 'đạt' : 'HỎNG', t, ok ? '' : JSON.stringify(x)); };
   if (process.env.DT) await gui('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
@@ -22,24 +22,22 @@ export default async ({ chay, chup, sleep, gui }) => {
   const toi = async (ten, ngay, i, anh) => { if (ngay) { await qua(ngay - 1); const d = await dong(); kiem(`${ten}: thiếu một ngày thì chưa mở`, !d.some((x) => x.includes('có chuyện')), d); await qua(1.1); } else await sleep(900); const d = (await dong()).filter((x) => x.includes('có chuyện')); kiem(`${ten}: có đúng một dòng`, d.length === 1 && d[0].includes('Cơ Khuynh Thành') && d[0].includes(ten), d); await bam(ten); return di(i, anh); };
   const la = (ten, r, chu) => kiem(ten, loi(r) === chu && gon(r), r);
   const D1 = 'tranh:Nửa đêm, người hầu bỏ chạy hết. Trong phòng bà, tuyết đang rơi.|kt:Ra ngoài. Ai cũng chạy rồi, ngươi còn đứng đó làm gì?|', D2 = 'tranh:Tay áo bà trượt xuống. Vân băng trên cổ tay giống hệt của sư tỷ.|kt:Sao? Ngươi nhìn đủ chưa?|', D2c = 'kt:Trước kia ta có một thứ trấn được nó. Hai mươi năm trước bị người ta trộm mất.|kt:Đại sư tỷ của ngươi có đeo vật gì bên người không?|ta:…Ta không biết.|ta:(Nếu món đó ở chỗ sư tỷ, lấy lại rồi thì tỷ ấy sẽ ra sao?)';
-  const D2k = 'ta:Sao người còn giữ cái lò than này?|kt:Để hâm trà.|ta:Trong phòng đâu có ấm.|', D3 = 'kt:Hôm nay tới muộn. Hay là giữa đường gặp cô nương nào giữ lại…|tranh:Bà quay đi. Trên tóc đọng một lớp sương mỏng.|', D4 = 'ta:Chén vỡ rồi. Tay người sao vậy?|kt:Trượt tay thôi.|';
+  const D2k = 'ta:Sao người còn giữ cái lò than này?|kt:Để hâm trà.|ta:Trong phòng đâu có ấm.|', D3 = 'kt:Hôm nay tới muộn. Hay là giữa đường gặp cô nương nào giữ lại…|tranh:Bà quay đi. Trên tóc đọng một lớp sương mỏng.|';
   if (process.env.PHAN !== '2') {
     la('4.1 ở lại', await toi('Đêm phát bệnh', 30, 0, 'benh'), D1 + 'kt:Lửa ấy không ấm được ta đâu.|ta:Vậy thì ấm ta. Ta ngồi đây.');
     la('4.2 hỏi bệnh', await toi('Vân băng', 10, 0, 'van'), D2 + 'kt:Hàn thể bẩm sinh. Trong họ ta có vài người mắc, phần lớn chết yểu.|kt:Ngươi có sợ không?|ta:Có. Nhưng mai ta vẫn mang trà tới.|' + D2c);
     la('KT2 mang ấm', await toi('Lò than còn đỏ', 15, 0, 'lo'), D2k + 'kt:Vạch trần người ta mà còn mang theo tang vật. Đặt đó đi.');
     const suong = await toi('Sương trên tóc', 30, 0, 'suong'); kiem('KT3: hai lựa chọn nằm trên thẻ tranh, có ghi lại', suong[1]?.nut.length === 2 && (await xong()).KT3 === 0, suong);
     la('KT3 phủi sương', suong, D3 + 'kt:…Ta vừa nói tới đâu rồi?');
-    la('KT4 cầm tay', await toi('Chén trà rơi', 30, 0, 'chen'), D4 + 'tranh:Mấy ngón tay bà cứng đờ, không gập lại được.|kt:Buông ra. Ngươi cũng bị lạnh đấy.|ta:Ta biết.|kt:Đừng kể với ai. Người ta sợ ta thì ta quen rồi. Còn như thế này… ta chưa quen.');
   }
   if (process.env.PHAN !== '1') {
-    if (process.env.PHAN !== '2') await chay(() => { window.tuTien.game.act((c) => { const d = c.run.modData.song_nguyet; for (const k of ['4.1', '4.2', 'KT2', 'KT3', 'KT4']) { delete d.xong[k]; delete d.luc[k]; } d.luc.KT1 = c.run.nam; return 'khong_tick'; }); });
+    if (process.env.PHAN !== '2') await chay(() => { window.tuTien.game.act((c) => { const d = c.run.modData.song_nguyet; for (const k of ['4.1', '4.2', 'KT2', 'KT3']) { delete d.xong[k]; delete d.luc[k]; } d.luc.KT1 = c.run.nam; return 'khong_tick'; }); });
     la('4.1 chạy đi', await toi('Đêm phát bệnh', 30, 1), D1 + 'kt:Quay lại à? Ta tưởng ngươi cũng chạy rồi.');
     la('4.2 im lặng', await toi('Vân băng', 10, 1), D2 + 'kt:Ngươi nhìn thứ này không giống người mới thấy lần đầu.|kt:Thôi. Khi nào muốn nói thì nói.|' + D2c);
     la('chạy đi: bỏ qua KT2, tới thẳng KT3', await toi('Sương trên tóc', 30, 1), D3 + 'kt:Vậy à.');
-    la('KT4 nhặt mảnh chén', await toi('Chén trà rơi', 30, 1), D4 + 'kt:Để đó. Lát nữa có người dọn.');
-    const x = await xong(); kiem('KT2 không được ghi là đã xem', x.KT2 === undefined && x.KT4 === 1 && x.KT3 === 1, x); la('KT2 không nói gì', await mo('KT2', 1), D2k + 'kt:Nhìn cái gì. Uống trà đi.');
+    const x = await xong(); kiem('KT2 không được ghi là đã xem', x.KT2 === undefined && x.KT3 === 1, x); la('KT2 không nói gì', await mo('KT2', 1), D2k + 'kt:Nhìn cái gì. Uống trà đi.');
   }
-  const g = await chay(async () => { const gom = (ds) => ds.flatMap((b) => [...(b.noi ? [b] : []), ...(b.hoi ?? []).flatMap((n) => gom(n.roi))]), ds = ['4.1', '4.2', 'KT2', 'KT3', 'KT4'].flatMap((k) => gom(window.songNguyet.truyen[k].buoc)), ac = new OfflineAudioContext(1, 44100, 44100), hong = []; for (const { noi: n } of ds) if (n[2]) { try { if ((await ac.decodeAudioData(await (await fetch(window.songNguyet.url(`tieng/${n[2]}.mp3`))).arrayBuffer())).duration < 0.4) hong.push(n[2]); } catch { hong.push(n[2]); } } return { hong, thieu: ds.filter((b) => b.thieu).map((b) => b.thieu), loi: window.tuTien.state().error ?? null, dev: window.tuTien.state().run.devUsed ?? null }; });
+  const g = await chay(async () => { const gom = (ds) => ds.flatMap((b) => [...(b.noi ? [b] : []), ...(b.hoi ?? []).flatMap((n) => gom(n.roi))]), ds = ['4.1', '4.2', 'KT2', 'KT3'].flatMap((k) => gom(window.songNguyet.truyen[k].buoc)), ac = new OfflineAudioContext(1, 44100, 44100), hong = []; for (const { noi: n } of ds) if (n[2]) { try { if ((await ac.decodeAudioData(await (await fetch(window.songNguyet.url(`tieng/${n[2]}.mp3`))).arrayBuffer())).duration < 0.4) hong.push(n[2]); } catch { hong.push(n[2]); } } return { hong, thieu: ds.filter((b) => b.thieu).map((b) => b.thieu), loi: window.tuTien.state().error ?? null, dev: window.tuTien.state().run.devUsed ?? null }; });
   kiem('tệp giọng giải mã được, không lỗi, không cờ Dev', !g.hong.length && !g.loi && !g.dev, g); console.log('còn thiếu giọng:', g.thieu.join(' ') || 'không');
   console.log(hong ? `HỎNG ${hong}` : 'TẤT CẢ ĐẠT');
 };

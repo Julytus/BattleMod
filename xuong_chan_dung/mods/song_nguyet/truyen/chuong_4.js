@@ -56,20 +56,4 @@ export default {
       ] },
     ],
   },
-  KT4: {
-    ten: 'Chén trà rơi', ai: 'kt', sau: 'KT3', nghi: 30 / 365,
-    buoc: [
-      { ta: 'Chén vỡ rồi. Tay người sao vậy?' },
-      { noi: ['kt', 'Trượt tay thôi.', 'kt_4a'], zh: '手滑了而已。' },
-      { hoi: [
-        { chu: '(Cầm lấy tay bà)', than: 1, roi: [
-          { tranh: 'kt4', ke: 'Mấy ngón tay bà cứng đờ, không gập lại được.', nut: 'Ủ trong tay mình' },
-          { noi: ['kt', 'Buông ra. Ngươi cũng bị lạnh đấy.', 'kt_4b'], zh: '放开。你也会冻着的。' },
-          { ta: 'Ta biết.' },
-          { noi: ['kt', 'Đừng kể với ai. Người ta sợ ta thì ta quen rồi. Còn như thế này… ta chưa quen.', 'kt_4c'], zh: '别跟人说。别人怕我，我习惯了。可这样……我还没习惯。' },
-        ] },
-        { chu: '(Cúi xuống nhặt mảnh chén)', roi: [{ noi: ['kt', 'Để đó. Lát nữa có người dọn.', 'kt_4d'], zh: '放着吧。一会儿有人收拾。' }] },
-      ] },
-    ],
-  },
 };

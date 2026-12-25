@@ -1,19 +1,8 @@
-// Chương 5: Lời ghi giả. Cách viết một bước: đầu index.js.
+// Chương 5: những ngày Khuynh Thành ở lại. Cách viết một bước: đầu index.js.
 export default {
-  // Chương 5, nửa đầu (Julytus chốt 25/12/2026): ba cảnh cuối trước khi cứu xong người. Nửa sau có Tuyết Dao nên chờ người chơi lên Trúc Cơ, chưa viết.
-  '5.1': { // xong['5.1']: 0 là đã thấy Mộ trưởng lão đốt giấy, 5.4 mở đầu khác đi
-    ten: 'Lời ghi giả', ai: 'mo', sau: 'KT4', nghi: 30 / 365, vang: 1, dong: 'Thư phòng còn sáng đèn',
-    buoc: [
-      { tranh: '5_1a', ke: 'Bản ghi vụ án để mở trên bàn, mực còn ướt: "Mộ Tuyết Dao, tìm thấy ở quảng trường."', nut: 'Đọc lại' },
-      { ta: '(Không đúng. Ta cõng tỷ ấy ra từ giữa tâm băng.)', tham: 1 },
-      { tranh: '5_1b', ke: 'Gian trong có ánh lửa. Ai đó đang đốt một trang giấy.', ghi: 1, hoi: [
-        { chu: '(Nép lại nhìn)', roi: [{ tranh: '5_1c', ke: 'Một ông lão đứng quay lưng ra cửa, tay cầm trang giấy đang cháy.', nut: 'Nhìn kỹ' }, { ta: '(Là Mộ trưởng lão…)', tham: 1 }] },
-        { chu: '(Lặng lẽ quay về)', roi: [{ ta: '(Ai lại muốn giấu chuyện này?)', tham: 1 }] },
-      ] },
-    ],
-  },
+  // Bỏ cảnh 5.1 Lời ghi giả (Julytus chốt 25/12/2026).
   KT5: {
-    ten: 'Áo hồng', ai: 'kt', sau: '5.1', nghi: 15 / 365,
+    ten: 'Áo hồng', ai: 'kt', sau: 'KT3', nghi: 30 / 365,
     buoc: [
       { noi: ['kt', 'Nhìn gì? Tiện tay lấy đại thôi.', 'kt_5a'], zh: '看什么？随手拿的罢了。' },
       { noi: ['hau', 'Đại trưởng lão đứng trước gương cả buổi sáng rồi ạ.'] },
@@ -40,6 +29,22 @@ export default {
           { noi: ['kt', 'Được. Không được tới muộn.', 'kt_6d'], zh: '好。不许来晚。' },
         ] },
         { chu: 'Còn một nước nữa thôi, người đánh nốt đi.', roi: [{ noi: ['kt', 'Ngươi đúng là không hiểu gì cả.', 'kt_6e'], zh: '你啊，真是什么都不懂。' }] },
+      ] },
+    ],
+  },
+  KT4: {
+    ten: 'Chén trà rơi', ai: 'kt', sau: 'KT6', nghi: 30 / 365, du_than: 3, // chỉ mở khi đã đủ thân (Julytus chốt 25/12/2026)
+    buoc: [
+      { ta: 'Chén vỡ rồi. Tay người sao vậy?' },
+      { noi: ['kt', 'Trượt tay thôi.', 'kt_4a'], zh: '手滑了而已。' },
+      { hoi: [
+        { chu: '(Cầm lấy tay bà)', than: 1, roi: [
+          { tranh: 'kt4', ke: 'Mấy ngón tay bà cứng đờ, không gập lại được.', nut: 'Ủ trong tay mình' },
+          { noi: ['kt', 'Buông ra. Ngươi cũng bị lạnh đấy.', 'kt_4b'], zh: '放开。你也会冻着的。' },
+          { ta: 'Ta biết.' },
+          { noi: ['kt', 'Đừng kể với ai. Người ta sợ ta thì ta quen rồi. Còn như thế này… ta chưa quen.', 'kt_4c'], zh: '别跟人说。别人怕我，我习惯了。可这样……我还没习惯。' },
+        ] },
+        { chu: '(Cúi xuống nhặt mảnh chén)', roi: [{ noi: ['kt', 'Để đó. Lát nữa có người dọn.', 'kt_4d'], zh: '放着吧。一会儿有人收拾。' }] },
       ] },
     ],
   },
