@@ -1,5 +1,5 @@
 {
- "ban": "1.1.8",
- "vi": "Thiên Kiêu Bảng, Gia phả và Sơ đồ hiện khuôn mặt nhân vật của bạn thay cho chữ Ta.",
- "en": "The Prodigy Ranking, Family Tree and Web now show your character's face instead of the word Me."
+ "ban": "1.1.9",
+ "vi": "GitHub lỗi thì mod tự tải ở link dự phòng: kho hình, và cả nút Kiểm bản mới.",
+ "en": "When GitHub is failing, the mod now uses a backup link by itself, for its art files and for the Check for update button."
 }
