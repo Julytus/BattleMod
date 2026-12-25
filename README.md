@@ -17,8 +17,8 @@ Mod chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chiến đ�
 
 | Tệp | Dùng cho | Bản |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.1.10 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.1.10 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.1.11 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.1.11 |
 
 Link GitHub báo lỗi (HTTP 503...) thì dùng link dự phòng: [máy tính](https://julytus.github.io/Myriad-Fates-Mod/chan_dung.zip), [điện thoại](https://julytus.github.io/Myriad-Fates-Mod/chan_dung-dien_thoai.zip). Từ bản 1.1.9 mod tự chuyển sang link này khi cập nhật và khi tải hình.
 
@@ -210,9 +210,11 @@ https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/ch
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip
 ```
 
-Khi có bản mới, vào **Mods**, bấm vào mod rồi bấm **Kiểm bản mới**, xong thì tải lại game. Chỉ phần hình nào đổi mới phải tải lại.
+Cập nhật bằng tay: vào **Mods**, bấm vào mod rồi bấm **Kiểm bản mới**, xong thì tải lại game. Chỉ phần hình nào đổi mới phải tải lại.
 
-Từ bản 1.1.3, mỗi lần mở game mod xem trên kho này có bản mới không, có thì hiện một thẻ nhỏ với nút **Mở Mods**. Bấm **Để sau** thì một ngày sau mới nhắc lại. Mod chỉ đọc số bản, không gửi gì đi và không tự cài. Tắt được ở mục **Nhắc khi có bản mới** trong tùy chọn.
+**Tự cập nhật (từ bản 1.1.11):** mỗi lần mở game, mod xem trên kho này có bản mới không. Có thì mod tự tải về, đối chiếu mã kiểm rồi cài, và hiện một thẻ nhỏ báo đã xong. Bản mới chạy từ lần mở game sau, hoặc ngay khi bấm **Tải lại ngay**. Mod không gửi gì đi. Phần này chỉ dùng được khi cài mod bằng link ở trên; cài bằng tệp thì mod chỉ hiện thẻ nhắc với nút **Mở Mods**.
+
+Tắt được ở mục **Tự cập nhật** trong tùy chọn của mod, khi đó mod chỉ nhắc. Không muốn cả lời nhắc thì tắt thêm mục **Nhắc khi có bản mới**.
 
 ### Cài bằng tệp
 
@@ -235,7 +237,7 @@ Trên iPhone cần iOS 16.4 trở lên và đừng mở game trong cửa sổ �
 
 Nếu mạng rớt giữa chừng, bấm **Thử lại** trên thanh báo, mod tải tiếp phần còn thiếu.
 
-Muốn tắt riêng Hình trọn, Địa điểm, chuột phải để lùi, bảng kiểu mực vàng, khung phẩm chất, khuôn mặt trên bản đồ hoặc nhắc cập nhật thì vào tùy chọn của mod trong màn Mods.
+Muốn tắt riêng Hình trọn, Địa điểm, chuột phải để lùi, bảng kiểu mực vàng, khung phẩm chất, khuôn mặt trên bản đồ, tự cập nhật hoặc nhắc cập nhật thì vào tùy chọn của mod trong màn Mods.
 
 Dùng chung được với mod đổi màu giao diện như Thiên Hạ Họa Cảnh: các màn riêng của mod này giữ kiểu của mình, bảng gốc của game thì theo mod kia.
 
@@ -254,6 +256,7 @@ Gỡ mod thì mọi hình trở về tranh gốc của game, save vẫn chơi đ
 
 ## Lịch sử
 
+- **Quỷ Cốc Dị Dung 1.1.11:** mod tự tải và cài bản mới khi mở game, tắt được trong tùy chọn. Kho hình không đổi.
 - **Quỷ Cốc Dị Dung 1.1.10:** link dự phòng chính là GitHub Pages (có bản mới sau chừng 10 phút), rồi mới tới jsDelivr; gói tải ở link dự phòng phải đúng mã kiểm mới được nhận, nên không bao giờ cài nhầm bản cũ. Kho hình không đổi.
 - **Quỷ Cốc Dị Dung 1.1.9:** GitHub lỗi thì mod tự lấy ở link dự phòng: kho hình lần đầu, lời báo bản mới, và cả nút Kiểm bản mới của game. Kho hình không đổi.
 - **Quỷ Cốc Dị Dung 1.1.8:** Thiên Kiêu Bảng, Gia phả và Sơ đồ hiện khuôn mặt nhân vật của bạn thay cho chữ Ta. Kho hình không đổi.

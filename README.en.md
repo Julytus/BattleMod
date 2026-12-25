@@ -17,8 +17,8 @@ The mod changes only the art and the interface. Stats, combat strength, cultivat
 
 | File | For | Version |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.1.10 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.1.10 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.1.11 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.1.11 |
 
 If the GitHub links fail (HTTP 503 and the like), use the backup links: [desktop](https://julytus.github.io/Myriad-Fates-Mod/chan_dung.zip), [phone](https://julytus.github.io/Myriad-Fates-Mod/chan_dung-dien_thoai.zip). From version 1.1.9 the mod switches to them by itself for updates and for its art files.
 
@@ -212,9 +212,11 @@ https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/ch
 https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip
 ```
 
-To update later, open **Mods**, click the mod and choose **Check for update**, then reload the game. Only art that changed is downloaded again.
+To update by hand, open **Mods**, click the mod and choose **Check for update**, then reload the game. Only art that changed is downloaded again.
 
-From version 1.1.3, the mod checks this repository for a new version each time the game starts. If there is one, a small card appears with an **Open Mods** button. **Later** hides it for a day. The mod only reads the version number: it sends nothing and never installs anything by itself. You can turn this off with **Update reminder** in the options.
+**Automatic updates (from version 1.1.11):** each time the game starts, the mod looks in this repository for a new version. If there is one, it downloads it, verifies its checksum, installs it, and shows a small card when done. The new version runs the next time you open the game, or right away if you press **Reload now**. Nothing is sent. This only works if you installed the mod from a link above; if you installed from a file, the mod only shows a reminder card with an **Open Mods** button.
+
+Turn it off with **Automatic updates** in the mod options, and the mod will only remind you. To stop the reminder as well, turn off **Update reminder**.
 
 ### Install from a file
 
@@ -237,7 +239,7 @@ iPhones need iOS 16.4 or later. Do not use a private browsing window, because Sa
 
 If the connection drops, press **Try again** on the download bar and the mod fetches only what is missing.
 
-To turn off Full Art, Places, right-click to go back, the ink and gold panels, the talent frames, the portrait on the map or the update reminder, open the mod's options in the Mods screen.
+To turn off Full Art, Places, right-click to go back, the ink and gold panels, the talent frames, the portrait on the map, automatic updates or the update reminder, open the mod's options in the Mods screen.
 
 This mod works alongside mods that recolor the interface, such as Thiên Hạ Họa Cảnh: its own screens keep their look, and the game's original panels follow the other mod.
 
@@ -256,6 +258,7 @@ All art goes back to the game's original, and your saves still work.
 
 ## Changelog
 
+- **Guigu Visuals 1.1.11:** the mod now downloads and installs new versions by itself when the game starts; this can be turned off in the options. Art files are unchanged.
 - **Guigu Visuals 1.1.10:** GitHub Pages is now the first backup link (new versions show up there in about 10 minutes), then jsDelivr. A package from a backup link is accepted only if its checksum matches, so an old version can never be installed by mistake. Art files are unchanged.
 - **Guigu Visuals 1.1.9:** when GitHub is failing, the mod uses a backup link by itself: for the first art download, the new version notice, and the game's Check for update button. Art files are unchanged.
 - **Guigu Visuals 1.1.8:** the Prodigy Ranking, Family Tree and Web show your character's face instead of the word "Me". Art files are unchanged.

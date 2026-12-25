@@ -1,15 +1,15 @@
 {
- "ban": "1.1.10",
- "vi": "Link dự phòng nhanh hơn (GitHub Pages, rồi jsDelivr) và kiểm mã từng gói, không cài nhầm bản cũ.",
- "en": "Faster backup links (GitHub Pages, then jsDelivr), and every package is checksum-verified so an old version is never installed by mistake.",
+ "ban": "1.1.11",
+ "vi": "Mod tự cập nhật: mở game mà có bản mới thì tự tải và cài, chạy từ lần mở game sau. Tắt được trong tùy chọn của mod.",
+ "en": "Automatic updates: when a new version is out, the mod downloads and installs it by itself; it runs the next time you open the game. Can be turned off in the mod options.",
  "goi": {
   "chan_dung.zip": [
-   3222281,
-   "e3c1cd9aac281ea3800ae166edbf37480c122932278d7b42dcc65a9ccd93959d"
+   3225151,
+   "c290195185b0fdb6598454c459dcbfe37a66a2d0beb434078af7c4c319885521"
   ],
   "chan_dung-dien_thoai.zip": [
-   3220769,
-   "4b335f058f12249ce2bbd2264351ce08a54c4d3e6c33169f200cdf621817bfca"
+   3223640,
+   "febb07c8dd7bd72cbd8515e1a287f67e1b78d1c7e0f9e28c211144bfae8bc9ad"
   ]
  }
 }
