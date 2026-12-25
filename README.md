@@ -17,8 +17,8 @@ Mod chỉ thay đổi hình ảnh và giao diện. Chỉ số, sức chiến đ�
 
 | Tệp | Dùng cho | Bản |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.1.7 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.1.7 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Máy tính, đủ bốn phần | 1.1.8 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Điện thoại, đủ bốn phần | 1.1.8 |
 
 Tệp cài chỉ khoảng 3 MB. Lần đầu bật, mod tải thêm hình (137 MB trên máy tính, 92 MB trên điện thoại) rồi cất trong máy, các lần sau không cần mạng. Trong lúc tải vẫn chơi được, game tạm dùng ảnh gốc. Save dùng chung được giữa hai bản.
 
@@ -252,6 +252,7 @@ Gỡ mod thì mọi hình trở về tranh gốc của game, save vẫn chơi đ
 
 ## Lịch sử
 
+- **Quỷ Cốc Dị Dung 1.1.8:** Thiên Kiêu Bảng, Gia phả và Sơ đồ hiện khuôn mặt nhân vật của bạn thay cho chữ Ta. Kho hình không đổi.
 - **Quỷ Cốc Dị Dung 1.1.7:** nút Nhân mạch ở ngoài và phím N mở cùng trang cuộn giấy, không còn ra bảng khác; mục Quan hệ đổi tên thành Nhân mạch. Kho hình không đổi.
 - **Quỷ Cốc Dị Dung 1.1.6:** Quan hệ mở ngay trong cuộn giấy, dạng cây theo Quỷ Cốc, không còn nhảy ra bảng khác; màn Nhân vật có đa giác chỉ số; sửa cho bản game sáng 25/12/2026: nút Nhận và chỉ đường hiện lại, nút Tạo hình không còn đè nút Gọn. Kho hình không đổi nên không phải tải lại.
 - **Quỷ Cốc Dị Dung 1.1.5:** dấu chỗ bạn đứng trên bản đồ là khuôn mặt nhân vật, tắt được trong tùy chọn; mặt trong khung tròn của 8 hình trọn (Bạch y tiên tử, Long nữ, Tinh Vệ…) không còn bị nhỏ. Kho hình không đổi nên không phải tải lại.

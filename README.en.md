@@ -17,8 +17,8 @@ The mod changes only the art and the interface. Stats, combat strength, cultivat
 
 | File | For | Version |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.1.7 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.1.7 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.1.8 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.1.8 |
 
 The install file is only about 3 MB. On first use the mod downloads its art (137 MB on desktop, 92 MB on phones) and keeps it on your device, so later starts work offline. You can play while it downloads; the game shows its original art until then. Saves work with either version.
 
@@ -254,6 +254,7 @@ All art goes back to the game's original, and your saves still work.
 
 ## Changelog
 
+- **Guigu Visuals 1.1.8:** the Prodigy Ranking, Family Tree and Web show your character's face instead of the word "Me". Art files are unchanged.
 - **Guigu Visuals 1.1.7:** the Connections button and the N key open the same scroll page instead of a different panel; the Relations tab is now called Connections. Art files are unchanged.
 - **Guigu Visuals 1.1.6:** Relations now opens inside the scroll as a tree in the *Tale of Immortal* style instead of jumping to another panel; the Character screen has a stat chart; fixed for the game update of the morning of 25 December 2026: the Accept and guide me button is back, and the Appearance button no longer covers the Compact button. Art files are unchanged, so nothing is downloaded again.
 - **Guigu Visuals 1.1.5:** the marker showing where you stand on the map is now your character's face, and can be turned off in the options; round portraits of 8 full-art characters (White-Robed Fairy, Dragon Maiden, Jingwei…) are no longer too small. Art files are unchanged, so nothing is downloaded again.

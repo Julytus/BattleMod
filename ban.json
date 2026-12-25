@@ -1,5 +1,5 @@
 {
- "ban": "1.1.7",
- "vi": "Nút Nhân mạch ở ngoài (phím N) cũng mở trang cuộn giấy kiểu Quỷ Cốc, không còn ra bảng khác; mục Quan hệ đổi tên thành Nhân mạch.",
- "en": "The Connections button (N key) now opens the same Guigu-style scroll page instead of a different panel; the Relations tab is now called Connections."
+ "ban": "1.1.8",
+ "vi": "Thiên Kiêu Bảng, Gia phả và Sơ đồ hiện khuôn mặt nhân vật của bạn thay cho chữ Ta.",
+ "en": "The Prodigy Ranking, Family Tree and Web now show your character's face instead of the word Me."
 }
