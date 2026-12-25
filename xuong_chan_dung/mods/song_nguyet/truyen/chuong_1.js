@@ -85,8 +85,6 @@ export default {
         { chu: '(Lùi lại cùng mọi người)', roi: [{ noi: ['td', '…Ừ. Đứng đó là phải.', 'td_ll3e'], zh: '嗯，你站在那边，是对的。' }] },
       ] },
       { tranh: 'll3c', ke: 'Đường về, cô luôn đi cuối đoàn, để tuyết dưới chân mình không làm ai trượt. Bạn đi chậm lại, cách cô đúng ba bước.', nut: 'Đi tiếp' },
-      { noi: ['td', 'Đi nhanh lên. Tụt lại rồi.', 'td_ll3f'], zh: '快点走。你落在后面了。' },
-      { ta: 'Ta mới trượt chân một lần. Đi sau cho chắc.' },
     ],
   },
   TD2: {
