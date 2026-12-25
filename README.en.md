@@ -72,7 +72,7 @@ Character art and most pictures come from *Tale of Immortal* (鬼谷八荒) and 
 
 ## History
 
-- **0.3.2:** Mộ Tuyết Dao now starts at late Foundation Establishment; the three characters advance with time and with you; their lifespans now match others of the same realm.
+- **0.3.2:** Mộ Tuyết Dao now starts at late Foundation Establishment; the three characters advance with time and with you; their lifespans now match others of the same realm; new artwork for the frozen soup scene.
 - **0.3.1:** the dialogue box, picture cards and buttons follow the panel frame you chose in Guigu Visuals; the mod is now called Song Nguyệt in the game.
 - **0.3.0:** a new story with Mộ Tuyết Dao, Cơ Khuynh Thành and Elder Mộ, 23 scenes; picture cards; "!" markers; a manual from Khuynh Thành; every choice saved in your life; automatic updates.
 - **0.2.0 beta:** new dialogue with your own character; phone layout; you must visit in person to talk.

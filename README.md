@@ -72,7 +72,7 @@ Hình nhân vật và phần lớn tranh là của game *Quỷ Cốc Bát Hoang*
 
 ## Lịch sử
 
-- **0.3.2:** Mộ Tuyết Dao xuất hiện ở Trúc Cơ Hậu kỳ; ba nhân vật tự lên cảnh giới theo năm tháng và theo bạn; tuổi thọ của họ hiện đúng như người cùng cảnh giới.
+- **0.3.2:** Mộ Tuyết Dao xuất hiện ở Trúc Cơ Hậu kỳ; ba nhân vật tự lên cảnh giới theo năm tháng và theo bạn; tuổi thọ của họ hiện đúng như người cùng cảnh giới; tranh mới cho cảnh bát canh đóng băng.
 - **0.3.1:** hộp thoại, thẻ tranh và nút theo Kiểu viền bạn chọn trong Quỷ Cốc Dị Dung; tên mod trong game là Song Nguyệt.
 - **0.3.0:** cốt truyện mới với Mộ Tuyết Dao, Cơ Khuynh Thành và Mộ trưởng lão, 23 sự kiện; thẻ tranh; dấu "!" chỉ đường; Khuynh Thành tặng công pháp; lưu mọi lựa chọn trong kiếp; tự cập nhật.
 - **0.2.0 beta:** khung đối thoại mới có cả nhân vật của bạn; bố cục riêng cho điện thoại; phải tới tận nơi mới trò chuyện được.
