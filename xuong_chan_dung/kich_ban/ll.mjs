@@ -43,8 +43,10 @@ export default async ({ chay, chup, sleep, gui }) => {
   const TAM = '|ta:Tay tỷ… có đau không?|ai:Quen rồi. Từ nhỏ đã vậy. Càng dùng linh lực thì càng lạnh.|ta:Nên tỷ mới bắt ai cũng phải đứng cách ba bước?|ai:Hồi nhỏ, có một sư muội hay nắm tay ta. Sau đó con bé ốm rất lâu.|ai:Con bé khỏi rồi, cũng không trách ta. Nhưng từ đó, ta không dám để ai tới gần nữa.|ta:Vậy ta ngồi đúng ba bước. Tỷ không cần phải đuổi.|ai:…Lắm lời. Ngủ đi.';
   const NGA = [['(Ôm củi tới', 'ai:Lùi ra. Ba bước.|ta:Đống lửa cách tỷ ba bước. Ta chỉ ngồi cạnh đống lửa thôi.|ai:…Củi ướt mà cũng nhóm. Khói quá.' + TAM + '|ai:(Lửa bên này… lần đầu có người nhóm.)'], ['(Đứng quay lưng', 'ai:Ngươi đứng đó làm gì?|ta:Tỷ canh cho cả đội rồi. Giờ tới lượt ta canh cho tỷ.|ai:…Tùy ngươi.' + TAM], ['(Lùi lại', 'ai:…Ừ. Đứng đó là phải.']];
   for (const [i, [nut, dung]] of NGA.entries()) {
+    const tieng0 = await chay(() => window.songNguyet.tieng.length);
     if (i) await chay(() => { window.songNguyet.moTruyen('LL3'); }); else await bam('có chuyện'); await sleep(500); const A = i ? null : 'dem', t1 = await the(A && 'dem_1', 'Chạy tới'), l1 = await doan(A && 'dem_dm');
     const t2 = await the(A && 'dem_2', nut), l2 = await doan(`dem_${i}`), x = (await xong()).LL3, t3 = await the(A && 'dem_3', 'Đi tiếp'), l3 = await doan(A && 'dem_ve'); await sleep(400);
+    const daKeu = await chay((n) => window.songNguyet.tieng.slice(n), tieng0); kiem(`Nửa đêm, ngả ${i + 1}: chỉ câu mở đầu có giọng`, daKeu.join() === ['td_ll3a', 'td_ll3c', 'td_ll3e'][i], daKeu);
     kiem(`Nửa đêm, ngả ${i + 1}: ba thẻ đúng cỡ, gọn, đủ nút`, [t1, t2, t3].every((t) => t.w === 1120 && t.gon) && t2.nut.length === 3 && t3.ke.startsWith('Đường về'), [t1, t2, t3]);
     kiem(`Nửa đêm, ngả ${i + 1}: đồng môn kêu, đúng lời, ghi đúng nút, đường về, rồi đóng`, loi(l1) === 'ai:Lùi lại! Đừng để dính hàn khí của tỷ ấy!' && l1[0].vai === 'dm' && loi(l2) === dung && l2.every((y) => y.tham === y.chu.startsWith('(') && y.vai === 'td') && x === i && !l3.length && gon([...l1, ...l2, ...l3]) && !(await canh()), [l1, l2, l3, x, await canh()]);
   }
