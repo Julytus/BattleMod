@@ -36,7 +36,7 @@ Các tệp chỉ được nhập một chiều: `main` → `luc_hien` → `chay_
 
 | Chỗ | Là gì |
 |---|---|
-| `choi_thu/` | Bấm đúp `chuong<n>.bat` để tự chơi thử từ đầu chương đó. `mo1`, `truoc_cua`, `im_lang` mở thẳng một cảnh |
+| `choi_thu/` | Bấm đúp `chuong<n>.bat` để tự chơi thử từ đầu chương đó. `mo1`, `nua_dem`, `truoc_cua`, `im_lang` mở thẳng một cảnh |
 | `kich_ban/` | Bài thử tự chạy. `chay.sh` chạy, `kiem_ma.mjs` kiểm nhanh mã |
 | `giong_mau/` | Tạo giọng, kiểm lời, gắn giọng; giọng mẫu của từng người |
 | `cong_cu_song_nguyet/` | Dựng tranh từng chương (`tranh_*.py`), đóng hình cả người (`dong_hinh.py`), quay video |

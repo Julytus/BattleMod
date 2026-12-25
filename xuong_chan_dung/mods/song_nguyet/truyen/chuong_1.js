@@ -53,8 +53,32 @@ export default {
       ] },
     ],
   },
+  LL3: {
+    ten: 'Nửa đêm', ai: 'td', sau: 'LL2', noi_o: 'll', // cùng một đêm với LL2 nên không có nghi (Julytus chốt 25/12/2026)
+    buoc: [
+      { tranh: 'll3a', ke: 'Nửa đêm, yêu thú xông vào trại. Một mình cô chặn nó lại, hàn khí trắng xóa cả một góc rừng.', nut: 'Chạy tới' },
+      { noi: ['dm', 'Lùi lại! Đừng để dính hàn khí của tỷ ấy!'] },
+      { tranh: 'll3b', ke: 'Yêu thú đã chết. Cô quỳ xuống, hai tay chống đất, sương trắng bám dần lên tay áo. Không ai dám tới gần.', ghi: 1, hoi: [
+        { chu: '(Ôm củi tới, nhóm lửa bên cạnh cô)', than: 1, roi: [
+          { noi: ['td', 'Lùi ra. Ba bước.', 'td_ll3a'], zh: '退开。三步。' },
+          { ta: 'Đống lửa cách tỷ ba bước. Ta chỉ ngồi cạnh đống lửa thôi.' },
+          { noi: ['td', '…Củi ướt mà cũng nhóm. Khói quá.', 'td_ll3b'], zh: '……柴都是湿的，也拿来烧。烟太大了。' },
+          { noi: ['td', '(Lửa bên này… lần đầu có người nhóm.)'], tham: 1 },
+        ] },
+        { chu: '(Đứng quay lưng về phía cô, canh cho tới sáng)', than: 1, roi: [
+          { noi: ['td', 'Ngươi đứng đó làm gì?', 'td_ll3c'], zh: '你站在那里做什么？' },
+          { ta: 'Tỷ canh cho cả đội rồi. Giờ tới lượt ta canh cho tỷ.' },
+          { noi: ['td', '…Tùy ngươi.', 'td_ll3d'], zh: '……随便你吧。' },
+        ] },
+        { chu: '(Lùi lại cùng mọi người)', roi: [{ noi: ['td', '…Ừ. Đứng đó là phải.', 'td_ll3e'], zh: '嗯，你站在那边，是对的。' }] },
+      ] },
+      { tranh: 'll3c', ke: 'Đường về, cô luôn đi cuối đoàn, để tuyết dưới chân mình không làm ai trượt. Bạn đi chậm lại, cách cô đúng ba bước.', nut: 'Đi tiếp' },
+      { noi: ['td', 'Đi nhanh lên. Tụt lại rồi.', 'td_ll3f'], zh: '快点走。你落在后面了。' },
+      { ta: 'Ta mới trượt chân một lần. Đi sau cho chắc.' },
+    ],
+  },
   TD2: {
-    ten: 'Bát canh', ai: 'td', sau: 'LL2', nghi: 2 / 12,
+    ten: 'Bát canh', ai: 'td', sau: 'LL3', nghi: 2 / 12,
     buoc: [
       { tranh: 'td2', ke: 'Bữa cơm đã tan từ lâu. Bát canh bên cạnh cô đã đóng băng.', nut: 'Lại gần' },
       { noi: ['td', 'Đồ ăn vào tay ta thì nguội. Ta quen rồi, không cần để ý.', 'td_2a'], zh: '饭菜到了我手里就会凉。我习惯了，不必在意。' },
