@@ -1,8 +1,8 @@
-# Song Nguyệt Nhập Môn (Twin Moons)
+# Song Nguyệt (Twin Moons)
 
 **Tiếng Việt** | [English](README.en.md)
 
-Mod cốt truyện có lồng tiếng cho *Vạn Kiếp Tu Tiên* (Myriad Fates). Tác giả: **Julytus**. Bản **0.3.0**: 23 sự kiện, mạch truyện sẽ còn viết tiếp.
+Mod cốt truyện có lồng tiếng cho *Vạn Kiếp Tu Tiên* (Myriad Fates). Tác giả: **Julytus**. Bản **0.3.1**: 23 sự kiện, mạch truyện sẽ còn viết tiếp.
 
 Hai người phụ nữ cùng mang hàn thể. Hai mươi năm trước, cả một tòa thành chết trong một đêm, và chuyện ấy dính tới cả hai.
 
@@ -71,6 +71,7 @@ Hình nhân vật và phần lớn tranh là của game *Quỷ Cốc Bát Hoang*
 
 ## Lịch sử
 
+- **0.3.1:** hộp thoại, thẻ tranh và nút theo Kiểu viền bạn chọn trong Quỷ Cốc Dị Dung; tên mod trong game là Song Nguyệt.
 - **0.3.0:** cốt truyện mới với Mộ Tuyết Dao, Cơ Khuynh Thành và Mộ trưởng lão, 23 sự kiện; thẻ tranh; dấu "!" chỉ đường; Khuynh Thành tặng công pháp; lưu mọi lựa chọn trong kiếp; tự cập nhật.
 - **0.2.0 beta:** khung đối thoại mới có cả nhân vật của bạn; bố cục riêng cho điện thoại; phải tới tận nơi mới trò chuyện được.
 - **0.1.0:** bản đầu.

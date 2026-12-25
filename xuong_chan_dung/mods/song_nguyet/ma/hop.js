@@ -24,6 +24,15 @@ function dongMon(gia) {
 // Khung hình (đơn vị của dong.js). Máy tính: cả người, phần dưới khuất sau hộp chữ, áo tràn ra ngoài mép hộp. Điện thoại: cắt ngang đùi để mặt đủ to.
 const CA = { x: 0, day: 0.35, cao: 9.15 }, NUA = { x: 0, day: 2.5, cao: 7 };
 /** Dựng một hộp thoại trống: người chơi bên trái, người kia bên phải. Trả các hàm để cho từng bên nói, hỏi và đóng. */
+/** Theo tùy chọn Kiểu viền của Quỷ Cốc Dị Dung: dựng thử một bảng và một nút của nó rồi chép đúng hình khung, hình nút đang dùng. Kiểu mực vàng không có hình khung thì giữ kiểu trong hop.css. */
+function theoVien(goc) {
+  if (!document.documentElement.classList.contains('qc-ao')) return;
+  const nut = el('button'), bang = el('div', { className: 'hud-khung hud-popup' }), thu = el('div', { style: 'position:fixed;visibility:hidden;pointer-events:none' }, el('div', { className: 'hud-man' }, bang), el('div', { className: 'hud-cong-cu' }, nut)); document.body.append(thu);
+  try {
+    for (const [k, e] of [['khung', bang], ['nut', nut]]) { const c = getComputedStyle(e); if (!/url\(/.test(c.borderImageSource)) continue; goc.classList.add(`vien-${k}`); for (const [t, v] of Object.entries({ hinh: c.borderImageSource, cat: c.borderImageSlice, day: c.borderImageWidth, ra: c.borderImageOutset, nen: c.backgroundColor, chu: c.color })) goc.style.setProperty(`--v-${k}-${t}`, v); }
+    goc.style.setProperty('--v-ho', `${parseFloat(getComputedStyle(bang).borderImageOutset) || 0}px`);
+  } finally { thu.remove(); }
+}
 export function dungHop(ai, tenAi, ...chucAi) {
   const r = kiep(), loi = el('div', { className: 'sn-loi' }), nut = el('div', { className: 'sn-nut' });
   const the = (ben, ten, phu) => el('div', { className: `sn-ten ${ben}` }, el('b', { textContent: ten }), ...phu.filter(Boolean).map((x) => el('span', { textContent: x })));
@@ -33,6 +42,7 @@ export function dungHop(ai, tenAi, ...chucAi) {
   goc.style.setProperty('--sn-mau', NGUOI[ai].mau);
   // Quỷ Cốc Dị Dung đang bật Bảng kiểu mực vàng: tên người nói nằm trên nét mực của mod ấy
   if (document.documentElement.classList.contains('qc-ao')) goc.style.setProperty('--sn-muc', `url("${window.chanDung.duong('dia_diem/hinh/muc.webp')}")`);
+  theoVien(goc);
   const dungHinh = []; let vai = ai, xong = false, chon, cham, ketThuc; const het = new Promise((k) => { ketThuc = k; });
   const thoi = () => { if (xong) return; xong = true; chon?.(-1); cham?.(); im(); removeEventListener('keydown', phim, true); goc.classList.add('khuat'); setTimeout(() => { for (const f of dungHinh) f?.(); goc.remove(); if (hop === goc) hop = undefined; ketThuc(); }, 240); };
   const phim = (e) => {

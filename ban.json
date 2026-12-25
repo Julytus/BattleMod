@@ -1,11 +1,11 @@
 {
- "ban": "0.3.0",
- "vi": "Cốt truyện mới về Mộ Tuyết Dao và Cơ Khuynh Thành: 23 sự kiện có lồng tiếng. Mod tự cập nhật từ bản này. Kiếp đã chơi bản 0.2 giữ nhân vật cũ.",
- "en": "A new voiced story about Mộ Tuyết Dao and Cơ Khuynh Thành, 23 scenes. The mod now updates itself. Lives played on 0.2 keep the old cast.",
+ "ban": "0.3.1",
+ "vi": "Hộp thoại, thẻ tranh và nút theo Kiểu viền bạn chọn trong Quỷ Cốc Dị Dung. Tên mod gọn lại thành Song Nguyệt.",
+ "en": "The dialogue box, picture cards and buttons follow the panel frame you chose in Guigu Visuals. The mod is now called Song Nguyệt.",
  "goi": {
   "song_nguyet.zip": [
-   5151394,
-   "8d86c6c1e4e4721b686d946c8f6441a2e92d9e65ac09baee8495249375171b7f"
+   5152084,
+   "5e8c997c9c62c9043a7cf56d9b39e27a09d282d73bd8d6f708a5009494041ae7"
   ]
  }
 }
