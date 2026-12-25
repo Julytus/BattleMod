@@ -20,7 +20,8 @@ export default {
     ten: 'Sương trắng', ai: 'td', sau: '2.1', noi_o: 'thanh',
     buoc: [
       // đi cùng cô (2.1 nút 0): cô nhờ vào quảng trường thắp hương, nên lúc cô phát bệnh bạn không ở bên (Julytus chốt 25/12/2026)
-      { neu: ['2.1', 0], noi: ['td', 'Sư phụ không cho ta vào trong. Ngươi thắp giùm ta một nén.', 'td_22a'], zh: '师父不让我进去。你替我，点一炷香吧。' },
+      { neu: ['2.1', 0], noi: ['td', 'Dạo gần đây ta có chút không khống chế được. Ở ngoài này cùng vài sư đệ sẽ tốt hơn.', 'td_22c'], zh: '最近，我有些控制不住寒气。跟几个师弟留在外面，会好一些。' },
+      { neu: ['2.1', 0], noi: ['td', 'Ngươi thắp giùm ta một nén.', 'td_22d'], zh: '你替我，点一炷香吧。' },
       { neu: ['2.1', 0], ta: 'Thắp cho ai?' },
       { neu: ['2.1', 0], noi: ['td', '…Cho cả thành.', 'td_22b'], zh: '……给整座城的人。' },
       { neu: ['2.1', 0], ta: 'Tỷ đứng đây đợi, ta quay lại ngay.' },
