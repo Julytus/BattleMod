@@ -59,9 +59,11 @@ html.qc-ao .sn-hop.mat .sn-hinh{border-color:#a88a45;outline-color:#12191c}
 .sn-nut.chon button::before{content:"";position:absolute;left:-15px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:15px solid #d9a93e;border-right:0;filter:drop-shadow(0 1px 1px #000a);opacity:0;transition:opacity .15s}
 .sn-nut.chon button:is(:hover,:focus-visible)::before{opacity:1}
 /* thẻ tranh dẫn truyện */
+.sn-hop.co-tranh{cursor:default} /* thẻ tranh: chỉ nút mới bấm được */
 .sn-hop.co-tranh .sn-san{visibility:hidden}
 .sn-hop.co-tranh .sn-hinh{animation:none}
 .sn-hop.tham .sn-loi{font-style:italic;opacity:.82} /* nghĩ thầm */
+.sn-hop.an .sn-hinh.ai,.sn-hop.vang .sn-hinh.ai,.sn-hop.vang .sn-ten.ai{visibility:hidden} /* người ấy không có mặt */
 .sn-hop.di .sn-hinh.ai,.sn-hop.di .sn-ten.ai{opacity:0;transition:opacity 1s ease-in} /* lặng lẽ bỏ đi */
 .sn-tranh{position:absolute;z-index:5;left:50%;top:50%;translate:-50% -50%;width:min(560px,calc(100% - 28px),calc((100dvh - 210px)*1.6));box-sizing:border-box;background:var(--giay,#f3ead7);border:1px solid var(--vien-muc,#6d5c48);box-shadow:0 10px 34px rgba(0,0,0,.6);animation:sn-tranh .45s ease-out}
 html.qc-ao .sn-tranh{border-color:#a88a45;box-shadow:0 0 0 4px #12191c,0 0 0 5px #a88a45,0 10px 34px #000a}
@@ -122,3 +124,5 @@ html.qc-ao .sn-ten{padding:8px 22px 10px}
 /* màn chạm: mũi tên thay hình con chuột */
 @media (pointer:coarse){.sn-hop .sn-nut button.tiep{background:none;color:var(--muc,#2b2520)}.sn-nut button.tiep::after{content:"";display:block;margin:auto;width:0;border:8px solid transparent;border-top:10px solid currentColor;border-bottom:0}}
 @media (prefers-reduced-motion:reduce){.sn-hop,.sn-hop *{animation-duration:.01s!important;transition:none!important}}
+/* dòng thăm Tuyết Dao: chưa có chuyện mới thì không có dấu "!" */
+.truoc-mat[data-sn-tham] .cham{display:none!important}
