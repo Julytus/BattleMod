@@ -1,4 +1,4 @@
-# Nhân giọng Tuyết Dao từ tuyet_dao_goc.wav (giọng AI tạo từ mô tả chữ, seed 8, giống mẫu lanh_khe.mp3 nhất). Đọc các câu zh trong truyen.js, mỗi câu 3 bản; nghe lại rồi chọn. Mô hình: Qwen3-TTS-12Hz-1.7B-Base.
+# Nhân giọng Tuyết Dao từ tuyet_dao_goc.wav (giọng AI tạo từ mô tả chữ, seed 8, giống mẫu lanh_khe.mp3 nhất). Đọc các câu zh trong truyen/, mỗi câu 3 bản; nghe lại rồi chọn. Mô hình: Qwen3-TTS-12Hz-1.7B-Base.
 # Nhân giọng: chọn bản gốc giống mẫu 1 nhất rồi nói mọi câu bằng giọng ấy
 import sys,json,torch,time,numpy as np,soundfile as sf,re,glob
 from qwen_tts import Qwen3TTSModel

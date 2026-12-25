@@ -1,0 +1,40 @@
+// Chạy một sự kiện trong truyen/ thành khung đối thoại, từng bước một. Thêm kiểu bước mới thì sửa ở đây và ghi vào lời dặn đầu truyen/index.js.
+import { NGUOI } from '../truyen/nhan_vat.js';
+import { TRUYEN } from '../truyen/index.js';
+import { duLieu, goi, kiep, mod, nguoi, tenTong } from './chung.js';
+import { ac, im, keu, moKhoa, napTieng } from './giong.js';
+import { datCanh, dien, dungHop, hop } from './hop.js';
+import { noiHen, noiLich } from './noi_hen.js';
+
+/** Chạy một sự kiện của cốt truyện. Ghi lại khi đã chọn; đóng giữa chừng thì lần tới vào tông sẽ gặp lại từ đầu. */
+export async function moTruyen(sk) {
+  const T = TRUYEN[sk], ai = T?.ai; if (hop || !nguoi(ai)) return;
+  const phang = (ds) => ds.flatMap((b) => [b, ...(b.hoi ?? []).flatMap((n) => phang(n.roi))]), het = phang(T.buoc), TIEP = [['Tiếp', 'tiep']], hanhDong = (c) => c.startsWith('('), vaiCua = (ds) => ds.find((b) => b.noi)?.noi[0], hop1 = (b) => !b.neu || duLieu().xong?.[b.neu[0]] === b.neu[1];
+  datCanh(sk); const h = dungHop(ai, NGUOI[ai].ten, NGUOI[ai].chuc, tenTong(kiep(), ai === 'kt' ? nguoi(ai).que : kiep().flags.mon_phai)); h.goc.dataset.ai = ai; h.goc.dataset.canh = sk; for (const k of ['vang', 'an']) if (T[k]) h.goc.classList.add(k); if (T.buoc[0].noi) h.doiVai(T.buoc[0].noi[0]);
+  h.giuCho(het.flatMap((b) => [b.ta, b.noi?.[1], ...(b.tranh ? [] : b.hoi ?? []).map((n) => n.chu)]).filter(Boolean).map(dien), [TIEP, ...het.filter((b) => b.hoi && !b.tranh).map((b) => b.hoi.map((n) => [dien(n.chu)]))]);
+  if (mod.options.tieng !== false) { moKhoa(); if (ac) for (const b of het) if (b.noi?.[2]) napTieng(b.noi[2]).catch(() => {}); }
+  const chay = async (tatCa) => {
+    const buoc = tatCa.filter(hop1);
+    for (const [k, b] of buoc.entries()) {
+      if (h.xong()) return;
+      if (b.tranh) {
+        let ds = b.hoi ?? [{ chu: b.nut, roi: [] }];
+        for (;;) { // nút lai: nghe xong thì quay về thẻ, nút ấy không còn
+          const i = await h.tranh(b.tranh, dien(b.ke), ds.map((n) => dien(n.chu)), (i) => h.doiVai(vaiCua(ds[i].roi) ?? vaiCua(buoc.slice(k + 1)) ?? h.goc.dataset.vai ?? ai), !b.hoi && !!buoc[k + 1]?.tranh); if (h.xong()) return;
+          const n = ds[i]; if (b.ghi) { goi('xong', { sk, chon: b.hoi.indexOf(n) }); if (!hanhDong(n.chu)) { im(); await h.noi('ta', dien(n.chu)); await h.nghi(900); } } await chay(n.roi); if (!n.lai || h.xong()) break; ds = ds.filter((x) => x !== n);
+        }
+        continue;
+      }
+      if (b.hoi) {
+        const i = await h.hoi(b.hoi.map((n) => [dien(n.chu)])); if (h.xong()) return; im(); if (!b.phu) goi('xong', { sk, chon: i, noi: sk === '2.1' ? noiHen('thanh') : undefined });
+        if (!hanhDong(b.hoi[i].chu)) { await h.noi('ta', dien(b.hoi[i].chu)); await h.nghi(900); }
+        await chay(b.hoi[i].roi); continue;
+      }
+      if (b.di) { await h.di(); continue; }
+      h.goc.classList.toggle('tham', !!b.tham); if (b.noi) { h.doiVai(b.noi[0]); if (b.noi[2]) keu(b.noi[2]); else im(); await h.noi('ai', dien(b.noi[1])); } else { im(); await h.noi('ta', dien(b.ta)); }
+      if (!h.xong() && (!buoc[k + 1]?.hoi || buoc[k + 1].tranh)) await h.hoi(TIEP, true); // câu cuối trước khi hỏi: các câu trả lời hiện luôn
+    }
+  };
+  try { await chay(T.buoc); if (!h.xong() && !T.lap && !het.some((b) => b.hoi && (!b.tranh || b.ghi))) goi('xong', { sk, chon: 0, noi: sk === 'LL1' ? noiLich() : undefined }); } finally { h.thoi(); }
+  return h.het;
+}

@@ -1,4 +1,4 @@
-// Kịch bản: TD2 Bát canh. Xong 1.1 và lịch luyện (kich_ban_ll.mjs) rồi bấm Trò chuyện với Tuyết Dao thì cảnh mở, đi đủ hai ngả, đóng giữa chừng thì gặp lại, xong thì trả về lời của game; câu chưa có giọng không gây lỗi. DT=1: điện thoại. LE=1: không có Quỷ Cốc Dị Dung.
+// Kịch bản: TD2 Bát canh. Xong 1.1 và lịch luyện (ll.mjs) rồi bấm Trò chuyện với Tuyết Dao thì cảnh mở, đi đủ hai ngả, đóng giữa chừng thì gặp lại, xong thì trả về lời của game; câu chưa có giọng không gây lỗi. DT=1: điện thoại. LE=1: không có Quỷ Cốc Dị Dung.
 export default async ({ chay, chup, sleep, gui }) => {
   let hong = 0; const kiem = (t, ok, x) => { if (!ok) hong++; console.log(ok ? 'đạt' : 'HỎNG', t, ok ? '' : JSON.stringify(x)); };
   if (process.env.DT) await gui('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });

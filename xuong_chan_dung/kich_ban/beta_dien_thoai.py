@@ -1,4 +1,4 @@
-# Kịch bản điện thoại cho Song Nguyệt: cài zip bằng nút Cài mod của game, nhập tông, xem hộp thoại và tiếng. python thu_dien_thoai.py <android|ios> <thư mục ảnh> <thư mục zip> kich_ban_53_dt.py
+# Kịch bản điện thoại cho Song Nguyệt: cài zip bằng nút Cài mod của game, nhập tông, xem hộp thoại và tiếng. python thu_dien_thoai.py <android|ios> <thư mục ảnh> <thư mục zip> kich_ban/beta_dien_thoai.py
 bam("^\\s*Cấu hình$"); p.wait_for_timeout(700); bam("^\\s*Mods$"); p.wait_for_timeout(900); bam("^\\s*Cài mod$"); p.wait_for_timeout(700)
 p.locator("xpath=//button[contains(.,'Chọn tệp .zip')]/following-sibling::input[@type='file']").last.set_input_files(f"{ZIP}/song_nguyet.zip")
 for _ in range(60):

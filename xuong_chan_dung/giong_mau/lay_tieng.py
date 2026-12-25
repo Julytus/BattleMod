@@ -1,9 +1,9 @@
-"""Lấy các câu tiếng mà mods/song_nguyet/loi.js dùng từ Quỷ Cốc Bát Hoang trên máy: cắt lặng hai đầu, cân cùng độ to, ghi mp3 mono vào mods/song_nguyet/tieng.
-Tên tệp là tên gốc trong game (xuenv = Tuyết nữ, shuxian = Thư tiên). Chạy: python lay_tieng.py [thư mục guigubahuang_Data]. Cần: UnityPy, numpy, soundfile."""
+"""Lấy các câu tiếng mà mods/song_nguyet/truyen/ dùng từ Quỷ Cốc Bát Hoang trên máy: cắt lặng hai đầu, cân cùng độ to, ghi mp3 mono vào mods/song_nguyet/tieng.
+Tên tệp là tên gốc trong game (xuenv = Tuyết nữ, shuxian = Thư tiên). Chạy: python giong_mau/lay_tieng.py [thư mục guigubahuang_Data]. Cần: UnityPy, numpy, soundfile."""
 import io, os, re, sys
 import numpy as np, soundfile as sf, UnityPy
-G = sys.argv[1] if len(sys.argv) > 1 else "C:/Game/QCBH/guigubahuang_Data"; MOD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mods", "song_nguyet")
-can = sorted(set(re.findall(r"'((?:xuenv|shuxian)\w+)'", open(f"{MOD}/loi.js", encoding="utf-8").read())))
+G = sys.argv[1] if len(sys.argv) > 1 else "C:/Game/QCBH/guigubahuang_Data"; MOD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mods", "song_nguyet")
+can = sorted(set(re.findall(r"'((?:xuenv|shuxian)\w+)'", "".join(open(f"{MOD}/truyen/{f}", encoding="utf-8").read() for f in os.listdir(f"{MOD}/truyen")))))
 bang = {}
 for o in UnityPy.load(f"{G}/globalgamemanagers").objects:
     if o.type.name == "ResourceManager":

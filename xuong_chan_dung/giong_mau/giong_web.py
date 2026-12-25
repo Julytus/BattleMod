@@ -1,8 +1,8 @@
 """Tạo giọng nhân vật không cần tải mô hình: nhân giọng từ tuyet_dao_goc.wav qua trang VoxCPM của OpenBMB trên Hugging Face (không tính lượt theo ngày). TRANG=qwen: trang Qwen3-TTS như các câu cũ, mỗi ngày chỉ được vài lượt.
-python giong_mau/giong_web.py <thư mục ra> <tên câu, vd td_2a> ...   (câu tiếng Trung đọc từ zh trong truyen.js)
+python giong_mau/giong_web.py <thư mục ra> <tên câu, vd td_2a> ...   (câu tiếng Trung đọc từ zh trong truyen/)
 Mỗi câu 3 bản wav và mp3 đã cắt lặng, chỉnh độ to như cảnh 1.1; in độ dài và cao độ để so với giọng gốc. Lời dặn cách đọc dễ làm giọng trôi khỏi mẫu (thấy rõ ở Mộ trưởng lão): đặt MAU để mọi bản đều theo mẫu. Gửi giọng mẫu và lời ra ngoài: hỏi người dùng trước. Cần ffmpeg, numpy.
-Không ghi tên câu: làm mọi câu còn thieu trong truyen.js. SO=<số bản mỗi câu> (mặc định 3). HOI=1: hỏi mã Hugging Face lúc chạy để có thêm lượt; mã không hiện, không lưu. MAU=<tệp wav>|<lời tiếng Trung của tệp>: nhân từ một câu khác thay cho giọng gốc, để hai câu liền nhau cùng giọng điệu (mọi bản đều đọc theo mẫu). Bản nào cao độ lệch xa các câu cùng cảnh thì nghe lạc, đừng chọn. Hết lượt thì dừng ngay và báo phải chờ bao lâu."""
-import concurrent.futures as cf, getpass, json, os, re, subprocess, sys, time, urllib.error, urllib.request, uuid
+Không ghi tên câu: làm mọi câu còn thieu trong truyen/. SO=<số bản mỗi câu> (mặc định 3). HOI=1: hỏi mã Hugging Face lúc chạy để có thêm lượt; mã không hiện, không lưu. MAU=<tệp wav>|<lời tiếng Trung của tệp>: nhân từ một câu khác thay cho giọng gốc, để hai câu liền nhau cùng giọng điệu (mọi bản đều đọc theo mẫu). Bản nào cao độ lệch xa các câu cùng cảnh thì nghe lạc, đừng chọn. Hết lượt thì dừng ngay và báo phải chờ bao lâu."""
+import concurrent.futures as cf, getpass, glob, json, os, re, subprocess, sys, time, urllib.error, urllib.request, uuid
 import numpy as np
 sys.stdout.reconfigure(encoding="utf-8"); O = os.path.dirname(os.path.abspath(__file__)); VOX = os.environ.get("TRANG") != "qwen"; B = f"https://{'openbmb-voxcpm-demo' if VOX else 'qwen-qwen3-tts'}.hf.space/gradio_api"; SR = 24000
 T = "我叫慕雪瑶。山上风大，台阶也滑，你跟在我后面走，离我三步远，不要靠得太近。" # lời của tuyet_dao_goc.wav
@@ -45,8 +45,9 @@ def cao(x): # cao độ giữa (Hz), tự tương quan
 def sua(x): # như nhan_giong.py
     to = np.abs(x) > .012; x = x[max(0, int(to.argmax() - .04 * SR)):min(len(x), int(len(x) - to[::-1].argmax() + .18 * SR))]; noi = x[np.abs(x) > .02]
     x = x * min(.075 / np.sqrt((noi ** 2).mean()), .9 / np.abs(x).max()); q = int(.02 * SR); x[:q] *= np.linspace(0, 1, q); q = int(.12 * SR); x[-q:] *= np.linspace(1, 0, q); return x
+def tep_truyen(): return sorted(glob.glob(O + "/../mods/song_nguyet/truyen/*.js")) # cốt truyện, mỗi chương một tệp
 if __name__ == "__main__":
-    ra = sys.argv[1]; os.makedirs(ra, exist_ok=True); js = open(O + "/../mods/song_nguyet/truyen.js", encoding="utf8").read(); cau = {t: z for t, z in re.findall(r"'(\w+)'\], zh: '([^']*)'", js)} | {t: z for z, t in re.findall(r"zh: '([^']*)', thieu: '(\w+)'", js)}
+    ra = sys.argv[1]; os.makedirs(ra, exist_ok=True); js = "\n".join(open(f, encoding="utf8").read() for f in tep_truyen()); cau = {t: z for t, z in re.findall(r"'(\w+)'\], zh: '([^']*)'", js)} | {t: z for z, t in re.findall(r"zh: '([^']*)', thieu: '(\w+)'", js)}
     cach = dict(re.findall(r"thieu: '(\w+)', cach: '([^']*)'", js)) # lời dặn cách đọc; bản số lẻ đọc theo mẫu, không dặn, để so
     ten = sys.argv[2:] or re.findall(r"thieu: '(\w+)'", js); print("làm các câu:", ", ".join(ten), flush=True)
     if os.environ.get("HOI"):

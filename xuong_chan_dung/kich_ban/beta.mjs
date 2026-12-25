@@ -1,4 +1,4 @@
-// Kịch bản: mod Song Nguyệt, kiếp bắt đầu từ bản beta 0.2 (hai người cũ; cốt truyện mới ở kich_ban_54). Nhập tông thì hai người đến, có tiếng, có hình, không khóa Tỉ thí. DT=1: khổ điện thoại. LE=1: không có Quỷ Cốc Dị Dung.
+// Kịch bản: mod Song Nguyệt, kiếp bắt đầu từ bản beta 0.2 (hai người cũ; cốt truyện mới ở 1_1.mjs). Nhập tông thì hai người đến, có tiếng, có hình, không khóa Tỉ thí. DT=1: khổ điện thoại. LE=1: không có Quỷ Cốc Dị Dung.
 export default async ({ chay, chup, sleep, gui }) => {
   let hong = 0; const kiem = (t, ok, x) => { if (!ok) hong++; console.log(ok ? 'đạt' : 'HỎNG', t, ok ? '' : JSON.stringify(x)); };
   const le = !!process.env.LE; if (process.env.DT) await gui('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });

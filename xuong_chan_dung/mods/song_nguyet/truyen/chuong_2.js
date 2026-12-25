@@ -1,0 +1,33 @@
+// Chương 2: Sương trắng, thành trong băng. Cách viết một bước: đầu index.js.
+export default {
+  '2.1': {
+    ten: 'Lên đường', ai: 'mo', sau: 'TD4', nghi: 1 / 365,
+    buoc: [
+      { noi: ['mo', 'Hôm nay xuống {thanh} dâng hương. Xong là về.', 'mo_21a'], zh: '今天下山，去城里上香。上完香，就回来。' },
+      { noi: ['mo', 'Dao nhi, con đứng ở rìa thành như mọi năm. Đừng tới cuối phố.', 'mo_21b'], zh: '瑶儿，你和往年一样，留在城边。……别去街尾。' },
+      { noi: ['td', 'Vâng, sư phụ.', 'td_21a'], zh: '是，师父。' },
+      { noi: ['td', 'Ngươi… đi cùng đoàn, hay đi cùng ta?', 'td_21b'], zh: '你……是跟大家一起走，还是……跟我走？' },
+      { hoi: [
+        { chu: 'Ta đi cùng tỷ.', than: 1, roi: [
+          { noi: ['td', 'Rìa thành không có gì để xem đâu.', 'td_21c'], zh: '城边……没什么好看的。' },
+          { noi: ['td', '(…Nhưng năm nay, có người đi cùng.)'], tham: 1 },
+        ] },
+        { chu: 'Ta đi cùng đoàn, lát nữa sang tìm tỷ.', roi: [{ noi: ['td', 'Tùy ngươi.', 'td_21d'], zh: '……那，就随你吧。' }] },
+      ] },
+    ],
+  },
+  '2.2': { // gồm cả 2.3 của kịch bản, vì hai cảnh nối liền. Nút đã chọn (cảm ơn hay im lặng) quyết định câu mở đầu của KT1
+    ten: 'Sương trắng', ai: 'td', sau: '2.1', noi_o: 'thanh',
+    buoc: [
+      { tranh: '2_2a', ke: 'Quảng trường {thanh}. Hương mới cháy được một nửa thì gió ngừng thổi.', nut: 'Ngoảnh lại' },
+      { tranh: '2_2b', ke: 'Sương trắng tràn tới, ai cũng bỏ chạy. Chỗ sư tỷ đứng ở ngay phía trong.', nut: 'Chạy vào trong sương' },
+      { tranh: '2_2c', ke: 'Cô nằm giữa tâm băng, mắt nhắm nghiền. Trên cổ tay, vân băng trắng lan theo mạch máu.', nut: 'Cõng cô lên' },
+      { tranh: '2_3', ke: 'Có người bước ngược vào trong sương. Bà giơ tay, hàn khí cả con phố chảy về phía bà.', nut: 'Dừng lại' },
+      { noi: ['kt', '…Hóa ra ngươi còn sống.', 'kt_22a'], zh: '……原来，你还活着。' },
+      { hoi: [
+        { chu: 'Đa tạ tiền bối đã cứu người.', roi: [{ noi: ['kt', 'Cả thành này, chỉ có ngươi nói câu ấy.', 'kt_22b'], zh: '满城的人……只有你，说了这句话。' }] },
+        { chu: '(Im lặng cúi đầu)', roi: [{ noi: ['kt', 'Lạnh thì đi nhanh lên. Cô bé kia không chờ được đâu.', 'kt_22c'], zh: '冷，就走快些。那孩子，可等不了太久。' }] },
+      ] },
+    ],
+  },
+};
