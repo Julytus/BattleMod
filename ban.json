@@ -1,5 +1,5 @@
 {
- "ban": "1.1.6",
- "vi": "Quan hệ xem ngay trong cuộn giấy, dạng cây như Quỷ Cốc; thêm đa giác chỉ số; nút Nhận và chỉ đường chạy lại trên bản game 25/12.",
- "en": "Relations now open inside the scroll as a Guigu-style tree; new stat chart; the Accept and guide me button works again on the Dec 25 game build."
+ "ban": "1.1.7",
+ "vi": "Nút Nhân mạch ở ngoài (phím N) cũng mở trang cuộn giấy kiểu Quỷ Cốc, không còn ra bảng khác; mục Quan hệ đổi tên thành Nhân mạch.",
+ "en": "The Connections button (N key) now opens the same Guigu-style scroll page instead of a different panel; the Relations tab is now called Connections."
 }

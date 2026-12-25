@@ -17,8 +17,8 @@ The mod changes only the art and the interface. Stats, combat strength, cultivat
 
 | File | For | Version |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.1.6 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.1.6 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.1.7 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.1.7 |
 
 The install file is only about 3 MB. On first use the mod downloads its art (137 MB on desktop, 92 MB on phones) and keeps it on your device, so later starts work offline. You can play while it downloads; the game shows its original art until then. Saves work with either version.
 
@@ -80,9 +80,11 @@ The **Journal** tab opens inside the scroll. It lists past events by year, newes
 
 ![Journal](anh/kinh_lich.jpg)
 
-The **Relations** tab also opens inside the scroll, laid out as a tree like in *Tale of Immortal*: sect, partners, family, friends, enemies and so on. Click a person to see their details with a large animated figure (windows 1500 or wider). Family Tree, Prodigy Ranking and Who's Who are tabs beside it. All buttons and requirements are the game's own.
+The **Connections** tab also opens inside the scroll, laid out as a tree like in *Tale of Immortal*: sect, partners, family, friends, enemies and so on. Click a person to see their details with a large animated figure (windows 1500 or wider). Family Tree, Prodigy Ranking and Who's Who are tabs beside it. All buttons and requirements are the game's own.
 
-![Relations](anh/quan_he.jpg)
+The Connections button in the top bar (N key) and the places on the map that show a person open this page too. Small windows and phones keep the game's own Connections screen.
+
+![Connections in the scroll](anh/quan_he.jpg)
 
 In **combat**, both sides are animated and stand level with each other, with new frames and health bars.
 
@@ -92,7 +94,7 @@ In **combat**, both sides are animated and stand level with each other, with new
 
 ![Person card](anh/the_nguoi.jpg)
 
-The **relations screen** uses the same faces as person cards and combat:
+On small windows the **Connections screen** uses the same faces as person cards and combat:
 
 ![Relations screen](anh/nhan_mach.jpg)
 
@@ -252,6 +254,7 @@ All art goes back to the game's original, and your saves still work.
 
 ## Changelog
 
+- **Guigu Visuals 1.1.7:** the Connections button and the N key open the same scroll page instead of a different panel; the Relations tab is now called Connections. Art files are unchanged.
 - **Guigu Visuals 1.1.6:** Relations now opens inside the scroll as a tree in the *Tale of Immortal* style instead of jumping to another panel; the Character screen has a stat chart; fixed for the game update of the morning of 25 December 2026: the Accept and guide me button is back, and the Appearance button no longer covers the Compact button. Art files are unchanged, so nothing is downloaded again.
 - **Guigu Visuals 1.1.5:** the marker showing where you stand on the map is now your character's face, and can be turned off in the options; round portraits of 8 full-art characters (White-Robed Fairy, Dragon Maiden, Jingwei…) are no longer too small. Art files are unchanged, so nothing is downloaded again.
 - **Guigu Visuals 1.1.4:** fixed the Character screen turning solid black, with only the Appearance button left, in small windows or on phones when another interface mod such as Thiên Hạ Họa Cảnh is installed; the scroll, the character corner and the painted places now keep their look alongside such mods; talent rings are now a gold cloud frame for prodigies and a jade frame for geniuses. The art files are unchanged, so nothing is downloaded again.
