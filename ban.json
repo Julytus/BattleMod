@@ -1,15 +1,15 @@
 {
- "ban": "1.1.11",
- "vi": "Mod tự cập nhật: mở game mà có bản mới thì tự tải và cài, chạy từ lần mở game sau. Tắt được trong tùy chọn của mod.",
- "en": "Automatic updates: when a new version is out, the mod downloads and installs it by itself; it runs the next time you open the game. Can be turned off in the mod options.",
+ "ban": "1.1.12",
+ "vi": "Thêm 6 kiểu viền Quỷ Cốc Bát Hoang cho bảng và nút: gấm mây vàng, khung đồng, gấm rêu, ngân tuyến, khung gỗ, mực loang. Chọn ở mục Kiểu viền trong tùy chọn của mod.",
+ "en": "Six new Tale of Immortal frames for panels and buttons: golden clouds, bronze, moss brocade, silver lines, wood, brushed ink. Pick one under Panel and button frame in the mod options.",
  "goi": {
   "chan_dung.zip": [
-   3225151,
-   "c290195185b0fdb6598454c459dcbfe37a66a2d0beb434078af7c4c319885521"
+   3464461,
+   "dc434ff5beb2e783b552003b5ca24c5e123abb98022a2ec25b9237e169497aa5"
   ],
   "chan_dung-dien_thoai.zip": [
-   3223640,
-   "febb07c8dd7bd72cbd8515e1a287f67e1b78d1c7e0f9e28c211144bfae8bc9ad"
+   3462950,
+   "439cc520eece33e3846466dc93ad745e1a3cb4a3237b1753da53123e89cc87a2"
   ]
  }
 }

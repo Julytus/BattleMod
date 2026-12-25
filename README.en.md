@@ -17,8 +17,8 @@ The mod changes only the art and the interface. Stats, combat strength, cultivat
 
 | File | For | Version |
 |---|---|---|
-| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.1.11 |
-| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.1.11 |
+| [`chan_dung.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung.zip) | Desktop, all four parts | 1.1.12 |
+| [`chan_dung-dien_thoai.zip`](https://raw.githubusercontent.com/Julytus/Myriad-Fates-Mod/chan-dung-tao-hinh/chan_dung-dien_thoai.zip) | Phone, all four parts | 1.1.12 |
 
 If the GitHub links fail (HTTP 503 and the like), use the backup links: [desktop](https://julytus.github.io/Myriad-Fates-Mod/chan_dung.zip), [phone](https://julytus.github.io/Myriad-Fates-Mod/chan_dung-dien_thoai.zip). From version 1.1.9 the mod switches to them by itself for updates and for its art files.
 
@@ -159,6 +159,10 @@ Phones and windows smaller than 1280×700 keep the original panel, with picture 
 
 The game's panels (events, shops, auctions, the Bounty Board, relations, combat, confirmations and so on) get an ink frame with gold trim, titles on a brush stroke, and dark buttons with gold text, on phones too. The menu bar, hint cards, the Enter town box, tabs and secondary buttons share the same look. The paper background and the text inside stay as in the base game. To go back, turn off **Ink and gold panels** in the mod's options.
 
+**Changing the frame (from 1.1.12):** under **Panel and button frame** in the mod's options, pick ink and gold or one of six frames from *Tale of Immortal*: golden clouds, bronze, moss brocade, silver lines, wood, brushed ink. Panel frames, main buttons and the menu bar change together; reload the game afterwards.
+
+![Six frame styles](anh/kieu_vien.jpg)
+
 ![Shop](anh/bang_cua_tiem.jpg)
 
 - **Accept and guide me:** on the Bounty Board, one button accepts the job, closes the board and opens the map with directions to the job. Escort jobs still ask you to confirm first. The original Accept button is still there.
@@ -258,6 +262,7 @@ All art goes back to the game's original, and your saves still work.
 
 ## Changelog
 
+- **Guigu Visuals 1.1.12:** six new frames for panels and buttons, chosen under Panel and button frame in the options; ink and gold is still the default. Art files are unchanged.
 - **Guigu Visuals 1.1.11:** the mod now downloads and installs new versions by itself when the game starts; this can be turned off in the options. Art files are unchanged.
 - **Guigu Visuals 1.1.10:** GitHub Pages is now the first backup link (new versions show up there in about 10 minutes), then jsDelivr. A package from a backup link is accepted only if its checksum matches, so an old version can never be installed by mistake. Art files are unchanged.
 - **Guigu Visuals 1.1.9:** when GitHub is failing, the mod uses a backup link by itself: for the first art download, the new version notice, and the game's Check for update button. Art files are unchanged.
