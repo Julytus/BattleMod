@@ -31,11 +31,18 @@ export default {
       { neu: ['2.1', 1], tranh: '2_2b', ke: 'Bạn còn chưa kịp sang tìm cô. Sương trắng tràn tới từ rìa thành, ai cũng bỏ chạy.', nut: 'Chạy vào trong sương' },
       { tranh: '2_2c', ke: 'Cô nằm giữa tâm băng, mắt nhắm nghiền. Trên cổ tay, vân băng trắng lan theo mạch máu.', nut: 'Cõng cô lên' },
       { tranh: '2_3', ke: 'Có người bước ngược vào trong sương. Bà giơ tay, hàn khí cả con phố chảy về phía bà.', nut: 'Dừng lại' },
-      { noi: ['kt', '…Hóa ra ngươi còn sống.', 'kt_22a'], zh: '……原来，你还活着。' },
+      // bà nhận ra sư tỷ cùng hàn thể, lấy cớ chữa đệ tử để theo về điều tra (Julytus chốt 25/12/2026)
+      { noi: ['kt', 'Ai cũng chạy ra, chỉ có ngươi chạy vào.', 'kt_22d'], zh: '人人都往外跑，只有你，往里面跑。' },
+      { noi: ['kt', 'Cô bé này… cũng là hàn thể.', 'kt_22e'], zh: '这孩子……竟然也是寒体。' },
+      { noi: ['kt', '(Làm sao cô bé đó có thể cầm cự đến bây giờ?)'], tham: 1 },
       { hoi: [
         { chu: 'Đa tạ tiền bối đã cứu người.', roi: [{ noi: ['kt', 'Cả thành này, chỉ có ngươi nói câu ấy.', 'kt_22b'], zh: '满城的人……只有你，说了这句话。' }] },
         { chu: '(Im lặng cúi đầu)', roi: [{ noi: ['kt', 'Lạnh thì đi nhanh lên. Cô bé kia không chờ được đâu.', 'kt_22c'], zh: '冷，就走快些。那孩子，可等不了太久。' }] },
       ] },
+      { noi: ['mo', 'Cơ đại trưởng lão… sao bà lại ở đây?', 'mo_22a'], zh: '姬大长老……你怎么会在这里？' },
+      { noi: ['kt', 'Đi ngang qua. Đệ tử của ông trúng hàn khí cả rồi, để ta theo về chữa cho họ.', 'kt_22f'], zh: '路过而已。你的弟子都中了寒气，我跟你们回去，替他们医治。' },
+      { noi: ['mo', '…Vậy làm phiền đại trưởng lão.', 'mo_22b'], zh: '……那就，有劳大长老了。' },
+      { noi: ['kt', '(Chữa người chỉ là cái cớ. Chuyện của cô bé, ta phải hỏi cho rõ.)'], tham: 1 },
     ],
   },
 };

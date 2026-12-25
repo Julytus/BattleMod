@@ -91,3 +91,9 @@ Nhánh này chỉ có phần Song Nguyệt. Cần thêm: bản cài game, Node, 
 ## Dáng Tuyết Dao trong tranh
 
 Tóc đen dài xõa, búi nhỏ có mũ bạc, áo trắng cổ kín, tay dài. Prompt sửa tranh ra đúng ngay lần đầu (Julytus khen 25/12/2026): gửi tranh cần sửa trước, ảnh mẫu nhân vật sau; ghi CHANGE ONLY, KEEP EXACTLY, STYLE identical to the first image, AVOID. Hai prompt đó: `cot_truyen/prompt_dem_lich_luyen.md`, ảnh mẫu: `nguon/gemini/mau_tuyet_dao.png`.
+
+## Khuynh Thành theo về để điều tra (Julytus chốt 25/12/2026)
+
+- Ở 2.2 bà nhận ra Tuyết Dao cũng hàn thể, thắc mắc sao cô sống được tới giờ, lấy cớ chữa đệ tử để theo về. Bà tới tìm chân tướng, không phải để chịu tội.
+- 3.1: bà xin gặp Tuyết Dao, Mộ trưởng lão từ chối. 3.2: bà chỉ đích danh người chơi mang trà. 4.2: bà hỏi Tuyết Dao có đeo vật gì không; người chơi bắt đầu lo nếu bà lấy lại thì sư tỷ ra sao.
+- Mộ trưởng lão làm lời ghi giả (5.1) vì bà sắp lần ra ông. Nửa sau chương 5 viết theo mạch này: bà biết hàn khí là của Tuyết Dao từ đầu.

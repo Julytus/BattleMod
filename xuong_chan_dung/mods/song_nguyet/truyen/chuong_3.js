@@ -10,11 +10,13 @@ export default {
       { noi: ['kt', 'Ta nói không phải thì các vị có tin không?', 'kt_31b'], zh: '我说不是，诸位……信么？' },
       { noi: ['kt', 'Hơn mười đệ tử kia, hàn khí còn trong người. Phải hút ra từng chút một, không vội được.', 'kt_31e'], zh: '那十几个弟子，寒气还在体内。得一点一点往外吸，急不得。' },
       { noi: ['kt', 'Việc đó chỉ ta làm được. Ta ở lại một thời gian. Hỏi tội thì để sau.', 'kt_31f'], zh: '这件事，只有我能做。我会留下一段时日。问罪的事，以后再说。' },
+      { noi: ['kt', 'Còn cô bé hôm đó đâu? Cho ta gặp.', 'kt_31g'], zh: '那天那个孩子呢？让我见见她。' },
       { hoi: [
         { chu: 'Lúc đó ta cõng đại sư tỷ ra từ…', roi: [{ noi: ['mo', 'Ngươi vừa từ chỗ lạnh ra, đầu óc còn chưa tỉnh. Lui xuống.', 'mo_31b'], zh: '你刚从寒气里出来，神志未清。退下！' }] },
         { chu: '(Không nói gì)', roi: [] },
       ] },
       { noi: ['mo', 'Đại trưởng lão ở biệt viện phía tây. Dao nhi cần tĩnh dưỡng, từ nay không ai được tới gần.', 'mo_31c'], zh: '大长老，住西边别院。瑶儿需要静养，从今日起，谁也不许靠近。' },
+      { noi: ['kt', '(Vội thế. Ông ta đang giấu gì?)'], tham: 1 },
     ],
   },
   '3.2': {
@@ -22,10 +24,10 @@ export default {
     buoc: [
       { tranh: '3_2', ke: 'Đại trưởng lão Cơ Khuynh Thành ở lại biệt viện phía tây. Trời chưa vào đông mà quanh bà đã có tuyết. Không ai dám tới gần.', nut: 'Có người gọi bạn' },
       { noi: ['qs', 'Biệt viện phía tây đang thiếu người mang trà cho Cơ đại trưởng lão. Ai cũng sợ, không chịu đi.'] },
-      { noi: ['qs', 'Hôm ở trong thành, ngươi gặp bà ấy rồi mà vẫn bình an. Từ mai, việc này giao cho ngươi.'] },
+      { noi: ['qs', 'Bà ấy chỉ đích danh ngươi, người đã cõng đại sư tỷ ra hôm đó. Từ mai, việc này giao cho ngươi.'] },
       { hoi: [
         { chu: 'Vâng.', roi: [] },
-        { chu: 'Sao lại là ta?', roi: [{ noi: ['qs', 'Vì những người khác đều đã từ chối rồi.'] }] },
+        { chu: 'Sao lại là ta?', roi: [{ noi: ['qs', 'Ta cũng muốn biết. Bà ấy không nói.'] }] },
       ] },
     ],
   },

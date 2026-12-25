@@ -4,7 +4,7 @@ import { doi, duLieu, kiep, mod, tt } from './chung.js';
 
 export const hinhRieng = {};
 /** Công thức hình cả người nếu có mod Quỷ Cốc Dị Dung: hình trọn riêng, không có thì hình ghép của chính người ấy. */
-const aoCua = (ai, canh) => NGUOI[ai].ao?.find((a) => (a.canh ? a.canh === canh : duLieu()?.xong?.[a.sau] !== undefined)) ?? NGUOI[ai];
+const aoCua = (ai, canh) => NGUOI[ai].ao?.find((a) => (a.canh ? a.canh === canh : a.sau !== canh && duLieu()?.xong?.[a.sau] !== undefined)) ?? NGUOI[ai];
 export const hinhTron = (ai, canh) => { const a = aoCua(ai, canh); return hinhRieng[a.rieng] ?? window.hinhTron?.ds?.find((x) => x.k === a.hinh)?.ct; };
 /** Giao hình riêng của mod (hinh/) cho Quỷ Cốc Dị Dung vẽ, như mods/hinh_tron vẫn làm. */
 export async function napHinhRieng() {

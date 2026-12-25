@@ -21,11 +21,11 @@ export default async ({ chay, chup, sleep, gui }) => {
   /** Chưa đủ ngày thì chưa có dòng; đủ rồi thì mở bằng dòng ấy. */
   const toi = async (ten, ngay, i, anh) => { if (ngay) { await qua(ngay - 1); const d = await dong(); kiem(`${ten}: thiếu một ngày thì chưa mở`, !d.some((x) => x.includes('có chuyện')), d); await qua(1.1); } else await sleep(900); const d = (await dong()).filter((x) => x.includes('có chuyện')); kiem(`${ten}: có đúng một dòng`, d.length === 1 && d[0].includes('Cơ Khuynh Thành') && d[0].includes(ten), d); await bam(ten); return di(i, anh); };
   const la = (ten, r, chu) => kiem(ten, loi(r) === chu && gon(r), r);
-  const D1 = 'tranh:Nửa đêm, người hầu bỏ chạy hết. Trong phòng bà, tuyết đang rơi.|kt:Ra ngoài. Ai cũng chạy rồi, ngươi còn đứng đó làm gì?|', D2 = 'tranh:Tay áo bà trượt xuống. Vân băng trên cổ tay giống hệt của sư tỷ.|kt:Sao? Ngươi nhìn đủ chưa?|';
+  const D1 = 'tranh:Nửa đêm, người hầu bỏ chạy hết. Trong phòng bà, tuyết đang rơi.|kt:Ra ngoài. Ai cũng chạy rồi, ngươi còn đứng đó làm gì?|', D2 = 'tranh:Tay áo bà trượt xuống. Vân băng trên cổ tay giống hệt của sư tỷ.|kt:Sao? Ngươi nhìn đủ chưa?|', D2c = 'kt:Trước kia ta có một thứ trấn được nó. Hai mươi năm trước bị người ta trộm mất.|kt:Đại sư tỷ của ngươi có đeo vật gì bên người không?|ta:…Ta không biết.|ta:(Nếu món đó ở chỗ sư tỷ, lấy lại rồi thì tỷ ấy sẽ ra sao?)';
   const D2k = 'ta:Sao người còn giữ cái lò than này?|kt:Để hâm trà.|ta:Trong phòng đâu có ấm.|', D3 = 'kt:Hôm nay tới muộn. Hay là giữa đường gặp cô nương nào giữ lại…|tranh:Bà quay đi. Trên tóc đọng một lớp sương mỏng.|', D4 = 'ta:Chén vỡ rồi. Tay người sao vậy?|kt:Trượt tay thôi.|';
   if (process.env.PHAN !== '2') {
     la('4.1 ở lại', await toi('Đêm phát bệnh', 30, 0, 'benh'), D1 + 'kt:Lửa ấy không ấm được ta đâu.|ta:Vậy thì ấm ta. Ta ngồi đây.');
-    la('4.2 hỏi bệnh', await toi('Vân băng', 10, 0, 'van'), D2 + 'kt:Hàn thể bẩm sinh. Trong họ ta có vài người mắc, phần lớn chết yểu.|kt:Trước kia ta có một thứ trấn được nó. Hai mươi năm trước bị người ta trộm mất.|kt:Ngươi có sợ không?|ta:Có. Nhưng mai ta vẫn mang trà tới.');
+    la('4.2 hỏi bệnh', await toi('Vân băng', 10, 0, 'van'), D2 + 'kt:Hàn thể bẩm sinh. Trong họ ta có vài người mắc, phần lớn chết yểu.|kt:Ngươi có sợ không?|ta:Có. Nhưng mai ta vẫn mang trà tới.|' + D2c);
     la('KT2 mang ấm', await toi('Lò than còn đỏ', 15, 0, 'lo'), D2k + 'kt:Vạch trần người ta mà còn mang theo tang vật. Đặt đó đi.');
     const suong = await toi('Sương trên tóc', 30, 0, 'suong'); kiem('KT3: hai lựa chọn nằm trên thẻ tranh, có ghi lại', suong[1]?.nut.length === 2 && (await xong()).KT3 === 0, suong);
     la('KT3 phủi sương', suong, D3 + 'kt:…Ta vừa nói tới đâu rồi?');
@@ -34,7 +34,7 @@ export default async ({ chay, chup, sleep, gui }) => {
   if (process.env.PHAN !== '1') {
     if (process.env.PHAN !== '2') await chay(() => { window.tuTien.game.act((c) => { const d = c.run.modData.song_nguyet; for (const k of ['4.1', '4.2', 'KT2', 'KT3', 'KT4']) { delete d.xong[k]; delete d.luc[k]; } d.luc.KT1 = c.run.nam; return 'khong_tick'; }); });
     la('4.1 chạy đi', await toi('Đêm phát bệnh', 30, 1), D1 + 'kt:Quay lại à? Ta tưởng ngươi cũng chạy rồi.');
-    la('4.2 im lặng', await toi('Vân băng', 10, 1), D2 + 'kt:Ngươi nhìn thứ này không giống người mới thấy lần đầu.|kt:Thôi. Khi nào muốn nói thì nói.');
+    la('4.2 im lặng', await toi('Vân băng', 10, 1), D2 + 'kt:Ngươi nhìn thứ này không giống người mới thấy lần đầu.|kt:Thôi. Khi nào muốn nói thì nói.|' + D2c);
     la('chạy đi: bỏ qua KT2, tới thẳng KT3', await toi('Sương trên tóc', 30, 1), D3 + 'kt:Vậy à.');
     la('KT4 nhặt mảnh chén', await toi('Chén trà rơi', 30, 1), D4 + 'kt:Để đó. Lát nữa có người dọn.');
     const x = await xong(); kiem('KT2 không được ghi là đã xem', x.KT2 === undefined && x.KT4 === 1 && x.KT3 === 1, x); la('KT2 không nói gì', await mo('KT2', 1), D2k + 'kt:Nhìn cái gì. Uống trà đi.');

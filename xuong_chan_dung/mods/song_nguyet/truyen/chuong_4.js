@@ -20,7 +20,6 @@ export default {
       { hoi: [
         { chu: 'Đây là bệnh gì?', roi: [
           { noi: ['kt', 'Hàn thể bẩm sinh. Trong họ ta có vài người mắc, phần lớn chết yểu.', 'kt_42b'], zh: '先天寒体。我族里有几个人得过，大多早夭。' },
-          { noi: ['kt', 'Trước kia ta có một thứ trấn được nó. Hai mươi năm trước bị người ta trộm mất.', 'kt_42c'], zh: '从前，我有一件东西能压住它。二十年前，被人偷走了。' },
           { noi: ['kt', 'Ngươi có sợ không?', 'kt_42d'], zh: '你……怕不怕？' },
           { ta: 'Có. Nhưng mai ta vẫn mang trà tới.' },
         ] },
@@ -29,6 +28,10 @@ export default {
           { noi: ['kt', 'Thôi. Khi nào muốn nói thì nói.', 'kt_42f'], zh: '算了。什么时候想说，再说吧。' },
         ] },
       ] },
+      { noi: ['kt', 'Trước kia ta có một thứ trấn được nó. Hai mươi năm trước bị người ta trộm mất.', 'kt_42c'], zh: '从前，我有一件东西能压住它。二十年前，被人偷走了。' },
+      { noi: ['kt', 'Đại sư tỷ của ngươi có đeo vật gì bên người không?', 'kt_42g'], zh: '你大师姐身上，可戴着什么东西？' },
+      { ta: '…Ta không biết.' },
+      { ta: '(Nếu món đó ở chỗ sư tỷ, lấy lại rồi thì tỷ ấy sẽ ra sao?)', tham: 1 },
     ],
   },
   KT2: {
